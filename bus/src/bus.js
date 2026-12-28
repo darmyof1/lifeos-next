@@ -9,6 +9,7 @@ import { planCalendar, readJournal, currentEntries, inRange } from "./calendar.j
 import { LIMITS, AGENTS, RECORD_FILE } from "./config.js";
 import { norm, closest } from "./names.js";
 import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
+import { approvalIn, orderIn } from "./ceo.js";
 
 const brief = (ev) => ({ event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
@@ -120,7 +121,13 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   }
   async function publish0(from, params, ctx) {
     const rq = resolveRequest(params, ctx);
-    const v = validatePublish(from, { ...(params ?? {}), request_id: rq.request_id });
+    let p = { ...(params ?? {}), request_id: rq.request_id };
+    if (p.type === "calendar.requested" && p.delete_of && from === "coo") {   // 59 point 1: approved and order come from the CEO's message of this turn, never from the model's flags alone
+      const msg = ctx?.ceoMessage ?? "";
+      p = { ...p, approved: approvalIn(msg, p.delete_of), order: p.order === true && orderIn(msg, p.ceo_words) };
+      if (!p.ceo_words && msg) p.ceo_words = msg.slice(0, 300);
+    }
+    const v = validatePublish(from, p);
     if (!v.ok) return { ok: false, error: v.error };
     const ev = v.ev; ev.host_msg = rq.host; ev.woken = rq.woken === true;
     if (allowedTypes && !allowedTypes.includes(ev.type)) return { ok: false, error: `${ev.type} is not on the bus yet (allowed now: ${allowedTypes.join(", ")}); do it the old way` };
@@ -226,6 +233,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const r = await dispatcher.deliver(store.get(ev.id), `A calendar conflict: ${ev.fields.title} ${ev.fields.start} to ${ev.fields.end} overlaps ${plan.conflict.with}. The conflict line is already written. Propose the nearest free slot of the same length.`);
       return { ok: true, event_id: ev.id, state: store.get(ev.id).state, conflict: plan.conflict.with, proposal: r.answer ?? null, note };
     }
+    if (plan.waiting) { store.setState(ev.id, "done", { result: { pending_approval: true, already: true } }); return { ok: true, event_id: ev.id, state: "done", needs_approval: true, already_waiting: true, journal_event_id: plan.waiting, entry: plan.entry.name, start: plan.entry.start, end: plan.entry.end, tell_ceo: `Nothing is deleted. The delete of ${plan.entry.name} is already waiting: he must reply approve ${plan.waiting}.` }; }
     if (plan.needsApproval) { store.setState(ev.id, "done", { result: { pending_approval: true } }); return { ok: true, event_id: ev.id, state: "done", needs_approval: true, journal_event_id: plan.needsApproval, entry: plan.entry.name, start: plan.entry.start, end: plan.entry.end, tell_ceo: `Nothing is deleted yet. To delete ${plan.entry.name} (${plan.entry.start} to ${plan.entry.end}) the CEO must reply: approve ${plan.needsApproval}. Post the seven approval items.` }; }
     if (plan.deleted) { store.setState(ev.id, "done", { result: { deleted: true } }); return { ok: true, event_id: ev.id, state: "done", deleted: plan.deleted, journal_event_id: ev.fields.delete_of, landed: ["cos/calendar-journal.md"] }; }
     store.setState(ev.id, "done", { result: { written: true } });

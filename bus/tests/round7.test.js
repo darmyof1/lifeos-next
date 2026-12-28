@@ -19,16 +19,16 @@ test("B10 delete: a request writes ONLY delete-pending-approval (same event ID a
 test("B10 delete: approve with his words writes deleted with the same event ID; asking again after that is refused", async () => {
   const { t, id } = await withEntry();
   await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, ceo_words: "Should we drop the workout?", request_id: "d1" });
-  const r = await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, approved: true, ceo_words: "approve " + id, request_id: "d2" });
+  const r = await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, approved: true, ceo_words: "approve " + id, request_id: "d2" }, { ceoMessage: "approve " + id });
   assert.equal(r.ok, true, JSON.stringify(r)); assert.equal(lines(journal(t), "| deleted |").length, 1); assert.ok(lines(journal(t), "| deleted |")[0].includes(id));
   const again = await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, ceo_words: "remove it", request_id: "d3" });
   assert.equal(again.ok, false); assert.match(again.error, /already deleted|no current/i);
 });
-test("B10 delete: approved without a pending line is refused unless his words ORDER the delete; an order writes both lines at once", async () => {
+test("B10 delete: approved without a pending line only asks him, unless his words ORDER the delete; an order writes both lines at once", async () => {
   const { t, id } = await withEntry();
-  const no = await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, approved: true, ceo_words: "approve", request_id: "d1" });
-  assert.equal(no.ok, false); assert.match(no.error, /pending/i); assert.equal(lines(journal(t), "| deleted |").length, 0);
-  const ord = await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, order: true, ceo_words: "Delete the workout on 2027-06-01", request_id: "d2" });
+  const no = await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, approved: true, ceo_words: "approve", request_id: "d1" }, { ceoMessage: "approve" });
+  assert.equal(no.ok, true); assert.equal(no.needs_approval, true); assert.equal(lines(journal(t), "| deleted |").length, 0);
+  const ord = await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, order: true, ceo_words: "Delete the workout on 2027-06-01", request_id: "d2" }, { ceoMessage: "Delete the workout on 2027-06-01" });
   assert.equal(ord.ok, true, JSON.stringify(ord)); assert.equal(lines(journal(t), "delete-pending-approval").length, 1); assert.equal(lines(journal(t), "| deleted |").length, 1);
 });
 test("B10 delete: only the COO may publish a delete, ceo_words is needed, an unknown event ID is refused with a clear text, the deleted entry no longer blocks time", async () => {
@@ -36,7 +36,7 @@ test("B10 delete: only the COO may publish a delete, ceo_words is needed, an unk
   const x = await t.bus.publish("cho", { type: "calendar.requested", delete_of: id, approved: true, ceo_words: "remove", request_id: "d1" }); assert.equal(x.ok, false); assert.match(x.error, /COO/);
   const y = await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, request_id: "d2" }); assert.equal(y.ok, false); assert.match(y.error, /ceo_words/);
   const z = await t.bus.publish("coo", { type: "calendar.requested", delete_of: "nope-1", ceo_words: "remove", request_id: "d3" }); assert.equal(z.ok, false); assert.match(z.error, /nope-1/);
-  await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, order: true, ceo_words: "Delete the workout", request_id: "d4" });
+  await t.bus.publish("coo", { type: "calendar.requested", delete_of: id, order: true, ceo_words: "Delete the workout", request_id: "d4" }, { ceoMessage: "Delete the workout" });
   const n = await t.bus.publish("coo", { type: "calendar.requested", title: "Busy block", start: "2027-06-01 07:00", end: "2027-06-01 08:00", block: "busy", ceo_words: "block it", request_id: "d5" });
   assert.equal(n.ok, true); assert.equal(n.conflict, undefined);
 });

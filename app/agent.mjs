@@ -70,7 +70,7 @@ const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, i
   return (i * PRICE.input + o * PRICE.output + c * PRICE.cacheRead) / 1e6; };
 
 // ---- one turn: messages in, tool calls run, ONE answer out
-export async function runTurn({ bus, hist, root, scope, sessionKey, text, system }) {
+export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null }) {
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], recorded: [], error: null };
   let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}` }], prev = null;
   const tools = toolDefs();
@@ -91,7 +91,7 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       out.tools.push(name);
       if (!result) {
         try {
-          if (name === "bus_publish") { result = await bus.publish(AGENT, args, { sessionKey }); if (result?.ok && result.state === "done" && result.event_id) out.recorded.push(result.event_id); }
+          if (name === "bus_publish") { result = await bus.publish(AGENT, args, { sessionKey, ceoMessage }); if (result?.ok && result.state === "done" && result.event_id) out.recorded.push(result.event_id); }
           else if (name === "bus_read") result = bus.read(AGENT, args);
           else if (name === "bus_finish") result = bus.finish(AGENT, args);
           else if (name === "read") result = readState(root, args.path);
@@ -128,7 +128,7 @@ async function main() {
   const total = { cost: 0, calls: 0 };
   bus = createBus({ store, root, wake, notify: async (n) => { fs.appendFileSync(notifyFile, JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; }, alert, allowedTypes: TYPES, limits: { retries: 2, wakeMs: 120000 }, reactionsFile: path.join(busDir, "reactions.json") });
   await bus.recover();
-  const t0 = Date.now(), r = await runTurn({ bus, hist, root, scope: session ?? channel, sessionKey, text: `Channel: ${channel}\n${text}`, system });
+  const t0 = Date.now(), r = await runTurn({ bus, hist, root, scope: session ?? channel, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text });
   hist.add(session ?? channel, "user", `Channel: ${channel}\n${text}`); hist.add(session ?? channel, "assistant", r.reply);
   await bus.verify(); hist.close(); store.close();
   console.log(JSON.stringify({ reply: r.reply, cost: r.cost + total.cost, calls: r.calls + total.calls, tokens: r.tokens, tools: r.tools, error: r.error, secs: Math.round((Date.now() - t0) / 100) / 10 }));
