@@ -19,17 +19,27 @@ const colKey = (c) => c.toLowerCase().replace(/\([^)]*\)/g, "").replace(/\s+/g, 
 // A value key names a column when it is the whole name, the name without its bracket, or its first words ("date" for "date of procedure").
 export const matchColumn = (cols, key) => { const k = String(key).toLowerCase().replace(/\s+/g, " ").trim(); return cols.findIndex((c) => c.toLowerCase() === k || colKey(c) === k) >= 0 ? cols.findIndex((c) => c.toLowerCase() === k || colKey(c) === k) : cols.findIndex((c) => colKey(c).startsWith(k + " ")); };
 // B8: the row of a topic file built from values by column name: run ID and event ID by code, today's date unless the CEO gave one, a dash where nothing was said.
-export function recordRow(cols, ev, d, values) {
+const csvCell = (v) => '"' + String(v).replace(/[\r\n]+/g, " ").replace(/"/g, '""') + '"';
+export const csvLine = (cells) => cells.map(csvCell).join(",");
+export function parseCsvLine(line) {   // one CSV line (quoted or not) into cells
+  const out = []; let cur = "", q = false;
+  for (let i = 0; i < line.length; i++) { const ch = line[i];
+    if (q) { if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === ",") { out.push(cur); cur = ""; } else cur += ch; }
+  out.push(cur); return out.map((x) => x.trim());
+}
+export function recordRow(cols, ev, d, values, csv = false) {
   const cells = cols.map((c) => (COL.run.test(c.toLowerCase()) ? ev.request_id ?? "—" : COL.event.test(c.toLowerCase()) ? ev.id : /^date\b/.test(c.toLowerCase()) ? d : "—"));
   for (const [k, v] of Object.entries(values ?? {})) { const i = matchColumn(cols, k); if (i >= 0 && !COL.run.test(cols[i].toLowerCase()) && !COL.event.test(cols[i].toLowerCase())) cells[i] = String(v).replace(/\s*\|\s*/g, "/").replace(/\s+/g, " ").trim() || "—"; }
-  return cells.join(" | ");
+  return csv ? csvLine(cells) : cells.join(" | ");
 }
-export const columnsFit = (cols) => cols.some((c) => COL.item.test(c)) && cols.some((c) => COL.amount.test(c)) && cols.some((c) => COL.event.test(c));
-export function topicLine(cols, ev, d) {
+export const columnsFit = (cols, csv = false) => cols.some((c) => COL.item.test(c)) && cols.some((c) => COL.amount.test(c)) && (csv || cols.some((c) => COL.event.test(c)));
+export function topicLine(cols, ev, d, csv = false) {
   const f = ev.fields, amount = `${f.amount}${f.currency && f.currency !== "DOP" ? " " + f.currency : ""}`;
   const delivery = cols.some((c) => /^(courier|shipper|tracking)$/.test(c));   // A6: in a file with delivery columns the status column means delivery: a dash there, the purchase status in the note
   const note = delivery ? ev.status + (ev.follows ? "; follows " + ev.follows : "") : ev.follows ? "follows " + ev.follows : "—";
-  return cols.map((c) => (COL.date.test(c) ? d : COL.item.test(c) ? ev.item : COL.amount.test(c) ? amount : COL.status.test(c) ? (delivery ? "—" : ev.status) : COL.note.test(c) ? note : COL.run.test(c) ? ev.request_id : COL.event.test(c) ? ev.id : "—")).join(" | ");
+  const cells = cols.map((c) => (COL.date.test(c) ? d : COL.item.test(c) ? ev.item : COL.amount.test(c) ? amount : COL.status.test(c) ? (delivery ? "—" : ev.status) : COL.note.test(c) ? note : COL.run.test(c) ? ev.request_id : COL.event.test(c) ? ev.id : "—"));
+  return csv ? csvLine(cells) : cells.join(" | ");
 }
 
 export function buildLines(ev, extra = null) {
@@ -39,7 +49,7 @@ export function buildLines(ev, extra = null) {
     const owner = f.owner;
     const follows = ev.follows ? ` | follows: ${ev.follows}` : "";
     return [
-      { tag: "", agent: owner, file: f.file ?? OWNER_FILE[owner], line: f.file && f.columns ? topicLine(parseColumns(f.columns), ev, d) : `${d} | ${ev.item} | ${ev.status} purchase | ${f.amount} ${f.currency}${follows} | ${run} | ${m}` },
+      { tag: "", agent: owner, file: f.file ?? OWNER_FILE[owner], line: f.file && f.columns ? topicLine(parseColumns(f.columns), ev, d, !!f.csv) : `${d} | ${ev.item} | ${ev.status} purchase | ${f.amount} ${f.currency}${follows} | ${run} | ${m}` },
       { tag: ".cfo", agent: "cfo", file: OWNER_FILE.cfo, line: `${d} | Purchase: ${ev.item} | ${ev.status} | ${f.currency} ${f.amount} | owner: ${owner.toUpperCase()}${follows ? " | paid update of planned event: " + ev.follows : ""} | ${run} | ${m}` },
     ];
   }
@@ -57,7 +67,7 @@ export function buildLines(ev, extra = null) {
     ];
   }
   if (ev.type === "budget.set") return [{ tag: "", agent: "cfo", file: OWNER_FILE.cfo, line: `${d} | ${ev.item} | budget set | ${f.currency} ${f.amount} per ${f.period ?? "week"} | reason: ${f.reason || "-"} | ${run} | ${m}` }];
-  if (ev.type === "record.logged" && f.values && f.columns) return [{ tag: "", agent: f.owner, file: f.file, line: recordRow(splitColumns(f.columns), ev, d, f.values) }];
+  if (ev.type === "record.logged" && f.values && f.columns) return [{ tag: "", agent: f.owner, file: f.file, line: recordRow(splitColumns(f.columns), ev, d, f.values, !!f.csv) }];
   if (ev.type === "record.logged") return [{ tag: "", agent: f.owner, file: f.file ?? RECORD_FILE[f.owner], line: `${d} | ${ev.item} | ${f.note || "logged"}${f.amount ? " | " + f.amount + " " + (f.currency || "DOP") : ""} | ${run} | ${m}` }];
   return [];
 }
@@ -77,13 +87,17 @@ export function createWriters({ store, root }) {
   const snapshot = (agent, file) => { const p = filePath(agent, file); const arr = fs.existsSync(p) ? fileLines(fs.readFileSync(p, "utf8")) : []; store.setFileState(agent, file, arr.length, hashOf(arr)); };
   // The check and the append are ONE step under the store's write lock, so the gateway and a CLI run (two processes) cannot both append the same line.
   const applyOne = (w) => store.tx(() => {
+    if (store.writesOf(w.event_id).find((x) => x.tag === w.tag)?.done) return;   // another process finished this line while this one waited for the lock
     const p = filePath(w.agent, w.file);
     fs.mkdirSync(path.dirname(p), { recursive: true });
-    if (countOf(w.agent, w.file, w.line) === 0) {
+    // The line must be in the file exactly as often as the bus has written it (done writes of the same line) plus this one. Lines with an event ID are unique, so that is once;
+    // a csv row without an event ID can be the same as an older row of another request: both are kept, and a crash after the append does not append it again.
+    const want = store.doneWrites().filter((x) => x.agent === w.agent && x.file === w.file && x.line === w.line).length + 1;
+    if (countOf(w.agent, w.file, w.line) < want) {
       const cur = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
       fs.appendFileSync(p, (cur && !cur.endsWith("\n") ? "\n" : "") + w.line + "\n");
     }
-    if (countOf(w.agent, w.file, w.line) !== 1) throw new Error(`read-back failed for ${w.agent}/${w.file}`); // never report done on a line that is not there exactly once
+    if (countOf(w.agent, w.file, w.line) !== want) throw new Error(`read-back failed for ${w.agent}/${w.file}`); // never report done on a line that is not there as often as written
     store.markWrite(w.event_id, w.tag);
     snapshot(w.agent, w.file);
   });
@@ -101,12 +115,14 @@ export function createWriters({ store, root }) {
     // Compares every line the bus wrote with its file. Returns where a line is missing or doubled (event, agent, file: never the line). Never writes.
     verify() {
       const cache = new Map(), out = { checked: 0, missing: [], doubled: [] };
-      for (const w of store.doneWrites()) {
+      const dw = store.doneWrites(), expect = new Map();
+      for (const w of dw) { const k = `${w.agent}/${w.file}\n${w.line}`; expect.set(k, (expect.get(k) ?? 0) + 1); }
+      for (const w of dw) {
         const key = `${w.agent}/${w.file}`;
         if (!cache.has(key)) { const p = filePath(w.agent, w.file); cache.set(key, fs.existsSync(p) ? fs.readFileSync(p, "utf8").split("\n") : []); }
-        const n = cache.get(key).filter((l) => l === w.line).length; out.checked += 1;
+        const n = cache.get(key).filter((l) => l === w.line).length, e = expect.get(`${key}\n${w.line}`); out.checked += 1;
         const item = { event_id: w.event_id, tag: w.tag, agent: w.agent, file: w.file };
-        if (n === 0) out.missing.push(item); else if (n > 1) out.doubled.push(item);
+        if (n < e) out.missing.push(item); else if (n > e) out.doubled.push(item);
       }
       out.changed = [];
       for (const s of store.fileStates()) {

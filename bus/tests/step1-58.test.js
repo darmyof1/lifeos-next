@@ -1,0 +1,80 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { setup, lines } from "./helpers.js";
+
+const cal = (o = {}) => ({ type: "calendar.requested", title: "conference", all_day: true, ...o });
+const entry = (t, name) => lines(t.read("cos", "calendar-journal.md"), name)[0] ?? "";
+
+// 58 step 1, point 1: all-day entries
+test("58-1a all day: start day and end at midnight of the next day is ONE day", async () => {
+  const t = setup(); const r = await t.bus.publish("coo", cal({ start: "2027-05-20", end: "2027-05-21 00:00", request_id: "a1" }));
+  assert.equal(r.ok, true, JSON.stringify(r));
+  assert.match(entry(t, "conference"), /2027-05-20 00:00 \| 2027-05-21 00:00/); assert.equal(r.days, 1); assert.equal(r.last_day, "2027-05-20");
+});
+test("58-1b all day: a start day alone is one day", async () => {
+  const t = setup(); const r = await t.bus.publish("coo", cal({ start: "2027-05-20", request_id: "a2" }));
+  assert.match(entry(t, "conference"), /2027-05-20 00:00 \| 2027-05-21 00:00/); assert.equal(r.days, 1);
+});
+test("58-1c all day: start and end given as plain days, 20 to 22, are three days", async () => {
+  const t = setup(); const r = await t.bus.publish("coo", cal({ start: "2027-05-20", end: "2027-05-22", request_id: "a3" }));
+  assert.match(entry(t, "conference"), /2027-05-20 00:00 \| 2027-05-23 00:00/); assert.equal(r.days, 3); assert.equal(r.last_day, "2027-05-22");
+});
+test("58-1d all day: end at midnight three days later is three days, and the answer says the days", async () => {
+  const t = setup(); const r = await t.bus.publish("coo", cal({ start: "2027-05-20 00:00", end: "2027-05-23 00:00", request_id: "a4" }));
+  assert.match(entry(t, "conference"), /2027-05-20 00:00 \| 2027-05-23 00:00/); assert.equal(r.days, 3); assert.match(r.tell_days, /3 days.*20.*22/);
+});
+test("58-1e all day: an end before the start is refused and writes nothing", async () => {
+  const t = setup(); const r = await t.bus.publish("coo", cal({ start: "2027-05-20", end: "2027-05-19", request_id: "a5" }));
+  assert.equal(r.ok, false); assert.equal(entry(t, "conference"), "");
+});
+
+// 58 step 1, point 2: topics kept in a .csv file
+import fs from "node:fs";
+import path from "node:path";
+const csvSetup = (header = 'part,date,vehicle,cost,note,event ID') => {
+  const t = setup();
+  fs.writeFileSync(path.join(t.root, "clo", "state", "topics.md"), `# topics\nvehicle parts | state/vehicle-parts.csv | columns not read | 2026-11-01\nvehicle maintenance | state/vehicle-maintenance.csv | columns not read | 2026-11-01\n`);
+  fs.writeFileSync(path.join(t.root, "clo", "state", "vehicle-parts.csv"), header + "\n");
+  fs.writeFileSync(path.join(t.root, "clo", "state", "vehicle-maintenance.csv"), "date,vehicle,work,cost\n2026-10-01,\"test car\",\"oil, filter\",\"90\"\n");
+  return t;
+};
+const rec = (o = {}) => ({ type: "record.logged", owner: "clo", topic: "vehicle parts", request_id: "c1", ...o });
+test("58-2a csv topic: the bus reads the header, appends ONE quoted row, the event ID goes in its own column", async () => {
+  const t = csvSetup(); const r = await t.bus.publish("clo", rec({ item: "wiper blades", values: { part: "wiper blades", vehicle: "test car", cost: "18, tax incl", note: 'says "sale"' } }));
+  assert.equal(r.ok, true, JSON.stringify(r));
+  const rows = t.read("clo", "vehicle-parts.csv").split("\n").filter(Boolean);
+  assert.equal(rows.length, 2); assert.equal(rows[0], "part,date,vehicle,cost,note,event ID");
+  assert.match(rows[1], /^"wiper blades","\d{4}-\d{2}-\d{2}","test car","18, tax incl","says ""sale""","bus-\d{14}-\d{4}"$/);
+});
+test("58-2b csv topic: a column name the header does not have is refused and nothing is written; the answer lists the header", async () => {
+  const t = csvSetup(); const r = await t.bus.publish("clo", rec({ item: "x", values: { part: "x", colour: "red" } }));
+  assert.equal(r.ok, false); assert.match(r.error, /unknown column "colour"/); assert.deepEqual(r.columns, ["part", "date", "vehicle", "cost", "note", "event ID"]);
+  assert.equal(t.read("clo", "vehicle-parts.csv").split("\n").filter(Boolean).length, 1);
+});
+test("58-2c csv topic without an event ID column: the row has no ID, only the store has it; two equal rows from two requests are both kept, one request twice is one row", async () => {
+  const t = csvSetup("part,date,cost");
+  const a = await t.bus.publish("clo", rec({ item: "fuse", values: { part: "fuse", date: "2027-01-05", cost: "5" }, request_id: "r1" }));
+  const b = await t.bus.publish("clo", rec({ item: "fuse", values: { part: "fuse", date: "2027-01-05", cost: "5" }, request_id: "r2" }));
+  const c = await t.bus.publish("clo", rec({ item: "fuse", values: { part: "fuse", date: "2027-01-05", cost: "5" }, request_id: "r1" }));
+  assert.equal(a.ok && b.ok && c.ok, true, JSON.stringify([a, b, c]));
+  const rows = t.read("clo", "vehicle-parts.csv").split("\n").filter(Boolean);
+  assert.equal(rows.length, 3, rows.join("|")); assert.equal(rows.filter((x) => x === '"fuse","2027-01-05","5"').length, 2);
+  { const v = await t.bus.verify(); assert.equal(v.missing.length + v.doubled.length, 0); }
+});
+test("58-2d csv topic: the read-back check catches a row that was removed or doubled", async () => {
+  const t = csvSetup("part,date,cost"); await t.bus.publish("clo", rec({ item: "fuse", values: { part: "fuse", cost: "5" }, request_id: "r1" }));
+  const p = path.join(t.root, "clo", "state", "vehicle-parts.csv"); const txt = fs.readFileSync(p, "utf8");
+  fs.writeFileSync(p, txt + txt.split("\n")[1] + "\n"); assert.equal((await t.bus.verify()).doubled.length, 1);
+  fs.writeFileSync(p, "part,date,cost\n"); assert.equal((await t.bus.verify()).missing.length >= 1, true);
+});
+test("58-2e csv topic: a crash between two lines of a purchase and a restart do not double the row", async () => {
+  const t = csvSetup("part,date,item,amount,note,event ID"); fs.writeFileSync(path.join(t.root, "clo", "state", "vehicle-parts.csv"), "part,date,item,amount,note,event ID\n");
+  const r = await t.bus.publish("clo", { type: "purchase.recorded", item: "wiper blades", status: "paid", amount: 18, currency: "USD", owner: "clo", topic: "vehicle parts", request_id: "p1" });
+  assert.equal(r.ok, true, JSON.stringify(r)); const b2 = t.reopen(); await b2.recover();
+  assert.equal(t.read("clo", "vehicle-parts.csv").split("\n").filter(Boolean).length, 2);
+  assert.match(t.read("clo", "vehicle-parts.csv"), /"wiper blades"/);
+});
+test("58-2f the topics view shows the header columns of a csv topic", async () => {
+  const t = csvSetup(); const v = t.bus.read("clo", { view: "topics", agent: "clo" });
+  const x = v.topics.find((y) => y.topic === "vehicle parts"); assert.deepEqual(x.columns, ["part", "date", "vehicle", "cost", "note", "event ID"]);
+});

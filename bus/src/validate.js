@@ -113,12 +113,15 @@ export function validatePublish(from, p) {
       e = need("title") || need("start");
       if (e) return bad(e + " (calendar.requested needs title and start as YYYY-MM-DD HH:MM; end is optional for an appointment, all_day true for whole days)");
       if (p.delete === true || /^delete/i.test(String(p.action || ""))) return bad("refused: deletes need the CEO's approval and are not done on the bus");
-      let start = String(p.start), end = p.end ? String(p.end) : null, note = null;
+      let start = String(p.start), end = p.end ? String(p.end) : null, note = null; let allDay = null;
       if (p.all_day === true) {
         if (!isDay(start.slice(0, 10)) || (end && !isDay(end.slice(0, 10)))) return bad("all_day entries need start (and end) as YYYY-MM-DD");
-        const last = end ? end.slice(0, 10) : start.slice(0, 10);
-        if (last < start.slice(0, 10)) return bad("end must not be before start");
-        end = addDays(last, 1) + " 00:00"; start = start.slice(0, 10) + " 00:00"; // all-day entries end at 00:00 of the day after the last day
+        // 58 step 1: an end WITH a time (YYYY-MM-DD 00:00) is the exclusive end (midnight after the last day); an end that is a plain day is the last day itself.
+        const first = start.slice(0, 10), midnightEnd = !!end && /^\d{4}-\d{2}-\d{2}[ T]00:00(:00)?$/.test(end.trim());
+        let last = end ? end.slice(0, 10) : first; if (midnightEnd && last > first) last = addDays(last, -1);
+        if (last < first) return bad("end must not be before start");
+        end = addDays(last, 1) + " 00:00"; start = first + " 00:00"; // stored: start 00:00, end 00:00 of the day after the last day
+        allDay = { days: Math.round((Date.parse(last) - Date.parse(first)) / 864e5) + 1, last_day: last, first_day: first };
       } else {
         if (!isTime(start)) return bad("start must look like 2027-01-19 14:00 (add all_day true for a whole day)");
         if (!end) { end = addMinutes(start, 60); note = `no end time was given, so one hour was used (${start.slice(11)} to ${end.slice(11)}); tell the CEO that`; }
@@ -128,7 +131,7 @@ export function validatePublish(from, p) {
       if (p.block === "busy" && from !== "coo") return bad("only the COO may block time, and only on the CEO's own words: a chief's entry never blocks (block busy)");
       if (p.block === "busy" && !String(p.ceo_words ?? "").trim()) return bad("block busy needs ceo_words: quote the CEO's own words that made it busy; without them leave block out");
       ev.to = "cos"; ev.item = ev.item ?? String(p.title).trim().slice(0, 120); ev.status = p.moves ? "moved" : "written";
-      ev.fields = { title: String(p.title).slice(0, 120), domain: ["CHO", "CSP", "CDO", "CFO", "CFA", "CLO", "CSO", "CCO", "COO", "COS"].includes(String(p.domain ?? "").toUpperCase()) ? String(p.domain).toUpperCase() : (["cho", "cfo", "clo"].includes(from) ? from.toUpperCase() : "COO"), start, end, moves: p.moves ?? null, block: p.block === "busy" ? "busy" : null, private: p.private === true, ceo_words: p.ceo_words ? String(p.ceo_words).slice(0, 200) : null, note };
+      ev.fields = { title: String(p.title).slice(0, 120), domain: ["CHO", "CSP", "CDO", "CFO", "CFA", "CLO", "CSO", "CCO", "COO", "COS"].includes(String(p.domain ?? "").toUpperCase()) ? String(p.domain).toUpperCase() : (["cho", "cfo", "clo"].includes(from) ? from.toUpperCase() : "COO"), start, end, all_day: allDay, moves: p.moves ?? null, block: p.block === "busy" ? "busy" : null, private: p.private === true, ceo_words: p.ceo_words ? String(p.ceo_words).slice(0, 200) : null, note };
       break;
     }
     case "question.asked": {

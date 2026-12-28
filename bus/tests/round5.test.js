@@ -47,7 +47,7 @@ test("B8 an unknown column is refused with the list of the topic's columns, and 
 test("B8 a topic whose columns are not read, or a csv file, refuses values and says to use a note; the old note record still works", async () => {
   const t = setup(); live(t);
   const a = await t.bus.publish("cho", rec({ item: "x", topic: "health-plan", values: { a: 1 }, request_id: "r5" })); assert.equal(a.ok, false); assert.match(a.error, /columns/);
-  const b = await t.bus.publish("cho", rec({ item: "x", topic: "vehicle", values: { part: "p" }, request_id: "r6" })); assert.equal(b.ok, false);
+  const b = await t.bus.publish("cho", rec({ item: "x", topic: "vehicle", values: { colour: "p" }, request_id: "r6" })); assert.equal(b.ok, false);   // 58: a csv topic takes values by the file's header names; a name that is not in the header is refused
   const c = await t.bus.publish("cho", rec({ item: "knee brace", note: "wore it for the run", request_id: "r7" })); assert.equal(c.ok, true); assert.equal(lines(t.read("cho", "health-plan.md"), "knee brace").length, 1);
 });
 test("B8 view topics gives each topic's columns, so the agent knows the names", () => {

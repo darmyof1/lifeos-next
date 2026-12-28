@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { validatePublish, isTest } from "./validate.js";
-import { createWriters, parseColumns, columnsFit, splitColumns, columnsKnown, matchColumn } from "./writers.js";
+import { createWriters, parseColumns, columnsFit, splitColumns, columnsKnown, matchColumn, parseCsvLine } from "./writers.js";
 import { createDispatcher } from "./dispatcher.js";
 import { planCalendar, readJournal, currentEntries, inRange } from "./calendar.js";
 import { LIMITS, AGENTS, RECORD_FILE } from "./config.js";
@@ -12,6 +12,8 @@ import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
 
 const brief = (ev) => ({ event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
+const CSV_FILE = /^[a-z0-9][a-z0-9-]*\.csv$/;   // 58 step 1: a topic kept in a .csv file: the header line of the FILE gives the columns
+const WRITABLE = (f) => PLAIN_FILE.test(f) || CSV_FILE.test(f);
 export const ALERT_TEXT = "LifeOS: a record needs checking";   // generic on purpose: no item, amount or ID
 
 export function createBus({ store, root, wake, now = () => Date.now(), limits = LIMITS, notify = null, allowedTypes = null, alert = null, reactionsFile = null }) {
@@ -26,20 +28,25 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   const dispatcher = createDispatcher({ store, wake, limits, now, notify: notifyAll });
 
   // Topic files: the owner's own index (state/topics.md, "topic | file | columns | date") decides the file; a path is never made from the agent's words.
+  function csvHeader(owner, file) {   // the header line of a csv topic file: the column names, as written in the file
+    const p = path.join(root, owner, "state", file); if (!fs.existsSync(p)) return "";
+    const first = fs.readFileSync(p, "utf8").split("\n").find((l) => l.trim() !== ""); return first ? parseCsvLine(first).filter(Boolean).join(", ") : "";
+  }
   function topics(owner) {
     const p = path.join(root, owner, "state", "topics.md");
     if (!fs.existsSync(p)) return [];
-    return fs.readFileSync(p, "utf8").split("\n").filter((l) => l.includes("|") && !l.startsWith("#")).map((l) => l.split("|").map((x) => x.trim())).map((f) => [f[0].replace(/^-\s*/, ""), ...f.slice(1)]).filter((f) => f[0] && f[1]).map((f) => ({ topic: f[0], file: f[1].replace(/^state\//, ""), columns: f[2] ?? "" }));   // the live index writes state/<file>
+    return fs.readFileSync(p, "utf8").split("\n").filter((l) => l.includes("|") && !l.startsWith("#")).map((l) => l.split("|").map((x) => x.trim())).map((f) => [f[0].replace(/^-\s*/, ""), ...f.slice(1)]).filter((f) => f[0] && f[1]).map((f) => ({ topic: f[0], file: f[1].replace(/^state\//, ""), columns: f[2] ?? "" })).map((t) => (CSV_FILE.test(t.file) ? { ...t, csv: true, columns: csvHeader(owner, t.file) } : t));   // the live index writes state/<file>; for a csv file the header line of the file is the columns
   }
   // kind "purchase": the topic's columns must hold an item, an amount and an event ID, or the purchase would not fit the file.
   function topicFile(owner, topic, kind = "record") {
     const list = topics(owner);
-    const names = kind === "purchase" ? list.filter((t) => PLAIN_FILE.test(t.file) && columnsFit(parseColumns(t.columns))).map((t) => t.topic) : list.map((t) => t.topic);
+    const names = kind === "purchase" ? list.filter((t) => WRITABLE(t.file) && columnsFit(parseColumns(t.columns), t.csv)).map((t) => t.topic) : list.map((t) => t.topic);
     const hit = list.find((t) => norm(t.topic) === norm(topic));
     if (!hit) return { error: `unknown topic "${String(topic).slice(0, 40)}" for ${owner}`, topics: names };
-    if (!PLAIN_FILE.test(hit.file)) return { error: `the index of ${owner} names a file the bus cannot write (only plain .md files); leave the topic out`, topics: names };
-    if (kind === "purchase" && !columnsFit(parseColumns(hit.columns))) return { error: `the columns of topic "${hit.topic}" do not fit a purchase (it needs item, amount and event ID columns); leave the topic out`, topics: names };
-    return { file: hit.file, columns: hit.columns };
+    if (!WRITABLE(hit.file)) return { error: `the index of ${owner} names a file the bus cannot write (only plain .md and .csv files); leave the topic out`, topics: names };
+    if (hit.csv && !hit.columns) return { error: `the csv file of topic "${hit.topic}" has no header line; the bus needs the column names in its first line. Nothing was written.`, topics: names };
+    if (kind === "purchase" && !columnsFit(parseColumns(hit.columns), hit.csv)) return { error: `the columns of topic "${hit.topic}" do not fit a purchase (it needs item, amount and event ID columns); leave the topic out`, topics: names };
+    return { file: hit.file, columns: hit.columns, csv: !!hit.csv };
   }
 
   // The request ID: a woken agent inherits the event's; otherwise the host's newest message ID for this session; otherwise the agent's own.
@@ -149,9 +156,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if ((ev.type === "record.logged" || ev.type === "purchase.recorded") && ev.fields.topic && !ev.fields.file) {
       const t = topicFile(ev.fields.owner, ev.fields.topic, ev.type === "purchase.recorded" ? "purchase" : "record");
       if (t.error) return { ok: false, error: t.error, topics: t.topics };
-      ev.fields.file = t.file; if (ev.type === "purchase.recorded") ev.fields.columns = t.columns;
+      ev.fields.file = t.file; if (t.csv) ev.fields.csv = true; if (ev.type === "purchase.recorded") ev.fields.columns = t.columns;
+      if (t.csv && ev.type === "record.logged" && !ev.fields.values && ev.fields.note) { const nc = splitColumns(t.columns).find((c) => /^(note|notes)\b/i.test(c)); if (!nc) return { ok: false, error: `the csv file of topic "${ev.fields.topic}" has no note column: log values by column name`, columns: splitColumns(t.columns) }; ev.fields.values = { [nc]: ev.fields.note }; }
       if (ev.type === "record.logged" && ev.fields.values) {   // B8: values by column name, checked against the topic's columns
-        if (!columnsKnown(t.columns)) return { ok: false, error: `the columns of topic "${ev.fields.topic}" are not known to the bus; log a note without values instead`, topics: topics(ev.fields.owner).map((x) => x.topic) };
+        if (!(t.csv ? splitColumns(t.columns).length >= 2 : columnsKnown(t.columns))) return { ok: false, error: `the columns of topic "${ev.fields.topic}" are not known to the bus; log a note without values instead`, topics: topics(ev.fields.owner).map((x) => x.topic) };
         const cols = splitColumns(t.columns), unknown = Object.keys(ev.fields.values).filter((k) => matchColumn(cols, k) < 0);
         if (unknown.length) return { ok: false, error: `unknown column ${unknown.map((u) => `"${u}"`).join(", ")} for topic "${ev.fields.topic}"; use the names in columns. Nothing was written.`, columns: cols };
         ev.fields.columns = t.columns;
@@ -221,7 +229,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (plan.needsApproval) { store.setState(ev.id, "done", { result: { pending_approval: true } }); return { ok: true, event_id: ev.id, state: "done", needs_approval: true, journal_event_id: plan.needsApproval, entry: plan.entry.name, start: plan.entry.start, end: plan.entry.end, tell_ceo: `Nothing is deleted yet. To delete ${plan.entry.name} (${plan.entry.start} to ${plan.entry.end}) the CEO must reply: approve ${plan.needsApproval}. Post the seven approval items.` }; }
     if (plan.deleted) { store.setState(ev.id, "done", { result: { deleted: true } }); return { ok: true, event_id: ev.id, state: "done", deleted: plan.deleted, journal_event_id: ev.fields.delete_of, landed: ["cos/calendar-journal.md"] }; }
     store.setState(ev.id, "done", { result: { written: true } });
-    return { ok: true, event_id: ev.id, state: "done", landed: ["cos/calendar-journal.md"], note, start: ev.fields.start, end: ev.fields.end };
+    const ad = ev.fields.all_day, days = ad ? { days: ad.days, first_day: ad.first_day, last_day: ad.last_day, tell_days: `All-day entry: ${ad.days} day${ad.days === 1 ? "" : "s"}, ${ad.first_day}${ad.days === 1 ? "" : " to " + ad.last_day} (stored as ${ev.fields.start} to ${ev.fields.end}). Tell the CEO the days.` } : {};
+    return { ok: true, event_id: ev.id, state: "done", landed: ["cos/calendar-journal.md"], note, start: ev.fields.start, end: ev.fields.end, ...days };
   }
 
   // Read-only search over the old state files (lines written before the bus). Bus lines (they carry "event: bus-") are found through the store instead.
@@ -247,7 +256,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (q.view === "topics") {   // the owner's topic files a purchase can go to (columns fit) and all its topics
       if (!["cho", "clo", "cfo"].includes(q.agent)) return { ok: false, error: "set agent to the owner (cho, clo or cfo)" };
       const all = topics(q.agent);
-      return { ok: true, view: "topics", owner: q.agent, topics: all.map((x) => ({ topic: x.topic, file: x.file, columns: columnsKnown(x.columns) ? splitColumns(x.columns) : null })), purchase_topics: all.filter((t) => PLAIN_FILE.test(t.file) && columnsFit(parseColumns(t.columns))).map((t) => t.topic), other_topics: all.filter((t) => !(PLAIN_FILE.test(t.file) && columnsFit(parseColumns(t.columns)))).map((t) => t.topic) };
+      return { ok: true, view: "topics", owner: q.agent, topics: all.map((x) => ({ topic: x.topic, file: x.file, columns: (x.csv ? splitColumns(x.columns).length >= 2 : columnsKnown(x.columns)) ? splitColumns(x.columns) : null })), purchase_topics: all.filter((t) => WRITABLE(t.file) && columnsFit(parseColumns(t.columns), t.csv)).map((t) => t.topic), other_topics: all.filter((t) => !(WRITABLE(t.file) && columnsFit(parseColumns(t.columns), t.csv))).map((t) => t.topic) };
     }
     if (q.view === "open") {   // questions asked of the CEO that no one has closed yet; every agent sees all of them
       const rows = store.search({ item: q.item, type: "ceo.asked", named: !!q.item, includeTests: true, limit: 50 }).filter((e) => e.state === "open");
