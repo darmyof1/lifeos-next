@@ -73,7 +73,7 @@ const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, i
 const OWN = /^\s*[-*]?\s*\**(saved|not saved|already saved|not deleted|deleted from|not on the calendar)\b.*:/i;
 function addSay(says, say) {
   if (!say) return;
-  if (say.saved) { for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && says[i].key === say.key) says.splice(i, 1); }   // a refusal the agent then put right
+  for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && says[i].key === say.key) says.splice(i, 1);   // a refusal the agent then put right, or an earlier refusal of the same thing
   if (says.some((s) => (say.id && s.id === say.id && s.saved) || s.text === say.text)) return;   // one line per event
   says.push(say);
 }

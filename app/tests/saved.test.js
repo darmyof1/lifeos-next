@@ -41,3 +41,8 @@ test("59-4h a calendar entry and a record in a note", async () => {
   const { r } = await go([callsOf(["bus_publish", { type: "calendar.requested", title: "dentist", start: "2027-01-05 15:00" }], ["bus_publish", { type: "record.logged", owner: "clo", item: "Rocky", note: "got a bath" }]), say("")], "dentist on Jan 5 at 3pm; Rocky got a bath");
   assert.equal(r.reply, "Saved: calendar: dentist, 2027-01-05 15:00 to 16:00\nSaved: lifestyle: Rocky, got a bath");
 });
+test("59-4i two refusals of the same thing give one line, the last one", async () => {
+  const rec = (o) => ["bus_publish", { type: "record.logged", owner: "clo", topic: "nothing here", values: { a: "1" }, ...o }];
+  const { r } = await go([callsOf(rec({})), callsOf(rec({ item: "plant" })), say("Sorry.")]);
+  assert.equal(r.reply.split("\n").filter((l) => l.startsWith("Not saved")).length, 1, r.reply); assert.match(r.reply, /unknown topic/);
+});
