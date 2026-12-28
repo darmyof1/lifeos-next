@@ -1,20 +1,21 @@
 """common57.py: what every scratch test script of handover 57 shares: the scratch environment, one agent request through the CLI route (scratch gateway only),
 the cost ledger (per day, ~/handover/h57/progress.json; cap 2 USD a day, 10 USD in all; one request over 0.05 USD stops the script), the one-script-at-a-time lock."""
+from pathlib import atexit, Path   # files are read and written with Path (closed at once)
 import fcntl, json, os, sqlite3, subprocess, sys, time
 H = os.path.expanduser("~"); OUT = H + "/handover/h57"; os.makedirs(OUT + "/runs", exist_ok=True)
 DAY_CAP, TOTAL_CAP, REQ_CAP = 5.0, 10.0, 0.05   # daily cap raised from 2 to 5 USD by the CEO on 2026-12-27 (total 10 USD unchanged)
 def today(): return time.strftime("%Y-%m-%d", time.gmtime(time.time() - 4 * 3600))   # AST day
 def lock():
-    f = open(OUT + "/run.lock", "w")
+    f = open(OUT + "/run.lock", "w"); atexit.register(f.close)   # held for the whole run, closed at exit
     try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: sys.exit("another test script is running; only one at a time")
     return f
 def ledger():
     p = OUT + "/progress.json"
-    return json.load(open(p)) if os.path.exists(p) else {"days": {}, "total_usd": 0.0}
+    return json.loads(Path(p).read_text(encoding="utf-8")) if os.path.exists(p) else {"days": {}, "total_usd": 0.0}
 def spend(x):
     d = ledger(); k = today(); d["days"][k] = round(d["days"].get(k, 0) + x, 5); d["total_usd"] = round(d.get("total_usd", 0) + x, 5)
-    json.dump(d, open(OUT + "/progress.json", "w"), indent=1); return d
+    Path(OUT + "/progress.json").write_text(json.dumps(d, indent=1), encoding="utf-8"); return d
 def allowed():
     d = ledger(); k = today()
     if d["days"].get(k, 0) >= DAY_CAP: return False, "daily cost limit of %.2f USD reached" % DAY_CAP
@@ -26,7 +27,7 @@ class Scratch:
     def env(self):
         e = dict(os.environ)
         for p in (H + "/loop1/env.sh", H + "/loop1/openai.env"):
-            for l in open(p):
+            for l in Path(p).read_text(encoding="utf-8").splitlines(True):
                 l = l.strip()
                 if l.startswith("export "): l = l[7:]
                 if "=" in l and not l.startswith("#"): k, v = l.split("=", 1); e[k] = v.strip('"').strip("'")

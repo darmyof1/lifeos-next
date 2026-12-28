@@ -143,3 +143,24 @@ test("58-5d a good check sends nothing and never runs twice at once", async () =
   const c = makeChecker({ run: async () => { running++; max = Math.max(max, running); await gate; running--; }, alert: async (x) => sent.push(x), now: () => 0 });
   const a = c.tick(); const b = c.tick(); release(); await a; await b; assert.equal(max, 1); assert.equal(sent.length, 0);
 });
+
+// 58 step 1, point 6: files are closed after reading; scripts for the CEO's Mac use nothing Linux-only
+const repo = new URL("../../", import.meta.url).pathname;
+export const unclosedOpens = (src) => src.split("\n").map((l, i) => [i + 1, l]).filter(([, l]) => /(^|[^\w.])open\(/.test(l) && !/\bwith\s+open\(/.test(l) && !/atexit/.test(l) && !/^\s*#/.test(l)).map(([n]) => n);
+export const linuxOnly = (src) => src.split("\n").map((l, i) => [i + 1, l]).filter(([, l]) => !/^\s*#/.test(l) && /\bstat -c\b|readlink -f|\bdate -d\b|\bsed -i\b(?! ?'')|\bgrep -P\b|\bxargs -r\b|\/proc\//.test(l) && !/stat -f %L/.test(l)).map(([n]) => n);
+test("58-6a the checks themselves find an unclosed open and a Linux-only command", () => {
+  assert.deepEqual(unclosedOpens('x = json.load(open("a"))\nwith open("b") as f: pass\nPath("c").read_text()'), [1]);
+  assert.deepEqual(linuxOnly('S=$(stat -c %s f)\nsed -i "" x\nok=1'), [1, 2]);
+});
+test("58-6b no Python script in the repo leaves a file open", () => {
+  const bad = [];
+  for (const dir of ["practice", "calendar", "ops"]) for (const f of fs.readdirSync(path.join(repo, dir)).filter((x) => x.endsWith(".py"))) {
+    if (dir === "calendar" && f === "gcal_sync.py") continue;   // holds its lock file open for the life of the process on purpose
+    const n = unclosedOpens(fs.readFileSync(path.join(repo, dir, f), "utf8")); if (n.length) bad.push(`${dir}/${f}:${n}`);
+  }
+  assert.deepEqual(bad, []);
+});
+test("58-6c the scripts the CEO runs on a Mac (restore-backup.sh and the calendar scripts) use nothing Linux-only", () => {
+  const bad = []; for (const f of ["ops/restore-backup.sh", ...fs.readdirSync(path.join(repo, "calendar")).map((x) => "calendar/" + x)]) { const n = linuxOnly(fs.readFileSync(path.join(repo, f), "utf8")); if (n.length) bad.push(`${f}:${n}`); }
+  assert.deepEqual(bad, []);
+});

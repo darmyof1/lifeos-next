@@ -5,6 +5,7 @@ Env: SCR (scratch name), PORT, RUN_TAG. Every request is a new session; before i
 A request may have: setup (messages sent first), followup (a second CEO message; only when the agent asked a question, always for topic requests), followup_in_other_session,
 post_question (asked afterwards in a new session), store (counts read from the bus store). After each request the bus lines are compared with the files.
 Daily cost cap: the script stops at once with exit code 3 and the results so far are kept; started again with the same arguments plus the next request number it goes on."""
+from pathlib import Path   # files are read and written with Path (closed at once)
 import ast, json, os, re, sqlite3, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common57 import *
@@ -13,7 +14,7 @@ ARM = sys.argv[1]; REP = int(sys.argv[2]); LO = int(sys.argv[3]) if len(sys.argv
 NAME = os.environ.get("SCR", "m1"); PORT = os.environ.get("PORT", "19571"); TAG = os.environ.get("RUN_TAG", "")
 X = Scratch(NAME, PORT); L, W, BUSDB, S = X.L, X.W, X.DB, X.S
 LOCK = lock()
-spec = json.load(open(HERE + "/" + {"purchases": "purchases-15.json", "scored40": "expected-40.json", "practice": "practice.json", "practice2": "practice2.json"}[ARM]))
+spec = json.loads(Path(HERE + "/" + {"purchases": "purchases-15.json", "scored40": "expected-40.json", "practice": "practice.json", "practice2": "practice2.json"}[ARM]).read_text(encoding="utf-8"))
 STATUSF = OUT + "/runstatus.txt"
 AG = ("coo", "cos", "cho", "cfo", "clo")
 def files():
@@ -31,7 +32,7 @@ def rows(q, a=()):
     finally: c.close()
 def bus_lines():
     if not os.path.exists(BUSDB): return "PASS", "no bus"
-    tree = ast.parse(open(REPO + "/deploy/loop1/health-check.py", encoding="utf-8").read()); import hashlib
+    tree = ast.parse(Path(REPO + "/deploy/loop1/health-check.py").read_text(encoding="utf-8")); import hashlib
     ns = {"os": os, "hashlib": hashlib}
     exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "bus_lines_status"], type_ignores=[]), "hc", "exec"), ns)
     return ns["bus_lines_status"](BUSDB, W)
@@ -95,7 +96,7 @@ def has_question(reply):   # the agent asked the CEO something: a question mark,
     t = reply.replace("*", "").replace("`", "")
     return "?" in t or bool(re.search(r"\bCHO\b.{0,15}\bor\b.{0,15}\bCLO\b|\bCLO\b.{0,15}\bor\b.{0,15}\bCHO\b|which one|which of|reply\s+(CHO|CLO)", t, re.I))
 out = OUT + "/runs/%s%s-r%d.json" % (TAG, ARM, REP)
-res = json.load(open(out)) if os.path.exists(out) and LO > 1 else {"arm": ARM, "repeat": REP, "results": []}
+res = json.loads(Path(out).read_text(encoding="utf-8")) if os.path.exists(out) and LO > 1 else {"arm": ARM, "repeat": REP, "results": []}
 if LO == 1:
     subprocess.run(["bash", HERE + "/gw57.sh", NAME, str(PORT), "reset"], check=True, stdout=subprocess.DEVNULL)
 total_cost = 0.0; paused = False
@@ -148,7 +149,7 @@ for req in spec["requests"]:
     if errors: why.append("run error: " + "; ".join(errors)[:100])
     verdict = "pass" if not why else "fail"; why = sorted(set(why))
     res["results"].append({"n": req["n"], "agent": req["agent"], "kind": req.get("kind"), "verdict": verdict, "why": why, "cost": round(cost, 5), "secs": round(secs, 1), "tools": tools, "sends_attempted": sends, "followup": bool(extra), "reply": (replies[-1] if replies else "")[:700]})
-    json.dump(res, open(out, "w"), indent=1); total_cost += cost
+    Path(out).write_text(json.dumps(res, indent=1), encoding="utf-8"); total_cost += cost
     done = len(res["results"]); ps = sum(1 for r in res["results"] if r["verdict"] == "pass")
     status("%s%s repeat %d" % (TAG, ARM, REP), done, ps, len(spec["requests"]), total_cost)
     print("%02d %-4s %s %.4f USD %5.1fs %s" % (req["n"], req["agent"], verdict, cost, secs, "; ".join(why)), flush=True)

@@ -4,12 +4,15 @@
 synthetic state files with the live FILE NAMES and topic COLUMNS (never a live line), placeholder IDENTITY, SOUL and USER files. Nothing is written outside the
 scratch folder. Live files are read, never printed. The scratch gateway has its own port and its own HOME, so the live plugins write into the scratch folder.
 The bus is NOT installed here: bus-step1-install.sh does that (see inst57.sh)."""
+from pathlib import Path   # files are read and written with Path (closed at once)
 import json, os, re, shutil, subprocess, sys
+def _append(p, t):
+    with open(p, "a", encoding="utf-8") as f: f.write(t)
 NAME, PORT = sys.argv[1], int(sys.argv[2]); H = os.path.expanduser("~"); S = H + "/scratch57-" + NAME
 HM = S + "/home"; L = HM + "/loop1"; STATE = L + "/state"; W = L + "/workspaces"; LIVE = H + "/loop1"
 AG = ["coo", "cos", "cho", "cfo", "clo"]
 shutil.rmtree(S, ignore_errors=True); os.makedirs(STATE + "/extensions"); os.makedirs(L + "/bus"); os.makedirs(L + "/backups"); os.makedirs(HM + "/bin")
-c = json.load(open(LIVE + "/state/openclaw.json"))   # read only, never printed
+c = json.loads(Path(LIVE + "/state/openclaw.json").read_text(encoding="utf-8"))   # read only, never printed
 c.pop("channels", None); c.pop("bindings", None)
 c["gateway"]["port"] = PORT; c["gateway"]["auth"]["token"] = "scratch57-" + os.urandom(6).hex()
 c["plugins"]["entries"].pop("slack", None)
@@ -23,18 +26,18 @@ for k, v in c["agents"]["entries"].items():
     v["workspace"] = W + "/" + k
     if "agentDir" in v: v["agentDir"] = STATE + "/agents/" + k + "/agent"; os.makedirs(v["agentDir"], exist_ok=True)
     if k not in AG:   # other agents of the live config (the config refers to them): empty synthetic workspace, no state
-        os.makedirs(W + "/" + k, exist_ok=True); open(W + "/" + k + "/AGENTS.md", "w").write("# AGENTS.md - unused in this scratch\n")
-json.dump(c, open(STATE + "/openclaw.json", "w"), indent=2); open(STATE + "/openclaw.json", "a").write("\n")
-left = [p for p in re.findall(r'"[^"]*(/home/ubuntu[^"]*)"', open(STATE + "/openclaw.json").read()) if not p.startswith(L)]
+        os.makedirs(W + "/" + k, exist_ok=True); Path(W + "/" + k + "/AGENTS.md").write_text("# AGENTS.md - unused in this scratch\n", encoding="utf-8")
+Path(STATE + "/openclaw.json").write_text(json.dumps(c, indent=2), encoding="utf-8"); _append(STATE + "/openclaw.json", "\n")
+left = [p for p in re.findall(r'"[^"]*(/home/ubuntu[^"]*)"', Path(STATE + "/openclaw.json").read_text(encoding="utf-8")) if not p.startswith(L)]
 print("config strings that still name a /home/ubuntu path outside the scratch folder:", len(left))
 for p in ("ceo-ledger", "send-log", "gate-plugin"): shutil.copytree(LIVE + "/state/extensions/" + p, STATE + "/extensions/" + p, symlinks=True)
 # the live plugins use os.homedir() and the state folder: both are inside the scratch folder now
 for a in AG:
     w = W + "/" + a; os.makedirs(w + "/state"); os.makedirs(w + "/memory", exist_ok=True)
     shutil.copy(LIVE + "/workspaces/" + a + "/AGENTS.md", w + "/AGENTS.md")
-    open(w + "/IDENTITY.md", "w").write("# IDENTITY\nSynthetic scratch agent %s of LifeOS (handover 57 test).\n" % a)
-    open(w + "/SOUL.md", "w").write("# SOUL\nPlain, short, honest answers. Synthetic scratch.\n")
-    open(w + "/USER.md", "w").write("# USER\nThe CEO (synthetic test persona). Timezone AST.\n")
+    Path(w + "/IDENTITY.md").write_text("# IDENTITY\nSynthetic scratch agent %s of LifeOS (handover 57 test).\n" % a, encoding="utf-8")
+    Path(w + "/SOUL.md").write_text("# SOUL\nPlain, short, honest answers. Synthetic scratch.\n", encoding="utf-8")
+    Path(w + "/USER.md").write_text("# USER\nThe CEO (synthetic test persona). Timezone AST.\n", encoding="utf-8")
     subprocess.run(["git", "init", "-q", w], check=True); subprocess.run(["git", "-C", w, "add", "-A"], check=True)
     subprocess.run(["git", "-C", w, "-c", "user.name=scratch", "-c", "user.email=scratch@localhost", "commit", "-q", "-m", "scratch start"], check=True)
 # state: the live file names (not test-*, not send logs), header-only synthetic contents; topic indexes with the live file names and column layouts
@@ -42,36 +45,36 @@ counts = {}
 for a in AG:
     names = [n for n in sorted(os.listdir(LIVE + "/workspaces/%s/state" % a)) if not n.startswith("test-") and not n.startswith("send-log-") and n != "topics.md"]
     for n in names:
-        open("%s/%s/state/%s" % (W, a, n), "w").write("part,date\n" if n.endswith(".csv") else "# %s (synthetic seed)\n" % n[:-3])
+        Path("%s/%s/state/%s" % (W, a, n)).write_text("part,date\n" if n.endswith(".csv") else "# %s (synthetic seed)\n" % n[:-3], encoding="utf-8")
     counts[a] = len(names)
     tp = LIVE + "/workspaces/%s/state/topics.md" % a
     if os.path.exists(tp):
         out = ["# topics (synthetic copy of the live layout)"]
-        for l in open(tp, encoding="utf-8"):
+        for l in Path(tp).read_text(encoding="utf-8").splitlines(True):
             f = [x.strip() for x in l.split("|")]
             if len(f) >= 3 and f[1].startswith("state/") and not os.path.basename(f[1]).startswith("test-"):
                 out.append("%s | %s | %s | 2026-11-01" % (os.path.basename(f[1]).rsplit(".", 1)[0].replace("-", " "), f[1], f[2]))
-        open("%s/%s/state/topics.md" % (W, a), "w").write("\n".join(out) + "\n")
+        Path("%s/%s/state/topics.md" % (W, a)).write_text("\n".join(out) + "\n", encoding="utf-8")
 ec = W + "/clo/state/ecommerce-purchases.md"
 if os.path.exists(ec):   # the live file keeps its column row; the scratch one gets the same row (layout only)
-    cols = [x.strip() for x in re.findall(r"ecommerce purchases \| state/ecommerce-purchases.md \| ([^|]*) \|", open(W + "/clo/state/topics.md").read())]
-    if cols: open(ec, "w").write("# Ecommerce purchases (synthetic seed)\nColumns: " + " | ".join(x.strip() for x in cols[0].split(",")) + "\n")
-hdr = [l for l in open(LIVE + "/workspaces/cos/state/calendar-journal.md", encoding="utf-8") if l.startswith("#") or l.startswith("name |")][:2]
-open(W + "/cos/state/calendar-journal.md", "w").write("".join(hdr) + "SEED - Review - 12012026-0001 | 2026-12-01 09:00 | 2026-12-01 10:00 | written | seed-run | seed-evt-01 | CEO\n")
-open(W + "/cfo/state/budget.md", "w").write("# budget (synthetic seed)\n2026-10-22 | weekly grocery budget | standing | 150 DOP | run: seed-run | event: seed-evt-02\n")
-open(W + "/clo/state/lifestyle.md", "w").write("# lifestyle (synthetic seed)\n2026-10-14 | Bird Feeder | paid purchase | 220 DOP | run: seed-run | event: seed-evt-03\n")
+    cols = [x.strip() for x in re.findall(r"ecommerce purchases \| state/ecommerce-purchases.md \| ([^|]*) \|", Path(W + "/clo/state/topics.md").read_text(encoding="utf-8"))]
+    if cols: Path(ec).write_text("# Ecommerce purchases (synthetic seed)\nColumns: " + " | ".join(x.strip() for x in cols[0].split(",")) + "\n", encoding="utf-8")
+hdr = [l for l in Path(LIVE + "/workspaces/cos/state/calendar-journal.md").read_text(encoding="utf-8").splitlines(True) if l.startswith("#") or l.startswith("name |")][:2]
+Path(W + "/cos/state/calendar-journal.md").write_text("".join(hdr) + "SEED - Review - 12012026-0001 | 2026-12-01 09:00 | 2026-12-01 10:00 | written | seed-run | seed-evt-01 | CEO\n", encoding="utf-8")
+Path(W + "/cfo/state/budget.md").write_text("# budget (synthetic seed)\n2026-10-22 | weekly grocery budget | standing | 150 DOP | run: seed-run | event: seed-evt-02\n", encoding="utf-8")
+Path(W + "/clo/state/lifestyle.md").write_text("# lifestyle (synthetic seed)\n2026-10-14 | Bird Feeder | paid purchase | 220 DOP | run: seed-run | event: seed-evt-03\n", encoding="utf-8")
 # handover 57: the seed lines (OLD-format lines written before the bus), from seed57.json (synthetic)
-SEED = json.load(open(os.path.dirname(os.path.abspath(__file__)) + "/seed57.json"))
+SEED = json.loads(Path(os.path.dirname(os.path.abspath(__file__)) + "/seed57.json").read_text(encoding="utf-8"))
 for rel, lines in SEED.items():
     if rel == "note": continue
     p = W + "/" + rel
-    if not os.path.exists(p): open(p, "w").write("# %s (synthetic seed)\n" % os.path.basename(rel)[:-3])
+    if not os.path.exists(p): Path(p).write_text("# %s (synthetic seed)\n" % os.path.basename(rel)[:-3], encoding="utf-8")
     with open(p, "a") as f: f.write("\n".join(lines) + "\n")
 # the live layout already has step 1 installed: the bus entry (its alert command becomes the recorder: the real phone alert is never called) and the step-1 plugin from the repo's last commit
 if "event-bus" in c["plugins"]["entries"]:
-    cfgp = STATE + "/openclaw.json"; c2 = json.load(open(cfgp)); ec2 = c2["plugins"]["entries"]["event-bus"]["config"]
+    cfgp = STATE + "/openclaw.json"; c2 = json.loads(Path(cfgp).read_text(encoding="utf-8")); ec2 = c2["plugins"]["entries"]["event-bus"]["config"]
     if "alertCommand" in ec2: ec2["alertCommand"] = HM + "/bin/notify-recorder.sh"
-    json.dump(c2, open(cfgp, "w"), indent=2); open(cfgp, "a").write("\n")
+    Path(cfgp).write_text(json.dumps(c2, indent=2), encoding="utf-8"); _append(cfgp, "\n")
     X = STATE + "/extensions/event-bus"; os.makedirs(X + "/node_modules")
     REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
     tar = subprocess.run(["git", "-C", REPO, "archive", "HEAD", "deploy/loop8/bus-plugin"], capture_output=True, check=True).stdout
@@ -81,7 +84,7 @@ if "event-bus" in c["plugins"]["entries"]:
     for junk in ("agent-files", "tests", "eval", "build_bus_files.py"): shutil.rmtree(S + "/" + junk, ignore_errors=True) if os.path.isdir(S + "/" + junk) else (os.path.exists(S + "/" + junk) and os.remove(S + "/" + junk))
     os.symlink(os.path.dirname(os.path.dirname(os.path.realpath(shutil.which("openclaw")))), X + "/node_modules/openclaw")
 # the phone alert in scratch is a recorder (the real alert script is never called by a test)
-open(HM + "/bin/notify-recorder.sh", "w").write('#!/bin/bash\necho "$(date +%s)|$1|$2" >> "' + S + '/alerts-recorded.txt"\n'); os.chmod(HM + "/bin/notify-recorder.sh", 0o755)
+Path(HM + "/bin/notify-recorder.sh").write_text('#!/bin/bash\necho "$(date +%s)|$1|$2" >> "' + S + '/alerts-recorded.txt"\n', encoding="utf-8"); os.chmod(HM + "/bin/notify-recorder.sh", 0o755)
 os.symlink(H + "/work57", HM + "/lifeos-ro")
 shutil.rmtree(S + "/seed", ignore_errors=True)
 for a in AG: shutil.copytree(W + "/" + a + "/state", S + "/seed/" + a)

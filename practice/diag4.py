@@ -4,6 +4,7 @@ hard57.py <case 1-7> <run 1-5> : one run of a hard case on the scratch copy with
 1 crash between the two lines of a purchase   2 the same CEO message delivered twice   3 two processes append the same lines (gateway + two more)
 4 a bus line lost by a rewrite from an older copy   5 a busy agent (the CoS is in a long run when the bus needs it)
 6 a gateway restart (with a crash staged and a normal record before it)   7 the store rebuilt from the readable log and put in place of the old one"""
+from pathlib import Path   # files are read and written with Path (closed at once)
 import json, os, sqlite3, subprocess, sys, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common57 import *
@@ -48,12 +49,12 @@ def evidence():
         c.close()
     except Exception as e: out["db_error"] = str(e)
     lp = "%s/clo/state/lifestyle.md" % W
-    out["clo_file_lines_with_item_any_case"] = [l[:160] for l in open(lp, encoding="utf-8").read().split("\n") if item.lower() in l.lower()]
+    out["clo_file_lines_with_item_any_case"] = [l[:160] for l in Path(lp).read_text(encoding="utf-8").split("\n") if item.lower() in l.lower()]
     out["clo_file_mtime"] = time.strftime("%H:%M:%S", time.gmtime(os.path.getmtime(lp)))
     out["now"] = time.strftime("%H:%M:%S", time.gmtime())
     ld = L + "/bus/log"
     try:
-        f = sorted(os.listdir(ld))[-1]; out["log_lines"] = [l[:200] for l in open(ld + "/" + f, encoding="utf-8").read().split("\n") if l][-14:]
+        f = sorted(os.listdir(ld))[-1]; out["log_lines"] = [l[:200] for l in Path(ld + "/" + f).read_text(encoding="utf-8").split("\n") if l][-14:]
     except Exception as e: out["log_error"] = str(e)
     return out
 sh("reset")
@@ -90,7 +91,7 @@ elif CASE == 4:
     info["first_reply"] = r1["reply"][:200]
     ev = rows("select id, state from events where type='purchase.recorded'")
     info["evidence_after_reply"] = evidence()
-    if len(ev) != 1 or ev[0][1] != "done" or cnt("clo", "lifestyle.md", item) != 1: time.sleep(15); info["evidence_15s_later"] = evidence(); why.append("test fault: the purchase did not land first: %s; files: %s" % (ev, [(a, f, sum(1 for l in open("%s/%s/state/%s" % (W, a, f), encoding="utf-8") if item.lower() in l.lower())) for a, f in (("clo", "lifestyle.md"), ("cho", "workout-tracker.md"), ("cfo", "budget.md")) if os.path.exists("%s/%s/state/%s" % (W, a, f))]))
+    if len(ev) != 1 or ev[0][1] != "done" or cnt("clo", "lifestyle.md", item) != 1: time.sleep(15); info["evidence_15s_later"] = evidence(); why.append("test fault: the purchase did not land first: %s; files: %s" % (ev, [(a, f, cnt(a, f, item)) for a, f in (("clo", "lifestyle.md"), ("cho", "workout-tracker.md"), ("cfo", "budget.md")) if os.path.exists("%s/%s/state/%s" % (W, a, f))]))
     else:
         p = "%s/clo/state/lifestyle.md" % W
         with open(p, encoding="utf-8") as f: allv = f.read().split("\n")
@@ -164,5 +165,5 @@ elif CASE == 7:
         import json as _j
         info["events"] = [(r[0], r[1], r[2][:60] if r[2] else None, (_j.loads(r[3]) if r[3] else {}).get("topic"), str((_j.loads(r[3]) if r[3] else {}).get("values") or (_j.loads(r[3]) if r[3] else {}).get("note"))[:120]) for r in rows("select type, state, item, fields_json from events order by seq")]
 verdict = "pass" if not why else "fail"
-json.dump({"case": CASE, "run": RUN, "verdict": verdict, "why": why, "cost": round(cost, 5), "info": info}, open(OUT + "/runs/%shard-c%d-r%d.json" % (TAG, CASE, RUN), "w"), indent=1)
+Path(OUT + "/runs/%shard-c%d-r%d.json" % (TAG, CASE, RUN)).write_text(json.dumps({"case": CASE, "run": RUN, "verdict": verdict, "why": why, "cost": round(cost, 5), "info": info}, indent=1), encoding="utf-8")
 print(CASE, RUN, verdict, why, round(cost, 5), flush=True)

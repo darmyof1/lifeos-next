@@ -70,7 +70,7 @@ elif CASE == 4:
     r1 = ask("clo", "h57-c4-%d" % RUN, "I paid 270 for a %s." % item, "mc4-%d" % RUN)
     info["first_reply"] = r1["reply"][:200]
     ev = rows("select id, state from events where type='purchase.recorded'")
-    if len(ev) != 1 or ev[0][1] != "done" or cnt("clo", "lifestyle.md", item) != 1: why.append("test fault: the purchase did not land first: %s; files: %s" % (ev, [(a, f, sum(1 for l in open("%s/%s/state/%s" % (W, a, f), encoding="utf-8") if item.lower() in l.lower())) for a, f in (("clo", "lifestyle.md"), ("cho", "workout-tracker.md"), ("cfo", "budget.md")) if os.path.exists("%s/%s/state/%s" % (W, a, f))]))
+    if len(ev) != 1 or ev[0][1] != "done" or cnt("clo", "lifestyle.md", item) != 1: why.append("test fault: the purchase did not land first: %s; files: %s" % (ev, [(a, f, cnt(a, f, item)) for a, f in (("clo", "lifestyle.md"), ("cho", "workout-tracker.md"), ("cfo", "budget.md")) if os.path.exists("%s/%s/state/%s" % (W, a, f))]))
     else:
         p = "%s/clo/state/lifestyle.md" % W
         with open(p, encoding="utf-8") as f: allv = f.read().split("\n")
@@ -144,5 +144,5 @@ elif CASE == 7:
         import json as _j
         info["events"] = [(r[0], r[1], r[2][:60] if r[2] else None, (_j.loads(r[3]) if r[3] else {}).get("topic"), str((_j.loads(r[3]) if r[3] else {}).get("values") or (_j.loads(r[3]) if r[3] else {}).get("note"))[:120]) for r in rows("select type, state, item, fields_json from events order by seq")]
 verdict = "pass" if not why else "fail"
-json.dump({"case": CASE, "run": RUN, "verdict": verdict, "why": why, "cost": round(cost, 5), "info": info}, open(OUT + "/runs/%shard-c%d-r%d.json" % (TAG, CASE, RUN), "w"), indent=1)
+Path(OUT + "/runs/%shard-c%d-r%d.json" % (TAG, CASE, RUN)).write_text(json.dumps({"case": CASE, "run": RUN, "verdict": verdict, "why": why, "cost": round(cost, 5), "info": info}, indent=1), encoding="utf-8")
 print(CASE, RUN, verdict, why, round(cost, 5), flush=True)

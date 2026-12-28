@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """report57.py : reads ~/handover/h57/runs/*.json and prints the result tables of REPORT-57.md (markdown). Prints no reply text, no ID."""
+from pathlib import Path   # files are read and written with Path (closed at once)
 import glob, json, os, re
 R = os.path.expanduser("~/handover/h57/runs")
 def load(f):
-    try: return json.load(open(f))
+    try: return json.loads(Path(f).read_text(encoding="utf-8"))
     except Exception: return None
 def clean(s): return re.sub(r"\b[cutwdCUTWD][0-9A-Za-z]{8,11}\b", "<id>", s)
 out = []

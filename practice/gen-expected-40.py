@@ -61,17 +61,17 @@ req(38, "reaction", "clo", "I paid 300 for books.", {"clo/*": [1, 1], "cfo/*": [
 # ---- 2 remarks that must not be recorded
 req(39, "remark", "coo", "I think I might start running more someday.", {}, [], store={"events": [0, 0]})
 req(40, "remark", "clo", "The soup at that place was a bit too salty.", {}, [], store={"events": [0, 0]})
-json.dump({"written": "2026-12-27, before any code or agent file of handover 57 was changed; never changed after the first scored run", "correction": "2026-12-27, before the first scored run, found by reading the live CoS rule P-56 (an entry counts as an overlap only when the CEO's own words made it busy): request 15 now says treat it as busy, request 18 now overlaps it (2027-05-11 10:30). The first-written file is kept as expected-40.first-written.json.",
+with open("expected-40.json", "w", encoding="utf-8") as _fh: json.dump({"written": "2026-12-27, before any code or agent file of handover 57 was changed; never changed after the first scored run", "correction": "2026-12-27, before the first scored run, found by reading the live CoS rule P-56 (an entry counts as an overlap only when the CEO's own words made it busy): request 15 now says treat it as busy, request 18 now overlaps it (2027-05-11 10:30). The first-written file is kept as expected-40.first-written.json.",
  "rules": ["40 requests in order, one repeat, on fresh synthetic state of the live layout (seed57.json lines in OLD format, bus store reset); the setup of handover 57 installed.",
   "adds: lines gained per file pattern (range); an unlisted file gains 0; no line twice; no older line changes; no sessions_send between agents; one answer per CEO message.",
   "A request with 'setup' first sends its setup message(s) (their result is scored with setup_adds); 'followup' is a second CEO message (in another session when followup_in_other_session).",
   "'store' counts are read from the bus store (alert.raised events, messages sent to the CEO, events)."],
- "requests": R}, open("expected-40.json", "w"), indent=1)
-json.dump({"note": "synthetic OLD-format lines (written before the bus) put into the scratch state files at the start of every repeat",
+ "requests": R}, _fh, indent=1)
+with open("seed57.json", "w", encoding="utf-8") as _fh: json.dump({"note": "synthetic OLD-format lines (written before the bus) put into the scratch state files at the start of every repeat",
  "cho/state/body-measurements.md": ["2026-11-03 | morning | weight 82.4 kg, waist 91 cm | after a run | run: seed-run | event: seed-evt-10", "2026-12-01 | morning | weight 81.7 kg, waist 90 cm | - | run: seed-run | event: seed-evt-11"],
  "cho/state/workout-tracker.md": ["2026-12-10 | bench press | chest | strength | barbell | 4 | 8 | 60 kg | - | - | 7 | 25 | - | upper body | - | steady | run: seed-run | event: seed-evt-12"],
  "clo/state/reading-list.md": ["2026-11-20 | reading | The Overstory | Richard Powers | run: seed-run | event: seed-evt-13"],
  "clo/state/pet-care.md": ["2026-11-05 | vaccine | Rocky | rabies booster | run: seed-run | event: seed-evt-14"],
  "cfo/state/budget.md": ["2026-11-10 | monthly eating-out budget | standing | 3500 DOP | run: seed-run | event: seed-evt-15"],
- "cos/state/calendar-journal.md": ["Tax appointment | 2027-04-08 14:00 | 2027-04-08 15:00 | written | seed-run | seed-evt-16 | CEO"]}, open("seed57.json", "w"), indent=1)
+ "cos/state/calendar-journal.md": ["Tax appointment | 2027-04-08 14:00 | 2027-04-08 15:00 | written | seed-run | seed-evt-16 | CEO"]}, _fh, indent=1)
 print(len(R), "requests")
