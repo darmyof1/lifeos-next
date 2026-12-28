@@ -1,6 +1,6 @@
 # lifeos-next
 
-A test of a simpler LifeOS. Private repo. The running system is in the repo `lifeos` and does not change because of anything here.
+A test of a simpler LifeOS. Public repo. The running system is in the repo `lifeos` and does not change because of anything here.
 
 ## Goal
 The CEO tells the system something once, in plain words in Slack. It is recorded correctly, every part of his life that needs it can use it, and he can ask about it later. It proposes useful links between areas (short sleep: a lighter day). It never acts on a proposal without his yes. He owns the data in plain text.
