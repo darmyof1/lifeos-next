@@ -234,6 +234,23 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   }
 
   // Read-only search over the old state files (lines written before the bus). Bus lines (they carry "event: bus-") are found through the store instead.
+  // 58 step 1, point 3: every budget record, old lines of the CFO's budget file and bus events together, oldest first. The newest per item is the current budget.
+  const BSTOP = new Set(["the", "a", "an", "my", "of", "for", "and", "budget", "monthly", "weekly", "yearly", "annual", "month", "week", "year", "standing", "per", "set", "new"]);
+  const budgetKey = (item) => norm(item).split(" ").filter((w) => w && !BSTOP.has(w)).sort().join(" ") || norm(item);
+  const AMT = /(?:\b(DOP|USD|EUR)\s*(\d[\d,]*(?:\.\d+)?))|(?:(\d[\d,]*(?:\.\d+)?)\s*(DOP|USD|EUR)\b)/i;
+  function budgetRecords() {
+    const recs = []; const p = path.join(root, "cfo", "state", "budget.md");
+    if (fs.existsSync(p)) fs.readFileSync(p, "utf8").split("\n").forEach((l, i) => {
+      if (!l.trim() || l.startsWith("#") || /bus-\d{14}-\d{4}/.test(l)) return;
+      const f = l.split("|").map((x) => x.trim()); if (f.length < 3 || !/^\d{4}-\d{2}-\d{2}/.test(f[0]) || !/budget/i.test(f[1])) return;
+      const m = AMT.exec(f.slice(2).join(" | ")); if (!m) return;
+      const per = /\b(week|month|year)/i.exec(f.slice(1).join(" "));
+      recs.push({ key: budgetKey(f[1]), item: f[1], amount: Number((m[2] ?? m[3]).replace(/,/g, "")), currency: (m[1] ?? m[4]).toUpperCase(), period: per ? per[1].toLowerCase() : null, date: f[0].slice(0, 10), order: i, source: "before the bus", line: l });
+    });
+    for (const e of store.search({ type: "budget.set", limit: 500 }).filter((x) => x.state === "done")) recs.push({ key: budgetKey(e.item), item: e.item, amount: e.fields.amount, currency: e.fields.currency, period: e.fields.period ?? null, date: new Date(e.ts - 4 * 3600 * 1000).toISOString().slice(0, 10), order: 1e6 + e.seq, source: "bus", event_id: e.id });
+    return recs.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.order - b.order));
+  }
+  const newerThan = (recs, r) => recs.some((x) => x.key === r.key && (x.date > r.date || (x.date === r.date && x.order > r.order)));
   function searchOld(q, agent) {
     const words = norm(q).split(" ").filter(Boolean); if (!words.length) return [];
     const out = [];
@@ -242,7 +259,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md") && !x.startsWith("send-log"))) {
         for (const l of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) {
           if (!l.trim() || l.startsWith("#") || /bus-\d{14}-\d{4}/.test(l)) continue;
-          if (words.every((w) => l.toLowerCase().includes(w))) out.push({ agent: a, file: f, line: l.slice(0, 240), source: "before the bus" });
+          if (words.every((w) => l.toLowerCase().includes(w))) { const m = { agent: a, file: f, line: l.slice(0, 240), source: "before the bus" }; const br = a === "cfo" && f === "budget.md" ? budgetRecords().find((x) => x.line === l) : null; if (br && newerThan(budgetRecords(), br)) { m.newer_exists = true; m.note = "a newer record of this budget exists: this line is OUT OF DATE; use view budget"; } out.push(m); }
           if (out.length >= 20) return out;
         }
       }
@@ -266,7 +283,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     }
     if (q.view === "search") {
       if (!q.q) return { ok: false, error: "give q, the words to look for" };
-      return { ok: true, view: "search", matches: searchOld(q.q, q.agent) };
+      const matches = searchOld(q.q, q.agent), stale = matches.some((m) => m.newer_exists);
+      return { ok: true, view: "search", matches, ...(stale ? { note: "at least one match is an old budget line that a newer record replaced: use view budget for the current budget" } : {}) };
     }
     if (q.view === "told") {   // what the CEO told an agent: events made in that agent's own CEO session, and what the COO took for that agent's area
       if (!AGENTS.includes(q.agent)) return { ok: false, error: "name the agent (coo, cos, cho, cfo or clo)" };
@@ -278,6 +296,13 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (!includeTests && !q.title) rows = rows.filter((r) => !isTest(r.name));
       if (q.title) rows = rows.filter((r) => norm(r.name) === norm(q.title) || norm(r.name).includes(norm(q.title)));
       return { ok: true, view: "calendar", entries: rows.map((r) => ({ name: r.name, start: r.start, end: r.end, status: r.status, event_id: r.event })) };
+    }
+    if (q.view === "budget") {   // the newest budget per item, old lines and bus events together
+      const recs = budgetRecords(), by = new Map();
+      for (const r of recs) by.set(r.key, { ...r, older_records: (by.get(r.key)?.older_records ?? -1) + 1 });
+      let list = [...by.values()]; const items = list.map((x) => x.item);
+      if (q.item) { const w = norm(q.item).split(" ").filter(Boolean); list = list.filter((x) => w.every((t) => norm(x.item).includes(t))); }
+      return { ok: true, view: "budget", budgets: list.map(({ key, order, line, ...x }) => x), items, note: "newest record per item; older_records counts the records it replaced" };
     }
     if (q.view === "spent") {
       if (!q.item) return { ok: false, error: "name the item" };

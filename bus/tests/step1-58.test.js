@@ -78,3 +78,31 @@ test("58-2f the topics view shows the header columns of a csv topic", async () =
   const t = csvSetup(); const v = t.bus.read("clo", { view: "topics", agent: "clo" });
   const x = v.topics.find((y) => y.topic === "vehicle parts"); assert.deepEqual(x.columns, ["part", "date", "vehicle", "cost", "note", "event ID"]);
 });
+
+// 58 step 1, point 3: the current budget
+const withOld = (t) => fs.appendFileSync(path.join(t.root, "cfo", "state", "budget.md"), "2026-11-05 | monthly pharmacy budget | standing | 400 DOP | synthetic seed\n2026-12-01 | monthly pharmacy budget | changed | DOP 450 per month | synthetic seed\n2026-11-20 | travel budget | standing | 900 USD per year | synthetic seed\n");
+test("58-3a view budget: the newest budget per item, from old lines and bus events together", async () => {
+  const t = setup(); withOld(t);
+  const b = await t.bus.publish("coo", { type: "budget.set", item: "weekly grocery budget", amount: 120, currency: "USD", period: "week", request_id: "g1" }); assert.equal(b.ok, true, JSON.stringify(b));
+  const v = t.bus.read("coo", { view: "budget" }); assert.equal(v.ok, true, JSON.stringify(v));
+  const by = Object.fromEntries(v.budgets.map((x) => [x.item, x]));
+  assert.equal(by["weekly grocery budget"].amount, 120); assert.equal(by["weekly grocery budget"].source, "bus"); assert.equal(by["weekly grocery budget"].older_records, 1);
+  assert.equal(by["monthly pharmacy budget"].amount, 450); assert.equal(by["monthly pharmacy budget"].source, "before the bus"); assert.equal(by["monthly pharmacy budget"].older_records, 1);
+  assert.equal(by["travel budget"].amount, 900); assert.equal(by["travel budget"].period, "year"); assert.equal(v.budgets.length, 3);
+});
+test("58-3b view budget with item: only that item; unknown item says so and lists the names", async () => {
+  const t = setup(); withOld(t);
+  const v = t.bus.read("coo", { view: "budget", item: "pharmacy" }); assert.equal(v.budgets.length, 1); assert.equal(v.budgets[0].amount, 450);
+  const w = t.bus.read("coo", { view: "budget", item: "boat" }); assert.equal(w.ok, true); assert.equal(w.budgets.length, 0); assert.ok(w.items.includes("travel budget"));
+});
+test("58-3c search of old lines says when a newer budget record exists", async () => {
+  const t = setup(); withOld(t);
+  await t.bus.publish("coo", { type: "budget.set", item: "weekly grocery budget", amount: 120, currency: "USD", period: "week", request_id: "g1" });
+  const s = t.bus.read("coo", { view: "search", q: "grocery", agent: "cfo" });
+  const old = s.matches.find((m) => m.line.includes("150 USD")); assert.ok(old, JSON.stringify(s)); assert.equal(old.newer_exists, true); assert.match(old.note, /newer/); assert.match(s.note, /view budget/);
+  const p = t.bus.read("coo", { view: "search", q: "pharmacy 400", agent: "cfo" }); assert.equal(p.matches[0].newer_exists, true);
+});
+test("58-3d a budget that has only one record is not marked as replaced", async () => {
+  const t = setup(); withOld(t);
+  const s = t.bus.read("coo", { view: "search", q: "travel", agent: "cfo" }); assert.equal(s.matches.length, 1); assert.equal(s.matches[0].newer_exists, undefined);
+});
