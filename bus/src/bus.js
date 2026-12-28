@@ -10,6 +10,7 @@ import { LIMITS, AGENTS, RECORD_FILE } from "./config.js";
 import { norm, closest } from "./names.js";
 import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
 import { approvalIn, orderIn } from "./ceo.js";
+import { sayFor } from "./say.js";
 
 const brief = (ev) => ({ event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
@@ -64,6 +65,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
 
   async function publish(from, params, ctx = {}) {
     const r = await publish0(from, params, ctx);
+    try { const say = sayFor(params ?? {}, r, r.event_id ? store.get(r.event_id) : null); if (say) r.say = { ...say, id: r.event_id ?? null }; } catch { /* the line never blocks a publish */ }
     try { store.logCall(from, "bus_publish", r.ok ? (r.duplicate ? "duplicate" : "ok") : "refused", r.event_id ?? null, r.ok ? null : r.error); } catch { /* logging never blocks a publish */ }
     return r;
   }
@@ -188,7 +190,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const words = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean), mine = words(ev.item);
       const within = (a, b) => a.length > 0 && a.every((w) => b.includes(w));
       const bought = ev.request_id && store.search({ type: "purchase.recorded", includeTests: true, limit: 50 }).find((e) => e.request_id === ev.request_id && e.state === "done" && e.fields.owner === ev.fields.owner && (within(words(e.item), mine) || within(mine, words(e.item))));
-      if (bought) return { ok: true, duplicate: true, stored: false, event_id: bought.id, state: "done", tell_agent: `NOT stored as a record: the purchase of "${bought.item}" from this message already holds it. Nothing more to do.` };
+      if (bought) return { ok: true, duplicate: true, stored: false, covered: true, event_id: bought.id, state: "done", tell_agent: `NOT stored as a record: the purchase of "${bought.item}" from this message already holds it. Nothing more to do.` };
       if (!ev.new && /\b(bought|paid|ordered|purchased)\b/i.test(`${ev.item} ${ev.fields.note}`) && /\d/.test(ev.fields.note)) return { ok: false, stored: false, error: "not stored: this reads as a purchase. Publish purchase.recorded (item, status, amount, currency, owner) and no record. Only if it is not a purchase, publish this record again with new true." };
     }
     if (ev.type === "alert.raised") {   // B14: the kind must be on the list; an agent woken by an alert may not raise one

@@ -29,7 +29,7 @@ test("C-2 the instruction text is the one instruction file, without OpenClaw lin
 test("C-3 several tool calls in one model answer all run, the answer comes once, and the bus wrote the line", async () => {
   const home = mkHome(), m = await fakeModel([callsOf(["bus_read", { view: "open" }], ["bus_publish", { type: "purchase.recorded", item: "test-lamp", status: "paid", amount: 40, currency: "USD", owner: "clo" }]), say("Recorded.")]);
   const r = await run(home, m.url, "I bought a test-lamp for 40 USD, paid."); m.close();
-  assert.equal(r.reply, "Recorded."); assert.deepEqual(r.tools, ["bus_read", "bus_publish"]); assert.equal(r.calls, 2); assert.equal(r.error, null);
+  assert.equal(r.reply, "Recorded.\nSaved: test-lamp, 40 USD, paid (lifestyle and budget)"); assert.deepEqual(r.tools, ["bus_read", "bus_publish"]); assert.equal(r.calls, 2); assert.equal(r.error, null);
   assert.match(fs.readFileSync(path.join(home, "workspaces", "clo", "state", "lifestyle.md"), "utf8"), /test-lamp \| paid purchase \| 40 USD/);
   assert.ok(r.cost > 0 && r.cost < 0.01);
 });
@@ -44,7 +44,7 @@ test("C-5 a call that fails once and then works is retried and the request goes 
 test("C-6 the model fails after something was recorded: the answer names what was recorded and does not say that nothing was", async () => {
   const home = mkHome(), m = await fakeModel([callsOf(["bus_publish", { type: "purchase.recorded", item: "test-lamp", status: "paid", amount: 40, currency: "USD", owner: "clo" }]), 500, 500, 500]);
   const r = await run(home, m.url, "I bought a test-lamp for 40 USD, paid."); m.close();
-  assert.match(r.reply, /Already recorded: bus-\d{14}-\d{4}/); assert.doesNotMatch(r.reply, /Nothing was recorded\./);
+  assert.match(r.reply, /Saved: test-lamp, 40 USD, paid/); assert.doesNotMatch(r.reply, /Nothing was recorded\.|bus-\d/);
 });
 test("C-7 history: the next message of the same session carries the last messages; another session does not", async () => {
   const home = mkHome(), m = await fakeModel([say("first answer"), say("second answer")]);

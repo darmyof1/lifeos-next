@@ -69,21 +69,36 @@ async function callModel(body) {
 const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, i = Math.max(0, (u?.input_tokens ?? 0) - c), o = u?.output_tokens ?? 0;
   return (i * PRICE.input + o * PRICE.output + c * PRICE.cacheRead) / 1e6; };
 
+// ---- the lines under the answer (59 point 4): one per stored or refused event, from the bus's read-back result; the model's own such lines are dropped
+const OWN = /^\s*[-*]?\s*\**(saved|not saved|already saved|not deleted|deleted from|not on the calendar)\b.*:/i;
+function addSay(says, say) {
+  if (!say) return;
+  if (say.saved) { for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && says[i].key === say.key) says.splice(i, 1); }   // a refusal the agent then put right
+  if (says.some((s) => (say.id && s.id === say.id && s.saved) || s.text === say.text)) return;   // one line per event
+  says.push(say);
+}
+export function compose(text, says, message) {
+  let own = String(text ?? "").split("\n").filter((l) => !OWN.test(l)).join("\n").trim();
+  if (says.length && /^(ok|okay|done|noted)[.!]?$/i.test(own)) own = "";
+  const claims = /^(recorded|saved|logged|added|noted)\b|\bI(?:'ve| have)? (recorded|saved|logged|added)\b/i.test(own) && !says.some((s) => s.saved) && !String(message ?? "").trim().endsWith("?");
+  return [own, ...says.map((s) => s.text), ...(claims ? ["Nothing new was saved from this message."] : [])].filter(Boolean).join("\n");
+}
+
 // ---- one turn: messages in, tool calls run, ONE answer out
 export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null }) {
-  const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], recorded: [], error: null };
+  const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [], error: null };
   let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}` }], prev = null;
   const tools = toolDefs();
   for (let round = 0; round < ROUNDS; round++) {
     const r = await callModel({ instructions: system, input, tools, ...(prev ? { previous_response_id: prev } : {}) });
     if (!r.ok) {
       out.error = "model call failed after " + TRIES + " tries (" + r.error + ")";
-      out.reply = out.recorded.length ? `I could not finish: the model did not answer. Already recorded: ${out.recorded.join(", ")}. Nothing else was recorded.` : "I could not finish: the model did not answer. Nothing was recorded.";
+      out.reply = out.says.some((s) => s.saved) ? compose("I could not finish: the model did not answer. Only what is listed below was saved.", out.says, ceoMessage) : compose("I could not finish: the model did not answer. Nothing was recorded.", out.says, ceoMessage);
       return out;
     }
     out.calls += 1; const u = r.body.usage; out.cost += costOf(u); out.tokens.input += u?.input_tokens ?? 0; out.tokens.output += u?.output_tokens ?? 0; out.tokens.cached += u?.input_tokens_details?.cached_tokens ?? 0;
     prev = r.body.id; const items = r.body.output ?? [], calls = items.filter((x) => x.type === "function_call");
-    if (!calls.length) { out.reply = items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join("").trim(); return out; }
+    if (!calls.length) { out.reply = compose(items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join(""), out.says, ceoMessage); return out; }
     input = [];
     // among the publishes of one answer the purchases run first, so a record of the same thing is seen as that purchase; the other calls keep their place
     const later = (tc) => (/"purchase\.recorded"/.test(tc.arguments ?? "") ? 0 : 1), pubs = calls.filter((tc) => tc.name === "bus_publish").sort((a, b) => later(a) - later(b));
@@ -93,7 +108,7 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       out.tools.push(name);
       if (!result) {
         try {
-          if (name === "bus_publish") { result = await bus.publish(AGENT, args, { sessionKey, ceoMessage }); if (result?.ok && result.state === "done" && result.event_id) out.recorded.push(result.event_id); }
+          if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage }); addSay(out.says, say); result = rest; }
           else if (name === "bus_read") result = bus.read(AGENT, args);
           else if (name === "bus_finish") result = bus.finish(AGENT, args);
           else if (name === "read") result = readState(root, args.path);
@@ -103,7 +118,7 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       input.push({ type: "function_call_output", call_id: tc.call_id, output: JSON.stringify(result).slice(0, 30000) });
     }
   }
-  out.error = "too many tool rounds"; out.reply = out.recorded.length ? `I could not finish. Recorded: ${out.recorded.join(", ")}.` : "I could not finish. Nothing was recorded."; return out;
+  out.error = "too many tool rounds"; out.reply = compose(out.says.some((s) => s.saved) ? "I could not finish. Only what is listed below was saved." : "I could not finish. Nothing was recorded.", out.says, ceoMessage); return out;
 }
 
 // ---- main
