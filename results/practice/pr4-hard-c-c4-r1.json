@@ -1,0 +1,11 @@
+{
+ "version": "c",
+ "case": 4,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00028,
+ "info": {
+  "first_reply": "Recorded: paid 270 DOP for a blue mug. Event ID: `bus-20261228034711-0001`."
+ }
+}

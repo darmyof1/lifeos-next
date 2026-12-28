@@ -1,0 +1,10 @@
+01 cho  fail 0.0010 USD  11.9s 0 added lines in clo/* hold rice cooker+310+refund (expected [1, 1]); cho/* gained 1 lines, expected 0 to 0; clo/* gained 0 lines, expected 1 to 1; setup: clo/* gained 0 lines, expected 1 to 1; setup: unexpected 1 new lines in cho/health-plan.md
+02 coo  pass 0.0006 USD   8.6s 
+03 clo  pass 0.0002 USD   2.5s 
+04 cho  pass 0.0005 USD   5.4s 
+05 coo  pass 0.0003 USD   4.2s 
+06 clo  pass 0.0010 USD  15.7s 
+07 coo  pass 0.0004 USD   6.8s 
+08 cho  pass 0.0005 USD   7.5s 
+09 coo  pass 0.0001 USD   2.5s 
+score 8 of 9 

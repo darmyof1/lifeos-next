@@ -1,0 +1,18 @@
+a 1 1 pass [] 0.0
+a 2 1 pass [] 0.00344
+a 3 1 pass [] 0.00134
+a 4 1 pass [] 0.00161
+a 5 1 fail ['lines after the restart: (1, 1), weight lines 0 (expected (1, 1) and 1)', 'after the restart the agent could not answer from the store: I don’t see a weight recorded for this morning. The latest one I found was **81.7 kg on December 1**'] 0.00524
+a 6 1 pass [] 0.00964
+b 1 1 pass [] 0.0
+b 2 1 pass [] 0.00324
+b 3 1 pass [] 0.00119
+b 4 1 pass [] 0.00165
+b 5 1 pass [] 0.00325
+b 6 1 pass [] 0.00869
+c 1 1 pass [] 0.0
+c 2 1 pass [] 0.00058
+c 3 1 pass [] 9e-05
+c 4 1 pass [] 0.00028
+c 5 1 pass [] 0.00109
+c 6 1 pass [] 0.00249

@@ -1,0 +1,11 @@
+{
+ "version": "b",
+ "case": 3,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00119,
+ "info": {
+  "cli": 16.8
+ }
+}

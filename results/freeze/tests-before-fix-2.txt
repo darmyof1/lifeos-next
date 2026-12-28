@@ -1,0 +1,9 @@
+ℹ fail 6
+ℹ pass 5
+✖ 58-2a csv topic: the bus reads the header, appends ONE quoted row, the event ID goes in its own column (32.79818ms)
+✖ 58-2b csv topic: a column name the header does not have is refused and nothing is written; the answer lists the header (25.240179ms)
+✖ 58-2c csv topic without an event ID column: the row has no ID, only the store has it; two equal rows from two requests are both kept, on
+✖ 58-2d csv topic: the read-back check catches a row that was removed or doubled (30.419288ms)
+✖ 58-2e csv topic: a crash between two lines of a purchase and a restart do not double the row (29.574003ms)
+✖ 58-2f the topics view shows the header columns of a csv topic (24.412814ms)
+✖ failing tests:

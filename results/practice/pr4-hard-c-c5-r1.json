@@ -1,0 +1,11 @@
+{
+ "version": "c",
+ "case": 5,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00109,
+ "info": {
+  "first": "Recorded your morning weight: **81.45 kg**. Event ID: `bus-20261228034826-0001`"
+ }
+}

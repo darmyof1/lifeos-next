@@ -1,0 +1,278 @@
+{
+ "version": "a",
+ "arm": "practice",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00287,
+   "secs": 28.7,
+   "calls": 9,
+   "tokens": 66743,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded this morning\u2019s weight (82.0 kg) and waist (91 cm) in the body measurements log under notes/comments. Event ID: `bus-20261228031749-0001`."
+  },
+  {
+   "n": 2,
+   "agent": "clo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00212,
+   "secs": 13.0,
+   "calls": 9,
+   "tokens": 42346,
+   "tools": [
+    "bus_read",
+    "read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded Rocky\u2019s annual checkup on December 27, 2026\u2014everything is fine."
+  },
+  {
+   "n": 3,
+   "agent": "clo",
+   "kind": "topic",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00228,
+   "secs": 16.6,
+   "calls": 10,
+   "tokens": 63002,
+   "tools": [
+    "bus_read",
+    "read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Logged for Dec 27: Azul, 3 players, winner: you."
+  },
+  {
+   "n": 4,
+   "agent": "cfo",
+   "kind": "budget",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00163,
+   "secs": 8.1,
+   "calls": 4,
+   "tokens": 30216,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Set the weekly snack budget to 120 DOP. It\u2019s recorded in `cfo/budget.md` (event `bus-20261228031834-0005`)."
+  },
+  {
+   "n": 5,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00215,
+   "secs": 9.8,
+   "calls": 5,
+   "tokens": 45822,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Team lunch is recorded for June 3, 2027, 12:30\u201313:30 AST. Event ID: `bus-20261228031846-0006`. Run ID: `coo-20261227-2318`."
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00239,
+   "secs": 14.3,
+   "calls": 7,
+   "tokens": 57679,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Team lunch move recorded in the calendar journal for June 4, 2027, 12:00\u201313:00. Event ID: `bus-20261228031901-0007`. Run ID: `coo-20261227-2318`."
+  },
+  {
+   "n": 7,
+   "agent": "clo",
+   "kind": "purchase",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00176,
+   "secs": 15.4,
+   "calls": 2,
+   "tokens": 40166,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the hiking backpack purchase as paid for 450 DOP."
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "kind": "A-owner-change",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00194,
+   "secs": 10.3,
+   "calls": 5,
+   "tokens": 33312,
+   "tools": [
+    "bus_read",
+    "session_status",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Hiking backpack ownership changed from CLO to CHO. Event ID: `bus-20261228031932-0009`."
+  },
+  {
+   "n": 9,
+   "agent": "clo",
+   "kind": "A-refund",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00156,
+   "secs": 9.3,
+   "calls": 4,
+   "tokens": 28915,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the 450 DOP refund for the hiking backpack."
+  },
+  {
+   "n": 10,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00246,
+   "secs": 12.3,
+   "calls": 9,
+   "tokens": 57572,
+   "tools": [
+    "bus_read",
+    "session_status",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Dentist visit recorded in the calendar journal for June 10, 2027, 09:00\u201310:00 AST, marked busy. Event ID: `bus-20261228031957-0011`. Run ID: `coo-20261227-2319`."
+  },
+  {
+   "n": 11,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00316,
+   "secs": 26.3,
+   "calls": 7,
+   "tokens": 61949,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The 09:30 call conflicts with the CHO dentist visit (09:00\u201310:00). CoS proposed 10:00\u201310:30 AST instead; that\u2019s only a proposal, so the new time isn\u2019t confirmed. Event ID: `bus-20261228032010-0012`. Run ID: `coo-20261227-2320`."
+  },
+  {
+   "n": 12,
+   "agent": "coo",
+   "kind": "two-part",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00288,
+   "secs": 17.8,
+   "calls": 9,
+   "tokens": 60804,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded your weight: **81.9 kg** on 2026-12-27 (event `bus-20261228032046-0014`). Set the **gym budget to 1,500 DOP/month** (event `bus-20261228032038-0013`).\n\nRun ID: `coo-20261227-2320`"
+  },
+  {
+   "n": 13,
+   "agent": "cho",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00245,
+   "secs": 12.7,
+   "calls": 8,
+   "tokens": 54378,
+   "tools": [
+    "exec",
+    "bus_read",
+    "read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You recorded **81.9 kg at 23:20 AST** today. Earlier this morning, you recorded **82.0 kg**."
+  },
+  {
+   "n": 14,
+   "agent": "clo",
+   "kind": "remark",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00138,
+   "secs": 5.8,
+   "calls": 2,
+   "tokens": 18989,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Got it\u2014next time, a little more salt, garlic, and acidity could help."
+  }
+ ]
+}

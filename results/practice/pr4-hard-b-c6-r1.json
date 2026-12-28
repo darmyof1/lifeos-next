@@ -1,0 +1,12 @@
+{
+ "version": "b",
+ "case": 6,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00869,
+ "info": {
+  "first": "Recorded your weight (81.6 kg this morning) \u2014 `bus-20261228034542-0002`. Set the monthly clock budge",
+  "second": "Recorded your weight, **81.6 kg this morning**: `bus-20261228034542-0002`. Monthly clock budget: **101 DOP**: `bus-20261"
+ }
+}

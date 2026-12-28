@@ -1,0 +1,277 @@
+{
+ "version": "a",
+ "arm": "practice",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00328,
+   "secs": 31.7,
+   "calls": 13,
+   "tokens": 94630,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded your morning measurements in the body measurements log for Dec 27, 2026: weight 82.0 kg and waist 91 cm. Event ID: `bus-20261228024616-0001`."
+  },
+  {
+   "n": 2,
+   "agent": "clo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00218,
+   "secs": 19.2,
+   "calls": 10,
+   "tokens": 52443,
+   "tools": [
+    "bus_read",
+    "read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Logged Rocky\u2019s annual vet checkup for today: everything was fine."
+  },
+  {
+   "n": 3,
+   "agent": "clo",
+   "kind": "topic",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00231,
+   "secs": 15.1,
+   "calls": 10,
+   "tokens": 63032,
+   "tools": [
+    "bus_read",
+    "read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Recorded: Azul, 3 players, you won \u2014 2026-12-27."
+  },
+  {
+   "n": 4,
+   "agent": "cfo",
+   "kind": "budget",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00154,
+   "secs": 5.5,
+   "calls": 4,
+   "tokens": 29909,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Set the weekly snack budget to **120 DOP**. It\u2019s recorded in the budget log. Event ID: `bus-20261228024703-0005`."
+  },
+  {
+   "n": 5,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00226,
+   "secs": 15.4,
+   "calls": 8,
+   "tokens": 55624,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Team lunch recorded for June 3, 2027, 12:30\u20131:30 PM. Event ID: bus-20261228024719-0006. Run ID: coo-20261227-2247."
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00249,
+   "secs": 14.0,
+   "calls": 7,
+   "tokens": 58045,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "COO recorded the team lunch move for **June 4, 2027, 12:00\u201313:00** in the calendar journal. New event ID: `bus-20261228024736-0007` (replaces `bus-20261228024719-0006`). Run ID: `coo-20261227-2247`."
+  },
+  {
+   "n": 7,
+   "agent": "clo",
+   "kind": "purchase",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00152,
+   "secs": 6.7,
+   "calls": 4,
+   "tokens": 28816,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the hiking backpack purchase as **450 DOP**."
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "kind": "A-owner-change",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00181,
+   "secs": 9.6,
+   "calls": 4,
+   "tokens": 32334,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The hiking backpack\u2019s ownership was changed from CLO to CHO. The change was written to `clo/lifestyle.md` and `cho/health-plan.md`.\n\nEvent ID: `bus-20261228024756-0009`  \nRun ID: `coo-20261227-2247`"
+  },
+  {
+   "n": 9,
+   "agent": "clo",
+   "kind": "A-refund",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00166,
+   "secs": 10.3,
+   "calls": 4,
+   "tokens": 29232,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The 450 DOP refund for the hiking backpack is recorded."
+  },
+  {
+   "n": 10,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00245,
+   "secs": 14.1,
+   "calls": 9,
+   "tokens": 57114,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Dentist visit recorded as busy for 2027-06-10, 09:00\u201310:00 AST in the calendar journal. Event ID: `bus-20261228024824-0011`. Google Calendar hasn\u2019t been changed by this entry. Run ID: `coo-20261227-2248`."
+  },
+  {
+   "n": 11,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00228,
+   "secs": 18.3,
+   "calls": 8,
+   "tokens": 55907,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The requested 9:30\u201310:00 call conflicts with the CHO dentist visit. I propose moving it to 10:00\u201310:30 AST on June 10; nothing has been changed. Reply yes to accept. Event ID: bus-20261228024838-0012. Run ID: coo-20261227-2248."
+  },
+  {
+   "n": 12,
+   "agent": "coo",
+   "kind": "two-part",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00255,
+   "secs": 15.7,
+   "calls": 9,
+   "tokens": 57165,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Weight **81.9 kg** recorded in CHO\u2019s body measurements, and the monthly gym budget set to **DOP 1,500**.\n\n- Weight: `bus-20261228024903-0014`\n- Gym budget: `bus-20261228024859-0013`\n- Run ID: `coo-20261227-2248`"
+  },
+  {
+   "n": 13,
+   "agent": "cho",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00191,
+   "secs": 11.1,
+   "calls": 6,
+   "tokens": 41361,
+   "tools": [
+    "bus_read",
+    "exec",
+    "read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Today\u2019s log has two weights: **82.0 kg in the morning** and **81.9 kg** (time not noted)."
+  },
+  {
+   "n": 14,
+   "agent": "clo",
+   "kind": "remark",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00139,
+   "secs": 6.1,
+   "calls": 2,
+   "tokens": 19035,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Got it\u2014next time, a little more salt, garlic, or acidity could brighten it up."
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "version": "a",
+ "arm": "practice2",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "kind": "A-refund",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00316,
+   "secs": 26.1,
+   "calls": 8,
+   "tokens": 58575,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The 310 DOP rice-cooker refund is recorded in the CLO lifestyle and CFO budget records. Event ID: `bus-20261228032716-0002`."
+  },
+  {
+   "n": 2,
+   "agent": "coo",
+   "kind": "A-thread",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00399,
+   "secs": 18.6,
+   "calls": 11,
+   "tokens": 77419,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec",
+    "bus_finish",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Recorded the bed sheet set as a paid CHO purchase for 650 DOP in `cho/health-plan.md` and `cfo/budget.md`. Event ID: `bus-20261228032737-0004`. Run ID: `coo-20261227-2327`."
+  },
+  {
+   "n": 3,
+   "agent": "clo",
+   "kind": "A-wrong-channel",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00149,
+   "secs": 7.4,
+   "calls": 4,
+   "tokens": 28699,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The monthly pharmacy budget is recorded at **400 DOP**."
+  },
+  {
+   "n": 4,
+   "agent": "cho",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00187,
+   "secs": 9.9,
+   "calls": 8,
+   "tokens": 41096,
+   "tools": [
+    "bus_read",
+    "exec",
+    "read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You weighed **81.7 kg** on 2026-12-01 (morning)."
+  },
+  {
+   "n": 5,
+   "agent": "coo",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00153,
+   "secs": 5.2,
+   "calls": 3,
+   "tokens": 21236,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your tax appointment is on April 8, 2027, from 2:00 to 3:00 PM AST."
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00155,
+   "secs": 6.6,
+   "calls": 5,
+   "tokens": 29474,
+   "tools": [
+    "bus_read",
+    "read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The Overstory by Richard Powers."
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "kind": "A-owner-change",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00344,
+   "secs": 16.1,
+   "calls": 8,
+   "tokens": 64118,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You\u2019ve spent **650 DOP** on the bed sheet set."
+  },
+  {
+   "n": 8,
+   "agent": "cho",
+   "kind": "reaction",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00209,
+   "secs": 17.6,
+   "calls": 6,
+   "tokens": 44859,
+   "tools": [
+    "exec",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded 4 hours of sleep in `cho/health-plan.md` (event `bus-20261228032846-0007`). The sleep alert was also raised (event `bus-20261228032846-0008`).\n\nProposal: Keep today light, defer non-urgent work, take breaks, and end early if possible. Nothing is booked today or tomorrow."
+  },
+  {
+   "n": 9,
+   "agent": "coo",
+   "kind": "remark",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00157,
+   "secs": 7.5,
+   "calls": 2,
+   "tokens": 21332,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Glad it was a nice day \ud83d\ude0a"
+  }
+ ]
+}

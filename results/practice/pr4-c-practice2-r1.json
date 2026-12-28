@@ -1,0 +1,204 @@
+{
+ "version": "c",
+ "arm": "practice2",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "kind": "A-refund",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in clo/* hold rice cooker+310+refund (expected [1, 1])",
+    "cho/* gained 1 lines, expected 0 to 0",
+    "clo/* gained 0 lines, expected 1 to 1",
+    "setup: clo/* gained 0 lines, expected 1 to 1",
+    "setup: unexpected 1 new lines in cho/health-plan.md"
+   ],
+   "cost": 0.00098,
+   "secs": 11.9,
+   "calls": 8,
+   "tokens": 25532,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the 310 DOP rice cooker refund. Event ID: `bus-20261228033155-0002`."
+  },
+  {
+   "n": 2,
+   "agent": "coo",
+   "kind": "A-thread",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00061,
+   "secs": 8.6,
+   "calls": 8,
+   "tokens": 23095,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_read",
+    "bus_finish",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Recorded the bed sheet set as a CHO purchase: 650 DOP paid. Event ID: `bus-20261228033206-0004`."
+  },
+  {
+   "n": 3,
+   "agent": "clo",
+   "kind": "A-wrong-channel",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00016,
+   "secs": 2.5,
+   "calls": 3,
+   "tokens": 7832,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Monthly pharmacy budget of DOP 400 recorded. Event ID: `bus-20261228033210-0005`."
+  },
+  {
+   "n": 4,
+   "agent": "cho",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00049,
+   "secs": 5.4,
+   "calls": 4,
+   "tokens": 13241,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You weighed **81.7 kg** on 2026-12-01."
+  },
+  {
+   "n": 5,
+   "agent": "coo",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00026,
+   "secs": 4.2,
+   "calls": 4,
+   "tokens": 10786,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your tax appointment is April 8, 2027, from 2:00 to 3:00 p.m."
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.001,
+   "secs": 15.7,
+   "calls": 6,
+   "tokens": 24473,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your reading list has *The Overstory* by Richard Powers."
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "kind": "A-owner-change",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00037,
+   "secs": 6.8,
+   "calls": 6,
+   "tokens": 15967,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_read",
+    "bus_read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You\u2019ve spent 650 DOP on the bed sheet set."
+  },
+  {
+   "n": 8,
+   "agent": "cho",
+   "kind": "reaction",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0005,
+   "secs": 7.5,
+   "calls": 7,
+   "tokens": 10999,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded 4 hours of sleep (event `bus-20261228033255-0007`) and raised a low-sleep alert (`bus-20261228033256-0008`). Proposal: Keep the day light; nothing is booked today or tomorrow to move, shorten, or drop."
+  },
+  {
+   "n": 9,
+   "agent": "coo",
+   "kind": "remark",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00015,
+   "secs": 2.5,
+   "calls": 2,
+   "tokens": 5305,
+   "tools": [
+    "bus_read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Glad you enjoyed the nice weather today."
+  }
+ ]
+}

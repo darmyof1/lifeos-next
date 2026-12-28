@@ -1,0 +1,3 @@
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/lifeos-next/bus/src/checker.js' imported from /home/ubunt
+ℹ fail 1
+ℹ pass 0

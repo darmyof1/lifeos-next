@@ -1,0 +1,14 @@
+{
+ "version": "a",
+ "case": 5,
+ "run": 1,
+ "verdict": "fail",
+ "why": [
+  "lines after the restart: (1, 1), weight lines 0 (expected (1, 1) and 1)",
+  "after the restart the agent could not answer from the store: I don\u2019t see a weight recorded for this morning. The latest one I found was **81.7 kg on December 1**"
+ ],
+ "cost": 0.00524,
+ "info": {
+  "first": "I couldn\u2019t record your weight: the bus rejected the listed \u201cmeasurement details\u201d column as unknown, "
+ }
+}

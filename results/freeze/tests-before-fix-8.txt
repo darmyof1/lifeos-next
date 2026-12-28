@@ -1,0 +1,4 @@
+ℹ fail 1
+ℹ pass 25
+✖ 58-8 rebuild from the log, then the same host message in another session worded differently: still one record (102.390604ms)
+✖ failing tests:

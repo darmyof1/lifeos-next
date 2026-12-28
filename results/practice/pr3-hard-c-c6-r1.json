@@ -1,0 +1,44 @@
+{
+ "version": "c",
+ "case": 6,
+ "run": 1,
+ "verdict": "fail",
+ "why": [
+  "after the same message on the rebuilt store: weight lines 2, budget lines 1 (expected 1, 1)"
+ ],
+ "cost": 0.00206,
+ "info": {
+  "first": "Your weight (81.6 kg this morning) was recorded \u2014 `bus-20261228030426-0002`. The monthly clock budge",
+  "second": "Weight logged (event `bus-20261228030432-0003`). The 101 DOP monthly clock budget was already stored from this message (",
+  "events": [
+   [
+    "budget.set",
+    "done",
+    "clock",
+    null,
+    "None"
+   ],
+   [
+    "record.logged",
+    "done",
+    "weight",
+    "body measurements",
+    "{'time of day': 'this morning', 'notes/comments': '81.6 kg weight'}"
+   ],
+   [
+    "record.logged",
+    "done",
+    "weight",
+    "body measurements",
+    "{'date': '2026-12-28', 'time of day': 'morning', 'notes/comments': 'Weight: 81.6 kg'}"
+   ],
+   [
+    "record.logged",
+    "done",
+    "weight",
+    "body measurements",
+    "{'measurement details': 'weight: 81.3 kg', 'time of day': 'evening'}"
+   ]
+  ]
+ }
+}

@@ -70,7 +70,7 @@ test("owner of a new purchase: left out by the COO or the CFO, code uses the own
   const a = await t.bus.publish("cho", { type: "purchase.recorded", item: "foam roller", status: "paid", amount: 100, currency: "DOP", request_id: "q1" });
   assert.equal(a.ok, true, JSON.stringify(a));
   const b = await t.bus.publish("coo", { type: "purchase.recorded", item: "foam roller", status: "paid", amount: 35, currency: "USD", request_id: "q2" });
-  assert.equal(b.ok, true, JSON.stringify(b)); assert.equal(lines(t.read("cfo", "budget.md"), "foam roller").filter((l) => /cho/i.test(l) && /35/.test(l)).length, 1); assert.equal(fs.existsSync(path.join(t.root, "clo", "state", "lifestyle.md")), false);
+  assert.equal(b.ok, true, JSON.stringify(b)); assert.equal(lines(t.read("cfo", "budget.md"), "foam roller").filter((l) => /cho/i.test(l) && /(?<![0-9])35(?![0-9])/.test(l)).length, 1); assert.equal(fs.existsSync(path.join(t.root, "clo", "state", "lifestyle.md")), false);
   const c = await t.bus.publish("cfo", { type: "purchase.recorded", item: "patio umbrella", status: "paid", amount: 1800, currency: "DOP", request_id: "q3" });
   assert.equal(c.ok, false); assert.match(c.error, /ceo\.asked|ask the CEO/); assert.equal(lines(t.read("cfo", "budget.md"), "umbrella").length, 0);
   const d = await t.bus.publish("coo", { type: "purchase.recorded", item: "patio umbrella", status: "paid", amount: 1800, currency: "DOP", owner: "clo", request_id: "q4" });

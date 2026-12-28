@@ -1,0 +1,299 @@
+{
+ "version": "c",
+ "arm": "purchases",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00028,
+   "secs": 3.7,
+   "calls": 4,
+   "tokens": 11353,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the ceramic planter as paid for DOP 640. Event ID: `bus-20261228021125-0001`."
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00025,
+   "secs": 3.2,
+   "calls": 4,
+   "tokens": 11190,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded: foam roller, paid DOP 100 \u2014 event ID `bus-20261228021130-0002`."
+  },
+  {
+   "n": 3,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00026,
+   "secs": 3.1,
+   "calls": 3,
+   "tokens": 8836,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Planned board game purchase of DOP 900 recorded. Event ID: `bus-20261228021135-0003`."
+  },
+  {
+   "n": 4,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00029,
+   "secs": 5.1,
+   "calls": 4,
+   "tokens": 11393,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the board game as paid for 900 DOP. Event ID: `bus-20261228021142-0004`."
+  },
+  {
+   "n": 5,
+   "agent": "cfo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00028,
+   "secs": 3.4,
+   "calls": 4,
+   "tokens": 11371,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the paid patio umbrella purchase for DOP 1,800 under CLO. Event ID: `bus-20261228021148-0005`."
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00032,
+   "secs": 4.4,
+   "calls": 4,
+   "tokens": 11593,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the additional foam roller as paid for **35 USD** (CHO). Event ID: `bus-20261228021154-0006`."
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0004,
+   "secs": 4.9,
+   "calls": 4,
+   "tokens": 11804,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Both workout purchases were recorded as paid in DOP: trail shoes (410), event `bus-20261228021201-0007`; water bottle (150), event `bus-20261228021201-0008`."
+  },
+  {
+   "n": 8,
+   "agent": "cho",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0003,
+   "secs": 4.2,
+   "calls": 3,
+   "tokens": 8970,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded protein powder as paid for DOP 700. Event ID: `bus-20261228021208-0009`."
+  },
+  {
+   "n": 9,
+   "agent": "cho",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00016,
+   "secs": 2.8,
+   "calls": 3,
+   "tokens": 7835,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Corrected the protein powder cost to DOP 760. Event ID: `bus-20261228021212-0010`."
+  },
+  {
+   "n": 10,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00036,
+   "secs": 5.3,
+   "calls": 4,
+   "tokens": 11746,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The 640 DOP refund for the ceramic planter was recorded. Event ID: `bus-20261228021219-0011`."
+  },
+  {
+   "n": 11,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00025,
+   "secs": 4.4,
+   "calls": 4,
+   "tokens": 11270,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded: tea set, DOP 320 paid. Event ID: `bus-20261228021226-0012`."
+  },
+  {
+   "n": 12,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00034,
+   "secs": 4.4,
+   "calls": 3,
+   "tokens": 9197,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the second tea set as a paid purchase for 320 DOP. Event ID: `bus-20261228021232-0013`."
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00067,
+   "secs": 11.2,
+   "calls": 8,
+   "tokens": 23477,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_read",
+    "bus_finish",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Recorded the paid mattress topper purchase for DOP 1,400 under CHO. Event ID: `bus-20261228021246-0015`."
+  },
+  {
+   "n": 14,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "fail",
+   "why": [
+    "0 added lines in clo/ecommerce-purchases.md hold camera strap+480 (expected [1, 1])",
+    "clo/ecommerce-purchases.md gained 0 lines, expected 1 to 1",
+    "unexpected 1 new lines in clo/lifestyle.md"
+   ],
+   "cost": 0.00035,
+   "secs": 4.7,
+   "calls": 3,
+   "tokens": 8557,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the paid camera strap purchase for DOP 480. Event ID: `bus-20261228021250-0016`."
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00018,
+   "secs": 2.2,
+   "calls": 2,
+   "tokens": 5481,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You\u2019ve spent **DOP 100 and USD 35** on the foam roller, and **DOP 640** on the tea set."
+  }
+ ]
+}

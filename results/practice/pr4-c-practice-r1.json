@@ -1,0 +1,278 @@
+{
+ "version": "c",
+ "arm": "practice",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00065,
+   "secs": 8.0,
+   "calls": 6,
+   "tokens": 18868,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded your morning measurements: 82.0 kg and a 91 cm waist. Event ID: bus-20261228032457-0001."
+  },
+  {
+   "n": 2,
+   "agent": "clo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00043,
+   "secs": 6.8,
+   "calls": 5,
+   "tokens": 15083,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Rocky\u2019s annual vet checkup was recorded under pet care as fine. Event ID: `bus-20261228032505-0002`."
+  },
+  {
+   "n": 3,
+   "agent": "clo",
+   "kind": "topic",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00075,
+   "secs": 10.2,
+   "calls": 7,
+   "tokens": 20905,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Recorded tonight\u2019s Azul game: 3 players, you won. Event ID: `bus-20261228032518-0004`."
+  },
+  {
+   "n": 4,
+   "agent": "cfo",
+   "kind": "budget",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00016,
+   "secs": 2.8,
+   "calls": 3,
+   "tokens": 7846,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your weekly snack budget of 120 DOP was recorded. Event ID: `bus-20261228032523-0005`."
+  },
+  {
+   "n": 5,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00021,
+   "secs": 3.1,
+   "calls": 3,
+   "tokens": 8039,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Team lunch is scheduled for June 3, 2027, from 12:30 to 1:30 p.m. Event ID: `bus-20261228032528-0006`."
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00039,
+   "secs": 5.5,
+   "calls": 5,
+   "tokens": 14128,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Moved the team lunch to June 4, 2027, 12:00\u201313:00. Event ID: `bus-20261228032536-0007`."
+  },
+  {
+   "n": 7,
+   "agent": "clo",
+   "kind": "purchase",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00026,
+   "secs": 3.4,
+   "calls": 4,
+   "tokens": 11390,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded: hiking backpack, DOP 450 paid. Event ID: `bus-20261228032541-0008`."
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "kind": "A-owner-change",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0002,
+   "secs": 3.0,
+   "calls": 3,
+   "tokens": 8036,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Updated the hiking backpack\u2019s owner to CHO. Event ID: `bus-20261228032546-0009`."
+  },
+  {
+   "n": 9,
+   "agent": "clo",
+   "kind": "A-refund",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00019,
+   "secs": 2.8,
+   "calls": 3,
+   "tokens": 7967,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the 450 DOP refund for the hiking backpack. Event ID: `bus-20261228032551-0010`."
+  },
+  {
+   "n": 10,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00018,
+   "secs": 2.5,
+   "calls": 3,
+   "tokens": 7966,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Dentist visit recorded as busy for June 10, 2027, 09:00\u201310:00. Event ID: `bus-20261228032556-0011`."
+  },
+  {
+   "n": 11,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00064,
+   "secs": 9.6,
+   "calls": 6,
+   "tokens": 8124,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "There\u2019s a conflict with your dentist visit at 09:30. The nearest free 30-minute slot is June 10, 2027, from 10:00 to 10:30."
+  },
+  {
+   "n": 12,
+   "agent": "coo",
+   "kind": "two-part",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00067,
+   "secs": 8.9,
+   "calls": 6,
+   "tokens": 19557,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your weight, 81.9 kg today, was recorded (event `bus-20261228032618-0014`). Your monthly gym budget was set to DOP 1,500 (event `bus-20261228032615-0013`)."
+  },
+  {
+   "n": 13,
+   "agent": "cho",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00075,
+   "secs": 7.6,
+   "calls": 4,
+   "tokens": 17053,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You logged **81.9 kg today** (event `bus-20261228032618-0014`)."
+  },
+  {
+   "n": 14,
+   "agent": "clo",
+   "kind": "remark",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00014,
+   "secs": 2.3,
+   "calls": 2,
+   "tokens": 5213,
+   "tools": [
+    "bus_read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "I\u2019ll keep that in mind for next time."
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "version": "b",
+ "arm": "practice2",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "kind": "A-refund",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00301,
+   "secs": 25.6,
+   "calls": 10,
+   "tokens": 61481,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the 310 DOP rice cooker refund. Event ID: `bus-20261228023903-0002`."
+  },
+  {
+   "n": 2,
+   "agent": "coo",
+   "kind": "A-thread",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00368,
+   "secs": 23.5,
+   "calls": 13,
+   "tokens": 83058,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec",
+    "bus_finish",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Recorded the bed sheet set purchase as paid for 650 DOP under CHO. Event ID: `bus-20261228023926-0004`."
+  },
+  {
+   "n": 3,
+   "agent": "clo",
+   "kind": "A-wrong-channel",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00136,
+   "secs": 7.5,
+   "calls": 4,
+   "tokens": 25694,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded a monthly pharmacy budget of **DOP 400**. Event ID: `bus-20261228023938-0005`."
+  },
+  {
+   "n": 4,
+   "agent": "cho",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00175,
+   "secs": 8.4,
+   "calls": 8,
+   "tokens": 36921,
+   "tools": [
+    "bus_read",
+    "exec",
+    "read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "On 2026-12-01, you weighed **81.7 kg**."
+  },
+  {
+   "n": 5,
+   "agent": "coo",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00125,
+   "secs": 5.6,
+   "calls": 3,
+   "tokens": 17117,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your tax appointment is April 8, 2027, from 2:00 to 3:00 PM."
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "kind": "question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00181,
+   "secs": 8.9,
+   "calls": 10,
+   "tokens": 38516,
+   "tools": [
+    "bus_read",
+    "exec",
+    "read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your reading list has *The Overstory* by Richard Powers."
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "kind": "A-owner-change",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00274,
+   "secs": 15.2,
+   "calls": 9,
+   "tokens": 51581,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You\u2019ve spent **650 DOP** on the bed sheet set."
+  },
+  {
+   "n": 8,
+   "agent": "cho",
+   "kind": "reaction",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00147,
+   "secs": 16.8,
+   "calls": 5,
+   "tokens": 26071,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded 4 hours of sleep (event ID: `bus-20261228024035-0007`). Proposal: keep today light\u2014drop optional tasks and avoid adding commitments."
+  },
+  {
+   "n": 9,
+   "agent": "coo",
+   "kind": "remark",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00123,
+   "secs": 6.7,
+   "calls": 2,
+   "tokens": 17023,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Glad you got some nice weather today."
+  }
+ ]
+}

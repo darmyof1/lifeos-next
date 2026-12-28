@@ -1,0 +1,11 @@
+✖ 58-1a all day: start day and end at midnight of the next day is ONE day (46.260455ms)
+✖ 58-1b all day: a start day alone is one day (37.683327ms)
+✖ 58-1c all day: start and end given as plain days, 20 to 22, are three days (36.799682ms)
+✖ 58-1d all day: end at midnight three days later is three days, and the answer says the days (38.677053ms)
+ℹ pass 1
+ℹ fail 4
+✖ failing tests:
+✖ 58-1a all day: start day and end at midnight of the next day is ONE day (46.260455ms)
+✖ 58-1b all day: a start day alone is one day (37.683327ms)
+✖ 58-1c all day: start and end given as plain days, 20 to 22, are three days (36.799682ms)
+✖ 58-1d all day: end at midnight three days later is three days, and the answer says the days (38.677053ms)

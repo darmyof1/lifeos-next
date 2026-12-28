@@ -1,0 +1,5 @@
+SyntaxError: The requested module '../src/reactions.js' does not provide an export named 'driftOf'
+ℹ fail 1
+ℹ pass 0
+✖ failing tests:
+✖ tests/step1-58.test.js (56.590112ms)

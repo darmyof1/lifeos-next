@@ -1,0 +1,18 @@
+a 1 1 pass [] 0.0
+a 2 1 pass [] 0.00341
+a 3 1 pass [] 0.00132
+a 4 1 pass [] 0.00156
+a 5 1 pass [] 0.00444
+a 6 1 pass [] 0.00829
+b 1 1 pass [] 0.0
+b 2 1 pass [] 0.00324
+b 3 1 pass [] 0.00119
+b 4 1 pass [] 0.0016
+b 5 1 pass [] 0.00405
+b 6 1 pass [] 0.00666
+c 1 1 pass [] 0.0
+c 2 1 pass [] 0.00039
+c 3 1 pass [] 9e-05
+c 4 1 pass [] 0.00016
+c 5 1 pass [] 0.0009
+c 6 1 fail ['after the same message on the rebuilt store: weight lines 2, budget lines 1 (expected 1, 1)'] 0.00206

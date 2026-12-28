@@ -1,0 +1,294 @@
+{
+ "version": "c",
+ "arm": "purchases",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00028,
+   "secs": 3.9,
+   "calls": 4,
+   "tokens": 11395,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the paid ceramic planter purchase for DOP 640. Event ID: `bus-20261228031529-0001`."
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00027,
+   "secs": 3.9,
+   "calls": 4,
+   "tokens": 11312,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the foam roller as paid for DOP 100 (CHO). Event ID: `bus-20261228031535-0002`."
+  },
+  {
+   "n": 3,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00033,
+   "secs": 5.2,
+   "calls": 4,
+   "tokens": 11712,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your planned board game purchase of DOP 900 was recorded. Event ID: `bus-20261228031543-0003`."
+  },
+  {
+   "n": 4,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00036,
+   "secs": 4.3,
+   "calls": 5,
+   "tokens": 15188,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the board game purchase: 900 DOP paid. Event ID: `bus-20261228031549-0004`."
+  },
+  {
+   "n": 5,
+   "agent": "cfo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00019,
+   "secs": 3.2,
+   "calls": 3,
+   "tokens": 7936,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the patio umbrella purchase as paid for DOP 1,800. Event ID: `bus-20261228031554-0005`."
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0002,
+   "secs": 3.6,
+   "calls": 3,
+   "tokens": 7990,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the second foam roller purchase: 35 USD paid. Event ID: bus-20261228031600-0006."
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00038,
+   "secs": 4.9,
+   "calls": 4,
+   "tokens": 11750,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded both workout purchases as paid in DOP: trail shoes (410), event `bus-20261228031607-0007`; water bottle (150), event `bus-20261228031607-0008`."
+  },
+  {
+   "n": 8,
+   "agent": "cho",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00025,
+   "secs": 2.9,
+   "calls": 4,
+   "tokens": 11237,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded: protein powder, paid, DOP 700. Event ID: bus-20261228031612-0009."
+  },
+  {
+   "n": 9,
+   "agent": "cho",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00031,
+   "secs": 4.8,
+   "calls": 4,
+   "tokens": 11235,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Corrected the protein powder cost to 760 DOP. Event ID: `bus-20261228031619-0010`."
+  },
+  {
+   "n": 10,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00034,
+   "secs": 4.4,
+   "calls": 4,
+   "tokens": 11674,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the 640 DOP refund for the ceramic planter. Event ID: `bus-20261228031625-0011`."
+  },
+  {
+   "n": 11,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00026,
+   "secs": 6.9,
+   "calls": 4,
+   "tokens": 11321,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the tea set as paid for DOP 320. Event ID: `bus-20261228031634-0012`."
+  },
+  {
+   "n": 12,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00021,
+   "secs": 3.3,
+   "calls": 3,
+   "tokens": 8030,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the second tea set as paid for 320 DOP. Event ID: `bus-20261228031639-0013`."
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00064,
+   "secs": 11.6,
+   "calls": 8,
+   "tokens": 23407,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_read",
+    "bus_finish",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Recorded the mattress topper as a paid CHO purchase for 1,400 DOP. Event ID: bus-20261228031653-0015."
+  },
+  {
+   "n": 14,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00029,
+   "secs": 4.3,
+   "calls": 4,
+   "tokens": 11457,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the camera strap as a paid online purchase for 480 DOP. Event ID: `bus-20261228031659-0016`."
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00021,
+   "secs": 2.9,
+   "calls": 3,
+   "tokens": 8078,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You\u2019ve spent **DOP 100 and USD 35** on the foam roller, and **DOP 640** on the tea set."
+  }
+ ]
+}

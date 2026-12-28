@@ -1,0 +1,6 @@
+ℹ fail 3
+ℹ pass 12
+✖ 58-3a view budget: the newest budget per item, from old lines and bus events together (46.102614ms)
+✖ 58-3b view budget with item: only that item; unknown item says so and lists the names (29.713804ms)
+✖ 58-3c search of old lines says when a newer budget record exists (44.128043ms)
+✖ failing tests:

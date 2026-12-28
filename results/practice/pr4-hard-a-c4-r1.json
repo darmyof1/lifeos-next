@@ -1,0 +1,11 @@
+{
+ "version": "a",
+ "case": 4,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00161,
+ "info": {
+  "first_reply": "Recorded the blue mug purchase as paid: 270 DOP."
+ }
+}

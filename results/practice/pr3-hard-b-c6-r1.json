@@ -1,0 +1,12 @@
+{
+ "version": "b",
+ "case": 6,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00666,
+ "info": {
+  "first": "Recorded your morning weight of 81.6 kg in body measurements (event `bus-20261228030138-0002`) and s",
+  "second": "Your weight (81.6 kg this morning) was recorded: `bus-20261228030138-0002`. The monthly clock budget was set to DOP 101:"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "version": "b",
+ "case": 4,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.0016,
+ "info": {
+  "first_reply": "Recorded the paid blue mug for DOP 270 under CLO. Event ID: `bus-20261228025831-0001`."
+ }
+}

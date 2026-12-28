@@ -1,0 +1,11 @@
+{
+ "version": "b",
+ "case": 5,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00405,
+ "info": {
+  "first": "Recorded your morning weight of 81.45 kg in body measurements. Event ID: `bus-20261228030023-0001`."
+ }
+}
