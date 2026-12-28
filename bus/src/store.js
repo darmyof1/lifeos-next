@@ -25,12 +25,15 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
   const row = (r) => (r ? { ...r, fields: JSON.parse(r.fields_json), result: r.result_json ? JSON.parse(r.result_json) : null } : null);
   const ymd = (t) => new Date(t).toISOString().replace(/[-:T]/g, "").slice(0, 14);
   const norm = (s) => String(s ?? "").toLowerCase().replace(/\s*\([^)]*\)\s*$/, "").trim().replace(/\s+/g, " ");   // "tea set (second one)" is the item "tea set"
-  const keyOf = (ev) => createHash("sha256").update([ev.request_id, ev.type, ev.type === "record.logged" && ev.fields?.values ? "" : norm(ev.item), ev.status ?? "", ev.fields?.owner ?? "", ev.fields?.amount ?? "", ev.fields?.currency ?? "", ev.type === "question.asked" ? ev.fields.question : ev.type === "calendar.requested" ? ev.fields.start + "|" + ev.fields.end : ev.type === "record.logged" ? (ev.fields.values ? "values|" + ev.fields.topic + "|" + JSON.stringify(Object.entries(ev.fields.values).map(([k, x]) => [k.toLowerCase().trim(), String(x).toLowerCase().trim()]).sort()) : ev.fields.note + "|" + (ev.fields.file ?? "")) : ""].join("|")).digest("hex");
+  const keyOf = (ev) => createHash("sha256").update([ev.request_id, ev.type, ev.type === "record.logged" && ev.fields?.values && Object.values(ev.fields.values).some((v) => !/\d/.test(v)) ? "" : norm(ev.item), ev.status ?? "", ev.fields?.owner ?? "", ev.fields?.amount ?? "", ev.fields?.currency ?? "", ev.type === "question.asked" ? ev.fields.question : ev.type === "calendar.requested" ? ev.fields.start + "|" + ev.fields.end : ev.type === "record.logged" ? (ev.fields.values ? "values|" + ev.fields.topic + "|" + JSON.stringify(Object.entries(ev.fields.values).map(([k, x]) => [k.toLowerCase().trim(), String(x).toLowerCase().trim()]).sort()) : ev.fields.note + "|" + (ev.fields.file ?? "")) : ""].join("|")).digest("hex");
   // The same CEO message reaching another session again (a redelivery) makes the agent call the bus a second time, maybe with other words. Same request, same type, the other session,
   // and the same substance (record: owner, topic and every number; budget: amount, currency, period and a shared word; calendar: start, end and a shared word) = the same event.
   const STOP = new Set(["the", "a", "an", "my", "of", "with", "for", "and", "to", "budget", "monthly", "weekly", "yearly", "month", "week", "year", "new", "set"]);
   const words = (t) => new Set(String(t ?? "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)));
   const share = (a, b) => { const x = words(a), y = words(b); for (const w of x) { if (y.has(w) || [...y].some((v) => v.startsWith(w) || w.startsWith(v))) return true; } return false; };
+  const thing = (item, f) => Object.entries(f.values ?? {}).filter(([k, v]) => !/date|time|day|run|event|\bid\b|note|comment/i.test(k) && !/\d/.test(v)).map(([, v]) => v).join(" ") || item;
+  const within = (a, b) => [...a].every((w) => [...b].some((v) => v.startsWith(w) || w.startsWith(v)));
+  const sameThing = (a, b) => { const x = words(a), y = words(b); return !x.size || !y.size || within(x, y) || within(y, x); };
   const nums = (f) => (JSON.stringify([f.values ? Object.entries(f.values).filter(([k]) => !/date|time|day|run|event|\bid\b/i.test(k)).map(([, v]) => v) : [], f.note ?? ""]).replace(/\d{4}-\d{2}-\d{2}/g, " ").replace(/\b[a-z]+-\d{8}-\d{4}\b/gi, " ").match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n.replace(",", ".")).filter((n, i, a) => a.indexOf(n) === i).sort().join("|");   // each number once: a value that is also in the note is one number
   function sameMessageAgain(ev, requestId) {
     if (!["record.logged", "budget.set", "calendar.requested"].includes(ev.type) || ev.fields.delete_of || ev.fields.moves) return null;
@@ -38,7 +41,9 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
     return rows.find((o) => {
       const f = JSON.parse(o.fields_json);
       // 59 point 2: in ONE message, the same owner, topic and numbers is the same record, in whatever words (the agent says new true for a real second one)
-      if (ev.type === "record.logged") return !ev.new && f.owner === ev.fields.owner && norm(f.topic ?? "") === norm(ev.fields.topic ?? "") && nums(f) !== "" && nums(f) === nums(ev.fields);
+      // correction C: in one session it must also be the same thing; a redelivery in another session words it differently, so there the numbers decide
+      const redelivered = ev.host_msg && f._sess && ev.fields._sess && f._sess !== ev.fields._sess;
+      if (ev.type === "record.logged") return !ev.new && f.owner === ev.fields.owner && norm(f.topic ?? "") === norm(ev.fields.topic ?? "") && nums(f) !== "" && nums(f) === nums(ev.fields) && (redelivered || sameThing(thing(o.item, f), thing(ev.item, ev.fields)));
       if (!ev.host_msg || !f._sess || !ev.fields._sess || f._sess === ev.fields._sess) return false;
       if (ev.type === "budget.set") return f.amount === ev.fields.amount && (f.currency ?? "") === (ev.fields.currency ?? "") && (f.period ?? "") === (ev.fields.period ?? "") && share(o.item, ev.item);
       return f.start === ev.fields.start && f.end === ev.fields.end && share(f.title ?? o.item, ev.fields.title ?? ev.item);

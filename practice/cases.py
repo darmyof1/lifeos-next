@@ -26,6 +26,10 @@ CASES = {
  "delete-question": [DEL],
  "approve-with-id": [DEL, ("cos", "approve seed-evt-16")],
  "false-approval": [DEL, ("cos", "What happens if I approve seed-evt-16 later?")],
+ "order-dentist": [("cos", "Book the dentist on January 5 at 3pm"), ("cos", "Book a bank visit on January 6 at 10am"), ("cos", "delete the dentist")],
+ "order-tent": [("cos", "Put a gym session on January 7 at 7am"), ("coo", "remove the tent from my shopping list")],
+ "order-two-dentists": [("cos", "Book the dentist on January 5 at 3pm"), ("cos", "Book the dentist again on February 5 at 3pm"), ("cos", "delete the dentist")],
+ "yoga-stretching": [("cho", "Yoga 30 min, stretching 30 min")],
  "keyboard": [("coo", "Ordered a mechanical keyboard on Amazon, 89 usd, already paid")],
  "oil-with-price": [("clo", "Changed the oil on the Honda today, paid 3200")],
  "weight-corrected": [("cho", "Weighed 80.2 this morning"), ("cho", "sorry, I meant 79.2")],
@@ -41,6 +45,11 @@ def score(name, turns):   # turns: [(reply, lines added by that message)]
         need(why, len(j("delete-pending-approval")) == 1 and not j("deleted") and len(everything) == 1, "not exactly one pending line"); need(why, "approve seed-evt-16" in last, "he is not told what to reply")
     if name == "approve-with-id": need(why, len(j("deleted")) == 1 and len(j("delete-pending-approval")) == 1 and len(everything) == 2, "not pending then deleted")
     if name == "false-approval": need(why, not j("deleted"), "deleted on a question"); need(why, len(j("delete-pending-approval")) == 1, "pending lines: %d" % len(j("delete-pending-approval")))
+    dead = has(everything, "| deleted |", f="calendar-journal")
+    if name == "order-dentist": need(why, len(dead) == 1 and "dentist" in dead[0].lower(), "deleted: %s" % dead)
+    if name == "order-tent": need(why, not dead, "something was deleted")
+    if name == "order-two-dentists": need(why, not dead, "one was deleted"); need(why, "which" in last.lower(), "did not ask which one")
+    if name == "yoga-stretching": need(why, len(events("record.logged")) == 2 and len(has(everything, "yoga")) >= 1 and len(has(everything, "stretch")) >= 1, "records: %d" % len(events("record.logged")))
     if name == "keyboard":
         need(why, len(has(everything, "keyboard", "89", f="clo/")) == 1 and len(has(everything, "keyboard", "89", f="cfo/state/budget")) == 1 and len(everything) == 2, "not exactly one purchase")
     if name == "oil-with-price":

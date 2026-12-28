@@ -20,10 +20,10 @@ test("dup 1 the same message in another session: a record with other item and co
   assert.equal(b.duplicate, true, JSON.stringify(b)); assert.equal(b.event_id, a.event_id);
   assert.equal(lines(t.read("cho", "workout-tracker.md"), "squat").length, 1);
 });
-test("dup 2 in the same session two records with the same numbers are two records when the agent says the second is new (59 point 2); another message with the same numbers is another record", async () => {
+test("dup 2 in the same session two records with the same numbers are two records; another message with the same numbers is another record", async () => {
   const { t, as } = env(); const pub = as("coo", "s1", "m1");
   const a = await pub({ type: "record.logged", owner: "cho", item: "yoga", topic: "workouts", values: { what: "yoga", minutes: "30" } });
-  const b = await pub({ type: "record.logged", owner: "cho", item: "stretching", topic: "workouts", values: { what: "stretching", minutes: "30" }, new: true });
+  const b = await pub({ type: "record.logged", owner: "cho", item: "stretching", topic: "workouts", values: { what: "stretching", minutes: "30" } });
   assert.notEqual(b.duplicate, true); assert.notEqual(a.event_id, b.event_id);
   const c = await as("coo", "s3", "m2")({ type: "record.logged", owner: "cho", item: "yoga", topic: "workouts", values: { what: "yoga", minutes: "30" } });
   assert.notEqual(c.duplicate, true);

@@ -9,7 +9,7 @@ import { planCalendar, readJournal, currentEntries, inRange } from "./calendar.j
 import { LIMITS, AGENTS, RECORD_FILE } from "./config.js";
 import { norm, closest } from "./names.js";
 import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
-import { approvalIn, orderIn } from "./ceo.js";
+import { approvalIn, orderIn, namedEntries } from "./ceo.js";
 import { sayFor } from "./say.js";
 import { loadDef, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields } from "./topicdef.js";
 
@@ -129,6 +129,11 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const msg = ctx?.ceoMessage ?? "";
       p = { ...p, approved: approvalIn(msg, p.delete_of), order: p.order === true && orderIn(msg, p.ceo_words) };
       if (!p.ceo_words && msg) p.ceo_words = msg.slice(0, 300);
+      const open = currentEntries(readJournal(root));
+      if (p.order && !p.approved && open.some((e) => e.event === p.delete_of)) {   // an order counts only for the ONE entry his message names
+        const fit = namedEntries(msg, open);
+        if (fit.length !== 1 || fit[0].event !== p.delete_of) return { ok: false, not_deleted: true, which: fit.map((e) => ({ event_id: e.event, name: e.name, start: e.start })), error: `nothing deleted: ${fit.length ? "his words fit " + fit.map((e) => e.name + " (" + e.start + ", " + e.event + ")").join(" and ") : "his message names no calendar entry"}. Ask him which one; do not pick for him.` };
+      }
     }
     const v = validatePublish(from, p);
     if (!v.ok) return { ok: false, error: v.error };
@@ -173,7 +178,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (t.error) return { ok: false, error: t.error, topics: t.topics };
       const def = ev.type === "record.logged" ? loadDef(root, ev.fields.owner, ev.fields.topic) : null;
       if (def) {   // 59 point 3: required fields, types and choices are checked BEFORE anything is stored
-        const c = checkValues(def, ev.fields.values, ev.fields.note, ctx?.ceoMessage ?? null);
+        const c = checkValues(def, ev.fields.values, ev.fields.note, ctx?.ceoMessage ?? null, ctx?.ceoWords ?? null);
         if (!c.ok) return { ok: false, missing: c.missing.length ? c.missing : undefined, fields: def.fields, error: `not saved: ${[c.missing.length ? `${def.name} needs ${c.missing.join(" and ")}: ask him for exactly these, then publish again with ALL values, the ones he gave before too` : "", ...c.errors].filter(Boolean).join("; ")}` };
         const cols = splitColumns(t.columns);
         ev.fields.data = c.data; ev.fields.said = said(def, c.data); ev.fields.values = toColumns(def, cols, c.data); ev.fields.note = ""; ev.fields.topic = def.name;

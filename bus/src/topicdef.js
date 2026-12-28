@@ -61,8 +61,27 @@ function typed(f, raw) {
   return { value: s.slice(0, 300) };
 }
 const NOTE_FIELD = /^(notes?|comments)$/;
+// Correction B: the numbers he said: digits (also 79,8 and s1e2) and number words, in any of his messages of this conversation.
+const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const ORDINALS = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth"];
+const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+export function numbersIn(texts) {
+  const out = new Set();
+  for (const text of texts) {
+    const s = String(text).toLowerCase();
+    for (const m of s.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?/g) ?? []) out.add(Number(/^\d{1,3}(,\d{3})+/.test(m) ? m.replace(/,/g, "") : m.replace(",", ".")));
+    const w = s.split(/[^a-z]+/);
+    w.forEach((x, i) => {
+      if (ONES.includes(x)) out.add(ONES.indexOf(x));
+      if (ORDINALS.indexOf(x) > 0) out.add(ORDINALS.indexOf(x));
+      if (TENS[x]) { out.add(TENS[x]); const n = ONES.indexOf(w[i + 1]); if (n > 0 && n < 10) out.add(TENS[x] + n); }
+      if (x === "hundred") out.add(100 * Math.max(1, ONES.indexOf(w[i - 1])));
+    });
+  }
+  return out;
+}
 // values: what the agent sent by name; note: its free text. Returns { ok, data } (typed values by field name) or { ok:false, missing, errors }.
-export function checkValues(def, values, note, message = null) {
+export function checkValues(def, values, note, message = null, words = null) {
   const data = {}, errors = [];
   const find = (key) => def.fields.find((f) => [f.name, f.column, f.unit ? f.name + f.unit : null, f.unit === "%" ? f.name + "percent" : null].some((n) => n && squash(n) === squash(key)));
   for (const [key, raw] of Object.entries(values ?? {})) {
@@ -84,6 +103,10 @@ export function checkValues(def, values, note, message = null) {
     if (words && !words.some((w) => new RegExp(`\\b${w}`, "i").test(message))) delete data[f.name];
   }
   for (const f of def.fields) if (data[f.name] === undefined && f.default !== undefined) data[f.name] = f.default;
+  if (words !== null) {   // a number in a required field must be one he said; otherwise the agent made it up and it counts as missing
+    const his = numbersIn(words), must = new Set([...def.fields.filter((f) => f.required).map((f) => f.name), ...Object.values(def.required_when ?? {}).flat(), ...(def.at_least_one ?? [])]);
+    for (const f of def.fields) if (must.has(f.name) && typeof data[f.name] === "number" && !his.has(data[f.name])) delete data[f.name];
+  }
   const status = def.fields.find((f) => f.type === "choice" && def.required_when?.[data[f.name]]);
   const required = status ? def.required_when[data[status.name]] : def.fields.filter((f) => f.required).map((f) => f.name);
   const missing = required.filter((n) => data[n] === undefined);

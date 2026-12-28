@@ -19,3 +19,17 @@ export function orderIn(message, words) {
   if (!w || !norm(message).includes(w)) return false;
   return sentences(unquoted(message)).some((s) => DELETE_WORD.test(s) && !s.endsWith("?") && !NEGATION.test(s) && !/\b(can|could|would|should|shall|may|might|maybe|if|wish|thinking|wonder)\b/i.test(s));
 }
+
+// Which calendar entry does his order name? (correction A) Its event ID, or words of its title in a sentence that orders a delete. Most title words wins;
+// none, or more than one, means the caller deletes nothing and asks.
+const FILLER = new Set(["the", "and", "for", "with", "from", "delete", "remove", "cancel", "erase", "drop", "clear", "calendar", "entry", "event", "please", "list"]);
+export const titleOf = (name) => String(name).replace(/^[A-Z]{3} - /, "").replace(/ - \d{8}-\d{4}$/, "");
+export function namedEntries(message, entries) {
+  const byId = entries.filter((e) => new RegExp(`(?<![\\w-])${esc(e.event)}(?![\\w-])`, "i").test(message));
+  if (byId.length) return byId;
+  const words = (s) => norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const said = new Set(sentences(unquoted(message)).filter((s) => DELETE_WORD.test(s)).flatMap(words));
+  const scored = entries.map((e) => [e, new Set(words(titleOf(e.name)).filter((w) => w.length > 2 && !FILLER.has(w) && (said.has(w) || said.has(w + "s")))).size]);
+  const best = Math.max(0, ...scored.map((x) => x[1]));
+  return best ? scored.filter((x) => x[1] === best).map((x) => x[0]) : [];
+}

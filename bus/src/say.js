@@ -24,6 +24,7 @@ export function sayFor(params, r, ev) {
   const key = keyFor(params), what = params.item || params.title || params.name || params.topic || "that";
   if (params.type === "alert.raised" || params.type === "ceo.asked" || params.type === "question.asked") return null;
   if (!r.ok) {
+    if (r.not_deleted) return { saved: false, key, text: r.which.length ? `Not deleted: which one? ${r.which.map((e) => `${e.name}, ${e.start} (reply: delete ${e.event_id})`).join("; ")}` : "Not deleted: which one? Name the calendar entry" };
     if (r.missing) return { saved: false, key, text: `Not saved: ${params.topic || what}: missing ${r.missing.join(", ")}` };
     return { saved: false, key, text: `Not saved: ${what}: ${short(r.error)}` };
   }

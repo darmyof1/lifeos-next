@@ -89,6 +89,8 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [], error: null };
   let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}` }];
   const tools = toolDefs();
+  // his own words in this conversation, for the checks on what the agent claims he said; a woken agent (no message) has none
+  const ceoWords = ceoMessage === null ? [] : [...hist.last(scope).filter((m) => m.role === "user").map((m) => m.content.replace(/^Channel: \w+\n/, "")), ceoMessage];
   for (let round = 0; round < ROUNDS; round++) {
     const r = await callModel({ instructions: system, input, tools, store: false });   // 59 point 5: nothing is kept as a stored response; the turn's items are sent again by us
     if (!r.ok) {
@@ -108,7 +110,7 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       out.tools.push(name);
       if (!result) {
         try {
-          if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage }); addSay(out.says, say); result = rest; }
+          if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords }); addSay(out.says, say); result = rest; }
           else if (name === "bus_read") result = bus.read(AGENT, args);
           else if (name === "bus_finish") result = bus.finish(AGENT, args);
           else if (name === "read") result = readState(root, args.path);
