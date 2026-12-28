@@ -184,6 +184,13 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const planned = store.search({ item: ev.item, status: "planned", type: "purchase.recorded", named: true, limit: 1 })[0];
       if (planned && planned.fields.owner === ev.fields.owner && planned.state === "done") ev.follows = planned.id; // code, not the model, links a payment to its plan
     }
+    if (ev.type === "record.logged" && !ev.fields.topic && ["cho", "clo"].includes(ev.fields.owner)) {   // 59 point 2: the same thing as a purchase AND as a record without a topic: only the purchase
+      const words = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean), mine = words(ev.item);
+      const within = (a, b) => a.length > 0 && a.every((w) => b.includes(w));
+      const bought = ev.request_id && store.search({ type: "purchase.recorded", includeTests: true, limit: 50 }).find((e) => e.request_id === ev.request_id && e.state === "done" && e.fields.owner === ev.fields.owner && (within(words(e.item), mine) || within(mine, words(e.item))));
+      if (bought) return { ok: true, duplicate: true, stored: false, event_id: bought.id, state: "done", tell_agent: `NOT stored as a record: the purchase of "${bought.item}" from this message already holds it. Nothing more to do.` };
+      if (!ev.new && /\b(bought|paid|ordered|purchased)\b/i.test(`${ev.item} ${ev.fields.note}`) && /\d/.test(ev.fields.note)) return { ok: false, stored: false, error: "not stored: this reads as a purchase. Publish purchase.recorded (item, status, amount, currency, owner) and no record. Only if it is not a purchase, publish this record again with new true." };
+    }
     if (ev.type === "alert.raised") {   // B14: the kind must be on the list; an agent woken by an alert may not raise one
       const cfg = loadReactions(rxFile);
       if (!cfg.alerts[ev.fields.kind]) return { ok: false, error: `unknown alert kind "${ev.fields.kind}": use one of ${Object.keys(cfg.alerts).join(", ")}`, kinds: Object.keys(cfg.alerts) };
@@ -193,6 +200,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (ev.host_msg && ctx?.sessionKey) ev.fields = { ...ev.fields, _sess: createHash("sha1").update(ctx.sessionKey).digest("hex").slice(0, 10) };   // which session made it: the same CEO message in ANOTHER session is a redelivery
     const pub = store.publish(ev, { deadlineMs: limits.wakeMs * (limits.retries + 1) + 30000 });
     const stored = pub.event;
+    if (pub.duplicate && ev.type === "record.logged") return { ok: true, duplicate: true, stored: false, event_id: stored.id, state: stored.state, tell_agent: `NOT stored again: a record with the same owner, topic and numbers from this message is already stored (${stored.id}, ${stored.item}). If it is a second real one (another time of day, another thing), publish it again with new true.` };
     if (pub.duplicate) return { ok: true, duplicate: true, event_id: stored.id, state: stored.state, result: stored.result, tell_ceo: "This exact event was already stored from this message, so nothing new was written; the first result stands.", note: "the same event was already stored; this is the first result" };
     try {
       if (ev.type === "alert.raised") { const x = await react(stored, {}); return { ok: true, event_id: stored.id, state: x.state, proposal: x.proposal, note: x.note, proposal_id: x.proposal_id }; }

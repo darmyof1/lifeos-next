@@ -85,7 +85,9 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
     prev = r.body.id; const items = r.body.output ?? [], calls = items.filter((x) => x.type === "function_call");
     if (!calls.length) { out.reply = items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join("").trim(); return out; }
     input = [];
-    for (const tc of calls) {
+    // among the publishes of one answer the purchases run first, so a record of the same thing is seen as that purchase; the other calls keep their place
+    const later = (tc) => (/"purchase\.recorded"/.test(tc.arguments ?? "") ? 0 : 1), pubs = calls.filter((tc) => tc.name === "bus_publish").sort((a, b) => later(a) - later(b));
+    for (const tc of calls.map((c) => (c.name === "bus_publish" ? pubs.shift() : c))) {
       const name = tc.name; let args = {}; let result;
       try { args = JSON.parse(tc.arguments || "{}"); } catch { result = { ok: false, error: "the tool arguments were not valid JSON" }; }
       out.tools.push(name);

@@ -17,7 +17,12 @@ export const parseColumns = (s) => splitColumns(s).map((x) => x.toLowerCase());
 export const columnsKnown = (s) => { const c = splitColumns(s); return c.length >= 3 && !/not read/i.test(String(s)) && c.some((x) => COL.event.test(x.toLowerCase())); };
 const colKey = (c) => c.toLowerCase().replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
 // A value key names a column when it is the whole name, the name without its bracket, or its first words ("date" for "date of procedure").
-export const matchColumn = (cols, key) => { const k = String(key).toLowerCase().replace(/\s+/g, " ").trim(); return cols.findIndex((c) => c.toLowerCase() === k || colKey(c) === k) >= 0 ? cols.findIndex((c) => c.toLowerCase() === k || colKey(c) === k) : cols.findIndex((c) => colKey(c).startsWith(k + " ")); };
+// 59: capitals, spaces, hyphens and underscores do not count.
+export const squash = (s) => String(s).toLowerCase().replace(/[\s_-]+/g, "");
+export const matchColumn = (cols, key) => {
+  const k = String(key).toLowerCase().replace(/[\s_-]+/g, " ").trim(), exact = cols.findIndex((c) => squash(c) === squash(k) || squash(colKey(c)) === squash(k));
+  return exact >= 0 ? exact : cols.findIndex((c) => colKey(c).replace(/[_-]+/g, " ").startsWith(k + " "));
+};
 // B8: the row of a topic file built from values by column name: run ID and event ID by code, today's date unless the CEO gave one, a dash where nothing was said.
 const csvCell = (v) => '"' + String(v).replace(/[\r\n]+/g, " ").replace(/"/g, '""') + '"';
 export const csvLine = (cells) => cells.map(csvCell).join(",");

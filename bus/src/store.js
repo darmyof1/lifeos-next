@@ -36,8 +36,10 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
     if (!["record.logged", "budget.set", "calendar.requested"].includes(ev.type) || ev.fields.delete_of || ev.fields.moves) return null;
     const rows = db.prepare("select * from events where request_id = ? and type = ? and state != 'failed' order by seq").all(requestId, ev.type);
     return rows.find((o) => {
-      const f = JSON.parse(o.fields_json); if (!f._sess || f._sess === ev.fields._sess) return false;
-      if (ev.type === "record.logged") return f.owner === ev.fields.owner && (f.topic ?? "") === (ev.fields.topic ?? "") && nums(f) !== "" && nums(f) === nums(ev.fields);
+      const f = JSON.parse(o.fields_json);
+      // 59 point 2: in ONE message, the same owner, topic and numbers is the same record, in whatever words (the agent says new true for a real second one)
+      if (ev.type === "record.logged") return !ev.new && f.owner === ev.fields.owner && norm(f.topic ?? "") === norm(ev.fields.topic ?? "") && nums(f) !== "" && nums(f) === nums(ev.fields);
+      if (!ev.host_msg || !f._sess || !ev.fields._sess || f._sess === ev.fields._sess) return false;
       if (ev.type === "budget.set") return f.amount === ev.fields.amount && (f.currency ?? "") === (ev.fields.currency ?? "") && (f.period ?? "") === (ev.fields.period ?? "") && share(o.item, ev.item);
       return f.start === ev.fields.start && f.end === ev.fields.end && share(f.title ?? o.item, ev.fields.title ?? ev.item);
     }) ?? null;
@@ -56,7 +58,7 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
         const key = ev.new ? base + "|new:" + (db.prepare("select count(*) c from events where base_key = ?").get(base).c) : base;
         const old = db.prepare("select * from events where dedupe_key = ?").get(key);
         if (old) return { event: row(old), duplicate: true };
-        const twin = ev.host_msg && ev.fields?._sess ? sameMessageAgain(ev, requestId) : null;   // the same CEO message delivered again, worded differently by the agent
+        const twin = ev.request_id ? sameMessageAgain(ev, requestId) : null;   // the same fact again in one message, or the same CEO message delivered again, worded differently by the agent
         if (twin) return { event: row(twin), duplicate: true };
         const n = (db.prepare("select coalesce(max(seq),0) + 1 as n from events").get().n);
         const id = `bus-${ymd(t)}-${String(n).padStart(4, "0")}`;
