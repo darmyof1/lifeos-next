@@ -164,3 +164,28 @@ test("58-6c the scripts the CEO runs on a Mac (restore-backup.sh and the calenda
   const bad = []; for (const f of ["ops/restore-backup.sh", ...fs.readdirSync(path.join(repo, "calendar")).map((x) => "calendar/" + x)]) { const n = linuxOnly(fs.readFileSync(path.join(repo, f), "utf8")); if (n.length) bad.push(`${f}:${n}`); }
   assert.deepEqual(bad, []);
 });
+
+// 58 step 2: the three tool definitions are in one place, used by the plugin and by version C
+import { TOOL_SPECS } from "../src/toolspec.js";
+test("58-7 the tool definitions: three tools, each with name, description and parameters; the all-day rule and the budget view are stated in them", () => {
+  assert.deepEqual(Object.keys(TOOL_SPECS), ["bus_publish", "bus_read", "bus_finish"]);
+  for (const [k, v] of Object.entries(TOOL_SPECS)) { assert.equal(v.name, k); assert.ok(v.description.length > 20); assert.equal(v.parameters.type, "object"); }
+  assert.match(TOOL_SPECS.bus_publish.parameters.properties.all_day.description, /LAST day/); assert.match(TOOL_SPECS.bus_read.parameters.properties.view.description, /budget/);
+});
+
+// 58 step 2 practice: version C, hard case 6. The same CEO message after a rebuild of the store from the readable log, worded differently by the agent, made a second weight line.
+test("58-8 rebuild from the log, then the same host message in another session worded differently: still one record", async () => {
+  const { openStore } = await import("../src/store.js"); const { rebuildStore } = await import("../src/dailylog.js"); const { createBus } = await import("../src/bus.js");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bus-rb58-")), logDir = path.join(dir, "log"), root = path.join(dir, "ws");
+  for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.mkdirSync(path.join(root, a, "state"), { recursive: true });
+  fs.writeFileSync(path.join(root, "cho", "state", "topics.md"), "# topics\n- body measurements | state/body-measurements.md | date, time of day, measurement details, notes/comments, run ID, event ID | 2026-11-02\n");
+  const mk = (store) => createBus({ store, root, wake: async () => ({ ok: true, text: "x" }), limits: { retries: 2, wakeMs: 500 }, notify: async () => ({ ok: true }) });
+  const st1 = openStore(path.join(dir, "a.sqlite"), { logDir }), bus1 = mk(st1);
+  st1.recordInbound("agent:coo:explicit:s1", "m77");
+  const a = await bus1.publish("coo", { type: "record.logged", owner: "cho", item: "weight", topic: "body measurements", values: { "time of day": "this morning", "notes/comments": "81.6 kg weight" }, note: "81.6 kg this morning" }, { sessionKey: "agent:coo:explicit:s1" }); assert.equal(a.ok, true, JSON.stringify(a));
+  const st2 = openStore(path.join(dir, "b.sqlite")); rebuildStore(logDir, st2); const bus2 = mk(st2);
+  st2.recordInbound("agent:coo:explicit:s2", "m77");
+  const b = await bus2.publish("coo", { type: "record.logged", owner: "cho", item: "weight", topic: "body measurements", values: { date: "2026-12-28", "time of day": "morning", "notes/comments": "Weight: 81.6 kg" } }, { sessionKey: "agent:coo:explicit:s2" });
+  assert.equal(b.duplicate, true, JSON.stringify(b));
+  assert.equal(fs.readFileSync(path.join(root, "cho", "state", "body-measurements.md"), "utf8").split("\n").filter((l) => l.includes("81.6")).length, 1);
+});

@@ -1,7 +1,7 @@
 """common57.py: what every scratch test script of handover 57 shares: the scratch environment, one agent request through the CLI route (scratch gateway only),
 the cost ledger (per day, ~/handover/h57/progress.json; cap 2 USD a day, 10 USD in all; one request over 0.05 USD stops the script), the one-script-at-a-time lock."""
-from pathlib import atexit, Path   # files are read and written with Path (closed at once)
-import fcntl, json, os, sqlite3, subprocess, sys, time
+from pathlib import Path   # files are read and written with Path (closed at once)
+import atexit, fcntl, json, os, sqlite3, subprocess, sys, time
 H = os.path.expanduser("~"); OUT = H + "/handover/h57"; os.makedirs(OUT + "/runs", exist_ok=True)
 DAY_CAP, TOTAL_CAP, REQ_CAP = 5.0, 10.0, 0.05   # daily cap raised from 2 to 5 USD by the CEO on 2026-12-27 (total 10 USD unchanged)
 def today(): return time.strftime("%Y-%m-%d", time.gmtime(time.time() - 4 * 3600))   # AST day

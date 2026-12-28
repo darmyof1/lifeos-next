@@ -1,0 +1,129 @@
+// Version C of handover 58: ONE agent in our own program, without OpenClaw. Scratch only.
+// A message comes in with its channel and session; the program calls the model API, runs the tool calls (several per message work) against the bus code
+// in this process, and returns ONE answer as JSON on stdout. The instruction text is versions/INSTRUCTIONS-ONE.md without its OpenClaw-only lines.
+// File reading is limited to <home>/workspaces/<owner>/state/<file>; nothing can be written except through the bus. The model key is read from the
+// environment (OPENAI_API_KEY) and is never printed or stored.
+// usage: echo "message" | node agent.mjs --home <loop1 folder> --channel health --session s1 --message-id m1 [--model gpt-6-luna]
+import fs from "node:fs";
+import path from "node:path";
+import { execFile } from "node:child_process";
+import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
+import { openStore } from "../../bus/src/store.js";
+import { createBus } from "../../bus/src/bus.js";
+import { TOOL_SPECS } from "../../bus/src/toolspec.js";
+import { makeChecker } from "../../bus/src/checker.js";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const AGENT = "coo";                       // the bus knows the one agent as the COO: it may publish for every owner
+const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked", "owner.changed", "ceo.asked", "topic.created", "alert.raised"];
+const PRICE = { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 };   // USD per million tokens, from the model catalog of the host
+const HISTORY = 12, ROUNDS = 12, TRIES = 3, BACKOFF = (process.env.C_BACKOFF_MS ?? "0,2000,5000").split(",").map(Number);   // C_BACKOFF_MS is for the tests
+
+const arg = (n, d = null) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; };
+const model = arg("model", "gpt-6-luna"), baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
+
+// ---- the instruction text (one file; the lines about OpenClaw are left out)
+export const instructions = () => fs.readFileSync(path.join(HERE, "..", "INSTRUCTIONS-ONE.md"), "utf8").split("\n").filter((l) => !/OpenClaw only/i.test(l)).join("\n");
+
+// ---- the tools: the same three bus tools as in version B (one shared definition) and a read tool limited to the state folders
+const READ_SPEC = { name: "read", description: "Read one file under the state folder, for example clo/state/lifestyle.md. Nothing else can be read or written.", parameters: { type: "object", properties: { path: { type: "string", description: "owner/state/file" } }, required: ["path"], additionalProperties: false } };
+export const toolDefs = () => [TOOL_SPECS.bus_publish, TOOL_SPECS.bus_read, TOOL_SPECS.bus_finish, READ_SPEC].map((t) => ({ type: "function", name: t.name, description: t.description, parameters: t.parameters }));
+export function readState(rootDir, p) {
+  const rel = path.normalize(String(p ?? "")).replace(/^\.?\/+/, "");
+  if (!/^(coo|cos|cho|cfo|clo)\/state\/[A-Za-z0-9._-]+$/.test(rel)) return { ok: false, error: "only files under <owner>/state/ can be read" };
+  const full = path.join(rootDir, rel);
+  try { const real = fs.realpathSync(full); if (!real.startsWith(fs.realpathSync(rootDir) + path.sep)) return { ok: false, error: "outside the state folder" }; return { ok: true, text: fs.readFileSync(real, "utf8").slice(0, 20000) }; }
+  catch { return { ok: false, error: "no such file" }; }
+}
+
+// ---- history: the last messages of a thread (or of the channel when there is no thread), kept in SQLite
+function openHistory(home) {
+  const db = new DatabaseSync(path.join(home, "c-history.sqlite"));
+  db.exec("create table if not exists msgs (id integer primary key autoincrement, scope text not null, role text not null, content text not null, ts integer not null)");
+  return { last: (scope) => db.prepare("select role, content from (select id, role, content from msgs where scope = ? order by id desc limit ?) order by id").all(scope, HISTORY),
+           add: (scope, role, content) => db.prepare("insert into msgs (scope, role, content, ts) values (?,?,?,?)").run(scope, role, content, Date.now()), close: () => db.close() };
+}
+
+// ---- the model call: retried; after the last try the caller says that nothing (more) was recorded
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function callModel(body) {
+  let last = "";
+  for (let i = 0; i < TRIES; i++) {
+    if (BACKOFF[i]) await sleep(BACKOFF[i]);
+    try {
+      const res = await fetch(baseUrl + "/responses", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + process.env.OPENAI_API_KEY }, body: JSON.stringify({ model, ...body }), signal: AbortSignal.timeout(120000) });
+      if (res.ok) return { ok: true, body: await res.json() };
+      last = "http " + res.status; if (res.status < 429 && res.status !== 408) break;   // a 4xx other than 408/429 will not get better
+    } catch (e) { last = String(e.name || "error"); }
+  }
+  return { ok: false, error: last };
+}
+const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, i = Math.max(0, (u?.input_tokens ?? 0) - c), o = u?.output_tokens ?? 0;
+  return (i * PRICE.input + o * PRICE.output + c * PRICE.cacheRead) / 1e6; };
+
+// ---- one turn: messages in, tool calls run, ONE answer out
+export async function runTurn({ bus, hist, root, scope, sessionKey, text, system }) {
+  const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], recorded: [], error: null };
+  let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: text }], prev = null;
+  const tools = toolDefs();
+  for (let round = 0; round < ROUNDS; round++) {
+    const r = await callModel({ instructions: system, input, tools, ...(prev ? { previous_response_id: prev } : {}) });
+    if (!r.ok) {
+      out.error = "model call failed after " + TRIES + " tries (" + r.error + ")";
+      out.reply = out.recorded.length ? `I could not finish: the model did not answer. Already recorded: ${out.recorded.join(", ")}. Nothing else was recorded.` : "I could not finish: the model did not answer. Nothing was recorded.";
+      return out;
+    }
+    out.calls += 1; const u = r.body.usage; out.cost += costOf(u); out.tokens.input += u?.input_tokens ?? 0; out.tokens.output += u?.output_tokens ?? 0; out.tokens.cached += u?.input_tokens_details?.cached_tokens ?? 0;
+    prev = r.body.id; const items = r.body.output ?? [], calls = items.filter((x) => x.type === "function_call");
+    if (!calls.length) { out.reply = items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join("").trim(); return out; }
+    input = [];
+    for (const tc of calls) {
+      const name = tc.name; let args = {}; let result;
+      try { args = JSON.parse(tc.arguments || "{}"); } catch { result = { ok: false, error: "the tool arguments were not valid JSON" }; }
+      out.tools.push(name);
+      if (!result) {
+        try {
+          if (name === "bus_publish") { result = await bus.publish(AGENT, args, { sessionKey }); if (result?.ok && result.state === "done" && result.event_id) out.recorded.push(result.event_id); }
+          else if (name === "bus_read") result = bus.read(AGENT, args);
+          else if (name === "bus_finish") result = bus.finish(AGENT, args);
+          else if (name === "read") result = readState(root, args.path);
+          else result = { ok: false, error: "unknown tool" };
+        } catch (e) { result = { ok: false, error: "the tool failed: " + String(e.message).slice(0, 120) }; }
+      }
+      input.push({ type: "function_call_output", call_id: tc.call_id, output: JSON.stringify(result).slice(0, 30000) });
+    }
+  }
+  out.error = "too many tool rounds"; out.reply = out.recorded.length ? `I could not finish. Recorded: ${out.recorded.join(", ")}.` : "I could not finish. Nothing was recorded."; return out;
+}
+
+// ---- main
+async function check(home) {   // the service's own 15-second check (a timer or cron runs it): complete half-written events, then look for lost, doubled or changed lines
+  const busDir = path.join(home, "bus"), store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log") });
+  const alert = process.env.BUS_ALERT_COMMAND ? async (t) => { try { execFile(process.env.BUS_ALERT_COMMAND, ["LifeOS", t], { timeout: 15000 }, () => {}).unref?.(); } catch { /* an alert never blocks */ } } : null;
+  const checker = makeChecker({ run: async () => { await bus.recover(); await bus.verify(); }, alert });
+  const bus = createBus({ store, root: path.join(home, "workspaces"), wake: async () => ({ ok: false }), alert, allowedTypes: TYPES, notify: async (n) => { fs.appendFileSync(process.env.BUS_NOTIFY_RECORD || path.join(busDir, "notices.jsonl"), JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; } });
+  await checker.tick(); store.close(); console.log(JSON.stringify({ checked: true }));
+}
+async function main() {
+  if (process.argv.includes("--check")) return check(path.resolve(arg("home")));
+  const home = path.resolve(arg("home")), root = path.join(home, "workspaces");
+  const text = fs.readFileSync(0, "utf8").trim(), channel = arg("channel", "inbox"), session = arg("session"), mid = arg("message-id");
+  const busDir = path.join(home, "bus"); fs.mkdirSync(busDir, { recursive: true });
+  const store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log") }), hist = openHistory(home);
+  const sessionKey = `agent:${AGENT}:explicit:${session ?? channel}`; if (mid) store.recordInbound(sessionKey, String(mid));
+  const system = instructions();
+  const notifyFile = process.env.BUS_NOTIFY_RECORD || path.join(busDir, "notices.jsonl");
+  const alert = process.env.BUS_ALERT_COMMAND ? async (t) => { try { execFile(process.env.BUS_ALERT_COMMAND, ["LifeOS", t], { timeout: 15000 }, () => {}).unref?.(); } catch { /* an alert never blocks */ } } : null;
+  let bus;
+  // a reaction wakes the SAME agent: one model turn on the event's message; its answer is the proposal
+  const wake = async ({ sessionKey: sk, message }) => { const r = await runTurn({ bus, hist, root, scope: sk, sessionKey: sk, text: message, system }); total.cost += r.cost; total.calls += r.calls; return r.error ? { ok: false, error: r.error } : { ok: true, text: r.reply }; };
+  const total = { cost: 0, calls: 0 };
+  bus = createBus({ store, root, wake, notify: async (n) => { fs.appendFileSync(notifyFile, JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; }, alert, allowedTypes: TYPES, limits: { retries: 2, wakeMs: 120000 }, reactionsFile: path.join(busDir, "reactions.json") });
+  await bus.recover();
+  const t0 = Date.now(), r = await runTurn({ bus, hist, root, scope: session ?? channel, sessionKey, text: `Channel: ${channel}\n${text}`, system });
+  hist.add(session ?? channel, "user", `Channel: ${channel}\n${text}`); hist.add(session ?? channel, "assistant", r.reply);
+  await bus.verify(); hist.close(); store.close();
+  console.log(JSON.stringify({ reply: r.reply, cost: r.cost + total.cost, calls: r.calls + total.calls, tokens: r.tokens, tools: r.tools, error: r.error, secs: Math.round((Date.now() - t0) / 100) / 10 }));
+}
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch((e) => { console.log(JSON.stringify({ reply: "I could not finish. Nothing was recorded.", cost: 0, calls: 0, tools: [], error: "program error: " + String(e.message).slice(0, 120) })); process.exit(0); });

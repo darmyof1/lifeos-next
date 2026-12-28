@@ -22,4 +22,5 @@ On the same bus and the same requests, which is best: five agents, one agent on 
 - bus/: the event bus with the changes of handover 57 (not live)
 - calendar/: the Google calendar scripts
 - ops/: backup, restore, kill switch and alert scripts, for reference
-- practice/: requests and test scripts of handover 57. They have been practised on, so they never count as a score.
+- versions/: the three versions of handover 58 (A five agents, B one agent, C one agent in our own program) and their instruction files
+- practice/: requests and test scripts of handover 57 and the runner, scorer and hard cases of handover 58. They have been practised on, so they never count as a score.

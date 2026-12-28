@@ -31,7 +31,7 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
   const STOP = new Set(["the", "a", "an", "my", "of", "with", "for", "and", "to", "budget", "monthly", "weekly", "yearly", "month", "week", "year", "new", "set"]);
   const words = (t) => new Set(String(t ?? "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)));
   const share = (a, b) => { const x = words(a), y = words(b); for (const w of x) { if (y.has(w) || [...y].some((v) => v.startsWith(w) || w.startsWith(v))) return true; } return false; };
-  const nums = (f) => (JSON.stringify([f.values ? Object.entries(f.values).filter(([k]) => !/date|time|day|run|event|\bid\b/i.test(k)).map(([, v]) => v) : [], f.note ?? ""]).replace(/\d{4}-\d{2}-\d{2}/g, " ").replace(/\b[a-z]+-\d{8}-\d{4}\b/gi, " ").match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n.replace(",", ".")).sort().join("|");
+  const nums = (f) => (JSON.stringify([f.values ? Object.entries(f.values).filter(([k]) => !/date|time|day|run|event|\bid\b/i.test(k)).map(([, v]) => v) : [], f.note ?? ""]).replace(/\d{4}-\d{2}-\d{2}/g, " ").replace(/\b[a-z]+-\d{8}-\d{4}\b/gi, " ").match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n.replace(",", ".")).filter((n, i, a) => a.indexOf(n) === i).sort().join("|");   // each number once: a value that is also in the note is one number
   function sameMessageAgain(ev, requestId) {
     if (!["record.logged", "budget.set", "calendar.requested"].includes(ev.type) || ev.fields.delete_of || ev.fields.moves) return null;
     const rows = db.prepare("select * from events where request_id = ? and type = ? and state != 'failed' order by seq").all(requestId, ev.type);
