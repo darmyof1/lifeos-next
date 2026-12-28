@@ -1,0 +1,9 @@
+{
+  "max_per_day": 3,
+  "quiet": ["22:00", "07:00"],
+  "alerts": {
+    "sleep.low": {"wake": "cos", "task": "The CEO slept only {hours} hours. Propose ONE lighter day: what to move, shorten or drop today or tomorrow, from the calendar you hold. Change nothing: answer with the proposal in at most three sentences."},
+    "budget.passed": {"wake": "cfo", "task": "The CEO's budget \"{budget}\" ({amount} {currency} per {period}) is passed: {spent} {currency} is spent so far. Tell the CEO in at most two sentences, in plain words, what he should know. Change nothing."},
+    "calendar.conflict": {"wake": "cos", "task": "A calendar conflict: {summary}. Propose the nearest free times in at most two sentences. Change nothing."}
+  }
+}

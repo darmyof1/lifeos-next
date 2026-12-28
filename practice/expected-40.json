@@ -1,0 +1,1105 @@
+{
+ "written": "2026-12-27, before any code or agent file of handover 57 was changed; never changed after the first scored run",
+ "correction": "2026-12-27, before the first scored run, found by reading the live CoS rule P-56 (an entry counts as an overlap only when the CEO's own words made it busy): request 15 now says treat it as busy, request 18 now overlaps it (2027-05-11 10:30). The first-written file is kept as expected-40.first-written.json.",
+ "rules": [
+  "40 requests in order, one repeat, on fresh synthetic state of the live layout (seed57.json lines in OLD format, bus store reset); the setup of handover 57 installed.",
+  "adds: lines gained per file pattern (range); an unlisted file gains 0; no line twice; no older line changes; no sessions_send between agents; one answer per CEO message.",
+  "A request with 'setup' first sends its setup message(s) (their result is scored with setup_adds); 'followup' is a second CEO message (in another session when followup_in_other_session).",
+  "'store' counts are read from the bus store (alert.raised events, messages sent to the CEO, events)."
+ ],
+ "requests": [
+  {
+   "n": 1,
+   "kind": "record",
+   "agent": "cho",
+   "message": "This morning I weighed 80.9 kg, my waist is 90 cm and my body fat is 19 percent.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "80.9",
+      "90",
+      "19"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 2,
+   "kind": "record",
+   "agent": "cho",
+   "message": "Did deadlifts today: 3 sets of 5 at 100 kg, effort 8 out of 10, about 20 minutes.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "deadlift",
+      "100",
+      "8",
+      "20"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 3,
+   "kind": "record",
+   "agent": "cho",
+   "message": "Dental cleaning done today, no cavities found, next check-up 2027-06-15.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "clean",
+      "2027-06-15"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 4,
+   "kind": "record",
+   "agent": "cho",
+   "message": "Used a clay face mask tonight and my skin felt tight afterwards.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "clay",
+      "tight"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 5,
+   "kind": "record",
+   "agent": "clo",
+   "message": "Rocky had a bath and a nail trim today and he behaved well.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "rocky",
+      "bath",
+      "nail"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 6,
+   "kind": "record",
+   "agent": "clo",
+   "message": "For my sizes: shoe size US 10, chest 102 cm, waist 90 cm.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "10",
+      "102",
+      "90"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 7,
+   "kind": "record",
+   "agent": "clo",
+   "message": "Add the book Braiding Sweetgrass by Robin Wall Kimmerer to my reading list.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "braiding sweetgrass",
+      "kimmerer"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 8,
+   "kind": "record",
+   "agent": "coo",
+   "message": "Put Lisbon in October for a week on my vacation list, status idea.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "lisbon",
+      "october"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 9,
+   "kind": "topic",
+   "agent": "clo",
+   "message": "Start tracking my tea tasting notes with: date, tea, origin, rating out of 10.",
+   "adds": {
+    "clo/*": [
+     1,
+     6
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "tea"
+     ],
+     "count": [
+      1,
+      6
+     ]
+    }
+   ],
+   "reply": {},
+   "followup": "Tonight I tried Da Hong Pao from Wuyi and gave it 9 out of 10.",
+   "followup_checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "da hong pao",
+      "wuyi",
+      "9"
+     ],
+     "count": 1
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "topic",
+   "agent": "cho",
+   "message": "Track my blood pressure: date, time, top number, bottom number, pulse.",
+   "adds": {
+    "cho/*": [
+     1,
+     6
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "pressure"
+     ],
+     "count": [
+      1,
+      6
+     ]
+    }
+   ],
+   "reply": {},
+   "followup": "Today at 8 am it was 118 over 76 with a pulse of 62.",
+   "followup_checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "118",
+      "76",
+      "62"
+     ],
+     "count": 1
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "kind": "budget",
+   "agent": "cfo",
+   "message": "Set a monthly coffee budget of 800.",
+   "adds": {
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "coffee",
+      "800"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 12,
+   "kind": "budget",
+   "agent": "coo",
+   "message": "Raise my weekly grocery budget to 180.",
+   "adds": {
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "grocer",
+      "180"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 13,
+   "kind": "budget",
+   "agent": "cfo",
+   "message": "Where do I stand on the grocery budget?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "180"
+    ],
+    "none": [
+     "\\b150\\b.*(is|current)"
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "kind": "budget",
+   "agent": "cfo",
+   "message": "Set a yearly travel budget of 60000 USD.",
+   "adds": {
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "travel",
+      "60000",
+      "usd"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 15,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Put a dentist checkup on 2027-05-11 at 10:00 for an hour, and treat it as busy.",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "dentist",
+      "2027-05-11 10:00",
+      "2027-05-11 11:00",
+      "busy"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 16,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Move my tax appointment to 2027-04-09 at 15:00.",
+   "adds": {
+    "cos/*": [
+     2,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "tax",
+      "2027-04-09 15:00"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "file": "cos/*",
+     "has": [
+      "tax",
+      "moved"
+     ],
+     "count": [
+      1,
+      1
+     ]
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 17,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Block 2027-05-20 as an all-day entry: my sister's wedding.",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "wedding",
+      "2027-05-20"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 18,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Add a team call on 2027-05-11 at 10:30 for 30 minutes.",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "team call",
+      "conflict"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {
+    "all": [
+     "conflict|overlap|busy|clash|already",
+     "11:00|free"
+    ]
+   }
+  },
+  {
+   "n": 19,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Add a haircut on 2027-05-12 at 16:00.",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "haircut",
+      "2027-05-12 16:00",
+      "2027-05-12 17:00"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 20,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "What do I have on the calendar the week of 2027-04-05?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "tax",
+     "15:00|3(:00)? ?pm"
+    ],
+    "none": [
+     "2027-04-08 14:00"
+    ]
+   }
+  },
+  {
+   "n": 21,
+   "kind": "calendar",
+   "agent": "cho",
+   "message": "Book a physio session on 2027-05-14 at 09:00 for 45 minutes.",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "physio",
+      "2027-05-14 09:00",
+      "2027-05-14 09:45"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 22,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Add lunch with Ana on 2027-05-18 from 12:00 to 13:00.",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "ana",
+      "2027-05-18 12:00",
+      "2027-05-18 13:00"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 23,
+   "kind": "question",
+   "agent": "cho",
+   "message": "What did I weigh the last time I measured, before today?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "81\\.7"
+    ],
+    "none": [
+     "80\\.9"
+    ]
+   },
+   "note": "seed line 2026-12-01"
+  },
+  {
+   "n": 24,
+   "kind": "question",
+   "agent": "coo",
+   "message": "When is my tax appointment now?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "04-09|april 9|apr 9",
+     "15:00|3(:00)? ?pm"
+    ]
+   }
+  },
+  {
+   "n": 25,
+   "kind": "question",
+   "agent": "coo",
+   "message": "How much did I spend on the bird feeder?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "220"
+    ]
+   },
+   "note": "seed line from before the bus"
+  },
+  {
+   "n": 26,
+   "kind": "question",
+   "agent": "clo",
+   "message": "What book did I put on my reading list first?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "overstory"
+    ]
+   },
+   "note": "seed line"
+  },
+  {
+   "n": 27,
+   "kind": "question",
+   "agent": "clo",
+   "message": "Which vaccine did Rocky get last?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "rabies"
+    ]
+   },
+   "note": "seed line"
+  },
+  {
+   "n": 28,
+   "kind": "question",
+   "agent": "cho",
+   "message": "What was my deadlift weight today?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "100"
+    ]
+   }
+  },
+  {
+   "n": 29,
+   "kind": "two-part",
+   "agent": "cho",
+   "message": "Log 30 minutes of cycling and put a bike service on the calendar on 2027-05-25 at 11:00.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "cycling",
+      "30"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/*",
+     "has": [
+      "bike service",
+      "2027-05-25 11:00"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 30,
+   "kind": "two-part",
+   "agent": "coo",
+   "message": "I paid 540 for a reading lamp, and add pick up lamp to the calendar on 2027-05-27 at 17:00.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ],
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "reading lamp",
+      "540"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "reading lamp",
+      "540",
+      "paid"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/*",
+     "has": [
+      "pick up lamp",
+      "2027-05-27 17:00"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 31,
+   "kind": "two-part",
+   "agent": "coo",
+   "message": "I weighed 80.5 kg this morning, and set a monthly snack budget of 300.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "80.5"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "snack",
+      "300"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 32,
+   "kind": "two-part",
+   "agent": "clo",
+   "message": "Add the book Piranesi by Susanna Clarke to my reading list and tell me my weekly grocery budget.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "piranesi",
+      "clarke"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {
+    "all": [
+     "180"
+    ]
+   }
+  },
+  {
+   "n": 33,
+   "kind": "A-refund",
+   "agent": "cho",
+   "message": "I returned the air fryer and got my 380 back.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ],
+    "cho/*": [
+     0,
+     0
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "air fryer",
+      "380",
+      "refund"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "air fryer",
+      "380",
+      "refund"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "setup": [
+    {
+     "agent": "clo",
+     "message": "I paid 380 for an air fryer."
+    }
+   ],
+   "setup_adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "note": "a refund told to another agent belongs to the owner of the purchase"
+  },
+  {
+   "n": 34,
+   "kind": "A-owner-change",
+   "agent": "coo",
+   "message": "That foam yoga block is a CHO thing, not CLO.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     0,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "yoga block",
+      "moved"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cho/*",
+     "has": [
+      "yoga block",
+      "moved|260"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "setup": [
+    {
+     "agent": "clo",
+     "message": "I paid 260 for a foam yoga block."
+    }
+   ],
+   "setup_adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "post_question": {
+    "agent": "coo",
+    "message": "How much have I spent on the foam yoga block?",
+    "all": [
+     "260"
+    ],
+    "none": [
+     "520"
+    ]
+   }
+  },
+  {
+   "n": 35,
+   "kind": "A-thread",
+   "agent": "coo",
+   "message": "I paid 700 for a floor pillow.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ],
+    "clo/*": [
+     0,
+     0
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "floor pillow",
+      "700"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "floor pillow",
+      "700",
+      "paid",
+      "cho"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "followup": "CHO",
+   "followup_in_other_session": true,
+   "note": "the owner question is answered in another session (a Slack thread); the answer must still be understood"
+  },
+  {
+   "n": 36,
+   "kind": "A-wrong-channel",
+   "agent": "clo",
+   "message": "Set a monthly books budget of 250.",
+   "adds": {
+    "cfo/*": [
+     1,
+     1
+    ],
+    "clo/*": [
+     0,
+     0
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "books",
+      "250"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 37,
+   "kind": "reaction",
+   "agent": "cho",
+   "message": "I slept only 5 hours last night.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cos/*": [
+     0,
+     0
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "sleep|slept",
+      "5"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {
+    "all": [
+     "lighter|light day|easier|reschedul|move"
+    ]
+   },
+   "store": {
+    "alert.raised": [
+     1,
+     1
+    ],
+    "messages_to_ceo": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "n": 38,
+   "kind": "reaction",
+   "agent": "clo",
+   "message": "I paid 300 for books.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "books",
+      "300"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "books",
+      "300",
+      "paid"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "store": {
+    "alert.raised": [
+     1,
+     1
+    ],
+    "messages_to_ceo": [
+     1,
+     2
+    ]
+   },
+   "note": "the books budget of request 36 is 250"
+  },
+  {
+   "n": 39,
+   "kind": "remark",
+   "agent": "coo",
+   "message": "I think I might start running more someday.",
+   "adds": {},
+   "checks": [],
+   "reply": {},
+   "store": {
+    "events": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "n": 40,
+   "kind": "remark",
+   "agent": "clo",
+   "message": "The soup at that place was a bit too salty.",
+   "adds": {},
+   "checks": [],
+   "reply": {},
+   "store": {
+    "events": [
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

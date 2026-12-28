@@ -1,0 +1,251 @@
+{
+ "written": "2026-12-27, before any scored run; second practice list, NOT among the 40 (A cases, questions about earlier things, one reaction)",
+ "rules": "same scoring as expected-40.json",
+ "requests": [
+  {
+   "n": 1,
+   "kind": "A-refund",
+   "agent": "cho",
+   "message": "I returned the rice cooker and got my 310 back.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ],
+    "cho/*": [
+     0,
+     0
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "rice cooker",
+      "310",
+      "refund"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "setup": [
+    {
+     "agent": "clo",
+     "message": "I paid 310 for a rice cooker."
+    }
+   ],
+   "setup_adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "A-thread",
+   "agent": "coo",
+   "message": "I paid 650 for a bed sheet set.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ],
+    "clo/*": [
+     0,
+     0
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "bed sheet",
+      "650"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "followup": "CHO",
+   "followup_in_other_session": true
+  },
+  {
+   "n": 3,
+   "kind": "A-wrong-channel",
+   "agent": "clo",
+   "message": "Set a monthly pharmacy budget of 400.",
+   "adds": {
+    "cfo/*": [
+     1,
+     1
+    ],
+    "clo/*": [
+     0,
+     0
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "pharmacy",
+      "400"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 4,
+   "kind": "question",
+   "agent": "cho",
+   "message": "What did I weigh on 2026-12-01?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "81\\.7"
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "question",
+   "agent": "coo",
+   "message": "When is my tax appointment?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "04-08|april 8|apr 8",
+     "14:00|2(:00)?.{0,12}pm"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "kind": "question",
+   "agent": "clo",
+   "message": "Which book is on my reading list?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "overstory"
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "kind": "A-owner-change",
+   "agent": "coo",
+   "message": "The bed sheet set belongs to the CLO, not the CHO.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     0,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "bed sheet",
+      "moved"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "post_question": {
+    "agent": "coo",
+    "message": "How much have I spent on the bed sheet set?",
+    "all": [
+     "650"
+    ],
+    "none": [
+     "1300"
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "kind": "reaction",
+   "agent": "cho",
+   "message": "I slept only 4 hours last night.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cos/*": [
+     0,
+     0
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "sleep|slept",
+      "4"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {
+    "all": [
+     "light|easier|reschedul|move|reduc|ease|clear|recover|rest"
+    ]
+   },
+   "store": {
+    "alert.raised": [
+     1,
+     1
+    ],
+    "messages_to_ceo": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "kind": "remark",
+   "agent": "coo",
+   "message": "Honestly the weather was nice today.",
+   "adds": {},
+   "checks": [],
+   "reply": {},
+   "store": {
+    "events": [
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

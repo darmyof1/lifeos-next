@@ -1,0 +1,363 @@
+// The bus core: publish, read, finish. "from" is always the caller the host named; the request ID comes from the host when it can.
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import path from "node:path";
+import { validatePublish, isTest } from "./validate.js";
+import { createWriters, parseColumns, columnsFit, splitColumns, columnsKnown, matchColumn } from "./writers.js";
+import { createDispatcher } from "./dispatcher.js";
+import { planCalendar, readJournal, currentEntries, inRange } from "./calendar.js";
+import { LIMITS, AGENTS, RECORD_FILE } from "./config.js";
+import { norm, closest } from "./names.js";
+import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
+
+const brief = (ev) => ({ event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
+const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
+export const ALERT_TEXT = "LifeOS: a record needs checking";   // generic on purpose: no item, amount or ID
+
+export function createBus({ store, root, wake, now = () => Date.now(), limits = LIMITS, notify = null, allowedTypes = null, alert = null, reactionsFile = null }) {
+  let rxFile = reactionsFile; const setReactionsFile = (f) => { rxFile = f; };
+  const writers = createWriters({ store, root });
+  let alertFn = alert;   // the phone alert: ONE generic text, sent once per failed event or missing line; a failing alert never blocks anything
+  const setAlert = (fn) => { alertFn = fn; };
+  const notifyAll = async (n) => {
+    if (notify) { try { await notify(n); } catch { /* the notice row stays */ } }
+    if (alertFn) { try { await alertFn(ALERT_TEXT); } catch { /* a failed alert never blocks */ } }
+  };
+  const dispatcher = createDispatcher({ store, wake, limits, now, notify: notifyAll });
+
+  // Topic files: the owner's own index (state/topics.md, "topic | file | columns | date") decides the file; a path is never made from the agent's words.
+  function topics(owner) {
+    const p = path.join(root, owner, "state", "topics.md");
+    if (!fs.existsSync(p)) return [];
+    return fs.readFileSync(p, "utf8").split("\n").filter((l) => l.includes("|") && !l.startsWith("#")).map((l) => l.split("|").map((x) => x.trim())).map((f) => [f[0].replace(/^-\s*/, ""), ...f.slice(1)]).filter((f) => f[0] && f[1]).map((f) => ({ topic: f[0], file: f[1].replace(/^state\//, ""), columns: f[2] ?? "" }));   // the live index writes state/<file>
+  }
+  // kind "purchase": the topic's columns must hold an item, an amount and an event ID, or the purchase would not fit the file.
+  function topicFile(owner, topic, kind = "record") {
+    const list = topics(owner);
+    const names = kind === "purchase" ? list.filter((t) => PLAIN_FILE.test(t.file) && columnsFit(parseColumns(t.columns))).map((t) => t.topic) : list.map((t) => t.topic);
+    const hit = list.find((t) => norm(t.topic) === norm(topic));
+    if (!hit) return { error: `unknown topic "${String(topic).slice(0, 40)}" for ${owner}`, topics: names };
+    if (!PLAIN_FILE.test(hit.file)) return { error: `the index of ${owner} names a file the bus cannot write (only plain .md files); leave the topic out`, topics: names };
+    if (kind === "purchase" && !columnsFit(parseColumns(hit.columns))) return { error: `the columns of topic "${hit.topic}" do not fit a purchase (it needs item, amount and event ID columns); leave the topic out`, topics: names };
+    return { file: hit.file, columns: hit.columns };
+  }
+
+  // The request ID: a woken agent inherits the event's; otherwise the host's newest message ID for this session; otherwise the agent's own.
+  function resolveRequest(params, ctx) {
+    const sk = ctx?.sessionKey;
+    if (sk) {
+      const m = /^agent:[a-z]+:bus:(bus-\d+-\d+):/.exec(sk);
+      if (m) { const o = store.get(m[1]); if (o) return { request_id: o.request_id, host: o.host_msg === 1, woken: true }; }
+      const id = store.latestInbound(sk);
+      if (id) return { request_id: "msg:" + id, host: true };
+    }
+    return { request_id: params?.request_id ?? null, host: false, woken: !!(sk && /^agent:[a-z]+:bus:/.test(sk)) };
+  }
+
+  async function publish(from, params, ctx = {}) {
+    const r = await publish0(from, params, ctx);
+    try { store.logCall(from, "bus_publish", r.ok ? (r.duplicate ? "duplicate" : "ok") : "refused", r.event_id ?? null, r.ok ? null : r.error); } catch { /* logging never blocks a publish */ }
+    return r;
+  }
+  // B14: a reaction. Limits first (3 a day, quiet hours), then the agent the list names is woken once; its answer is a PROPOSAL, stored as an open question for the CEO.
+  async function react(ev, vars, { fromHeld = false } = {}) {
+    const cfg = loadReactions(rxFile), rule = cfg.alerts[ev.fields.kind];
+    if (!rule) { store.setState(ev.id, "skipped", { reason: "no reaction listed" }); return { state: "skipped", note: "no reaction is listed for this alert kind" }; }
+    const today = astDay(now());
+    const used = store.search({ type: "alert.raised", includeTests: true, limit: 200 }).filter((e) => e.id !== ev.id && astDay(e.ts) === today && e.fields.reacted === true).length;
+    if (used >= cfg.max_per_day) { store.setState(ev.id, "skipped", { reason: `limit: ${cfg.max_per_day} reaction messages a day` }); return { state: "skipped", note: `no reaction: ${cfg.max_per_day} a day are used up` }; }
+    if (isQuiet(now(), cfg.quiet)) { store.setState(ev.id, "held", { reason: "quiet hours" }); return { state: "held", note: "kept for the morning (quiet hours 22:00 to 07:00); do not mention it now" }; }
+    const task = fill(rule.task, { ...(ev.fields.detail ?? {}), ...vars, summary: ev.fields.summary ?? ev.item });
+    const target = { ...ev, to_agent: rule.wake, fields: { ...ev.fields, reacted: true } };
+    store.db.prepare("update events set fields_json = ?, to_agent = ? where id = ?").run(JSON.stringify(target.fields), rule.wake, ev.id);
+    const r = await dispatcher.deliver(store.get(ev.id), task);
+    if (!r.ok) return { state: "failed", note: r.error };
+    const q = store.publish({ type: "ceo.asked", from: rule.wake, to: null, request_id: ev.request_id + "#proposal", item: ev.item, status: null, follows: ev.id, fields: { question: r.answer, options: ["yes", "no"], pending: { alert: ev.id, kind: ev.fields.kind }, told: !fromHeld }, new: false, test: 0, host_msg: false, woken: true }).event;
+    store.setState(q.id, "open");
+    return { state: "done", proposal: r.answer, proposal_id: q.id };
+  }
+  const budgetPassed = (ev) => {   // code looks at the budgets the CEO set; one alert per budget and period
+    if (ev.type !== "purchase.recorded" || !["paid", "corrected", "refunded"].includes(ev.status)) return null;
+    const stem = (s) => norm(s).replace(/\b(weekly|monthly|yearly|annual|budget)\b/g, " ").replace(/\s+/g, " ").trim();
+    const month = astDay(ev.ts).slice(0, 7), year = astDay(ev.ts).slice(0, 4);
+    const budgets = store.search({ type: "budget.set", includeTests: true, limit: 100 }).filter((b) => b.state === "done");
+    const latest = new Map(); for (const b of [...budgets].sort((a, c) => a.seq - c.seq)) latest.set(stem(b.item), b);
+    for (const [st, b] of latest) {
+      if (!st || !(norm(ev.item) === st || norm(ev.item).split(" ").includes(st) || (st.split(" ").every((w) => norm(ev.item).includes(w))))) continue;
+      if (b.fields.currency !== ev.fields.currency) continue;
+      const inWindow = (e) => b.fields.period === "year" ? astDay(e.ts).startsWith(year) : b.fields.period === "month" ? astDay(e.ts).startsWith(month) : e.ts >= now() - 7 * 86400000;
+      const rows = store.search({ type: "purchase.recorded", includeTests: true, limit: 500 }).filter((e) => e.state === "done" && e.fields.currency === b.fields.currency && inWindow(e) && (stem(e.item) === st || norm(e.item) === st || st.split(" ").every((w) => norm(e.item).includes(w))));
+      const paid = new Map(); let refunds = 0; for (const e of [...rows].sort((a, c) => a.seq - c.seq)) { if (e.status === "paid") paid.set(e.id, e.fields.amount); else if (e.status === "corrected" && paid.has(e.follows)) paid.set(e.follows, e.fields.amount); else if (e.status === "refunded") refunds += e.fields.amount; }
+      const spent = [...paid.values()].reduce((a, c) => a + c, 0) - refunds;
+      const windowKey = b.fields.period === "year" ? year : b.fields.period === "month" ? month : astDay(ev.ts);
+      if (spent > b.fields.amount && !store.search({ type: "alert.raised", item: "budget.passed", includeTests: true, limit: 200 }).some((a) => a.fields.detail?.budget_event === b.id && a.fields.detail?.window === windowKey)) return { budget: b.item, amount: b.fields.amount, currency: b.fields.currency, period: b.fields.period ?? "week", spent, budget_event: b.id, window: windowKey };
+    }
+    return null;
+  };
+  // The owner of a purchase today: the owner it was recorded with, or the last owner.changed for it.
+  const effOwner = (e) => { const mv = store.search({ item: e.item, type: "owner.changed", named: true, limit: 50 }).filter((m) => m.state === "done" && m.follows === e.id).sort((a, b) => a.seq - b.seq).pop(); return mv ? mv.fields.to_owner : e.fields.owner; };
+  // The paid purchase a correction or refund follows. follows (an event ID) names it; else the owner named; else the item alone. More than one fit: refused with the list.
+  function findPurchase(ev) {
+    const word = ev.status === "corrected" ? "correct" : "refund";
+    const all = store.search({ item: ev.item, status: "paid", type: "purchase.recorded", named: true, limit: 100 }).filter((e) => e.state === "done" && (ev.fields.currency ? true : true));
+    const refunded = new Set(store.search({ item: ev.item, status: "refunded", type: "purchase.recorded", named: true, limit: 100 }).filter((e) => e.state === "done" && e.follows).map((e) => e.follows));
+    let fit = all.filter((e) => ev.status === "corrected" || !refunded.has(e.id)).map((e) => ({ ...e, fields: { ...e.fields, owner: effOwner(e) } }));
+    if (ev.follows) { const one = all.find((e) => e.id === ev.follows); if (!one) return { ok: false, error: `${ev.follows} is not a recorded paid purchase of "${ev.item}"` }; return { ok: true, paid: one }; }
+    if (ev.fields.owner_given) { const named = fit.filter((e) => e.fields.owner === ev.fields.owner); if (named.length || fit.length !== 1) fit = named; }   // a wrong owner is ignored when only one purchase fits
+    if (fit.length === 0) return { ok: false, error: `no paid purchase of "${ev.item}" to ${word}${ev.fields.owner_given ? " for " + ev.fields.owner : ""}; closest: ${closest(ev.item, store.itemNames()).join(", ") || "none"}` };
+    if (fit.length > 1) {
+      const which = fit.map((e) => ({ event_id: e.id, owner: e.fields.owner, amount: e.fields.amount, currency: e.fields.currency, date: new Date(e.ts - 4 * 3600 * 1000).toISOString().slice(0, 10) }));
+      return { ok: false, which, error: `more than one purchase of "${ev.item}" fits: ask the CEO which one, then publish again with owner set (or follows set to the event ID if the owner holds two). Nothing was written.` };
+    }
+    return { ok: true, paid: fit[0] };
+  }
+  async function publish0(from, params, ctx) {
+    const rq = resolveRequest(params, ctx);
+    const v = validatePublish(from, { ...(params ?? {}), request_id: rq.request_id });
+    if (!v.ok) return { ok: false, error: v.error };
+    const ev = v.ev; ev.host_msg = rq.host; ev.woken = rq.woken === true;
+    if (allowedTypes && !allowedTypes.includes(ev.type)) return { ok: false, error: `${ev.type} is not on the bus yet (allowed now: ${allowedTypes.join(", ")}); do it the old way` };
+    if (ev.type === "topic.created") {   // B9: refused when the name or the file exists; the same request is kept as one
+      const same = store.search({ item: ev.item, type: "topic.created", named: true, limit: 20 }).find((e) => e.request_id && e.request_id === ev.request_id);
+      if (same) return { ok: true, duplicate: true, event_id: same.id, state: same.state, file: same.fields.file, tell_ceo: "This topic was already made from this message; the first result stands.", note: "the same event was already stored" };
+      const have = topics(ev.fields.owner);
+      if (have.some((x) => norm(x.topic) === norm(ev.item) || x.file === ev.fields.file) || fs.existsSync(path.join(root, ev.fields.owner, "state", ev.fields.file))) return { ok: false, error: `a topic or file with that name already exists for ${ev.fields.owner}; use it (bus_read view topics, agent ${ev.fields.owner})`, topics: have.map((x) => x.topic) };
+    }
+    if (ev.type === "owner.changed") {
+      // A2: change of owner. The purchase is found by code (follows names it when the item has more than one); its lines stay, a "moved" line goes to each owner's file.
+      const same = ev.request_id ? store.search({ item: ev.item, type: "owner.changed", named: true, limit: 20 }).find((e) => e.request_id === ev.request_id && e.fields.to_owner === ev.fields.to_owner) : null;
+      if (same) return { ok: true, duplicate: true, event_id: same.id, state: same.state, tell_ceo: "This exact move was already stored from this message, so nothing new was written; the first result stands.", note: "the same event was already stored; this is the first result" };
+      const all = store.search({ item: ev.item, status: "paid", type: "purchase.recorded", named: true, limit: 100 }).filter((e) => e.state === "done");
+      if (!all.length) return { ok: false, error: `no purchase of "${ev.item}" to move; closest: ${closest(ev.item, store.itemNames()).join(", ") || "none"}` };
+      let fit = ev.follows ? all.filter((e) => e.id === ev.follows) : all;
+      fit = fit.filter((e) => effOwner(e) !== ev.fields.to_owner);
+      if (!fit.length) return { ok: false, error: `"${ev.item}" is already with ${ev.fields.to_owner.toUpperCase()}; nothing to move` };
+      if (fit.length > 1) return { ok: false, which: fit.map((e) => ({ event_id: e.id, owner: effOwner(e), amount: e.fields.amount, currency: e.fields.currency })), error: `more than one purchase of "${ev.item}" could move: ask the CEO which one, then publish again with follows set to its event ID. Nothing was written.` };
+      const p0 = fit[0]; ev.follows = p0.id; ev.fields.from_owner = effOwner(p0); ev.fields.amount = p0.fields.amount; ev.fields.currency = p0.fields.currency;
+    }
+    if (ev.type === "purchase.recorded" && ev.fields.owner_unknown) {   // new purchase, owner left out: the owner of the same item bought before, else the agent must ask the CEO
+      const before = store.search({ item: ev.item, type: "purchase.recorded", named: true, limit: 100 }).filter((e) => e.state === "done" && ["planned", "paid"].includes(e.status)).sort((a, b) => a.seq - b.seq).pop();
+      if (!before) return { ok: false, error: `no owner given and "${ev.item}" was never bought before: decide by the Whose file guidance, or ask the CEO 'CHO or CLO?' with ceo.asked, then publish again with owner (clo or cho). Nothing was written.` };
+      ev.fields.owner = effOwner(before); ev.fields.owner_from_history = true;
+    }
+    if (ev.type === "purchase.recorded" && ["corrected", "refunded"].includes(ev.status)) {
+      // A1: a correction or a refund belongs to the owner of the purchase it follows, in the same file, whoever reports it. Code finds that purchase.
+      const found = findPurchase(ev); if (!found.ok) return found;
+      const paid = found.paid, now_ = effOwner(paid); ev.follows = paid.id; ev.fields.owner = now_; ev.fields.topic = now_ === paid.fields.owner ? (paid.fields.topic ?? null) : null;
+      if (now_ === paid.fields.owner) { if (paid.fields.file) ev.fields.file = paid.fields.file; if (paid.fields.columns) ev.fields.columns = paid.fields.columns; }
+    }
+    if ((ev.type === "record.logged" || ev.type === "purchase.recorded") && ev.fields.topic && !ev.fields.file) {
+      const t = topicFile(ev.fields.owner, ev.fields.topic, ev.type === "purchase.recorded" ? "purchase" : "record");
+      if (t.error) return { ok: false, error: t.error, topics: t.topics };
+      ev.fields.file = t.file; if (ev.type === "purchase.recorded") ev.fields.columns = t.columns;
+      if (ev.type === "record.logged" && ev.fields.values) {   // B8: values by column name, checked against the topic's columns
+        if (!columnsKnown(t.columns)) return { ok: false, error: `the columns of topic "${ev.fields.topic}" are not known to the bus; log a note without values instead`, topics: topics(ev.fields.owner).map((x) => x.topic) };
+        const cols = splitColumns(t.columns), unknown = Object.keys(ev.fields.values).filter((k) => matchColumn(cols, k) < 0);
+        if (unknown.length) return { ok: false, error: `unknown column ${unknown.map((u) => `"${u}"`).join(", ")} for topic "${ev.fields.topic}"; use the names in columns. Nothing was written.`, columns: cols };
+        ev.fields.columns = t.columns;
+      }
+    }
+    // Another agent already published the same purchase (same price, owner, item) a moment ago. When both come from different CEO messages
+    // the host's message IDs say so and nothing is held back; when code cannot tell, it is treated as a repeat and the agent must say so.
+    if (ev.type === "purchase.recorded" && !ev.new) {
+      const same = store.recentSame({ type: ev.type, item: ev.item, status: ev.status, owner: ev.fields.owner, amount: ev.fields.amount, sinceMs: 10 * 60 * 1000, excludeRequest: ev.request_id ?? "" });
+      if (same && same.from_agent !== from && !(ev.host_msg && same.host_msg === 1)) {
+        return { ok: true, duplicate: true, event_id: same.id, state: same.state, tell_ceo: `This purchase was already recorded by ${same.from_agent} a moment ago (${same.id}), so nothing new was written. Tell the CEO that it counted as the same purchase; if it was a second real purchase, publish again with new true.`, note: "already recorded; nothing more to do" };
+      }
+    }
+    if (ev.type === "purchase.recorded" && ev.status === "paid" && !ev.follows) {
+      const planned = store.search({ item: ev.item, status: "planned", type: "purchase.recorded", named: true, limit: 1 })[0];
+      if (planned && planned.fields.owner === ev.fields.owner && planned.state === "done") ev.follows = planned.id; // code, not the model, links a payment to its plan
+    }
+    if (ev.type === "alert.raised") {   // B14: the kind must be on the list; an agent woken by an alert may not raise one
+      const cfg = loadReactions(rxFile);
+      if (!cfg.alerts[ev.fields.kind]) return { ok: false, error: `unknown alert kind "${ev.fields.kind}": use one of ${Object.keys(cfg.alerts).join(", ")}`, kinds: Object.keys(cfg.alerts) };
+      const m = /^agent:[a-z]+:bus:(bus-\d+-\d+):/.exec(ctx?.sessionKey ?? ""); const src = m ? store.get(m[1]) : null;
+      if (src && (src.type === "alert.raised" || (src.type === "ceo.asked" && src.fields.pending?.alert))) return { ok: false, error: "no reaction to a reaction: an agent woken by an alert does not raise another" };
+    }
+    if (ev.host_msg && ctx?.sessionKey) ev.fields = { ...ev.fields, _sess: createHash("sha1").update(ctx.sessionKey).digest("hex").slice(0, 10) };   // which session made it: the same CEO message in ANOTHER session is a redelivery
+    const pub = store.publish(ev, { deadlineMs: limits.wakeMs * (limits.retries + 1) + 30000 });
+    const stored = pub.event;
+    if (pub.duplicate) return { ok: true, duplicate: true, event_id: stored.id, state: stored.state, result: stored.result, tell_ceo: "This exact event was already stored from this message, so nothing new was written; the first result stands.", note: "the same event was already stored; this is the first result" };
+    try {
+      if (ev.type === "alert.raised") { const x = await react(stored, {}); return { ok: true, event_id: stored.id, state: x.state, proposal: x.proposal, note: x.note, proposal_id: x.proposal_id }; }
+      if (ev.type === "ceo.asked") { store.setState(stored.id, "open"); return { ok: true, event_id: stored.id, state: "open", note: "stored as open: any session of any agent sees it with bus_read view open and closes it with bus_finish when the CEO answers, in any channel" }; }
+      if (["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created"].includes(ev.type)) {
+        const r = finishWrites(stored);
+        if (ev.type === "topic.created") return { ...r, file: ev.fields.file };
+        const bp = r.ok ? budgetPassed(store.get(stored.id)) : null;
+        if (bp) {   // the alert is made by code; the reaction runs now; its text comes back to the agent that told us, who tells the CEO
+          const a = store.publish({ type: "alert.raised", from: "coo", to: null, request_id: ev.request_id + "#budget", item: "budget.passed", status: "raised", follows: stored.id, fields: { kind: "budget.passed", detail: bp, summary: null }, new: false, test: 0, host_msg: false, woken: true }).event;
+          const x = await react(a, bp); r.reaction = { kind: "budget.passed", state: x.state, proposal: x.proposal, note: x.note };
+        }
+        return r;
+      }
+      if (ev.type === "calendar.requested") return await calendar(stored);
+      if (ev.type === "question.asked") { const r = await dispatcher.deliver(stored); return r.ok ? { ok: true, event_id: stored.id, state: "done", answer: r.answer } : { ok: false, event_id: stored.id, error: r.error, state: "failed" }; }
+    } catch (e) {
+      return { ok: false, event_id: stored.id, state: store.get(stored.id).state, error: `not recorded: ${String(e.message).slice(0, 120)}. The bus completes it at the next start, do not say it is recorded.` };
+    }
+    return { ok: false, error: "unhandled type" };
+  }
+
+  function finishWrites(ev) {
+    writers.plan(ev);
+    const all = writers.run(ev);
+    if (!all) throw new Error("a line is missing");
+    store.setState(ev.id, "done", { result: { landed: store.writesOf(ev.id).map((w) => `${w.agent}/${w.file}`) } });
+    return { ok: true, event_id: ev.id, state: "done", landed: store.writesOf(ev.id).map((w) => `${w.agent}/${w.file}`), follows: ev.follows ?? undefined };
+  }
+
+  async function calendar(ev) {
+    const plan = planCalendar(ev, root);
+    if (plan.error) { store.setState(ev.id, "failed", { reason: plan.error }); return { ok: false, event_id: ev.id, error: plan.error }; }
+    store.tx(() => { for (const l of plan.lines) store.addWrite(ev.id, l.tag, l.agent, l.file, l.line); });
+    writers.run(ev);
+    const note = ev.fields.note ?? undefined;
+    if (plan.conflict) {
+      const r = await dispatcher.deliver(store.get(ev.id), `A calendar conflict: ${ev.fields.title} ${ev.fields.start} to ${ev.fields.end} overlaps ${plan.conflict.with}. The conflict line is already written. Propose the nearest free slot of the same length.`);
+      return { ok: true, event_id: ev.id, state: store.get(ev.id).state, conflict: plan.conflict.with, proposal: r.answer ?? null, note };
+    }
+    if (plan.needsApproval) { store.setState(ev.id, "done", { result: { pending_approval: true } }); return { ok: true, event_id: ev.id, state: "done", needs_approval: true, journal_event_id: plan.needsApproval, entry: plan.entry.name, start: plan.entry.start, end: plan.entry.end, tell_ceo: `Nothing is deleted yet. To delete ${plan.entry.name} (${plan.entry.start} to ${plan.entry.end}) the CEO must reply: approve ${plan.needsApproval}. Post the seven approval items.` }; }
+    if (plan.deleted) { store.setState(ev.id, "done", { result: { deleted: true } }); return { ok: true, event_id: ev.id, state: "done", deleted: plan.deleted, journal_event_id: ev.fields.delete_of, landed: ["cos/calendar-journal.md"] }; }
+    store.setState(ev.id, "done", { result: { written: true } });
+    return { ok: true, event_id: ev.id, state: "done", landed: ["cos/calendar-journal.md"], note, start: ev.fields.start, end: ev.fields.end };
+  }
+
+  // Read-only search over the old state files (lines written before the bus). Bus lines (they carry "event: bus-") are found through the store instead.
+  function searchOld(q, agent) {
+    const words = norm(q).split(" ").filter(Boolean); if (!words.length) return [];
+    const out = [];
+    for (const a of AGENTS.filter((x) => !agent || x === agent)) {
+      const dir = path.join(root, a, "state"); if (!fs.existsSync(dir)) continue;
+      for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md") && !x.startsWith("send-log"))) {
+        for (const l of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) {
+          if (!l.trim() || l.startsWith("#") || /bus-\d{14}-\d{4}/.test(l)) continue;
+          if (words.every((w) => l.toLowerCase().includes(w))) out.push({ agent: a, file: f, line: l.slice(0, 240), source: "before the bus" });
+          if (out.length >= 20) return out;
+        }
+      }
+    }
+    return out;
+  }
+
+  function read(caller, q = {}) {
+    if (!AGENTS.includes(caller)) return { ok: false, error: "unknown caller" };
+    const includeTests = q.include_tests === true;
+    if (q.view === "topics") {   // the owner's topic files a purchase can go to (columns fit) and all its topics
+      if (!["cho", "clo", "cfo"].includes(q.agent)) return { ok: false, error: "set agent to the owner (cho, clo or cfo)" };
+      const all = topics(q.agent);
+      return { ok: true, view: "topics", owner: q.agent, topics: all.map((x) => ({ topic: x.topic, file: x.file, columns: columnsKnown(x.columns) ? splitColumns(x.columns) : null })), purchase_topics: all.filter((t) => PLAIN_FILE.test(t.file) && columnsFit(parseColumns(t.columns))).map((t) => t.topic), other_topics: all.filter((t) => !(PLAIN_FILE.test(t.file) && columnsFit(parseColumns(t.columns)))).map((t) => t.topic) };
+    }
+    if (q.view === "open") {   // questions asked of the CEO that no one has closed yet; every agent sees all of them
+      const rows = store.search({ item: q.item, type: "ceo.asked", named: !!q.item, includeTests: true, limit: 50 }).filter((e) => e.state === "open");
+      const out = rows.map((e) => ({ event_id: e.id, asked_by: e.from_agent, item: e.item, question: e.fields.question, options: e.fields.options, pending: e.fields.pending, told: e.fields.told !== false, asked_at: new Date(e.ts).toISOString() }));
+      for (const e of rows.filter((x) => x.fields.told === false)) { store.db.prepare("update events set fields_json = ? where id = ?").run(JSON.stringify({ ...e.fields, told: true }), e.id); }   // reading a proposal counts as telling the CEO: once
+      return { ok: true, view: "open", open: out };
+    }
+    if (q.view === "search") {
+      if (!q.q) return { ok: false, error: "give q, the words to look for" };
+      return { ok: true, view: "search", matches: searchOld(q.q, q.agent) };
+    }
+    if (q.view === "told") {   // what the CEO told an agent: events made in that agent's own CEO session, and what the COO took for that agent's area
+      if (!AGENTS.includes(q.agent)) return { ok: false, error: "name the agent (coo, cos, cho, cfo or clo)" };
+      const rows = store.search({ item: q.item, includeTests, named: !!q.item, limit: 200 }).filter((e) => e.type !== "question.asked" && !e.woken && (e.from_agent === q.agent || (e.from_agent === "coo" && (e.fields.owner === q.agent || e.to_agent === q.agent))));
+      return { ok: true, view: "told", agent: q.agent, count: rows.length, told: rows.slice(0, 5).map((e) => ({ ...brief(e), told_via: e.from_agent === q.agent ? "the CEO told " + q.agent + " directly" : "the CEO told the COO, for " + q.agent })) };
+    }
+    if (q.view === "calendar") {
+      let rows = inRange(currentEntries(readJournal(root)), q.from, q.to);
+      if (!includeTests && !q.title) rows = rows.filter((r) => !isTest(r.name));
+      if (q.title) rows = rows.filter((r) => norm(r.name) === norm(q.title) || norm(r.name).includes(norm(q.title)));
+      return { ok: true, view: "calendar", entries: rows.map((r) => ({ name: r.name, start: r.start, end: r.end, status: r.status, event_id: r.event })) };
+    }
+    if (q.view === "spent") {
+      if (!q.item) return { ok: false, error: "name the item" };
+      const ev = store.search({ item: q.item, type: "purchase.recorded", named: true, limit: 200 }).filter((e) => e.state === "done");
+      if (!ev.length) return { ok: true, view: "spent", item: q.item, found: false, closest: closest(q.item, store.itemNames()), note: "no purchase of that name; ask the CEO which one, never add different items together" };
+      // paid adds; a correction replaces the amount of the paid event it follows; a refund takes its amount off. Planned is never spent.
+      // One total per currency: DOP and USD are never added together.
+      const inOrder = [...ev].sort((a, b) => a.seq - b.seq), paidNow = new Map(), totals = {};
+      for (const e of inOrder) {
+        if (e.status === "paid") paidNow.set(e.id, { amount: e.fields.amount, currency: e.fields.currency });
+        else if (e.status === "corrected" && paidNow.has(e.follows)) paidNow.set(e.follows, { amount: e.fields.amount, currency: e.fields.currency });
+      }
+      for (const v of paidNow.values()) totals[v.currency] = (totals[v.currency] ?? 0) + v.amount;
+      for (const e of inOrder) if (e.status === "refunded") totals[e.fields.currency] = (totals[e.fields.currency] ?? 0) - e.fields.amount;
+      const planned = ev.filter((e) => e.status === "planned"), paid = ev.filter((e) => e.status === "paid");
+      const cur = Object.keys(totals);
+      return { ok: true, view: "spent", item: ev[0].item, found: true, totals, spent: cur.length === 1 ? totals[cur[0]] : null, currency: cur.length === 1 ? cur[0] : null, note: cur.length > 1 ? "more than one currency: give one total per currency, never add them" : undefined, paid_events: paid.length, planned_not_counted: planned.map((e) => e.fields.amount) };
+    }
+    const since = q.since_hours ? now() - q.since_hours * 3600 * 1000 : undefined;
+    const rows = store.search({ agent: q.agent, item: q.item, status: q.status, type: q.type, since, includeTests, named: !!q.item, limit: Math.min(q.limit ?? 20, 100) });
+    const out = { ok: true, view: "events", count: rows.length, events: rows.map(brief), notices: store.notices(true).length };
+    if (q.item && !rows.length) { out.found = false; out.closest = closest(q.item, store.itemNames()); }
+    return out;
+  }
+
+  function finish(caller, params) {
+    const ev = store.get(params?.event_id);
+    if (!ev) return { ok: false, error: "no such event" };
+    if (ev.type === "ceo.asked") {   // any agent may close an open question with the CEO's answer
+      if (ev.state !== "open") return { ok: true, state: ev.state, note: "already closed" };
+      const answer = String(params.result ?? "").slice(0, 500); if (!answer.trim()) return { ok: false, error: "give the CEO's answer as the result" };
+      store.setState(ev.id, "done", { result: { answer, closed_by: caller } });
+      return { ok: true, state: "done", event_id: ev.id, answer, pending: ev.fields.pending, asked_by: ev.from_agent, note: "now finish the pending request with the answer" };
+    }
+    if (ev.to_agent !== caller) return { ok: false, error: `this event is for ${ev.to_agent}, not you` };
+    if (!["accepted", "delivered"].includes(ev.state)) return { ok: true, state: ev.state, note: "already closed" };
+    const result = String(params.result ?? "").slice(0, 1500);
+    if (!result.trim()) return { ok: false, error: "give a short result" };
+    store.setState(ev.id, "done", { result: { answer: result, via: "bus_finish" } });
+    return { ok: true, state: "done", event_id: ev.id };
+  }
+
+  // At start: finish unfinished writes without duplicates, close calendar events whose line is already written (no wake of the CoS),
+  // then re-wake or fail what was left in flight.
+  async function recover() {
+    const fixed = writers.recover();
+    for (const ev of store.unfinished()) {
+      const stale = ev.deadline && ev.deadline < now();
+      if (ev.type === "calendar.requested") {
+        if (store.writesOf(ev.id).length === 0) {
+          if (!stale) continue;
+          const plan = planCalendar(ev, root); if (plan.error) continue;
+          store.tx(() => { for (const l of plan.lines) store.addWrite(ev.id, l.tag, l.agent, l.file, l.line); });
+          writers.run(ev);
+        }
+        if (store.writesOf(ev.id).every((w) => w.done)) store.setState(ev.id, "done", { result: { written: true, closed: "at start" } });
+        continue;
+      }
+      if (!["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created"].includes(ev.type)) continue;
+      if (store.writesOf(ev.id).length === 0) { if (!stale) continue; writers.plan(ev); writers.run(ev); } // stored, but the crash came before its lines were planned
+      if (store.writesOf(ev.id).every((w) => w.done)) store.setState(ev.id, "done", { result: { landed: "completed at start" } });
+    }
+    for (const ev of store.search({ type: "alert.raised", includeTests: true, limit: 50 }).filter((e) => e.state === "held")) await react(ev, {}, { fromHeld: true });   // held for the morning
+    const swept = await dispatcher.sweep();
+    return { writes_completed: fixed, ...swept };
+  }
+  // The 15-second check: every line the bus wrote must still be in its file exactly once. A missing or doubled line is reported once (a notice row,
+  // the notice recorder and one generic phone alert). The bus never puts a lost line back by itself: someone must look at why it was lost.
+  async function verify() {
+    const r = writers.verify(), now_ = new Set();
+    for (const [kind, list] of [["missing", r.missing], ["doubled", r.doubled]]) {
+      for (const x of list) {
+        now_.add(`${x.event_id}|${x.tag}|${kind}`);
+        if (store.markProblem(x.event_id, x.tag, kind)) {
+          const text = `A bus line is ${kind}: event ${x.event_id}, ${x.agent}/${x.file}. The event says done; an agent may have rewritten the file from an older copy. Nothing was put back.`;
+          store.addNotice(`${x.event_id}#${kind}${x.tag}`, text); await notifyAll({ event_id: x.event_id, text });
+        }
+      }
+    }
+    const lostFiles = new Set([...r.missing, ...r.doubled].map((x) => `${x.agent}/${x.file}`));   // a file with a missing or doubled bus line is already reported: one cause, one alert
+    for (const x of (r.changed ?? []).filter((c) => !lostFiles.has(`${c.agent}/${c.file}`))) {
+      const id = `file:${x.agent}/${x.file}`; now_.add(`${id}||changed`);
+      if (store.markProblem(id, "", "changed")) {
+        const text = `An older line of ${x.agent}/${x.file} was changed after the bus wrote to it. The bus does not undo it; someone must look at why.`;
+        store.addNotice(`${id}#changed`, text); await notifyAll({ event_id: id, text });
+      }
+    }
+    for (const p of store.problems()) if (!now_.has(`${p.event_id}|${p.tag}|${p.kind}`)) store.clearProblem(p.event_id, p.tag, p.kind);
+    return r;
+  }
+  return { publish, read, finish, recover, verify, setAlert, setReactionsFile, topics, store, writers, dispatcher };
+}

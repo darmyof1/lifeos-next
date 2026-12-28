@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# drive-prep7.sh <tag> : rebuild scratch copy, install step 2, start gateway, run purchases 3 times (rehearsal, not scored). Scratch only.
+H="$(cd "$(dirname "$0")" && pwd)"; export SCR=m1 PORT=19571 RUN_TAG=$1
+bash $H/gw57.sh m1 19571 stop; python3 $H/mk57.py m1 19571 | tail -1; bash $H/inst57.sh m1 step2 | tail -1; bash $H/gw57.sh m1 19571 start
+for r in 1 2 3; do python3 $H/run57.py purchases $r > ~/handover/h57/runs/${RUN_TAG}purchases-$r.log 2>&1; done
+echo finished >> ~/handover/h57/runs/${RUN_TAG}purchases-3.log

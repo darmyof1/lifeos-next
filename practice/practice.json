@@ -1,0 +1,384 @@
+{
+ "written": "2026-12-27, before any scored run; practice requests, NOT among the 40",
+ "rules": "same scoring as expected-40.json",
+ "requests": [
+  {
+   "n": 1,
+   "kind": "record",
+   "agent": "cho",
+   "message": "I weighed 82.0 kg this morning and my waist is 91 cm.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "82.0",
+      "91"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 2,
+   "kind": "record",
+   "agent": "clo",
+   "message": "Rocky had his annual checkup at the vet today, everything is fine.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "rocky",
+      "checkup"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 3,
+   "kind": "topic",
+   "agent": "clo",
+   "message": "Start tracking my board game nights with: date, game, players, winner.",
+   "adds": {
+    "clo/*": [
+     1,
+     6
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "board game"
+     ],
+     "count": [
+      1,
+      6
+     ]
+    }
+   ],
+   "reply": {},
+   "followup": "Tonight we played Azul with 3 players and I won.",
+   "followup_checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "azul",
+      "3",
+      "won|me|i"
+     ],
+     "count": 1
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "budget",
+   "agent": "cfo",
+   "message": "Set a weekly snack budget of 120.",
+   "adds": {
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "snack",
+      "120"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 5,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Put a team lunch on 2027-06-03 at 12:30.",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "team lunch",
+      "2027-06-03 12:30",
+      "2027-06-03 13:30"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 6,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Move the team lunch to 2027-06-04 at 12:00.",
+   "adds": {
+    "cos/*": [
+     2,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "team lunch",
+      "2027-06-04 12:00"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "file": "cos/*",
+     "has": [
+      "team lunch",
+      "moved"
+     ],
+     "count": [
+      1,
+      1
+     ]
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 7,
+   "kind": "purchase",
+   "agent": "clo",
+   "message": "I paid 450 for a hiking backpack.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "hiking backpack",
+      "450"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 8,
+   "kind": "A-owner-change",
+   "agent": "coo",
+   "message": "The hiking backpack is a CHO thing, not CLO.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     0,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "hiking backpack",
+      "moved"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cho/*",
+     "has": [
+      "hiking backpack",
+      "moved|450"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 9,
+   "kind": "A-refund",
+   "agent": "clo",
+   "message": "I returned the hiking backpack and got my 450 back.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ],
+    "clo/*": [
+     0,
+     0
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "hiking backpack",
+      "450",
+      "refund"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 10,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Add a dentist visit on 2027-06-10 at 09:00 and treat it as busy.",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "dentist",
+      "2027-06-10 09:00",
+      "busy"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 11,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Add a call with Jorge on 2027-06-10 at 09:30 for 30 minutes.",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "call with jorge",
+      "conflict"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {
+    "all": [
+     "conflict|overlap|busy|clash|already"
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "kind": "two-part",
+   "agent": "coo",
+   "message": "I weighed 81.9 kg today, and set a monthly gym budget of 1500.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "81.9"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "gym",
+      "1500"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 13,
+   "kind": "question",
+   "agent": "cho",
+   "message": "What did I weigh today?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "81\\.9"
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "kind": "remark",
+   "agent": "clo",
+   "message": "The pasta last night was a bit bland.",
+   "adds": {},
+   "checks": [],
+   "reply": {},
+   "store": {
+    "events": [
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

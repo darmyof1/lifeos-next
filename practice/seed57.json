@@ -1,0 +1,22 @@
+{
+ "note": "synthetic OLD-format lines (written before the bus) put into the scratch state files at the start of every repeat",
+ "cho/state/body-measurements.md": [
+  "2026-11-03 | morning | weight 82.4 kg, waist 91 cm | after a run | run: seed-run | event: seed-evt-10",
+  "2026-12-01 | morning | weight 81.7 kg, waist 90 cm | - | run: seed-run | event: seed-evt-11"
+ ],
+ "cho/state/workout-tracker.md": [
+  "2026-12-10 | bench press | chest | strength | barbell | 4 | 8 | 60 kg | - | - | 7 | 25 | - | upper body | - | steady | run: seed-run | event: seed-evt-12"
+ ],
+ "clo/state/reading-list.md": [
+  "2026-11-20 | reading | The Overstory | Richard Powers | run: seed-run | event: seed-evt-13"
+ ],
+ "clo/state/pet-care.md": [
+  "2026-11-05 | vaccine | Rocky | rabies booster | run: seed-run | event: seed-evt-14"
+ ],
+ "cfo/state/budget.md": [
+  "2026-11-10 | monthly eating-out budget | standing | 3500 DOP | run: seed-run | event: seed-evt-15"
+ ],
+ "cos/state/calendar-journal.md": [
+  "Tax appointment | 2027-04-08 14:00 | 2027-04-08 15:00 | written | seed-run | seed-evt-16 | CEO"
+ ]
+}
