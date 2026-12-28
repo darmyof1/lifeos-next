@@ -1,4 +1,5 @@
 // Event bus plugin entry (scratch only, APR-0158). Registers three tools; the caller's agent id comes from the host, never from the model.
+import { makeChecker } from "./src/checker.js";
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 import { openStore } from "./src/store.js";
 import { createBus } from "./src/bus.js";
@@ -41,7 +42,8 @@ export default definePluginEntry({
     const bus = createBus({ store, notify, alert, root, wake, limits: { retries: 2, wakeMs: Number(cfg.wakeMs || process.env.BUS_WAKE_MS) || 120000 }, allowedTypes, reactionsFile: cfg.reactionsFile || path.join(busDir, "reactions.json") });
     bus.recover().then((r) => api.logger?.info?.(`event-bus: start check done (${JSON.stringify(r)})`)).catch((e) => api.logger?.warn?.(`event-bus: start check failed: ${e.message}`));
     api.on("message_received", createInboundHandler(store));
-    const timer = setInterval(() => { bus.recover().then(() => bus.verify()).catch(() => {}); }, 15000); timer.unref?.();
+    const checker = makeChecker({ run: async () => { await bus.recover(); await bus.verify(); }, alert, log: (m) => api.logger?.warn?.(m) });
+    const timer = setInterval(() => { checker.tick(); }, 15000); timer.unref?.();
     const as = (ctx) => ctx.agentId ?? null;
     api.registerTool((ctx) => ({
       name: "bus_publish",

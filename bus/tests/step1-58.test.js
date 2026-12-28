@@ -120,3 +120,26 @@ test("58-4b an installed reactions.json that differs from the defaults is report
   const j = JSON.parse(fs.readFileSync(f, "utf8")); j.alerts["sleep.low"].task = "old wording"; fs.writeFileSync(f, JSON.stringify(j)); assert.deepEqual(driftOf(f), ["sleep.low"]);
   assert.deepEqual(driftOf(path.join(dir, "missing.json")), []);   // no installed file: the defaults are used, nothing can differ
 });
+
+// 58 step 1, point 5: the 15-second check alerts once when it throws or hangs
+import { makeChecker } from "../src/checker.js";
+test("58-5a a check that throws: one phone alert, not one every 15 seconds; the next failure after a good run alerts again", async () => {
+  const sent = [], logs = []; let mode = "throw", t0 = 0;
+  const c = makeChecker({ run: async () => { if (mode === "throw") throw new Error("disk full in /secret/path"); }, alert: async (x) => sent.push(x), log: (x) => logs.push(x), now: () => t0 });
+  await c.tick(); await c.tick(); await c.tick(); assert.equal(sent.length, 1); assert.doesNotMatch(sent[0], /secret|disk/); assert.equal(logs.length, 3);
+  mode = "ok"; await c.tick(); mode = "throw"; await c.tick(); assert.equal(sent.length, 2);
+});
+test("58-5b a check that has not finished for 5 minutes: one phone alert; none before; none again while it hangs", async () => {
+  const sent = []; let t0 = 0; const c = makeChecker({ run: () => new Promise(() => {}), alert: async (x) => sent.push(x), now: () => t0, stuckMs: 300000 });
+  c.tick(); t0 = 15000; await c.tick(); t0 = 299000; await c.tick(); assert.equal(sent.length, 0);
+  t0 = 300000; await c.tick(); assert.equal(sent.length, 1); t0 = 900000; await c.tick(); assert.equal(sent.length, 1); assert.match(sent[0], /5 minutes/);
+});
+test("58-5c a failing alert command never breaks the check", async () => {
+  let t0 = 0; const c = makeChecker({ run: async () => { throw new Error("x"); }, alert: async () => { throw new Error("no phone"); }, now: () => t0 });
+  await c.tick(); await c.tick();   // must not throw
+});
+test("58-5d a good check sends nothing and never runs twice at once", async () => {
+  const sent = []; let running = 0, max = 0, release; const gate = new Promise((r) => { release = r; });
+  const c = makeChecker({ run: async () => { running++; max = Math.max(max, running); await gate; running--; }, alert: async (x) => sent.push(x), now: () => 0 });
+  const a = c.tick(); const b = c.tick(); release(); await a; await b; assert.equal(max, 1); assert.equal(sent.length, 0);
+});
