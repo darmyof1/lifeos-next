@@ -87,17 +87,17 @@ export function compose(text, says, message) {
 // ---- one turn: messages in, tool calls run, ONE answer out
 export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null }) {
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [], error: null };
-  let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}` }], prev = null;
+  let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}` }];
   const tools = toolDefs();
   for (let round = 0; round < ROUNDS; round++) {
-    const r = await callModel({ instructions: system, input, tools, ...(prev ? { previous_response_id: prev } : {}) });
+    const r = await callModel({ instructions: system, input, tools, store: false });   // 59 point 5: nothing is kept as a stored response; the turn's items are sent again by us
     if (!r.ok) {
       out.error = "model call failed after " + TRIES + " tries (" + r.error + ")";
       out.reply = out.says.some((s) => s.saved) ? compose("I could not finish: the model did not answer. Only what is listed below was saved.", out.says, ceoMessage) : compose("I could not finish: the model did not answer. Nothing was recorded.", out.says, ceoMessage);
       return out;
     }
     out.calls += 1; const u = r.body.usage; out.cost += costOf(u); out.tokens.input += u?.input_tokens ?? 0; out.tokens.output += u?.output_tokens ?? 0; out.tokens.cached += u?.input_tokens_details?.cached_tokens ?? 0;
-    prev = r.body.id; const items = r.body.output ?? [], calls = items.filter((x) => x.type === "function_call");
+    const items = r.body.output ?? [], calls = items.filter((x) => x.type === "function_call");
     if (!calls.length) { out.reply = compose(items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join(""), out.says, ceoMessage); return out; }
     input = [];
     // among the publishes of one answer the purchases run first, so a record of the same thing is seen as that purchase; the other calls keep their place
