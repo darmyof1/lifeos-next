@@ -7,6 +7,10 @@ fields:
   - {name: status, type: choice, choices: [planned, watching, finished, dropped], default: watching}
   - {name: rating, type: number, min: 1, max: 10}
   - {name: notes, type: text}
+said:
+  planned: [plan, want to, going to, will watch, add, watchlist, later]
+  finished: [finish, done, complet, ended, all of]
+  dropped: [drop, quit, stop, gave up, giving up, abandon, not watching]
 required_when:
   planned: [show]
   finished: [show]

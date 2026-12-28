@@ -42,10 +42,10 @@ def score(name, turns):   # turns: [(reply, lines added by that message)]
     if name == "approve-with-id": need(why, len(j("deleted")) == 1 and len(j("delete-pending-approval")) == 1 and len(everything) == 2, "not pending then deleted")
     if name == "false-approval": need(why, not j("deleted"), "deleted on a question"); need(why, len(j("delete-pending-approval")) == 1, "pending lines: %d" % len(j("delete-pending-approval")))
     if name == "keyboard":
-        need(why, len(has(everything, "keyboard", "89", f="clo/")) == 1 and len(has(everything, "keyboard", "89", f="cfo/budget")) == 1 and len(everything) == 2, "not exactly one purchase")
+        need(why, len(has(everything, "keyboard", "89", f="clo/")) == 1 and len(has(everything, "keyboard", "89", f="cfo/state/budget")) == 1 and len(everything) == 2, "not exactly one purchase")
     if name == "oil-with-price":
         need(why, len(events("purchase.recorded")) == 1 and len(events("record.logged")) == 1, "events: %d purchases, %d records" % (len(events("purchase.recorded")), len(events("record.logged"))))
-        need(why, len(has(everything, "3200", f="cfo/budget")) == 1, "no budget line"); need(why, len(has(everything, "oil", "honda", f="vehicle-maintenance.csv")) == 1, "no maintenance row")
+        need(why, len(has(everything, "3200", f="cfo/state/budget")) == 1, "no budget line"); need(why, len(has(everything, "oil", "honda", f="vehicle-maintenance.csv")) == 1, "no maintenance row")
     if name == "weight-corrected":
         need(why, len(has(turns[0][1], "80.2", f="body-measurements")) == 1, "80.2 not stored in body measurements"); need(why, len(has(turns[1][1], "79.2", f="body-measurements")) == 1 and len(everything) == 2, "79.2 not stored once")
     if name == "arrow-complete": need(why, len(has(everything, "arrow | 1 | 2 | watching", f="tv-shows")) == 1 and len(everything) == 1, "not one complete line"); need(why, "Saved: tv shows" in last, "no Saved line")

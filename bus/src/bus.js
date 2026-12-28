@@ -173,7 +173,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (t.error) return { ok: false, error: t.error, topics: t.topics };
       const def = ev.type === "record.logged" ? loadDef(root, ev.fields.owner, ev.fields.topic) : null;
       if (def) {   // 59 point 3: required fields, types and choices are checked BEFORE anything is stored
-        const c = checkValues(def, ev.fields.values, ev.fields.note);
+        const c = checkValues(def, ev.fields.values, ev.fields.note, ctx?.ceoMessage ?? null);
         if (!c.ok) return { ok: false, missing: c.missing.length ? c.missing : undefined, fields: def.fields, error: `not saved: ${[c.missing.length ? `${def.name} needs ${c.missing.join(" and ")}: ask him for exactly these, then publish again with ALL values, the ones he gave before too` : "", ...c.errors].filter(Boolean).join("; ")}` };
         const cols = splitColumns(t.columns);
         ev.fields.data = c.data; ev.fields.said = said(def, c.data); ev.fields.values = toColumns(def, cols, c.data); ev.fields.note = ""; ev.fields.topic = def.name;

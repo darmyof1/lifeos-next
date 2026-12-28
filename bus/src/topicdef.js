@@ -62,7 +62,7 @@ function typed(f, raw) {
 }
 const NOTE_FIELD = /^(notes?|comments)$/;
 // values: what the agent sent by name; note: its free text. Returns { ok, data } (typed values by field name) or { ok:false, missing, errors }.
-export function checkValues(def, values, note) {
+export function checkValues(def, values, note, message = null) {
   const data = {}, errors = [];
   const find = (key) => def.fields.find((f) => [f.name, f.column, f.unit ? f.name + f.unit : null, f.unit === "%" ? f.name + "percent" : null].some((n) => n && squash(n) === squash(key)));
   for (const [key, raw] of Object.entries(values ?? {})) {
@@ -77,6 +77,11 @@ export function checkValues(def, values, note) {
       if (new RegExp(`\\b${f.name.replace(/[^a-z ]/gi, "")}\\b\\D{0,12}\\d`, "i").test(note)) errors.push(`"${f.name}" is in the note: give it as the field ${f.name} instead`);
     }
     if (nf && data[nf.name] === undefined) data[nf.name] = String(note).trim().slice(0, 300);
+  }
+  // A choice that the definition ties to his own words (said) and that his message does not support was made up by the agent: it counts as not given.
+  if (message !== null) for (const f of def.fields.filter((x) => x.type === "choice")) {
+    const words = def.said?.[data[f.name]];
+    if (words && !words.some((w) => new RegExp(`\\b${w}`, "i").test(message))) delete data[f.name];
   }
   for (const f of def.fields) if (data[f.name] === undefined && f.default !== undefined) data[f.name] = f.default;
   const status = def.fields.find((f) => f.type === "choice" && def.required_when?.[data[f.name]]);
