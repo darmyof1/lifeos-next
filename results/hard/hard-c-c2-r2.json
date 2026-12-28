@@ -1,0 +1,12 @@
+{
+ "version": "c",
+ "case": 2,
+ "run": 2,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00067,
+ "info": {
+  "first": "Recorded the green vase as paid for 330 DOP. Event ID: `bus-20261228072335-0001`.",
+  "second": "Paid green vase, DOP 330 \u2014 event ID `bus-20261228072335-0001`. This exact event was already stored from this message, so nothing new was written; the first result stands."
+ }
+}

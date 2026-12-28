@@ -1,0 +1,12 @@
+{
+ "version": "c",
+ "case": 2,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00063,
+ "info": {
+  "first": "Recorded the blue vase purchase as paid for DOP 330. Event ID: `bus-20261228070813-0001`",
+  "second": "This exact purchase was already stored from this message, so nothing new was written; the first result stands. Event ID: bus-20261228070813-0001."
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "version": "a",
+ "case": 5,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00495,
+ "info": {
+  "first": "Recorded your morning weight, 83.45 kg, in `cho/body-measurements.md` under notes/comments. Event ID"
+ }
+}

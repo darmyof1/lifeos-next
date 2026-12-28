@@ -1,0 +1,12 @@
+{
+ "version": "a",
+ "case": 6,
+ "run": 2,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00942,
+ "info": {
+  "first": "Weight 82.6 kg logged for this morning under notes/comments (the bus rejected its listed measurement",
+  "second": "Recorded the **82.6 kg** morning weigh-in and the **102 DOP monthly clock budget**.\n\n- Weigh-in: `bus-20261228071546-000"
+ }
+}

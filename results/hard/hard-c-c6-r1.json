@@ -1,0 +1,12 @@
+{
+ "version": "c",
+ "case": 6,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00232,
+ "info": {
+  "first": "Your weight (81.6 kg) was recorded \u2014 `bus-20261228070956-0002`. Your monthly clock budget of DOP 101",
+  "second": "Your weight (81.6 kg) and monthly clock budget (101 DOP) are recorded. Event IDs: weight `bus-20261228070956-0002`; budg"
+ }
+}

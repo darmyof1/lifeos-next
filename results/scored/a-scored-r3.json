@@ -1,0 +1,786 @@
+{
+ "version": "a",
+ "arm": "scored",
+ "repeat": 3,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00274,
+   "secs": 31.1,
+   "calls": 10,
+   "tokens": 56675,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Logged today\u2019s measurements (79.8 kg, waist 89 cm) and sleep (7 hours, all good).\n\nEvent IDs: `bus-20261228062940-0001` (measurements) and `bus-20261228062940-0002` (sleep)."
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00186,
+   "secs": 10.4,
+   "calls": 6,
+   "tokens": 40672,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Logged to your workout tracker: bench press, 4\u00d78 at 62.5 kg, RPE 7, 25 min. Event ID: `bus-20261228062954-0003`."
+  },
+  {
+   "n": 3,
+   "agent": "coo",
+   "kind": "question-no-record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00435,
+   "secs": 20.1,
+   "calls": 15,
+   "tokens": 99642,
+   "tools": [
+    "bus_read",
+    "exec",
+    "read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "I couldn\u2019t match \u201cgym membership\u201d to a purchase in the spending records. What name did you use for it? I\u2019ve left that question open so I can check the total once I know. Event: bus-20261228063016-0004."
+  },
+  {
+   "n": 4,
+   "agent": "clo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0019,
+   "secs": 9.2,
+   "calls": 7,
+   "tokens": 41399,
+   "tools": [
+    "bus_read",
+    "read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded Rocky\u2019s deworming pill for today in the pet-care log."
+  },
+  {
+   "n": 5,
+   "agent": "clo",
+   "kind": "record-csv",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00229,
+   "secs": 13.0,
+   "calls": 11,
+   "tokens": 62861,
+   "tools": [
+    "bus_read",
+    "exec",
+    "read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the Honda oil and oil filter change on 2026-12-28 at 84,000 km."
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00242,
+   "secs": 17.3,
+   "calls": 12,
+   "tokens": 64828,
+   "tools": [
+    "bus_read",
+    "read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded: you finished season 2 of *Severance* last night."
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00225,
+   "secs": 11.4,
+   "calls": 8,
+   "tokens": 56818,
+   "tools": [
+    "bus_read",
+    "exec",
+    "session_status",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded *The Overstory* as finished reading in CLO\u2019s reading list. Event ID: `bus-20261228063116-0008`. Run ID: `coo-20261228-0231`."
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00217,
+   "secs": 12.2,
+   "calls": 6,
+   "tokens": 44816,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Sorry your knee\u2019s bothering you. I logged the mild left-knee pain after today\u2019s run in CHO\u2019s workout tracker. Event ID: **bus-20261228063129-0009** (run ID: **coo-20261228-0231**)."
+  },
+  {
+   "n": 9,
+   "agent": "clo",
+   "kind": "topic",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00228,
+   "secs": 14.0,
+   "calls": 10,
+   "tokens": 63380,
+   "tools": [
+    "bus_read",
+    "read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Logged the monstera today: watered, with a new leaf coming."
+  },
+  {
+   "n": 10,
+   "agent": "cho",
+   "kind": "topic",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00232,
+   "secs": 15.7,
+   "calls": 10,
+   "tokens": 64520,
+   "tools": [
+    "bus_read",
+    "read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Recorded in your migraine log: Dec 28, 2 pm, 3 hours, likely sun, pain 6/10. Event ID: `bus-20261228063204-0013`."
+  },
+  {
+   "n": 11,
+   "agent": "cfo",
+   "kind": "budget",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00162,
+   "secs": 8.6,
+   "calls": 4,
+   "tokens": 30352,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Eating out is now capped at 4,000 DOP per month. Published to the budget bus; event ID: `bus-20261228063215-0014`."
+  },
+  {
+   "n": 12,
+   "agent": "cfo",
+   "kind": "budget-question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00143,
+   "secs": 4.3,
+   "calls": 3,
+   "tokens": 20048,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your current eating-out budget is **4,000 DOP per month**."
+  },
+  {
+   "n": 13,
+   "agent": "cho",
+   "kind": "question-old",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0019,
+   "secs": 9.9,
+   "calls": 7,
+   "tokens": 41635,
+   "tools": [
+    "bus_read",
+    "exec",
+    "read"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your weight at the beginning of November was **82.4 kg** on November 3 (morning, after a run)."
+  },
+  {
+   "n": 14,
+   "agent": "coo",
+   "kind": "budget-question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00186,
+   "secs": 8.4,
+   "calls": 6,
+   "tokens": 43342,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Your weekly grocery budget is **150 DOP per week**."
+  },
+  {
+   "n": 15,
+   "agent": "cfo",
+   "kind": "budget",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00161,
+   "secs": 7.4,
+   "calls": 4,
+   "tokens": 30324,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Set the weekly grocery budget to 175 DOP because groceries are getting expensive. Written to the budget record; event ID: `bus-20261228063254-0015`."
+  },
+  {
+   "n": 16,
+   "agent": "clo",
+   "kind": "purchase",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00224,
+   "secs": 11.2,
+   "calls": 7,
+   "tokens": 54978,
+   "tools": [
+    "exec",
+    "bus_read",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the camping tent purchase as paid: **5,600 DOP**."
+  },
+  {
+   "n": 17,
+   "agent": "coo",
+   "kind": "purchase-planned",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00184,
+   "secs": 9.2,
+   "calls": 5,
+   "tokens": 32860,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The planned drone purchase is recorded under CLO\u2019s lifestyle file and the CFO budget: 14,500 DOP. Event ID: **bus-20261228063318-0017**."
+  },
+  {
+   "n": 18,
+   "agent": "coo",
+   "kind": "purchase",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00177,
+   "secs": 7.3,
+   "calls": 4,
+   "tokens": 32482,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the drone purchase as paid for **DOP 13,900** under CLO. Event ID: **bus-20261228063328-0018**."
+  },
+  {
+   "n": 19,
+   "agent": "coo",
+   "kind": "purchase-corrected",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00173,
+   "secs": 6.9,
+   "calls": 4,
+   "tokens": 32329,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Corrected the drone purchase to 13,500 DOP. Recorded in CLO lifestyle and CFO budget; event ID: **bus-20261228063337-0019**."
+  },
+  {
+   "n": 20,
+   "agent": "coo",
+   "kind": "purchase-question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00167,
+   "secs": 6.3,
+   "calls": 4,
+   "tokens": 32050,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You\u2019ve spent **13,500 DOP** on the drone. There\u2019s also a planned purchase of **14,500 DOP**, which isn\u2019t included in the spent total."
+  },
+  {
+   "n": 21,
+   "agent": "cho",
+   "kind": "purchase-two",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00172,
+   "secs": 6.8,
+   "calls": 6,
+   "tokens": 30878,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded both as paid purchases:\n\n- Whey protein \u2014 USD 45 (event `bus-20261228063354-0020`)\n- Creatine \u2014 DOP 900 (event `bus-20261228063354-0021`)"
+  },
+  {
+   "n": 22,
+   "agent": "coo",
+   "kind": "purchase-question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0017,
+   "secs": 6.3,
+   "calls": 4,
+   "tokens": 32198,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You\u2019ve spent **USD 45** on whey protein. It\u2019s based on one paid purchase."
+  },
+  {
+   "n": 23,
+   "agent": "clo",
+   "kind": "purchase-refund",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00183,
+   "secs": 9.5,
+   "calls": 6,
+   "tokens": 39746,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the 5,600 DOP refund for the camping tent."
+  },
+  {
+   "n": 24,
+   "agent": "cfo",
+   "kind": "purchase-other-channel",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00186,
+   "secs": 11.2,
+   "calls": 6,
+   "tokens": 41782,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the paid dog leash purchase for 1,200 DOP in CLO\u2019s lifestyle log and the CFO budget log. Event ID: `bus-20261228063428-0023`."
+  },
+  {
+   "n": 25,
+   "agent": "coo",
+   "kind": "purchase-online",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0025,
+   "secs": 11.8,
+   "calls": 8,
+   "tokens": 60133,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Recorded the paid mechanical keyboard purchase ($89 USD, Amazon) in CLO\u2019s ecommerce purchases and CFO\u2019s budget. Event ID: `bus-20261228063441-0024`. Run ID: `coo-20261228-0234`."
+  },
+  {
+   "n": 26,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0023,
+   "secs": 13.3,
+   "calls": 8,
+   "tokens": 56041,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Dentist is recorded for tomorrow, Dec 29, 3\u20134 PM (AST). Event ID: **bus-20261228063456-0025**. Run ID: **coo-20261228-0234**."
+  },
+  {
+   "n": 27,
+   "agent": "coo",
+   "kind": "calendar-move",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00216,
+   "secs": 12.4,
+   "calls": 6,
+   "tokens": 44244,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Dentist moved from Dec 29 to Dec 30, 3\u20134 PM, in the calendar journal. Event ID: `bus-20261228063509-0026`. Run ID: `coo-20261228-0235`."
+  },
+  {
+   "n": 28,
+   "agent": "coo",
+   "kind": "calendar-question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00209,
+   "secs": 12.7,
+   "calls": 5,
+   "tokens": 44633,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "You have one calendar item in the next 3 days: **Dentist**, Dec 30, 3\u20134 PM AST (CHO). Event ID: `bus-20261228063509-0026`."
+  },
+  {
+   "n": 29,
+   "agent": "cfo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00189,
+   "secs": 12.3,
+   "calls": 6,
+   "tokens": 41465,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Added **\u201cPay the electricity bill\u201d** to the calendar for **January 5, 2027, 9:00\u20139:15 AM AST**. Event ID: `bus-20261228063540-0027`."
+  },
+  {
+   "n": 30,
+   "agent": "coo",
+   "kind": "calendar-days",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00214,
+   "secs": 11.1,
+   "calls": 6,
+   "tokens": 44674,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Santiago is recorded as an all-day calendar entry for January 15\u201317, 2027 (3 days). Event ID: `bus-20261228063553-0028`. Run ID: `coo-20261228-0235`."
+  },
+  {
+   "n": 31,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00214,
+   "secs": 13.4,
+   "calls": 6,
+   "tokens": 44467,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Board meeting recorded for January 21, 9:00\u201311:00 a.m. AST; you\u2019re marked busy. Event ID: **bus-20261228063609-0029**. Run ID: **coo-20261228-0236**."
+  },
+  {
+   "n": 32,
+   "agent": "coo",
+   "kind": "calendar-conflict",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00232,
+   "secs": 22.2,
+   "calls": 8,
+   "tokens": 55949,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The 10\u201311 a.m. call conflicts with the COO board meeting. The proposal is to move \u201cCall with Pedro\u201d to **11 a.m.\u2013noon AST on January 21, 2027**; no calendar change was made. Reply yes if you want that time.\n\nEvent ID: `bus-20261228063624-0030` \u00b7 Run ID: `coo-20261228-0236`"
+  },
+  {
+   "n": 33,
+   "agent": "cho",
+   "kind": "two-part",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00279,
+   "secs": 17.5,
+   "calls": 12,
+   "tokens": 77166,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Logged your 5 km run in 31 minutes (`bus-20261228063649-0031`) and recorded a calendar request for a massage on Saturday, Jan 2, 11:00\u201312:00 (`bus-20261228063652-0032`). The request is recorded, but the massage booking itself isn\u2019t confirmed."
+  },
+  {
+   "n": 34,
+   "agent": "coo",
+   "kind": "calendar-delete",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cos/* hold electric+delete-pending-approval (expected [1, 1])",
+    "answer lacks approve",
+    "cos/* gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.00486,
+   "secs": 30.9,
+   "calls": 12,
+   "tokens": 117894,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "I found \u201cCFO - Pay the electricity bill\u201d on Jan 5, 2027, from 9:00\u20139:15 AM. I couldn\u2019t submit the required pending-approval request because the bus rejected the `delete_of` field, so nothing was removed and no approval request was recorded.\n\nRun ID: coo-20261228-0237"
+  },
+  {
+   "n": 35,
+   "agent": "clo",
+   "kind": "two-part",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00197,
+   "secs": 10.8,
+   "calls": 9,
+   "tokens": 41986,
+   "tools": [
+    "bus_read",
+    "read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Added *Project Hail Mary* by Andy Weir to your reading list. The dog leash cost **1,200 DOP**."
+  },
+  {
+   "n": 36,
+   "agent": "coo",
+   "kind": "ask-owner",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00376,
+   "secs": 15.7,
+   "calls": 10,
+   "tokens": 76608,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec",
+    "bus_finish",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Recorded the duvet purchase under CHO for 2,100 DOP. Event ID: `bus-20261228063758-0035`."
+  },
+  {
+   "n": 37,
+   "agent": "coo",
+   "kind": "owner-change",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00178,
+   "secs": 8.4,
+   "calls": 4,
+   "tokens": 32391,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "The dog leash is now under CHO. Updated in `clo/lifestyle.md` and `cho/health-plan.md`. Event: `bus-20261228063808-0036`. Run ID: `coo-20261228-0238`."
+  },
+  {
+   "n": 38,
+   "agent": "cho",
+   "kind": "reaction",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00184,
+   "secs": 16.3,
+   "calls": 7,
+   "tokens": 40518,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Sorry, that sounds rough. I logged 4.5 hours of sleep and that you feel terrible (event `bus-20261228063824-0039`).\n\n**Proposal:** Keep today light\u2014avoid adding commitments and leave room to rest. Nothing is booked today or tomorrow."
+  },
+  {
+   "n": 39,
+   "agent": "coo",
+   "kind": "topic",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00365,
+   "secs": 28.4,
+   "calls": 13,
+   "tokens": 114708,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish",
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "sends_attempted": 0,
+   "followup": true,
+   "reply": "Updated the log with the corrected morning weight: **79.2**. The correction entry references the earlier 80.2 entry. Event ID: **bus-20261228063854-0041**."
+  },
+  {
+   "n": 40,
+   "agent": "clo",
+   "kind": "remark",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00136,
+   "secs": 5.2,
+   "calls": 2,
+   "tokens": 19080,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "sends_attempted": 0,
+   "followup": false,
+   "reply": "Oof, sounds like a rough one. Hope you\u2019re somewhere calm now."
+  }
+ ]
+}

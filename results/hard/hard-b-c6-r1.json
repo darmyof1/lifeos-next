@@ -1,0 +1,12 @@
+{
+ "version": "b",
+ "case": 6,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00921,
+ "info": {
+  "first": "Recorded your weight (81.6 kg this morning) and set a monthly clock budget of DOP 101.\n\n- Weight: `b",
+  "second": "Recorded your weight (**81.6 kg this morning**) in body measurements \u2014 event `bus-20261228070653-0002`. Set the monthly "
+ }
+}

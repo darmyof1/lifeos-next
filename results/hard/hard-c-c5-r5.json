@@ -1,0 +1,11 @@
+{
+ "version": "c",
+ "case": 5,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00137,
+ "info": {
+  "first": "Your weight of 85.45 kg was recorded for this morning (December 28) in body measurements. Event ID: "
+ }
+}

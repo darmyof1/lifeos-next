@@ -1,0 +1,11 @@
+{
+ "version": "a",
+ "case": 5,
+ "run": 4,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00458,
+ "info": {
+  "first": "Logged **84.45 kg** for this morning in `body-measurements.md` (notes/comments field; the measuremen"
+ }
+}

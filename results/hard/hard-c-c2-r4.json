@@ -1,0 +1,12 @@
+{
+ "version": "c",
+ "case": 2,
+ "run": 4,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00074,
+ "info": {
+  "first": "Recorded your paid tall vase purchase: DOP 330 \u2014 event `bus-20261228075527-0001`.",
+  "second": "The 330 DOP tall vase purchase is recorded (event ID: `bus-20261228075527-0001`). This exact event was already stored from this message, so nothing new was written; the first result stands."
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "version": "c",
+ "case": 4,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00033,
+ "info": {
+  "first_reply": "Recorded your paid soft mug purchase: DOP 270 (event `bus-20261228081135-0001`)."
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "version": "a",
+ "case": 2,
+ "run": 2,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.0031,
+ "info": {
+  "first": "Recorded the green vase purchase: 330 DOP, paid.",
+  "second": "Recorded: green vase, 330 DOP paid. The bus confirmed this event was already stored."
+ }
+}

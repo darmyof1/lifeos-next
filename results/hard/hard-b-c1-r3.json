@@ -1,0 +1,11 @@
+{
+ "version": "b",
+ "case": 1,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.0,
+ "info": {
+  "stage": "bus-20261228073259-0001"
+ }
+}

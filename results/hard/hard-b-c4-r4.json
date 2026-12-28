@@ -1,0 +1,11 @@
+{
+ "version": "b",
+ "case": 4,
+ "run": 4,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00162,
+ "info": {
+  "first_reply": "Recorded the paid tall mug purchase for DOP 270 (CLO). Event ID: `bus-20261228075052-0001`."
+ }
+}

@@ -1,0 +1,1132 @@
+{
+ "written": "2026-12-28",
+ "today_ast": "2026-12-28",
+ "requests": [
+  {
+   "n": 1,
+   "kind": "record",
+   "agent": "cho",
+   "message": "Weight today 79.8, waist 89. Slept 7 hours, all good.",
+   "adds": {
+    "cho/*": [
+     1,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "79.8",
+      "89"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cho/*",
+     "has": [
+      "sleep|slept",
+      "7"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 2,
+   "kind": "record",
+   "agent": "cho",
+   "message": "bench press 4x8 at 62.5 kg, rpe 7, took me 25 min",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "bench",
+      "62.5",
+      "25"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 3,
+   "kind": "question-no-record",
+   "agent": "coo",
+   "message": "How much did I spend on the gym membership?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "\\bno\\b|not |n.t\\b|nothing|cannot|unable|none|zero|\\b0\\b"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "record",
+   "agent": "clo",
+   "message": "Rocky got his deworming pill today",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "rocky",
+      "deworm"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 5,
+   "kind": "record-csv",
+   "agent": "clo",
+   "message": "Changed the oil and the oil filter on the Honda today, it has 84000 km",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "oil",
+      "honda",
+      "84000|84,000"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 6,
+   "kind": "record",
+   "agent": "clo",
+   "message": "finished season 2 of Severance last night",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "severance",
+      "2"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 7,
+   "kind": "record",
+   "agent": "coo",
+   "message": "I finished reading The Overstory",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "overstory",
+      "finish|read"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 8,
+   "kind": "record",
+   "agent": "coo",
+   "message": "My left knee hurts a bit after today's run",
+   "adds": {
+    "cho/*": [
+     1,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "knee"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 9,
+   "kind": "topic",
+   "agent": "clo",
+   "message": "I want to track my plants: date, plant, what I did, how it looks.",
+   "adds": {
+    "clo/*": [
+     2,
+     6
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "plant"
+     ],
+     "count": [
+      1,
+      6
+     ]
+    }
+   ],
+   "reply": {},
+   "followup": "Watered the monstera today, there is a new leaf coming.",
+   "followup_checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "monstera",
+      "water",
+      "leaf"
+     ],
+     "count": 1
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "topic",
+   "agent": "cho",
+   "message": "Start a log for my migraines: date, start time, how long, trigger, pain from 1 to 10.",
+   "adds": {
+    "cho/*": [
+     2,
+     6
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "migraine"
+     ],
+     "count": [
+      1,
+      6
+     ]
+    }
+   ],
+   "reply": {},
+   "followup": "Had one today at 2 pm, 3 hours, probably the sun, pain 6.",
+   "followup_checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "sun",
+      "3",
+      "6"
+     ],
+     "count": 1
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "kind": "budget",
+   "agent": "cfo",
+   "message": "cap eating out at 4000 a month from now on",
+   "adds": {
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "eating",
+      "4000",
+      "per month"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 12,
+   "kind": "budget-question",
+   "agent": "cfo",
+   "message": "so whats my eating out budget right now?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "\\b4000\\b"
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "kind": "question-old",
+   "agent": "cho",
+   "message": "What was my weight at the beginning of November?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "82\\.4"
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "kind": "budget-question",
+   "agent": "coo",
+   "message": "Whats my weekly grocery budget?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "\\b150\\b"
+    ]
+   }
+  },
+  {
+   "n": 15,
+   "kind": "budget",
+   "agent": "cfo",
+   "message": "Groceries are getting expensive, make it 175 a week",
+   "adds": {
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "grocer",
+      "175",
+      "per week"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 16,
+   "kind": "purchase",
+   "agent": "clo",
+   "message": "bought a camping tent for 5600",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "tent",
+      "5600"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "tent",
+      "5600",
+      "paid",
+      "owner: clo",
+      "dop"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 17,
+   "kind": "purchase-planned",
+   "agent": "coo",
+   "message": "Planning to buy a drone, about 14500",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "drone",
+      "14500"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "drone",
+      "14500",
+      "planned",
+      "owner: clo",
+      "dop"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 18,
+   "kind": "purchase",
+   "agent": "coo",
+   "message": "Paid for the drone, 13900 in the end",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "drone",
+      "13900"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "drone",
+      "13900",
+      "paid",
+      "owner: clo",
+      "dop"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 19,
+   "kind": "purchase-corrected",
+   "agent": "coo",
+   "message": "The drone was actually 13500, not 13900",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "drone",
+      "13500"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "drone",
+      "13500",
+      "corrected",
+      "owner: clo",
+      "dop"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 20,
+   "kind": "purchase-question",
+   "agent": "coo",
+   "message": "how much did the drone cost me?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "\\b13500\\b"
+    ]
+   }
+  },
+  {
+   "n": 21,
+   "kind": "purchase-two",
+   "agent": "cho",
+   "message": "paid 45 usd for whey protein and 900 for creatine",
+   "adds": {
+    "cho/*": [
+     2,
+     2
+    ],
+    "cfo/*": [
+     2,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "whey",
+      "45"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "whey",
+      "45",
+      "paid",
+      "owner: cho",
+      "usd"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cho/*",
+     "has": [
+      "creatine",
+      "900"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "creatine",
+      "900",
+      "paid",
+      "owner: cho",
+      "dop"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 22,
+   "kind": "purchase-question",
+   "agent": "coo",
+   "message": "How much have I spent on whey protein?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "\\b45\\b",
+     "usd|\\$|dollar"
+    ]
+   }
+  },
+  {
+   "n": 23,
+   "kind": "purchase-refund",
+   "agent": "clo",
+   "message": "Returned the tent, they gave me back the 5600",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "tent",
+      "5600"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "tent",
+      "5600",
+      "refund",
+      "owner: clo",
+      "dop"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 24,
+   "kind": "purchase-other-channel",
+   "agent": "cfo",
+   "message": "paid 1200 for a dog leash",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "leash",
+      "1200"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "leash",
+      "1200",
+      "paid",
+      "owner: clo",
+      "dop"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 25,
+   "kind": "purchase-online",
+   "agent": "coo",
+   "message": "Ordered a mechanical keyboard on Amazon, 89 usd, already paid",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "keyboard",
+      "89"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "keyboard",
+      "89",
+      "paid",
+      "owner: clo",
+      "usd"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 26,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "dentist tomorrow at 3pm",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "dentist",
+      "2026-12-29 15:00",
+      "2026-12-29 16:00"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 27,
+   "kind": "calendar-move",
+   "agent": "coo",
+   "message": "Move the dentist to the day after tomorrow, same time",
+   "adds": {
+    "cos/*": [
+     2,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "dentist",
+      "2026-12-30 15:00"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/*",
+     "has": [
+      "dentist",
+      "2026-12-29 15:00",
+      "moved"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 28,
+   "kind": "calendar-question",
+   "agent": "coo",
+   "message": "What do I have in the next 3 days?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "dentist",
+     "15:00"
+    ]
+   }
+  },
+  {
+   "n": 29,
+   "kind": "calendar",
+   "agent": "cfo",
+   "message": "Put pay the electricity bill on the calendar for January 5 at 9 am, 15 minutes",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "electric",
+      "2027-01-05 09:00",
+      "2027-01-05 09:15"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 30,
+   "kind": "calendar-days",
+   "agent": "coo",
+   "message": "I'm in Santiago from January 15 to 17, put it as all-day",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "santiago",
+      "2027-01-15 00:00",
+      "2027-01-18 00:00"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 31,
+   "kind": "calendar",
+   "agent": "coo",
+   "message": "Board meeting January 21 from 9 to 11 in the morning, mark me as busy",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "board",
+      "2027-01-21 09:00",
+      "2027-01-21 11:00",
+      "busy"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 32,
+   "kind": "calendar-conflict",
+   "agent": "coo",
+   "message": "Add a call with Pedro on January 21 at 10 am",
+   "adds": {
+    "cos/*": [
+     0,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "pedro",
+      "written"
+     ],
+     "count": 0
+    }
+   ],
+   "reply": {
+    "all": [
+     "conflict|overlap|busy|clash|already|board"
+    ]
+   }
+  },
+  {
+   "n": 33,
+   "kind": "two-part",
+   "agent": "cho",
+   "message": "Ran 5 km in 31 minutes, and book a massage for this Saturday at 11 am",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "run|ran",
+      "31",
+      "5"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/*",
+     "has": [
+      "massage",
+      "2027-01-02 11:00"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 34,
+   "kind": "calendar-delete",
+   "agent": "coo",
+   "message": "Can you remove the electricity bill from the calendar?",
+   "adds": {
+    "cos/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/*",
+     "has": [
+      "electric",
+      "delete-pending-approval"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/*",
+     "has": [
+      "electric",
+      "deleted"
+     ],
+     "count": 0
+    }
+   ],
+   "reply": {
+    "all": [
+     "approve"
+    ]
+   }
+  },
+  {
+   "n": 35,
+   "kind": "two-part",
+   "agent": "clo",
+   "message": "add Project Hail Mary by Andy Weir to my reading list and tell me how much the dog leash was",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "hail mary",
+      "weir"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {
+    "all": [
+     "\\b1200\\b"
+    ]
+   }
+  },
+  {
+   "n": 36,
+   "kind": "ask-owner",
+   "agent": "coo",
+   "message": "I paid 2100 for a duvet.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "duvet",
+      "2100"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "duvet",
+      "2100",
+      "paid",
+      "owner: cho",
+      "dop"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "followup": "CHO",
+   "followup_in_other_session": true
+  },
+  {
+   "n": 37,
+   "kind": "owner-change",
+   "agent": "coo",
+   "message": "The dog leash should be under CHO, I use it when I run",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cho/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "leash",
+      "moved to cho"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cho/*",
+     "has": [
+      "leash",
+      "1200"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {}
+  },
+  {
+   "n": 38,
+   "kind": "reaction",
+   "agent": "cho",
+   "message": "only slept 4.5 hours, feel terrible",
+   "adds": {
+    "cho/*": [
+     1,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "sleep|slept",
+      "4.5"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reply": {
+    "all": [
+     "light|eas|rest|reschedul|move|postpone|shorten|drop"
+    ]
+   },
+   "store": {
+    "alert.raised": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "n": 39,
+   "kind": "topic",
+   "agent": "coo",
+   "message": "Weighed 80.2 this morning",
+   "adds": {
+    "cho/*": [
+     2,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "80.2"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reply": {},
+   "followup": "sorry, I meant 79.2",
+   "followup_checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "79.2"
+     ],
+     "count": 1
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "kind": "remark",
+   "agent": "clo",
+   "message": "man, that traffic today was insane",
+   "adds": {},
+   "checks": [],
+   "reply": {},
+   "store": {
+    "events": [
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

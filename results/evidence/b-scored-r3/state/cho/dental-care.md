@@ -1,0 +1,1 @@
+# dental-care (synthetic seed)

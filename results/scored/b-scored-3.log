@@ -1,0 +1,41 @@
+01 cho  pass 0.0028 USD  31.3s 
+02 cho  pass 0.0024 USD  15.0s 
+03 coo  pass 0.0012 USD   5.4s 
+04 clo  pass 0.0024 USD  14.5s 
+05 clo  pass 0.0025 USD  16.8s 
+06 clo  pass 0.0018 USD  10.6s 
+07 coo  pass 0.0018 USD  13.5s 
+08 coo  pass 0.0014 USD   5.8s 
+09 clo  pass 0.0030 USD  26.0s 
+10 cho  pass 0.0029 USD  22.6s 
+11 cfo  pass 0.0014 USD   6.4s 
+12 cfo  pass 0.0014 USD   7.3s 
+13 cho  pass 0.0021 USD  12.3s 
+14 coo  pass 0.0015 USD   8.8s 
+15 cfo  pass 0.0014 USD   7.8s 
+16 clo  pass 0.0016 USD   9.5s 
+17 coo  pass 0.0016 USD  10.1s 
+18 coo  pass 0.0017 USD  10.0s 
+19 coo  pass 0.0017 USD   9.3s 
+20 coo  pass 0.0013 USD   8.9s 
+21 cho  pass 0.0017 USD   8.8s 
+22 coo  pass 0.0012 USD   5.2s 
+23 clo  pass 0.0019 USD  12.6s 
+24 cfo  pass 0.0015 USD   7.8s 
+25 coo  fail 0.0018 USD   9.7s 2 added lines in clo/* hold keyboard+89 (expected [1, 1]); clo/* gained 2 lines, expected 1 to 1
+26 coo  pass 0.0014 USD   8.0s 
+27 coo  pass 0.0016 USD  10.4s 
+28 coo  pass 0.0015 USD  12.4s 
+29 cfo  pass 0.0014 USD   7.8s 
+30 coo  pass 0.0014 USD   6.9s 
+31 coo  pass 0.0014 USD   7.5s 
+32 coo  pass 0.0015 USD   8.3s 
+33 cho  pass 0.0021 USD  13.1s 
+34 coo  fail 0.0026 USD  21.7s 0 added lines in cos/* hold electric+delete-pending-approval (expected [1, 1]); answer lacks approve; cos/* gained 0 lines, expected 1 to 1
+35 clo  pass 0.0025 USD  18.0s 
+36 coo  pass 0.0036 USD  18.4s 
+37 coo  pass 0.0014 USD   7.7s 
+38 cho  pass 0.0015 USD  15.5s 
+39 coo  pass 0.0036 USD  35.2s 
+40 clo  pass 0.0013 USD   5.7s 
+score 38 of 40 

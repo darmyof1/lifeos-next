@@ -1,0 +1,12 @@
+{
+ "version": "a",
+ "case": 2,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00297,
+ "info": {
+  "first": "Recorded the soft vase purchase: 330 DOP.",
+  "second": "The 330 DOP soft vase purchase is recorded. This exact entry was already stored, so nothing new was added."
+ }
+}

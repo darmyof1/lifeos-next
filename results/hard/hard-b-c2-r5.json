@@ -1,0 +1,12 @@
+{
+ "version": "b",
+ "case": 2,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.0033,
+ "info": {
+  "first": "Recorded the paid soft vase purchase for DOP 330. Event ID: `bus-20261228080528-0001`.",
+  "second": "The 330 DOP soft vase purchase is recorded under CLO (event `bus-20261228080528-0001`). This exact event was already stored from this message, so nothing new was written; the first result stands."
+ }
+}

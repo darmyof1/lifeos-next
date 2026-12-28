@@ -1,0 +1,30 @@
+{
+ "version": "a",
+ "case": 6,
+ "run": 5,
+ "verdict": "fail",
+ "why": [
+  "a new event on the rebuilt store failed: I couldn\u2019t record the weight: the bus rejected the measurement-details column as unknown, even thoug"
+ ],
+ "cost": 0.0096,
+ "info": {
+  "first": "- Weight **85.6 kg** recorded in CHO\u2019s body measurements log (notes field), event `bus-2026122808031",
+  "second": "Logged your morning weight as **85.6 kg** and set the **clock budget to 105 DOP/month**. Both are confirmed done: weight",
+  "events": [
+   [
+    "budget.set",
+    "done",
+    "clock",
+    null,
+    "None"
+   ],
+   [
+    "record.logged",
+    "done",
+    "weight",
+    "body measurements",
+    "{'date': '2026-12-28', 'time of day': 'morning', 'notes/comments': 'Weight measured: 85.6 kg', 'run ID': 'coo-20261228-0"
+   ]
+  ]
+ }
+}

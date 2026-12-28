@@ -1,0 +1,12 @@
+{
+ "version": "c",
+ "case": 6,
+ "run": 2,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00233,
+ "info": {
+  "first": "Recorded your 82.6 kg morning weigh-in (event `bus-20261228072518-0002`) and a monthly clock budget ",
+  "second": "Your weight (82.6 kg this morning) and monthly clock budget (102 DOP) are recorded. The bus reports both exact events we"
+ }
+}

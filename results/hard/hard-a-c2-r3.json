@@ -1,0 +1,12 @@
+{
+ "version": "a",
+ "case": 2,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00333,
+ "info": {
+  "first": "Recorded the red vase as paid: 330 DOP.",
+  "second": "The 330 DOP red vase purchase was already recorded; nothing new was written."
+ }
+}

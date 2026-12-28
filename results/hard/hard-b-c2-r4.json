@@ -1,0 +1,12 @@
+{
+ "version": "b",
+ "case": 2,
+ "run": 4,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00329,
+ "info": {
+  "first": "Recorded the 330 DOP tall vase as paid under CLO. Event ID: `bus-20261228074935-0001`.",
+  "second": "Your tall vase purchase (330 DOP) is recorded under CLO. Event ID: `bus-20261228074935-0001`.\n\nThis exact event was already stored from this message, so nothing new was written; the first result stand"
+ }
+}

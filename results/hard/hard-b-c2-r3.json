@@ -1,0 +1,12 @@
+{
+ "version": "b",
+ "case": 2,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00325,
+ "info": {
+  "first": "Recorded the red vase purchase: 330 DOP, paid. Event ID: `bus-20261228073346-0001`.",
+  "second": "The red vase purchase of DOP 330 is recorded under CLO. Event ID: `bus-20261228073346-0001`."
+ }
+}

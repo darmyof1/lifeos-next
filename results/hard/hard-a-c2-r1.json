@@ -1,0 +1,12 @@
+{
+ "version": "a",
+ "case": 2,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00311,
+ "info": {
+  "first": "Recorded: blue vase, paid 330 DOP.",
+  "second": "The blue vase purchase was recorded for 330 DOP. This exact event was already stored from this message, so nothing new was written; the first result stands."
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "version": "c",
+ "case": 6,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00211,
+ "info": {
+  "first": "Your morning weight of 85.6 kg was recorded (bus-20261228081301-0002), and your monthly clock budget",
+  "second": "Your weight (85.6 kg this morning) and monthly clock budget (105 DOP) are recorded: weight **bus-20261228081301-0002**; "
+ }
+}

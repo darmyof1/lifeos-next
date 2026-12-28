@@ -1,0 +1,12 @@
+{
+ "version": "c",
+ "case": 6,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00218,
+ "info": {
+  "first": "Recorded your weight, 83.6 kg this morning, and your monthly clock budget of DOP 103. Event IDs: wei",
+  "second": "Weight (83.6 kg this morning) and the monthly clock budget (103 DOP) are recorded. Weight: `bus-20261228074130-0002`; bu"
+ }
+}

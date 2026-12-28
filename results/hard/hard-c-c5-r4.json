@@ -1,0 +1,13 @@
+{
+ "version": "c",
+ "case": 5,
+ "run": 4,
+ "verdict": "fail",
+ "why": [
+  "lines after the restart: (1, 1), weight lines 0 (expected (1, 1) and 1)"
+ ],
+ "cost": 0.00099,
+ "info": {
+  "first": "Your weight, 84.45 kg this morning, was recorded in body measurements. Event ID: `bus-20261228075654"
+ }
+}
