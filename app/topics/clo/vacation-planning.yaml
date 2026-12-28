@@ -1,0 +1,6 @@
+name: vacation planning
+owner: clo
+fields:
+  - {name: what, type: text, required: true}
+  - {name: status, type: text, column: "status/details"}
+  - {name: trip, type: text}

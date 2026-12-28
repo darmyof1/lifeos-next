@@ -1,0 +1,102 @@
+// Topic definitions (handover 59 point 3): one small YAML file a person can read, <owner>/state/<slug>.topic.yaml. Code checks required fields, types and choices
+// BEFORE anything is stored, keeps the values by field with their types, and makes the Markdown or CSV cells from them.
+import fs from "node:fs";
+import path from "node:path";
+import YAML from "yaml";
+
+export const TYPES_OF_FIELD = ["text", "integer", "number", "choice", "date"];
+// Field names match without looking at capitals, spaces, hyphens and underscores.
+export const squash = (s) => String(s ?? "").toLowerCase().replace(/[\s_-]+/g, "");
+const slugOf = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+export function parseDef(text) {
+  const d = YAML.parse(text);
+  if (!d?.name || !Array.isArray(d.fields)) throw new Error("a topic definition needs name and fields");
+  return d;
+}
+const defPath = (root, owner, name) => path.join(root, owner, "state", slugOf(name) + ".topic.yaml");
+export function loadDef(root, owner, topic) {
+  const p = defPath(root, owner, topic);
+  return fs.existsSync(p) ? parseDef(fs.readFileSync(p, "utf8")) : null;
+}
+export function saveDef(root, def) {
+  const p = defPath(root, def.owner, def.name);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, YAML.stringify(def));
+}
+// The fields an agent asked for, checked. Returns { ok, fields, required } or { ok:false, error }.
+export function cleanFields(list) {
+  const fields = [], seen = new Set();
+  for (const raw of Array.isArray(list) ? list : []) {
+    const f = typeof raw === "string" ? { name: raw } : raw ?? {};
+    const name = String(f.name ?? "").trim().replace(/\s+/g, " "), type = f.type ?? "text";
+    if (!name || name.length > 40 || /[|,\n]/.test(name)) return { ok: false, error: "a field name is 1 to 40 characters without | or comma" };
+    if (["runid", "eventid"].includes(squash(name))) continue;
+    if (seen.has(squash(name))) return { ok: false, error: `the field "${name}" is named twice` };
+    if (!TYPES_OF_FIELD.includes(type)) return { ok: false, error: `field type must be one of ${TYPES_OF_FIELD.join(", ")}` };
+    const out = { name, type };
+    if (type === "choice") { const c = (Array.isArray(f.choices) ? f.choices : []).map((x) => String(x).trim()).filter(Boolean); if (c.length < 2) return { ok: false, error: `the choice field "${name}" needs at least two choices` }; out.choices = c; }
+    for (const k of ["min", "max"]) if (Number.isFinite(f[k])) out[k] = f[k];
+    if (f.unit) out.unit = String(f.unit).slice(0, 10);
+    if (f.required === true) out.required = true;
+    seen.add(squash(name)); fields.push(out);
+  }
+  if (!fields.length || fields.length > 28) return { ok: false, error: "give 1 to 28 fields" };
+  return { ok: true, fields };
+}
+export const columnsFor = (def) => [...(def.fields.some((f) => squash(f.column ?? f.name).startsWith("date")) ? [] : ["date"]), ...new Set(def.fields.map((f) => f.column ?? f.name)), "run ID", "event ID"];
+
+const unitWords = (u) => (u === "%" ? "(?:%|percent)" : u === "kg" ? "(?:kg|kgs|kilos?)" : u === "min" ? "(?:min|mins|minutes?)" : u ? u.replace(/[^a-z]/gi, "") : "(?!)");
+function typed(f, raw) {
+  const s = String(raw).replace(/\s+/g, " ").trim();
+  if (!s) return { skip: true };
+  if (f.type === "integer" || f.type === "number") {
+    const n = Number(s.replace(new RegExp(`\\s*${unitWords(f.unit)}$`, "i"), "").replace(/(?<=\d),(?=\d{3}\b)/g, ""));
+    if (!Number.isFinite(n) || (f.type === "integer" && !Number.isInteger(n))) return { error: `${f.name} must be ${f.type === "integer" ? "a whole number" : "a number" + (f.unit ? " in " + f.unit : "")}, not "${s.slice(0, 20)}"` };
+    if ((f.min !== undefined && n < f.min) || (f.max !== undefined && n > f.max)) return { error: `${f.name} must be from ${f.min ?? "any"} to ${f.max ?? "any"}` };
+    return { value: n };
+  }
+  if (f.type === "choice") { const hit = f.choices.find((c) => squash(c) === squash(s)); return hit ? { value: hit } : { error: `${f.name} must be one of ${f.choices.join(", ")}` }; }
+  if (f.type === "date") return /^\d{4}-\d{2}-\d{2}$/.test(s) ? { value: s } : { error: `${f.name} must be a date YYYY-MM-DD` };
+  return { value: s.slice(0, 300) };
+}
+const NOTE_FIELD = /^(notes?|comments)$/;
+// values: what the agent sent by name; note: its free text. Returns { ok, data } (typed values by field name) or { ok:false, missing, errors }.
+export function checkValues(def, values, note) {
+  const data = {}, errors = [];
+  const find = (key) => def.fields.find((f) => [f.name, f.column, f.unit ? f.name + f.unit : null, f.unit === "%" ? f.name + "percent" : null].some((n) => n && squash(n) === squash(key)));
+  for (const [key, raw] of Object.entries(values ?? {})) {
+    const f = find(key);
+    if (!f) { errors.push(`unknown field "${key}" (fields: ${def.fields.map((x) => x.name).join(", ")})`); continue; }
+    const t = typed(f, raw);
+    if (t.error) errors.push(t.error); else if (!t.skip) data[f.name] = t.value;
+  }
+  if (String(note ?? "").trim()) {
+    const nf = def.fields.find((f) => NOTE_FIELD.test(f.name));
+    for (const f of def.fields.filter((x) => (x.type === "number" || x.type === "integer") && data[x.name] === undefined)) {
+      if (new RegExp(`\\b${f.name.replace(/[^a-z ]/gi, "")}\\b\\D{0,12}\\d`, "i").test(note)) errors.push(`"${f.name}" is in the note: give it as the field ${f.name} instead`);
+    }
+    if (nf && data[nf.name] === undefined) data[nf.name] = String(note).trim().slice(0, 300);
+  }
+  for (const f of def.fields) if (data[f.name] === undefined && f.default !== undefined) data[f.name] = f.default;
+  const status = def.fields.find((f) => f.type === "choice" && def.required_when?.[data[f.name]]);
+  const required = status ? def.required_when[data[status.name]] : def.fields.filter((f) => f.required).map((f) => f.name);
+  const missing = required.filter((n) => data[n] === undefined);
+  if (def.at_least_one && !def.at_least_one.some((n) => data[n] !== undefined)) missing.push(`at least one of ${def.at_least_one.join(", ")}`);
+  return missing.length || errors.length ? { ok: false, missing, errors } : { ok: true, data };
+}
+const withUnit = (f, v) => (f.unit ? `${v}${f.unit === "%" ? "" : " "}${f.unit}` : String(v));
+const worded = (f, v) => (f.type === "integer" || f.type === "number" ? `${f.name} ${withUnit(f, v)}` : String(v));
+// The cells by column name, made from the typed values. A field without a column of its own (several fields in one column, or a field added later) is written with its name.
+export function toColumns(def, cols, data) {
+  const parts = new Map(), spare = cols.find((c) => /notes?\b|details|comments/i.test(c)) ?? cols.filter((c) => !/^(date\b.*|run id|event id)$/i.test(c)).pop();
+  for (const f of def.fields) {
+    if (data[f.name] === undefined) continue;
+    const want = squash(f.column ?? f.name), col = cols.find((c) => squash(c) === want);
+    const to = col ?? spare, shared = !col || def.fields.filter((x) => squash(x.column ?? x.name) === want).length > 1;
+    const text = shared && f.name !== "other" && !(col && NOTE_FIELD.test(f.name)) ? (f.type === "integer" || f.type === "number" ? worded(f, data[f.name]) : `${f.name} ${data[f.name]}`) : f.type === "number" || f.type === "integer" ? withUnit(f, data[f.name]) : String(data[f.name]);
+    parts.set(to, [...(parts.get(to) ?? []), text]);
+  }
+  return Object.fromEntries([...parts].map(([c, t]) => [c, t.join(", ")]));
+}
+export const said = (def, data) => def.fields.filter((f) => data[f.name] !== undefined).map((f) => worded(f, data[f.name])).join(", ");

@@ -1,0 +1,15 @@
+name: body measurements
+owner: cho
+fields:
+  - {name: weight, type: number, unit: "kg", column: "measurement details"}
+  - {name: waist, type: number, unit: "cm", column: "measurement details"}
+  - {name: body fat, type: number, unit: "%", column: "measurement details"}
+  - {name: height, type: number, unit: "cm", column: "measurement details"}
+  - {name: BMI, type: number, column: "measurement details"}
+  - {name: chest, type: number, unit: "cm", column: "measurement details"}
+  - {name: hips, type: number, unit: "cm", column: "measurement details"}
+  - {name: pulse, type: number, unit: "bpm", column: "measurement details"}
+  - {name: other, type: text, column: "measurement details"}
+  - {name: time of day, type: text}
+  - {name: notes, type: text, column: "notes/comments"}
+at_least_one: [weight, waist, body fat, height, BMI, chest, hips, pulse, other]

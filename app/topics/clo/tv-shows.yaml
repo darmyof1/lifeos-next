@@ -1,0 +1,13 @@
+name: tv shows
+owner: clo
+fields:
+  - {name: show, type: text, required: true}
+  - {name: season, type: integer, required: true}
+  - {name: episode, type: integer, required: true}
+  - {name: status, type: choice, choices: [planned, watching, finished, dropped], default: watching}
+  - {name: rating, type: number, min: 1, max: 10}
+  - {name: notes, type: text}
+required_when:
+  planned: [show]
+  finished: [show]
+  dropped: [show]

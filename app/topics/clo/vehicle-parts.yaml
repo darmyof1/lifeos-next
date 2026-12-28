@@ -1,0 +1,7 @@
+name: vehicle parts
+owner: clo
+fields:
+  - {name: part, type: text, required: true}
+  - {name: vehicle, type: text}
+  - {name: cost, type: number}
+  - {name: note, type: text}

@@ -1,0 +1,15 @@
+name: clothing data
+owner: clo
+fields:
+  - {name: clothing type, type: text, required: true}
+  - {name: brand, type: text}
+  - {name: size label, type: text}
+  - {name: shoes size, type: text, column: "shoes size (US)"}
+  - {name: chest, type: text}
+  - {name: waist, type: text}
+  - {name: hips, type: text}
+  - {name: sleeve length, type: text}
+  - {name: inseam, type: text}
+  - {name: shoulder width, type: text}
+  - {name: length, type: text, column: "length (overall)"}
+  - {name: material, type: text}

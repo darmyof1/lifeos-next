@@ -1,0 +1,19 @@
+name: nutrition catalog
+owner: cho
+fields:
+  - {name: item name, type: text, required: true}
+  - {name: type, type: text}
+  - {name: nutrient type, type: text}
+  - {name: main ingredients, type: text}
+  - {name: main benefit, type: text}
+  - {name: gastrointestinal, type: text}
+  - {name: anxiety-reducing, type: text}
+  - {name: anti-inflammatory, type: text}
+  - {name: sleep support, type: text}
+  - {name: stress support, type: text}
+  - {name: antioxidant, type: text}
+  - {name: paleo, type: text}
+  - {name: keto, type: text}
+  - {name: carnivore, type: text}
+  - {name: best store, type: text}
+  - {name: notes, type: text, column: "notes/source"}

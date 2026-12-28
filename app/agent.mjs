@@ -16,7 +16,7 @@ import { makeChecker } from "../bus/src/checker.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const AGENT = "coo";                       // the bus knows the one agent as the COO: it may publish for every owner
-const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked", "owner.changed", "ceo.asked", "topic.created", "alert.raised"];
+const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked", "owner.changed", "ceo.asked", "topic.created", "topic.field_added", "alert.raised"];
 const PRICE = { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 };   // USD per million tokens, from the model catalog of the host
 const HISTORY = 12, ROUNDS = 12, TRIES = 3, BACKOFF = (process.env.C_BACKOFF_MS ?? "0,2000,5000").split(",").map(Number);   // C_BACKOFF_MS is for the tests
 

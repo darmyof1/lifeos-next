@@ -1,0 +1,6 @@
+name: pet care
+owner: clo
+fields:
+  - {name: what, type: text, required: true, column: "what (bath/vaccine/grooming)"}
+  - {name: dog, type: text, required: true}
+  - {name: details, type: text}

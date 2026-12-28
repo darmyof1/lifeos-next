@@ -1,0 +1,18 @@
+name: workout tracker
+owner: cho
+fields:
+  - {name: exercise, type: text, required: true}
+  - {name: muscle group, type: text, column: "muscle group/specific"}
+  - {name: category, type: text, column: "category/type"}
+  - {name: equipment, type: text}
+  - {name: sets, type: integer}
+  - {name: reps, type: integer}
+  - {name: weight, type: number, unit: "kg"}
+  - {name: tempo, type: text}
+  - {name: rest, type: text}
+  - {name: RPE, type: number, min: 1, max: 10, column: "RPE/intensity"}
+  - {name: duration, type: number, unit: "min"}
+  - {name: distance, type: number, unit: "km"}
+  - {name: workout focus, type: text}
+  - {name: limitation, type: text}
+  - {name: notes, type: text, column: "progress/notes"}

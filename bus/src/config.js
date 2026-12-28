@@ -1,7 +1,7 @@
 // Shared constants: agents, types, who may request what (design section 6), owners and their files.
 export const AGENTS = ["coo", "cos", "cho", "cfo", "clo"];
 export const CHIEFS = ["cho", "cfo", "clo"];
-export const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked", "owner.changed", "ceo.asked", "topic.created", "alert.raised"];
+export const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked", "owner.changed", "ceo.asked", "topic.created", "topic.field_added", "alert.raised"];
 export const ITEM_STATUS = ["planned", "paid", "corrected", "refunded"];
 // Owner file per owner agent (state folder of that agent).
 export const OWNER_FILE = { cho: "health-plan.md", clo: "lifestyle.md", cfo: "budget.md" };

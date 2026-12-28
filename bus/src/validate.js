@@ -1,5 +1,6 @@
 // Field checks. Every error is short and says what to correct. Refuses card-like and token-like values.
 import { AGENTS, TYPES, ITEM_STATUS, OWNER_FILE, mayRequest } from "./config.js";
+import { cleanFields, columnsFor, squash } from "./topicdef.js";
 
 const CARD = /\b(?:\d[ -]?){13,19}\b/g;
 const luhn = (digits) => { let s = 0, d = false; for (let i = digits.length - 1; i >= 0; i--) { let n = +digits[i]; if (d) { n *= 2; if (n > 9) n -= 9; } s += n; d = !d; } return s % 10 === 0; };
@@ -50,11 +51,26 @@ export function validatePublish(from, p) {
       const name = String(p.name).trim().replace(/\s+/g, " ");
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       if (!/^[A-Za-z0-9][A-Za-z0-9 -]{0,58}$/.test(name) || !slug) return bad("the topic name may hold letters, digits, spaces and hyphens only");
-      const cols = (Array.isArray(p.columns) ? p.columns : []).map((c) => String(c).trim().replace(/\s+/g, " ")).filter(Boolean);
+      let def = null;
+      if (Array.isArray(p.fields) && p.fields.length) { const c = cleanFields(p.fields); if (!c.ok) return bad(c.error); def = { name, owner: p.owner, fields: c.fields }; }
+      const cols = (def ? columnsFor(def).filter((c) => !/^(run id|event id)$/i.test(c)) : Array.isArray(p.columns) ? p.columns : []).map((c) => String(c).trim().replace(/\s+/g, " ")).filter(Boolean);
       if (cols.length < 2 || cols.length > 30 || cols.some((c) => c.length > 60 || /[|\n]/.test(c))) return bad("give 2 to 30 column names (no | in a name); run ID and event ID are added by code");
       const all = [...cols.filter((c) => !/^(run id|event id)$/i.test(c)), "run ID", "event ID"];
       const o = mayRequest(from, p.type, p.owner); if (o) return bad(o);
-      ev.to = p.owner; ev.item = name; ev.status = "created"; ev.fields = { owner: p.owner, name, file: slug + ".md", columns: all.join(", ") };
+      if (!def) {   // only column names given: text fields, the first one that is not the date is required
+        const c = cleanFields(cols.filter((x) => !["runid", "eventid"].includes(squash(x))).map((x) => ({ name: x.slice(0, 40).replace(/,/g, " "), type: "text" })));
+        if (c.ok) { const first = c.fields.find((f) => !squash(f.name).startsWith("date")); if (first) first.required = true; def = { name, owner: p.owner, fields: c.fields }; }
+      }
+      ev.to = p.owner; ev.item = name; ev.status = "created"; ev.fields = { owner: p.owner, name, file: slug + ".md", columns: all.join(", "), def, required: def ? def.fields.filter((f) => f.required).map((f) => f.name) : [] };
+      break;
+    }
+    case "topic.field_added": {
+      e = need("owner") || need("name") || need("fields");
+      if (e) return bad(e + " (topic.field_added needs owner, name of the topic and fields with the one new field)");
+      const c = cleanFields([].concat(p.fields).slice(0, 1)); if (!c.ok) return bad(c.error);
+      const o = mayRequest(from, "topic.created", p.owner); if (o) return bad(o);
+      const { required, ...field } = c.fields[0];   // a field added later is always optional
+      ev.to = p.owner; ev.item = String(p.name).trim().slice(0, 60); ev.status = "changed"; ev.fields = { owner: p.owner, name: ev.item, field };
       break;
     }
     case "alert.raised": {

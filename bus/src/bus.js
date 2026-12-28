@@ -11,6 +11,7 @@ import { norm, closest } from "./names.js";
 import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
 import { approvalIn, orderIn } from "./ceo.js";
 import { sayFor } from "./say.js";
+import { loadDef, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields } from "./topicdef.js";
 
 const brief = (ev) => ({ event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
@@ -139,6 +140,11 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const have = topics(ev.fields.owner);
       if (have.some((x) => norm(x.topic) === norm(ev.item) || x.file === ev.fields.file) || fs.existsSync(path.join(root, ev.fields.owner, "state", ev.fields.file))) return { ok: false, error: `a topic or file with that name already exists for ${ev.fields.owner}; use it (bus_read view topics, agent ${ev.fields.owner})`, topics: have.map((x) => x.topic) };
     }
+    if (ev.type === "topic.field_added") {   // 59 point 3: a definition can get a new OPTIONAL field later; old lines stay as they are
+      const def = loadDef(root, ev.fields.owner, ev.item);
+      if (!def) return { ok: false, error: `no topic definition "${ev.item}" for ${ev.fields.owner} (bus_read view topics lists them)` };
+      if (def.fields.some((f) => squash(f.name) === squash(ev.fields.field.name))) return { ok: false, error: `${def.name} already has the field "${ev.fields.field.name}"` };
+    }
     if (ev.type === "owner.changed") {
       // A2: change of owner. The purchase is found by code (follows names it when the item has more than one); its lines stay, a "moved" line goes to each owner's file.
       const same = ev.request_id ? store.search({ item: ev.item, type: "owner.changed", named: true, limit: 20 }).find((e) => e.request_id === ev.request_id && e.fields.to_owner === ev.fields.to_owner) : null;
@@ -165,6 +171,13 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if ((ev.type === "record.logged" || ev.type === "purchase.recorded") && ev.fields.topic && !ev.fields.file) {
       const t = topicFile(ev.fields.owner, ev.fields.topic, ev.type === "purchase.recorded" ? "purchase" : "record");
       if (t.error) return { ok: false, error: t.error, topics: t.topics };
+      const def = ev.type === "record.logged" ? loadDef(root, ev.fields.owner, ev.fields.topic) : null;
+      if (def) {   // 59 point 3: required fields, types and choices are checked BEFORE anything is stored
+        const c = checkValues(def, ev.fields.values, ev.fields.note);
+        if (!c.ok) return { ok: false, missing: c.missing.length ? c.missing : undefined, fields: def.fields, error: `not saved: ${[c.missing.length ? `${def.name} needs ${c.missing.join(" and ")}: ask him for exactly these, then publish again with ALL values, the ones he gave before too` : "", ...c.errors].filter(Boolean).join("; ")}` };
+        const cols = splitColumns(t.columns);
+        ev.fields.data = c.data; ev.fields.said = said(def, c.data); ev.fields.values = toColumns(def, cols, c.data); ev.fields.note = ""; ev.fields.topic = def.name;
+      }
       ev.fields.file = t.file; if (t.csv) ev.fields.csv = true; if (ev.type === "purchase.recorded") ev.fields.columns = t.columns;
       if (t.csv && ev.type === "record.logged" && !ev.fields.values && ev.fields.note) { const nc = splitColumns(t.columns).find((c) => /^(note|notes)\b/i.test(c)); if (!nc) return { ok: false, error: `the csv file of topic "${ev.fields.topic}" has no note column: log values by column name`, columns: splitColumns(t.columns) }; ev.fields.values = { [nc]: ev.fields.note }; }
       if (ev.type === "record.logged" && ev.fields.values) {   // B8: values by column name, checked against the topic's columns
@@ -186,6 +199,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const planned = store.search({ item: ev.item, status: "planned", type: "purchase.recorded", named: true, limit: 1 })[0];
       if (planned && planned.fields.owner === ev.fields.owner && planned.state === "done") ev.follows = planned.id; // code, not the model, links a payment to its plan
     }
+    if (ev.type === "record.logged" && !ev.fields.topic && ev.fields.owner === "cho" && !ev.new && loadDef(root, "cho", "body measurements") && /\b(weigh\w*|weight|waist|body fat)\b\D{0,20}\d/i.test(`${ev.item} ${ev.fields.note}`)) return { ok: false, error: "not saved: this is a body measurement: publish it with topic body measurements and its number fields in values" };
     if (ev.type === "record.logged" && !ev.fields.topic && ["cho", "clo"].includes(ev.fields.owner)) {   // 59 point 2: the same thing as a purchase AND as a record without a topic: only the purchase
       const words = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean), mine = words(ev.item);
       const within = (a, b) => a.length > 0 && a.every((w) => b.includes(w));
@@ -207,9 +221,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     try {
       if (ev.type === "alert.raised") { const x = await react(stored, {}); return { ok: true, event_id: stored.id, state: x.state, proposal: x.proposal, note: x.note, proposal_id: x.proposal_id }; }
       if (ev.type === "ceo.asked") { store.setState(stored.id, "open"); return { ok: true, event_id: stored.id, state: "open", note: "stored as open: any session of any agent sees it with bus_read view open and closes it with bus_finish when the CEO answers, in any channel" }; }
-      if (["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created"].includes(ev.type)) {
+      if (["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created", "topic.field_added"].includes(ev.type)) {
         const r = finishWrites(stored);
-        if (ev.type === "topic.created") return { ...r, file: ev.fields.file };
+        if (ev.type === "topic.created") return { ...r, file: ev.fields.file, required: ev.fields.required, tell_ceo: `Made. Required fields: ${ev.fields.required.join(", ") || "none"}. Tell him which fields you took as required.` };
+        if (ev.type === "topic.field_added") return r;
         const bp = r.ok ? budgetPassed(store.get(stored.id)) : null;
         if (bp) {   // the alert is made by code; the reaction runs now; its text comes back to the agent that told us, who tells the CEO
           const a = store.publish({ type: "alert.raised", from: "coo", to: null, request_id: ev.request_id + "#budget", item: "budget.passed", status: "raised", follows: stored.id, fields: { kind: "budget.passed", detail: bp, summary: null }, new: false, test: 0, host_msg: false, woken: true }).event;
@@ -225,7 +240,13 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     return { ok: false, error: "unhandled type" };
   }
 
+  function writeDef(ev) {   // the definition file is made from the stored event, so a restart can finish it
+    const f = ev.fields;
+    if (ev.type === "topic.created" && f.def && !loadDef(root, f.owner, f.name)) saveDef(root, f.def);
+    if (ev.type === "topic.field_added") { const d = loadDef(root, f.owner, f.name); if (d && !d.fields.some((x) => squash(x.name) === squash(f.field.name))) saveDef(root, { ...d, fields: [...d.fields, f.field] }); }
+  }
   function finishWrites(ev) {
+    writeDef(ev);
     writers.plan(ev);
     const all = writers.run(ev);
     if (!all) throw new Error("a line is missing");
@@ -291,7 +312,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (q.view === "topics") {   // the owner's topic files a purchase can go to (columns fit) and all its topics
       if (!["cho", "clo", "cfo"].includes(q.agent)) return { ok: false, error: "set agent to the owner (cho, clo or cfo)" };
       const all = topics(q.agent);
-      return { ok: true, view: "topics", owner: q.agent, topics: all.map((x) => ({ topic: x.topic, file: x.file, columns: (x.csv ? splitColumns(x.columns).length >= 2 : columnsKnown(x.columns)) ? splitColumns(x.columns) : null })), purchase_topics: all.filter((t) => WRITABLE(t.file) && columnsFit(parseColumns(t.columns), t.csv)).map((t) => t.topic), other_topics: all.filter((t) => !(WRITABLE(t.file) && columnsFit(parseColumns(t.columns), t.csv))).map((t) => t.topic) };
+      const fieldsOf = (x) => { const d = loadDef(root, q.agent, x.topic); return d ? { fields: d.fields, required_when: d.required_when, at_least_one: d.at_least_one } : {}; };
+      return { ok: true, view: "topics", owner: q.agent, topics: all.map((x) => ({ topic: x.topic, file: x.file, ...fieldsOf(x), columns: (x.csv ? splitColumns(x.columns).length >= 2 : columnsKnown(x.columns)) ? splitColumns(x.columns) : null })), purchase_topics: all.filter((t) => WRITABLE(t.file) && columnsFit(parseColumns(t.columns), t.csv)).map((t) => t.topic), other_topics: all.filter((t) => !(WRITABLE(t.file) && columnsFit(parseColumns(t.columns), t.csv))).map((t) => t.topic) };
     }
     if (q.view === "open") {   // questions asked of the CEO that no one has closed yet; every agent sees all of them
       const rows = store.search({ item: q.item, type: "ceo.asked", named: !!q.item, includeTests: true, limit: 50 }).filter((e) => e.state === "open");
@@ -379,7 +401,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
         if (store.writesOf(ev.id).every((w) => w.done)) store.setState(ev.id, "done", { result: { written: true, closed: "at start" } });
         continue;
       }
-      if (!["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created"].includes(ev.type)) continue;
+      if (!["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created", "topic.field_added"].includes(ev.type)) continue;
+      writeDef(ev);
       if (store.writesOf(ev.id).length === 0) { if (!stale) continue; writers.plan(ev); writers.run(ev); } // stored, but the crash came before its lines were planned
       if (store.writesOf(ev.id).every((w) => w.done)) store.setState(ev.id, "done", { result: { landed: "completed at start" } });
     }

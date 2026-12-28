@@ -1,0 +1,13 @@
+name: ecommerce purchases
+owner: clo
+fields:
+  - {name: item, type: text, required: true}
+  - {name: site, type: text}
+  - {name: amount, type: number}
+  - {name: order no, type: text}
+  - {name: status, type: text}
+  - {name: courier, type: text}
+  - {name: shipper, type: text}
+  - {name: tracking, type: text}
+  - {name: pounds, type: number}
+  - {name: note, type: text}
