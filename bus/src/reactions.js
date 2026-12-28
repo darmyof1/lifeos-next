@@ -2,14 +2,12 @@
 // none between 22:00 and 07:00 (AST; kept for the morning), no reaction to a reaction. Nothing here changes a record, a budget or the calendar.
 import fs from "node:fs";
 
-export const DEFAULTS = {
-  max_per_day: 3, quiet: ["22:00", "07:00"],
-  alerts: {
-    "sleep.low": { wake: "cos", task: "The CEO slept only {hours} hours. Propose ONE lighter day, and begin your answer with the words \"A lighter day:\" then what to move, shorten or drop today or tomorrow, from the calendar you hold (when nothing is booked, say so and suggest keeping the day light). Change nothing: answer with the proposal in at most three sentences." },
-    "budget.passed": { wake: "cfo", task: "The CEO's budget \"{budget}\" ({amount} {currency} per {period}) is passed: {spent} {currency} is spent so far. Tell the CEO in at most two sentences, in plain words, what he should know. Change nothing." },
-    "calendar.conflict": { wake: "cos", task: "A calendar conflict: {summary}. Propose the nearest free times in at most two sentences. Change nothing." },
-  },
-};
+// The wording lives in ONE place: reactions.default.json next to src/. The code reads it; the installer copies it to reactions.json; driftOf() names every alert whose installed text differs.
+export const DEFAULTS = JSON.parse(fs.readFileSync(new URL("../reactions.default.json", import.meta.url), "utf8"));
+export function driftOf(file) {
+  try { if (!file || !fs.existsSync(file)) return []; const j = JSON.parse(fs.readFileSync(file, "utf8")); return Object.keys(DEFAULTS.alerts).filter((k) => JSON.stringify(j.alerts?.[k] ?? null) !== JSON.stringify(DEFAULTS.alerts[k])); }
+  catch { return ["unreadable"]; }
+}
 export function loadReactions(file) {
   try { if (file && fs.existsSync(file)) { const j = JSON.parse(fs.readFileSync(file, "utf8")); return { ...DEFAULTS, ...j, alerts: { ...(j.alerts ?? {}) } }; } } catch { /* a damaged file means the safe defaults */ }
   return DEFAULTS;

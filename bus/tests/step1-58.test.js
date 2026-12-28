@@ -31,6 +31,7 @@ test("58-1e all day: an end before the start is refused and writes nothing", asy
 // 58 step 1, point 2: topics kept in a .csv file
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 const csvSetup = (header = 'part,date,vehicle,cost,note,event ID') => {
   const t = setup();
   fs.writeFileSync(path.join(t.root, "clo", "state", "topics.md"), `# topics\nvehicle parts | state/vehicle-parts.csv | columns not read | 2026-11-01\nvehicle maintenance | state/vehicle-maintenance.csv | columns not read | 2026-11-01\n`);
@@ -105,4 +106,17 @@ test("58-3c search of old lines says when a newer budget record exists", async (
 test("58-3d a budget that has only one record is not marked as replaced", async () => {
   const t = setup(); withOld(t);
   const s = t.bus.read("coo", { view: "search", q: "travel", agent: "cfo" }); assert.equal(s.matches.length, 1); assert.equal(s.matches[0].newer_exists, undefined);
+});
+
+// 58 step 1, point 4: the wording of the reactions lives in one place
+import { DEFAULTS, driftOf } from "../src/reactions.js";
+test("58-4a the defaults in code are the file reactions.default.json (one place for the wording)", () => {
+  const f = JSON.parse(fs.readFileSync(new URL("../reactions.default.json", import.meta.url), "utf8"));
+  assert.deepEqual(DEFAULTS, f); assert.match(DEFAULTS.alerts["sleep.low"].task, /A lighter day:/);
+});
+test("58-4b an installed reactions.json that differs from the defaults is reported by name; a copy of the defaults is not", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rx-")), f = path.join(dir, "reactions.json");
+  fs.copyFileSync(new URL("../reactions.default.json", import.meta.url), f); assert.deepEqual(driftOf(f), []);
+  const j = JSON.parse(fs.readFileSync(f, "utf8")); j.alerts["sleep.low"].task = "old wording"; fs.writeFileSync(f, JSON.stringify(j)); assert.deepEqual(driftOf(f), ["sleep.low"]);
+  assert.deepEqual(driftOf(path.join(dir, "missing.json")), []);   // no installed file: the defaults are used, nothing can differ
 });
