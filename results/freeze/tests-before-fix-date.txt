@@ -1,0 +1,5 @@
+SyntaxError: The requested module '../agent.mjs' does not provide an export named 'nowLine'
+ℹ fail 1
+ℹ pass 0
+✖ failing tests:
+✖ tests/agent.test.js (83.016133ms)

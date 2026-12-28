@@ -37,6 +37,13 @@ export function readState(rootDir, p) {
   catch { return { ok: false, error: "no such file" }; }
 }
 
+// ---- the date: made by code on every turn, in AST (America/Santo_Domingo), never taken from the machine's own zone (UTC on the VM)
+const clock = () => (process.env.C_NOW ? Date.parse(process.env.C_NOW) : Date.now());   // C_NOW fixes the clock in the tests
+export function nowLine(ms) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Santo_Domingo", weekday: "long", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  return `Now: ${p.weekday} ${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} AST (America/Santo_Domingo).`;
+}
+
 // ---- history: the last messages of a thread (or of the channel when there is no thread), kept in SQLite
 function openHistory(home) {
   const db = new DatabaseSync(path.join(home, "c-history.sqlite"));
@@ -65,7 +72,7 @@ const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, i
 // ---- one turn: messages in, tool calls run, ONE answer out
 export async function runTurn({ bus, hist, root, scope, sessionKey, text, system }) {
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], recorded: [], error: null };
-  let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: text }], prev = null;
+  let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}` }], prev = null;
   const tools = toolDefs();
   for (let round = 0; round < ROUNDS; round++) {
     const r = await callModel({ instructions: system, input, tools, ...(prev ? { previous_response_id: prev } : {}) });
