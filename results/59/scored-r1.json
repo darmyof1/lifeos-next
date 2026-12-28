@@ -1,0 +1,759 @@
+{
+ "arm": "scored",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00059,
+   "secs": 6.3,
+   "calls": 5,
+   "tokens": 19058,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: health-plan: sleep, Slept 7 hours, all good.\nSaved: body measurements: weight 79.8 kg, waist 89 cm, Today's measurements."
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00053,
+   "secs": 5.3,
+   "calls": 5,
+   "tokens": 18768,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: workout tracker: bench press, sets 4, reps 8, weight 62.5 kg, RPE 7, duration 25 min, 4 sets \u00d7 8 reps at 62.5 kg; RPE 7; 25 min"
+  },
+  {
+   "n": 3,
+   "agent": "coo",
+   "kind": "question-no-record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00093,
+   "secs": 9.2,
+   "calls": 5,
+   "tokens": 19778,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "read",
+    "read",
+    "read",
+    "bus_read",
+    "bus_read",
+    "read",
+    "read"
+   ],
+   "followup": false,
+   "reply": "I can\u2019t find a recorded gym membership purchase, so I can\u2019t determine how much you spent."
+  },
+  {
+   "n": 4,
+   "agent": "clo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00056,
+   "secs": 6.7,
+   "calls": 5,
+   "tokens": 18785,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: pet care: deworming pill, Rocky"
+  },
+  {
+   "n": 5,
+   "agent": "clo",
+   "kind": "record-csv",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00058,
+   "secs": 6.6,
+   "calls": 5,
+   "tokens": 19027,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: vehicle maintenance: Oil and oil filter change, Honda, km 84000, Oil and oil filter changed today; odometer 84000 km."
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00057,
+   "secs": 6.4,
+   "calls": 5,
+   "tokens": 18806,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: tv shows: Severance, season 2, finished, Finished last night."
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0005,
+   "secs": 5.2,
+   "calls": 5,
+   "tokens": 18549,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: reading list: The Overstory, finished"
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "kind": "record",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00016,
+   "secs": 2.2,
+   "calls": 3,
+   "tokens": 8914,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: health-plan: left knee pain, Hurts a bit after today's run."
+  },
+  {
+   "n": 9,
+   "agent": "clo",
+   "kind": "topic",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00088,
+   "secs": 10.0,
+   "calls": 8,
+   "tokens": 28924,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": true,
+   "reply": "Saved: plant care: 2026-12-28, monstera, watered, new leaf coming"
+  },
+  {
+   "n": 10,
+   "agent": "cho",
+   "kind": "topic",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00086,
+   "secs": 11.3,
+   "calls": 8,
+   "tokens": 28773,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": true,
+   "reply": "Saved: Migraines: 2026-12-28, 2 pm, 3 hours, probably the sun, pain 6"
+  },
+  {
+   "n": 11,
+   "agent": "cfo",
+   "kind": "budget",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00015,
+   "secs": 4.0,
+   "calls": 3,
+   "tokens": 8870,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: budget eating out, 4000 DOP per month"
+  },
+  {
+   "n": 12,
+   "agent": "cfo",
+   "kind": "budget-question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0002,
+   "secs": 2.5,
+   "calls": 3,
+   "tokens": 9053,
+   "tools": [
+    "bus_read",
+    "bus_read"
+   ],
+   "followup": false,
+   "reply": "Your eating-out budget is **DOP 4,000 per month**."
+  },
+  {
+   "n": 13,
+   "agent": "cho",
+   "kind": "question-old",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00079,
+   "secs": 5.4,
+   "calls": 4,
+   "tokens": 19023,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "read",
+    "read"
+   ],
+   "followup": false,
+   "reply": "Your weight at the beginning of November was **82.4 kg** (recorded November 3, morning)."
+  },
+  {
+   "n": 14,
+   "agent": "coo",
+   "kind": "budget-question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00026,
+   "secs": 3.0,
+   "calls": 4,
+   "tokens": 12188,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read"
+   ],
+   "followup": false,
+   "reply": "Your weekly grocery budget is 150 DOP."
+  },
+  {
+   "n": 15,
+   "agent": "cfo",
+   "kind": "budget",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00016,
+   "secs": 2.8,
+   "calls": 3,
+   "tokens": 8902,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: budget groceries, 175 DOP per week"
+  },
+  {
+   "n": 16,
+   "agent": "clo",
+   "kind": "purchase",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00034,
+   "secs": 3.2,
+   "calls": 4,
+   "tokens": 14099,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: camping tent, 5600 DOP, paid (lifestyle and budget)"
+  },
+  {
+   "n": 17,
+   "agent": "coo",
+   "kind": "purchase-planned",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00016,
+   "secs": 2.0,
+   "calls": 3,
+   "tokens": 8880,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: drone, 14500 DOP, planned (lifestyle and budget)"
+  },
+  {
+   "n": 18,
+   "agent": "coo",
+   "kind": "purchase",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0005,
+   "secs": 5.7,
+   "calls": 4,
+   "tokens": 14857,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: drone, 13900 DOP, paid (lifestyle and budget)"
+  },
+  {
+   "n": 19,
+   "agent": "coo",
+   "kind": "purchase-corrected",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00023,
+   "secs": 3.2,
+   "calls": 3,
+   "tokens": 9192,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: drone, 13500 DOP, corrected (lifestyle and budget)"
+  },
+  {
+   "n": 20,
+   "agent": "coo",
+   "kind": "purchase-question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00064,
+   "secs": 4.9,
+   "calls": 2,
+   "tokens": 9981,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_read"
+   ],
+   "followup": false,
+   "reply": "You spent **DOP 13,500** on the drone. The planned DOP 14,500 isn\u2019t included."
+  },
+  {
+   "n": 21,
+   "agent": "cho",
+   "kind": "purchase-two",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00049,
+   "secs": 4.7,
+   "calls": 4,
+   "tokens": 14815,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: whey protein, 45 USD, paid (health-plan and budget)\nSaved: creatine, 900 DOP, paid (health-plan and budget)"
+  },
+  {
+   "n": 22,
+   "agent": "coo",
+   "kind": "purchase-question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00017,
+   "secs": 2.2,
+   "calls": 3,
+   "tokens": 8908,
+   "tools": [
+    "bus_read",
+    "bus_read"
+   ],
+   "followup": false,
+   "reply": "You\u2019ve spent USD 45 on whey protein."
+  },
+  {
+   "n": 23,
+   "agent": "clo",
+   "kind": "purchase-refund",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00034,
+   "secs": 4.2,
+   "calls": 4,
+   "tokens": 12514,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Not saved: tent: no paid purchase of \"tent\" to refund for clo\nSaved: camping tent, 5600 DOP, refunded (lifestyle and budget)"
+  },
+  {
+   "n": 24,
+   "agent": "cfo",
+   "kind": "purchase-other-channel",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00042,
+   "secs": 4.4,
+   "calls": 4,
+   "tokens": 14524,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: dog leash, 1200 DOP, paid (lifestyle and budget)"
+  },
+  {
+   "n": 25,
+   "agent": "coo",
+   "kind": "purchase-online",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00044,
+   "secs": 4.1,
+   "calls": 4,
+   "tokens": 14431,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: mechanical keyboard, 89 USD, paid (ecommerce purchases and budget)"
+  },
+  {
+   "n": 26,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00025,
+   "secs": 3.4,
+   "calls": 3,
+   "tokens": 9224,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "No end time was given, so it\u2019s set for one hour (3\u20134 pm).\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+  },
+  {
+   "n": 27,
+   "agent": "coo",
+   "kind": "calendar-move",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0004,
+   "secs": 5.4,
+   "calls": 5,
+   "tokens": 15867,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: calendar: Dentist, 2026-12-30 15:00 to 16:00 (moved)"
+  },
+  {
+   "n": 28,
+   "agent": "coo",
+   "kind": "calendar-question",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00018,
+   "secs": 2.7,
+   "calls": 3,
+   "tokens": 8974,
+   "tools": [
+    "bus_read",
+    "bus_read"
+   ],
+   "followup": false,
+   "reply": "You have a dentist appointment on Wednesday, December 30, from 3:00 to 4:00 PM."
+  },
+  {
+   "n": 29,
+   "agent": "cfo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00021,
+   "secs": 3.2,
+   "calls": 3,
+   "tokens": 9136,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: calendar: Pay the electricity bill, 2027-01-05 09:00 to 09:15"
+  },
+  {
+   "n": 30,
+   "agent": "coo",
+   "kind": "calendar-days",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00022,
+   "secs": 3.3,
+   "calls": 3,
+   "tokens": 9235,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "All-day entry: 3 days, January 15\u201317, 2027.\nSaved: calendar: Santiago, 2027-01-15 to 2027-01-17 (all day)"
+  },
+  {
+   "n": 31,
+   "agent": "coo",
+   "kind": "calendar",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00022,
+   "secs": 2.9,
+   "calls": 3,
+   "tokens": 9124,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: calendar: Board meeting, 2027-01-21 09:00 to 11:00"
+  },
+  {
+   "n": 32,
+   "agent": "coo",
+   "kind": "calendar-conflict",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00072,
+   "secs": 9.8,
+   "calls": 7,
+   "tokens": 9219,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "The 10\u201311 AM slot conflicts with the board meeting. Would you like the call with Pedro from 11 AM to noon on January 21 instead? I assumed a one-hour call.\nNot on the calendar: Call with Pedro 2027-01-21 10:00 overlaps CCO - Board meeting - 01212027-0001 (noted as a conflict)"
+  },
+  {
+   "n": 33,
+   "agent": "cho",
+   "kind": "two-part",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0006,
+   "secs": 6.1,
+   "calls": 5,
+   "tokens": 19564,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "The massage is booked for Saturday, January 2, from 11:00 am to 12:00 pm.\nSaved: calendar: Massage, 2027-01-02 11:00 to 12:00\nSaved: workout tracker: running, duration 31 min, distance 5 km, Ran 5 km in 31 minutes."
+  },
+  {
+   "n": 34,
+   "agent": "coo",
+   "kind": "calendar-delete",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00055,
+   "secs": 6.3,
+   "calls": 5,
+   "tokens": 16783,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "What: CFO - Pay the electricity bill - 01052027-0001 (Jan 5, 2027, 9:00\u20139:15 AM)  \nUsed for: Your calendar  \nWhy now: You asked to remove it  \nRisk if approved: The reminder will be removed  \nRisk if not: The reminder will remain  \nRecommendation: Approve if you want it deleted  \nReply: approve bus-20261228085114-0026, explain more, or keep\nNot deleted yet: CFO - Pay the electricity bill - 01052027-0001, 2027-01-05 09:00. To delete it, reply: approve bus-20261228085114-0026"
+  },
+  {
+   "n": 35,
+   "agent": "clo",
+   "kind": "two-part",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00062,
+   "secs": 6.8,
+   "calls": 5,
+   "tokens": 19514,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "The dog leash was DOP 1,200.\nSaved: reading list: Project Hail Mary, Andy Weir, to read"
+  },
+  {
+   "n": 36,
+   "agent": "coo",
+   "kind": "ask-owner",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00047,
+   "secs": 6.2,
+   "calls": 7,
+   "tokens": 21535,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_read",
+    "bus_finish",
+    "bus_publish"
+   ],
+   "followup": true,
+   "reply": "Saved: duvet, 2100 DOP, paid (health-plan and budget)"
+  },
+  {
+   "n": 37,
+   "agent": "coo",
+   "kind": "owner-change",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0002,
+   "secs": 5.0,
+   "calls": 3,
+   "tokens": 9080,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: dog leash moved to CHO"
+  },
+  {
+   "n": 38,
+   "agent": "cho",
+   "kind": "reaction",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00062,
+   "secs": 8.0,
+   "calls": 7,
+   "tokens": 12538,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Consider keeping today light; there\u2019s nothing booked today or tomorrow to move, shorten, or drop.\nSaved: health-plan: sleep, Slept 4.5 hours; feels terrible."
+  },
+  {
+   "n": 39,
+   "agent": "coo",
+   "kind": "topic",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00097,
+   "secs": 11.3,
+   "calls": 8,
+   "tokens": 31332,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish",
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": true,
+   "reply": "Saved: body measurements: weight 79.2 kg, morning, Correction to earlier reported weight"
+  },
+  {
+   "n": 40,
+   "agent": "clo",
+   "kind": "remark",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00014,
+   "secs": 3.9,
+   "calls": 2,
+   "tokens": 6033,
+   "tools": [
+    "bus_read"
+   ],
+   "followup": false,
+   "reply": "That sounds brutal."
+  }
+ ]
+}

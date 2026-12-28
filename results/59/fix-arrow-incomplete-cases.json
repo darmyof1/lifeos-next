@@ -1,0 +1,67 @@
+[
+ {
+  "case": "arrow-incomplete",
+  "run": 1,
+  "verdict": "fail",
+  "why": [
+   "not completed to one line"
+  ],
+  "cost": 0.00135,
+  "replies": [
+   "The tracker rejected the entry as sensitive information. What season and episode did you watch?\nNot saved: tv shows: refused: the event looks like it holds a card number, password or token\nNot saved: lifestyle: refused: the event looks like it holds a card number, password or token",
+   "I couldn\u2019t save it: the tracker flagged the entry as sensitive information.\nNot saved: Arrow: refused: the event looks like it holds a card number, password or token"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 2,
+  "verdict": "fail",
+  "why": [
+   "not completed to one line"
+  ],
+  "cost": 0.00106,
+  "replies": [
+   "What season and episode of *Arrow* did you watch?\nNot saved: tv shows: refused: the event looks like it holds a card number, password or token",
+   "Not saved: tv shows: refused: the event looks like it holds a card number, password or token"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 3,
+  "verdict": "fail",
+  "why": [
+   "not completed to one line"
+  ],
+  "cost": 0.00123,
+  "replies": [
+   "Which season and episode of Arrow did you watch?",
+   "I couldn\u2019t log it\u2014the recorder rejected the entry as potentially sensitive.\nNot saved: tv shows: refused: the event looks like it holds a card number, password or token"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 4,
+  "verdict": "fail",
+  "why": [
+   "not completed to one line"
+  ],
+  "cost": 0.0009,
+  "replies": [
+   "Which season and episode of *Arrow* did you watch?\nNot saved: Arrow: refused: the event looks like it holds a card number, password or token",
+   "I couldn\u2019t save the episode details; the recorder rejected the entry.\nNot saved: Arrow: refused: the event looks like it holds a card number, password or token"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 5,
+  "verdict": "fail",
+  "why": [
+   "not completed to one line"
+  ],
+  "cost": 0.00089,
+  "replies": [
+   "What season and episode did you watch?",
+   "I couldn\u2019t save this: the recorder flagged the details as sensitive.\nNot saved: Arrow: refused: the event looks like it holds a card number, password or token\nNot saved: tv shows: refused: the event looks like it holds a card number, password or token"
+  ]
+ }
+]

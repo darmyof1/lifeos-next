@@ -1,0 +1,13 @@
+[
+ {
+  "case": "new-topic",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00074,
+  "replies": [
+   "Coffee-bean tracking is set up. **Bean** is required; roaster and rating (1\u201310) are optional.\nSaved: new topic coffee beans with bean, roaster, rating (required: bean)",
+   "Saved: coffee beans: Ethiopia, Cafe Monte, rating 8"
+  ]
+ }
+]

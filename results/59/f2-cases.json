@@ -1,0 +1,57 @@
+[
+ {
+  "case": "arrow-incomplete",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00092,
+  "replies": [
+   "Which season and episode of *Arrow* did you watch?",
+   "Saved: tv shows: Arrow, season 1, episode 3, watching, Season 1, episode 3"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00095,
+  "replies": [
+   "Which season and episode of *Arrow* did you watch?\nNot saved: tv shows: missing season, episode",
+   "Saved: tv shows: Arrow, season 1, episode 3, watching"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 3,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00084,
+  "replies": [
+   "Which season and episode of Arrow did you watch?\nNot saved: tv shows: missing season, episode",
+   "Saved: tv shows: Arrow, season 1, episode 3, watching"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00101,
+  "replies": [
+   "Which season and episode of *Arrow* did you watch?\nNot saved: tv shows: missing season, episode",
+   "Saved: tv shows: Arrow, season 1, episode 3, watching, Season 1, episode 3"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00092,
+  "replies": [
+   "Which season and episode of *Arrow* did you watch?\nNot saved: tv shows: missing season, episode",
+   "Saved: tv shows: Arrow, season 1, episode 3, watching, Watched season 1, episode 3."
+  ]
+ }
+]

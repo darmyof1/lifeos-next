@@ -1,0 +1,52 @@
+[
+ {
+  "case": "arrow-complete",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.0005,
+  "replies": [
+   "Saved: tv shows: Arrow, season 1, episode 2, watching, Season 1, episode 2"
+  ]
+ },
+ {
+  "case": "arrow-complete",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.0005,
+  "replies": [
+   "Saved: tv shows: Arrow, season 1, episode 2, watching, Season 1, episode 2"
+  ]
+ },
+ {
+  "case": "arrow-complete",
+  "run": 3,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00052,
+  "replies": [
+   "Saved: tv shows: Arrow, season 1, episode 2, watching, Season 1, episode 2"
+  ]
+ },
+ {
+  "case": "arrow-complete",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00058,
+  "replies": [
+   "Saved: tv shows: Arrow, season 1, episode 2, watching, Season 1, episode 2"
+  ]
+ },
+ {
+  "case": "arrow-complete",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.0005,
+  "replies": [
+   "Saved: tv shows: Arrow, season 1, episode 2, watching, Season 1, episode 2"
+  ]
+ }
+]

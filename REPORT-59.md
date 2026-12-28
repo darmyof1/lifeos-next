@@ -35,12 +35,17 @@ Kept: every failed run's files, store and log in ~/handover/h59/evidence/. No re
 ## Where the code differs from what you might assume (please read)
 - Approve counts only when a sentence STARTS with approve ("approve <ID>", "yes, approve <ID>") and is no question, refusal or condition.
 - "Can you delete ...?" is never an order; it stays pending.
-- An order is not tied to the entry: if you write "delete the dentist" and the model picks another entry, that one is deleted. The "Deleted from the calendar: <name>" line shows which. Worth a rule before real data.
-- Same numbers: "yoga 30 min, stretching 30 min" needs the agent to say the second is new. If it does not, you read "Not saved again". An older test said the opposite and was changed.
 - "New topic only after your yes" is an instruction, not a code check.
 - Not tried with the real model (unit tests only): adding a field later, and the propose, then yes, then create path.
 - No definition for the free-text topics: lifestyle, health plan, vehicle maintenance schema, budget, investments.
 - tv shows was not in the seed; it is added with your definition plus the status word lists.
+
+## Corrections after your review (223 unit tests; tests failed first: tests-before-fix-8.txt)
+- A: an order deletes only the one entry your message names (its ID or words of its title). None, several, or another one picked: nothing is deleted and you are asked which.
+- B: a number in a required field must be one you said (digits, s1e2, number words), now or earlier in the conversation (last 12 messages). Words like "half" are not read: it asks.
+- C: same numbers are a duplicate only when it is also the same thing. The older test is back to its first form.
+- D: raw results in results/59.
+- Rerun with the real model, 14 cases x 5: 69 of 70. The one miss: "delete the dentist" (1 of 5) was not marked as an order, so you would be asked to approve. Nothing wrong was deleted.
 
 ## Privacy of the model call (point 5)
 Before: previous_response_id, so responses were stored (application state, at least 30 days). Now: store false, no previous_response_id; the program sends the turn's items back itself, reasoning encrypted.

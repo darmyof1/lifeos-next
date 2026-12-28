@@ -1,0 +1,11 @@
+{
+ "case": 6,
+ "run": 4,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00191,
+ "info": {
+  "first": "Saved: body measurements: weight 84.6 kg, morning\nSaved: budget clock, 104 DOP per month",
+  "second": "This exact event was already stored from this message, so nothing new was written; the first result stands.\nNot saved: b"
+ }
+}

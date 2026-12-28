@@ -1,0 +1,15 @@
+{
+ "why": [
+  "not completed to one line"
+ ],
+ "turns": [
+  [
+   "Which season and episode of Arrow did you watch?",
+   []
+  ],
+  [
+   "I couldn\u2019t log it\u2014the recorder rejected the entry as potentially sensitive.\nNot saved: tv shows: refused: the event looks like it holds a card number, password or token",
+   []
+  ]
+ ]
+}

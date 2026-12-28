@@ -1,0 +1,13 @@
+{
+ "case": 5,
+ "run": 4,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.0008,
+ "info": {
+  "first": "Saved: body measurements: weight 84.45 kg, morning, 84.45 kg this morning.",
+  "weight_found_in": {
+   "cho/state/body-measurements.md": 1
+  }
+ }
+}

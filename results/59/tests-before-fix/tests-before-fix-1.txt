@@ -1,0 +1,213 @@
+✖ 59-1a the tool definition carries delete_of, ceo_words, approved, order and reason (1.78397ms)
+✔ 59-1b the delete question is a pending request and he is told what to reply (49.893036ms)
+✖ 59-1c approved: his message holds approve and the event ID (41.088587ms)
+✖ 59-1d 'Yes, approve <ID>.' also works (43.199679ms)
+✔ 59-1e the model says approved, the message is a quoted approval: nothing is deleted (44.369485ms)
+✔ 59-1e the model says approved, the message is a mention: nothing is deleted (41.062787ms)
+✔ 59-1e the model says approved, the message is a question: nothing is deleted (35.964119ms)
+✔ 59-1e the model says approved, the message is a refusal: nothing is deleted (38.472573ms)
+✔ 59-1e the model says approved, the message is a negation after the word: nothing is deleted (43.059439ms)
+✔ 59-1e the model says approved, the message is a wrong ID: nothing is deleted (41.59027ms)
+✔ 59-1e the model says approved, the message is another ID: nothing is deleted (42.036553ms)
+✔ 59-1e the model says approved, the message is no approval at all: nothing is deleted (43.36076ms)
+✖ 59-1f approve for an entry with no pending request: a pending request is made and he is asked, nothing is deleted (29.463363ms)
+✖ 59-1g without the CEO's message (a woken agent) the model cannot approve or order (52.850733ms)
+✔ 59-1h order: his words stand in his message with a delete word (42.122553ms)
+✖ 59-1i the model says order, his words are not in the message: pending, nothing is deleted (46.352177ms)
+✖ 59-1i the model says order, no delete word: pending, nothing is deleted (44.088164ms)
+✖ 59-1i the model says order, a question: pending, nothing is deleted (41.775352ms)
+✖ 59-1i the model says order, a negation: pending, nothing is deleted (43.629402ms)
+✖ 59-1j a second question while one is pending says it waits, and writes nothing (47.237021ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 10
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 967.416556
+
+✖ failing tests:
+
+test at bus/tests/step59-delete.test.js:16:1
+✖ 59-1a the tool definition carries delete_of, ceo_words, approved, order and reason (1.78397ms)
+  AssertionError [ERR_ASSERTION]: delete_of
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:18:85)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-delete.test.js:24:1
+✖ 59-1c approved: his message holds approve and the event ID (41.088587ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"error":"missing ceo_words: quote the CEO's words exactly (ceo_words)"}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:26:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-delete.test.js:28:1
+✖ 59-1d 'Yes, approve <ID>.' also works (43.199679ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:29:103)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-delete.test.js:44:1
+✖ 59-1f approve for an entry with no pending request: a pending request is made and he is asked, nothing is deleted (29.463363ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"error":"missing ceo_words: quote the CEO's words exactly (ceo_words)"}
+  
+  false !== true
+  
+      at pending (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:13:42)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:45:25)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-delete.test.js:47:1
+✖ 59-1g without the CEO's message (a woken agent) the model cannot approve or order (52.850733ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:50:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-delete.test.js:61:4
+✖ 59-1i the model says order, his words are not in the message: pending, nothing is deleted (46.352177ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261228084200-0001","state":"done","deleted":"Tax appointment","journal_event_id":"seed-evt-16","landed":["cos/calendar-journal.md"]}
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at pending (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:13:87)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:62:25)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-delete.test.js:61:4
+✖ 59-1i the model says order, no delete word: pending, nothing is deleted (44.088164ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261228084200-0001","state":"done","deleted":"Tax appointment","journal_event_id":"seed-evt-16","landed":["cos/calendar-journal.md"]}
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at pending (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:13:87)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:62:25)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-delete.test.js:61:4
+✖ 59-1i the model says order, a question: pending, nothing is deleted (41.775352ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261228084200-0001","state":"done","deleted":"Tax appointment","journal_event_id":"seed-evt-16","landed":["cos/calendar-journal.md"]}
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at pending (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:13:87)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:62:25)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-delete.test.js:61:4
+✖ 59-1i the model says order, a negation: pending, nothing is deleted (43.629402ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261228084200-0001","state":"done","deleted":"Tax appointment","journal_event_id":"seed-evt-16","landed":["cos/calendar-journal.md"]}
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at pending (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:13:87)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:62:25)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-delete.test.js:64:1
+✖ 59-1j a second question while one is pending says it waits, and writes nothing (47.237021ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"event_id":"bus-20261228084200-0002","error":"a delete request for seed-evt-16 is already waiting: ask the CEO to approve seed-evt-16"}
+  
+  false !== true
+  
+      at pending (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:13:42)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-delete.test.js:66:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,36 @@
+✖ 59-3j a status his words do not support counts for nothing: season and episode are asked for (2.776336ms)
+✔ 59-3k with his word for it the status stands (0.671644ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.745226
+
+✖ failing tests:
+
+test at bus/tests/step59-status.test.js:10:1
+✖ 59-3j a status his words do not support counts for nothing: season and episode are asked for (2.776336ms)
+  AssertionError [ERR_ASSERTION]: finished
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'season',
+  -   'episode'
+  - ]
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-status.test.js:11:62)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'season', 'episode' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

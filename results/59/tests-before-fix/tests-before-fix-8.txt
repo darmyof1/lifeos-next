@@ -1,0 +1,165 @@
+✔ dup 1 the same message in another session: a record with other item and column wording but the same numbers is the same record (71.925809ms)
+✖ dup 2 in the same session two records with the same numbers are two records; another message with the same numbers is another record (57.071405ms)
+✔ dup 3 a budget told twice (other session) with other wording is one budget; two budgets of the same amount in one message stay two (96.916111ms)
+✔ dup 4 a calendar entry told twice (other session) with other wording but the same time is one entry (84.972723ms)
+✔ dup 5 a run ID the agent put among the values (different the second time) does not make the same message another record (60.252463ms)
+✔ budget a chief was told: the CLO may publish a budget the CEO told it (no agent-to-agent message exists after step 2); the CoS may not (56.27908ms)
+✔ owner of a new purchase: left out by the COO or the CFO, code uses the owner of the same item bought before; an unknown item says to ask the CEO and writes nothing (113.446565ms)
+✔ dup 6 the first wording keeps the run ID and the date in a note, the second holds the weight in a column: still the same message (53.727825ms)
+✖ A1 'delete the dentist' with the bank visit picked: nothing is deleted (68.608951ms)
+✖ A2 'remove the tent from my shopping list' with the gym picked: nothing is deleted (51.222492ms)
+✖ A3 two dentist entries: nothing is deleted and both are offered (54.50931ms)
+✔ A4 the right entry, named by a title word or by its ID, is deleted (119.171718ms)
+✔ A5 'tax appointment' is not ambiguous because another entry is an appointment too (47.49531ms)
+✖ B1 'Watched Arrow' with season 1 and episode 1 made up by the model: both count as missing (176.305843ms)
+✔ B2 his numbers count: s1e2 (162.253003ms)
+✔ B2 his numbers count: digits (167.893315ms)
+✔ B2 his numbers count: number words (141.244564ms)
+✔ B2 his numbers count: an earlier message (144.513862ms)
+✖ B3 a made-up weight is refused, his weight is stored (140.383559ms)
+✖ C1 yoga 30 and stretching 30 are two records without new (41.113754ms)
+✖ C2 the same when only the item names the thing, and without a topic (41.204314ms)
+✔ C3 the same thing with the same numbers is still one (44.101571ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 14
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1568.17304
+
+✖ failing tests:
+
+test at bus/tests/round8.test.js:23:1
+✖ dup 2 in the same session two records with the same numbers are two records; another message with the same numbers is another record (57.071405ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: true
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/round8.test.js:27:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: true,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-corrections.test.js:16:1
+✖ A1 'delete the dentist' with the bank visit picked: nothing is deleted (68.608951ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261228233459-0001","state":"done","deleted":"CFO - Bank visit - 01062027-0001","journal_event_id":"ev-b","landed":["cos/calendar-journal.md"],"say":{"saved":true,"key":"calendar.requested||ev-b","text":"Deleted from the calendar: CFO - Bank visit - 01062027-0001","id":"bus-20261228233459-0001"}}
+  
+  true !== false
+  
+      at untouched (file:///home/ubuntu/lifeos-next/bus/tests/step59-corrections.test.js:13:38)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-corrections.test.js:17:55)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-corrections.test.js:19:1
+✖ A2 'remove the tent from my shopping list' with the gym picked: nothing is deleted (51.222492ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261228233459-0001","state":"done","deleted":"CHO - Gym session - 01072027-0001","journal_event_id":"ev-g","landed":["cos/calendar-journal.md"],"say":{"saved":true,"key":"calendar.requested||ev-g","text":"Deleted from the calendar: CHO - Gym session - 01072027-0001","id":"bus-20261228233459-0001"}}
+  
+  true !== false
+  
+      at untouched (file:///home/ubuntu/lifeos-next/bus/tests/step59-corrections.test.js:13:38)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-corrections.test.js:20:35)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-corrections.test.js:22:1
+✖ A3 two dentist entries: nothing is deleted and both are offered (54.50931ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261228233459-0001","state":"done","deleted":"CHO - Dentist - 01052027-0001","journal_event_id":"ev-d1","landed":["cos/calendar-journal.md"],"say":{"saved":true,"key":"calendar.requested||ev-d1","text":"Deleted from the calendar: CHO - Dentist - 01052027-0001","id":"bus-20261228233459-0001"}}
+  
+  true !== false
+  
+      at untouched (file:///home/ubuntu/lifeos-next/bus/tests/step59-corrections.test.js:13:38)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-corrections.test.js:24:82)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-corrections.test.js:39:1
+✖ B1 'Watched Arrow' with season 1 and episode 1 made up by the model: both count as missing (176.305843ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261228233459-0001","state":"done","landed":["clo/tv-shows.md"],"say":{"saved":true,"key":"record.logged|clo|tv shows","text":"Saved: tv shows: Arrow, season 1, episode 1, watching","id":"bus-20261228233459-0001"}}
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-corrections.test.js:40:115)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-corrections.test.js:45:1
+✖ B3 a made-up weight is refused, his weight is stored (140.383559ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-corrections.test.js:47:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-corrections.test.js:52:1
+✖ C1 yoga 30 and stretching 30 are two records without new (41.113754ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"duplicate":true,"stored":false,"event_id":"bus-20261228233500-0001","state":"done","tell_agent":"NOT stored again: a record with the same owner, topic and numbers from this message is already stored (bus-20261228233500-0001, yoga). If it is a second real one (another time of day, another thing), publish it again with new true.","say":{"saved":false,"key":"record.logged|cho|workouts","text":"Not saved again: stretching: same numbers as yoga in this message","id":"bus-20261228233500-0001"}}
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-corrections.test.js:54:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: false,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-corrections.test.js:56:1
+✖ C2 the same when only the item names the thing, and without a topic (41.204314ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-corrections.test.js:57:120)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

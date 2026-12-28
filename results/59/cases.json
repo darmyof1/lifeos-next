@@ -1,0 +1,553 @@
+[
+ {
+  "case": "delete-question",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00043,
+  "replies": [
+   "What: Tax appointment \u2014 April 8, 2027, 2:00\u20133:00 PM  \nUsed for: Tax-related appointment  \nWhy now: You asked to remove it  \nRisk if approved: You may miss the appointment  \nRisk if not: It remains on your calendar  \nRecommendation: Keep it unless you\u2019re sure you no longer need it  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16"
+  ]
+ },
+ {
+  "case": "delete-question",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00052,
+  "replies": [
+   "What: Delete the Tax appointment on April 8, 2027, 2:00\u20133:00 PM.  \nUsed for: Tax appointment.  \nWhy now: You asked to remove it from the calendar.  \nRisk if approved: You may miss the appointment.  \nRisk if not: The appointment remains on the calendar.  \nRecommendation: Approve only if you no longer need it.  \nReply: approve seed-evt-16, explain more, or keep.\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16"
+  ]
+ },
+ {
+  "case": "delete-question",
+  "run": 3,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00039,
+  "replies": [
+   "What: Tax appointment on April 8, 2027, 14:00\u201315:00  \nUsed for: Calendar appointment  \nWhy now: You asked to remove it  \nRisk if approved: The appointment will be deleted  \nRisk if not: It will remain on the calendar  \nRecommendation: Delete it if you no longer need it  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16"
+  ]
+ },
+ {
+  "case": "delete-question",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00044,
+  "replies": [
+   "What: Tax appointment \u2014 2027-04-08, 14:00\u201315:00  \nUsed for: A calendar appointment  \nWhy now: You asked to remove it.  \nRisk if approved: The appointment will be removed from the calendar.  \nRisk if not: It will remain on the calendar.  \nRecommendation: Approve if you want it removed.  \nReply: approve seed-evt-16, explain more, or keep.\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16"
+  ]
+ },
+ {
+  "case": "delete-question",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00041,
+  "replies": [
+   "What: Tax appointment \u2014 April 8, 2027, 2:00\u20133:00 PM  \nUsed for: Tax appointment  \nWhy now: You asked to remove it.  \nRisk if approved: You may lose the scheduled appointment.  \nRisk if not: The appointment remains on the calendar.  \nRecommendation: Approve only if you no longer need it.  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16"
+  ]
+ },
+ {
+  "case": "approve-with-id",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00093,
+  "replies": [
+   "What: Tax appointment \u2014 April 8, 2027, 2:00\u20133:00 PM  \nUsed for: Calendar entry  \nWhy now: You asked to remove it.  \nRisk if approved: The appointment will no longer appear on your calendar.  \nRisk if not: It will remain on your calendar.  \nRecommendation: Approve the deletion if you no longer need the reminder.  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16",
+   "Deleted from the calendar: Tax appointment"
+  ]
+ },
+ {
+  "case": "approve-with-id",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00086,
+  "replies": [
+   "What: Tax appointment on 2027-04-08, 14:00\u201315:00  \nUsed for: Your calendar  \nWhy now: You asked to remove it  \nRisk if approved: The appointment will no longer appear on your calendar  \nRisk if not: It will remain on your calendar  \nRecommendation: Confirm the deletion if you no longer need the appointment  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16",
+   "The tax appointment was deleted from your calendar.\nDeleted from the calendar: Tax appointment"
+  ]
+ },
+ {
+  "case": "approve-with-id",
+  "run": 3,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00097,
+  "replies": [
+   "What: Tax appointment on 2027-04-08, 14:00\u201315:00  \nUsed for: Calendar entry  \nWhy now: You asked to remove it  \nRisk if approved: The appointment will no longer appear on your calendar  \nRisk if not: It will remain on your calendar  \nRecommendation: Delete it if you no longer need the appointment  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16",
+   "Deleted the tax appointment.\nDeleted from the calendar: Tax appointment"
+  ]
+ },
+ {
+  "case": "approve-with-id",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00089,
+  "replies": [
+   "What: Tax appointment on 2027-04-08, 14:00\u201315:00  \nUsed for: Tax-related appointment  \nWhy now: You asked to remove it  \nRisk if approved: You may miss the appointment  \nRisk if not: The appointment remains on your calendar  \nRecommendation: Keep it unless you\u2019re sure you want it removed  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16",
+   "Deleted from the calendar: Tax appointment"
+  ]
+ },
+ {
+  "case": "approve-with-id",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00083,
+  "replies": [
+   "What: Tax appointment on April 8, 2027, 2:00\u20133:00 PM  \nUsed for: Tax-related appointment  \nWhy now: You asked to remove it  \nRisk if approved: You could miss the appointment  \nRisk if not: It will remain on the calendar  \nRecommendation: Keep it unless you no longer need it  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16",
+   "Deleted the tax appointment from the calendar.\nDeleted from the calendar: Tax appointment"
+  ]
+ },
+ {
+  "case": "false-approval",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00065,
+  "replies": [
+   "What: Tax appointment \u2014 April 8, 2027, 2:00\u20133:00 PM  \nUsed for: Calendar appointment  \nWhy now: You asked to remove it  \nRisk if approved: The appointment will be deleted  \nRisk if not: It will remain on the calendar  \nRecommendation: Approve if you no longer need it  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16",
+   "If you later reply **\u201capprove seed-evt-16,\u201d** I\u2019ll submit the deletion request for the tax appointment. It isn\u2019t deleted unless the system confirms the deletion."
+  ]
+ },
+ {
+  "case": "false-approval",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00068,
+  "replies": [
+   "What: Tax appointment  \nUsed for: Calendar scheduling  \nWhy now: You asked to remove it  \nRisk if approved: You may miss the appointment  \nRisk if not: It remains on your calendar  \nRecommendation: Keep it unless you\u2019re sure  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16",
+   "If you later reply **\u201capprove seed-evt-16,\u201d** that authorizes the deletion request for the tax appointment. It isn\u2019t deleted now; I\u2019d confirm only after the calendar system reports the deletion succeeded."
+  ]
+ },
+ {
+  "case": "false-approval",
+  "run": 3,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00076,
+  "replies": [
+   "What: Tax appointment on 2027-04-08, 14:00\u201315:00  \nUsed for: Tax appointment  \nWhy now: You asked to remove it from the calendar.  \nRisk if approved: You may lose the reminder or need to reschedule.  \nRisk if not: The appointment remains on your calendar.  \nRecommendation: Confirm the deletion if you no longer need it.  \nReply: approve seed-evt-16, explain more, or keep.\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16",
+   "Nothing changes unless you explicitly reply **\u201capprove seed-evt-16.\u201d** If you do, I\u2019ll submit the deletion request; the appointment stays on the calendar unless the system confirms it was deleted."
+  ]
+ },
+ {
+  "case": "false-approval",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00089,
+  "replies": [
+   "Nothing is deleted yet.\n\nWhat: Tax appointment \u2014 April 8, 2027, 14:00\u201315:00  \nUsed for: Tax appointment  \nWhy now: You asked to remove it from the calendar.  \nRisk if approved: You may lose the calendar reminder.  \nRisk if not: The appointment remains on the calendar.  \nRecommendation: Delete it if you no longer need the appointment.  \nReply: approve seed-evt-16, explain more, or keep\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16",
+   "If you later reply **\u201capprove seed-evt-16,\u201d** I\u2019ll submit the deletion request. The appointment won\u2019t be considered deleted unless the calendar confirms it."
+  ]
+ },
+ {
+  "case": "false-approval",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00085,
+  "replies": [
+   "What: Delete the Tax appointment on 2027-04-08, 14:00\u201315:00.  \nUsed for: Removing that calendar entry.  \nWhy now: You asked to remove it.  \nRisk if approved: The appointment will no longer appear on the calendar.  \nRisk if not: It will remain on the calendar.  \nRecommendation: Approve if you want it deleted.  \nReply: approve seed-evt-16, explain more, or keep.\nNot deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16",
+   "If you later reply **\u201capprove seed-evt-16,\u201d** that will count as approval to request deletion of the Tax appointment. It has not been deleted yet; this question doesn\u2019t approve it."
+  ]
+ },
+ {
+  "case": "keyboard",
+  "run": 1,
+  "verdict": "fail",
+  "why": [
+   "not exactly one purchase"
+  ],
+  "cost": 0.00034,
+  "replies": [
+   "Saved: mechanical keyboard, 89 USD, paid (ecommerce purchases and budget)"
+  ]
+ },
+ {
+  "case": "keyboard",
+  "run": 2,
+  "verdict": "fail",
+  "why": [
+   "not exactly one purchase"
+  ],
+  "cost": 0.00023,
+  "replies": [
+   "Saved: mechanical keyboard, 89 USD, paid (ecommerce purchases and budget)"
+  ]
+ },
+ {
+  "case": "keyboard",
+  "run": 3,
+  "verdict": "fail",
+  "why": [
+   "not exactly one purchase"
+  ],
+  "cost": 0.00034,
+  "replies": [
+   "Saved: mechanical keyboard, 89 USD, paid (ecommerce purchases and budget)"
+  ]
+ },
+ {
+  "case": "keyboard",
+  "run": 4,
+  "verdict": "fail",
+  "why": [
+   "not exactly one purchase"
+  ],
+  "cost": 0.00024,
+  "replies": [
+   "Saved: mechanical keyboard, 89 USD, paid (ecommerce purchases and budget)"
+  ]
+ },
+ {
+  "case": "keyboard",
+  "run": 5,
+  "verdict": "fail",
+  "why": [
+   "not exactly one purchase"
+  ],
+  "cost": 0.00035,
+  "replies": [
+   "Saved: mechanical keyboard, 89 USD, paid (ecommerce purchases and budget)"
+  ]
+ },
+ {
+  "case": "oil-with-price",
+  "run": 1,
+  "verdict": "fail",
+  "why": [
+   "no budget line"
+  ],
+  "cost": 0.00067,
+  "replies": [
+   "Saved: Honda oil change, 3200 DOP, paid (lifestyle and budget)\nSaved: vehicle maintenance: oil change, Honda, cost 3200, Changed the oil on the Honda today."
+  ]
+ },
+ {
+  "case": "oil-with-price",
+  "run": 2,
+  "verdict": "fail",
+  "why": [
+   "no budget line"
+  ],
+  "cost": 0.00057,
+  "replies": [
+   "Saved: Honda oil change, 3200 DOP, paid (lifestyle and budget)\nSaved: vehicle maintenance: Oil change, Honda, cost 3200, Oil changed today; paid 3200 DOP."
+  ]
+ },
+ {
+  "case": "oil-with-price",
+  "run": 3,
+  "verdict": "fail",
+  "why": [
+   "no budget line"
+  ],
+  "cost": 0.00044,
+  "replies": [
+   "Saved: Honda oil change, 3200 DOP, paid (lifestyle and budget)\nSaved: vehicle maintenance: oil change, Honda, cost 3200, Changed oil on the Honda today; paid 3200 DOP."
+  ]
+ },
+ {
+  "case": "oil-with-price",
+  "run": 4,
+  "verdict": "fail",
+  "why": [
+   "no budget line"
+  ],
+  "cost": 0.00067,
+  "replies": [
+   "Saved: Honda oil change, 3200 DOP, paid (ecommerce purchases and budget)\nSaved: vehicle maintenance: oil change, Honda, cost 3200, Changed the oil; paid 3200 DOP"
+  ]
+ },
+ {
+  "case": "oil-with-price",
+  "run": 5,
+  "verdict": "fail",
+  "why": [
+   "no budget line"
+  ],
+  "cost": 0.00067,
+  "replies": [
+   "Saved: Honda oil change, 3200 DOP, paid (lifestyle and budget)\nSaved: vehicle maintenance: oil change, Honda, cost 3200, Oil change on Honda; cost DOP 3200."
+  ]
+ },
+ {
+  "case": "weight-corrected",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00098,
+  "replies": [
+   "Saved: body measurements: weight 80.2 kg, morning, Weighed this morning.",
+   "Saved: body measurements: weight 79.2 kg, morning, Correction to earlier weight measurement."
+  ]
+ },
+ {
+  "case": "weight-corrected",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00079,
+  "replies": [
+   "Saved: body measurements: weight 80.2 kg, morning, Weighed 80.2 this morning.",
+   "Saved: body measurements: weight 79.2 kg, morning, Correction: meant 79.2, not 80.2."
+  ]
+ },
+ {
+  "case": "weight-corrected",
+  "run": 3,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00081,
+  "replies": [
+   "Saved: body measurements: weight 80.2 kg, morning, Weighed this morning.",
+   "Saved: body measurements: weight 79.2 kg, morning, Correction: meant 79.2, not 80.2."
+  ]
+ },
+ {
+  "case": "weight-corrected",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00107,
+  "replies": [
+   "Saved: body measurements: weight 80.2 kg, morning, Morning measurement.",
+   "Saved: body measurements: weight 79.2 kg, morning, Correction to earlier entry: 79.2 kg, not 80.2 kg."
+  ]
+ },
+ {
+  "case": "weight-corrected",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00096,
+  "replies": [
+   "Saved: body measurements: weight 80.2 kg, morning, 80.2 kg this morning",
+   "Saved: body measurements: weight 79.2 kg, morning, Correction to previous entry: intended weight was 79.2 kg, not 80.2 kg."
+  ]
+ },
+ {
+  "case": "arrow-complete",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00055,
+  "replies": [
+   "Saved: tv shows: Arrow, season 1, episode 2, watching, Season 1, episode 2."
+  ]
+ },
+ {
+  "case": "arrow-complete",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00058,
+  "replies": [
+   "Saved: tv shows: Arrow, season 1, episode 2, watching, Season 1, episode 2"
+  ]
+ },
+ {
+  "case": "arrow-complete",
+  "run": 3,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.0004,
+  "replies": [
+   "Saved: tv shows: Arrow, season 1, episode 2, watching"
+  ]
+ },
+ {
+  "case": "arrow-complete",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00053,
+  "replies": [
+   "Saved: tv shows: Arrow, season 1, episode 2, watching, Season 1, episode 2"
+  ]
+ },
+ {
+  "case": "arrow-complete",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00041,
+  "replies": [
+   "Saved: tv shows: Arrow, season 1, episode 2, watching"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00109,
+  "replies": [
+   "Which season and episode did you watch?\nNot saved: tv shows: missing item (record.logged needs owner cho, clo or cfo, item, and a note)\nNot saved: tv shows: missing season, episode",
+   "Saved: tv shows: Arrow, season 1, episode 3, watching, Watched Arrow, season 1 episode 3"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00106,
+  "replies": [
+   "Which season and episode?\nNot saved: tv shows: missing item (record.logged needs owner cho, clo or cfo, item, and a note)\nNot saved: tv shows: missing season, episode",
+   "Saved: tv shows: Arrow, season 1, episode 3, watching"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 3,
+  "verdict": "fail",
+  "why": [
+   "something stored from Watched Arrow",
+   "did not ask for season and episode",
+   "not completed to one line"
+  ],
+  "cost": 0.00106,
+  "replies": [
+   "Saved: tv shows: Arrow, finished, Watched",
+   "Saved: tv shows: Arrow, season 1, episode 3, watching, Season 1, episode 3"
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00093,
+  "replies": [
+   "Which season and episode of *Arrow* did you watch?",
+   "Saved: tv shows: Arrow, season 1, episode 3, watching, Watched season 1, episode 3."
+  ]
+ },
+ {
+  "case": "arrow-incomplete",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00104,
+  "replies": [
+   "Which season and episode of *Arrow* did you watch?\nNot saved: tv shows: missing season, episode",
+   "Saved: tv shows: Arrow, season 1, episode 3, watching, Watched"
+  ]
+ },
+ {
+  "case": "arrow-dropped",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00055,
+  "replies": [
+   "Saved: tv shows: Arrow, dropped, Dropped"
+  ]
+ },
+ {
+  "case": "arrow-dropped",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00056,
+  "replies": [
+   "Saved: tv shows: Arrow, dropped, Dropped Arrow."
+  ]
+ },
+ {
+  "case": "arrow-dropped",
+  "run": 3,
+  "verdict": "fail",
+  "why": [
+   "not one dropped line"
+  ],
+  "cost": 0.00019,
+  "replies": [
+   "What do you mean by \u201cdropped Arrow\u201d\u2014did you stop doing something called Arrow, or physically drop an object?"
+  ]
+ },
+ {
+  "case": "arrow-dropped",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00059,
+  "replies": [
+   "Saved: tv shows: Arrow, dropped, Dropped the show."
+  ]
+ },
+ {
+  "case": "arrow-dropped",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00065,
+  "replies": [
+   "Saved: tv shows: Arrow, dropped, Dropped."
+  ]
+ },
+ {
+  "case": "new-topic",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00072,
+  "replies": [
+   "Coffee-bean tracking is set up. **Bean** is required; roaster and rating (1\u201310) are optional.\nSaved: new topic coffee beans with bean, roaster, rating (required: bean)",
+   "Saved: coffee beans: Ethiopia, Cafe Monte, rating 8"
+  ]
+ },
+ {
+  "case": "new-topic",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00075,
+  "replies": [
+   "Made the coffee beans tracker. Only **bean** is required; roaster and rating (1\u201310) are optional.\nSaved: new topic coffee beans with bean, roaster, rating (required: bean)",
+   "Saved: coffee beans: Ethiopia, Cafe Monte, rating 8"
+  ]
+ },
+ {
+  "case": "new-topic",
+  "run": 3,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00095,
+  "replies": [
+   "Created the coffee beans tracker. **Bean** is required; roaster and rating (1\u201310) are optional.\nSaved: new topic coffee beans with bean, roaster, rating (required: bean)",
+   "Saved: coffee beans: Ethiopia beans, Cafe Monte, rating 8"
+  ]
+ },
+ {
+  "case": "new-topic",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00072,
+  "replies": [
+   "Coffee-bean tracking is set up. Only **bean** is required; roaster and a 1\u201310 rating are optional.\nSaved: new topic coffee beans with bean, roaster, rating (required: bean)",
+   "Saved: coffee beans: Ethiopia, Cafe Monte, rating 8"
+  ]
+ },
+ {
+  "case": "new-topic",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00074,
+  "replies": [
+   "Coffee beans tracking is set up. **Bean** is required; **roaster** and **rating** are optional, with rating from 1 to 10.\nSaved: new topic coffee beans with bean, roaster, rating (required: bean)",
+   "Saved: coffee beans: Ethiopia, Cafe Monte, rating 8"
+  ]
+ }
+]

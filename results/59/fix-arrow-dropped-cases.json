@@ -1,0 +1,52 @@
+[
+ {
+  "case": "arrow-dropped",
+  "run": 1,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00059,
+  "replies": [
+   "Saved: tv shows: Arrow, dropped, Dropped"
+  ]
+ },
+ {
+  "case": "arrow-dropped",
+  "run": 2,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00063,
+  "replies": [
+   "Saved: tv shows: Arrow, dropped, Dropped"
+  ]
+ },
+ {
+  "case": "arrow-dropped",
+  "run": 3,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00042,
+  "replies": [
+   "Saved: tv shows: Arrow, dropped"
+  ]
+ },
+ {
+  "case": "arrow-dropped",
+  "run": 4,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00046,
+  "replies": [
+   "Saved: tv shows: Arrow, dropped, Dropped the show."
+  ]
+ },
+ {
+  "case": "arrow-dropped",
+  "run": 5,
+  "verdict": "pass",
+  "why": [],
+  "cost": 0.00044,
+  "replies": [
+   "Saved: tv shows: Arrow, dropped"
+  ]
+ }
+]

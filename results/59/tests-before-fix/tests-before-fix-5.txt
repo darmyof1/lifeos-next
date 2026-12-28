@@ -1,0 +1,31 @@
+✖ 59-5 store is false, there is no previous_response_id, and the next call of the turn carries the items back, reasoning included (298.773134ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 395.977993
+
+✖ failing tests:
+
+test at app/tests/private.test.js:6:1
+✖ 59-5 store is false, there is no previous_response_id, and the next call of the turn carries the items back, reasoning included (298.773134ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/private.test.js:10:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

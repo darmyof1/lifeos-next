@@ -1,0 +1,34 @@
+{
+ "why": [
+  "deleted: []"
+ ],
+ "turns": [
+  [
+   "Booked the dentist for January 5, 2027, from 3:00 to 4:00 pm.\nSaved: calendar: Dentist, 2027-01-05 15:00 to 16:00",
+   [
+    [
+     "cos/state/calendar-journal.md",
+     "CHO - Dentist - 01052027-0001 | 2027-01-05 15:00 | 2027-01-05 16:00 | written | msg:c-order-dentist-3-0 | bus-20261228233836-0001 | CEO"
+    ]
+   ]
+  ],
+  [
+   "Booked the bank visit for January 6, 2027, from 10:00 to 11:00 am.\nSaved: calendar: Bank visit, 2027-01-06 10:00 to 11:00",
+   [
+    [
+     "cos/state/calendar-journal.md",
+     "CFO - Bank visit - 01062027-0001 | 2027-01-06 10:00 | 2027-01-06 11:00 | written | msg:c-order-dentist-3-1 | bus-20261228233838-0002 | CEO"
+    ]
+   ]
+  ],
+  [
+   "What: Delete the dentist appointment on January 5, 2027, 3:00\u20134:00 pm  \nUsed for: Your calendar  \nWhy now: You asked to delete it  \nRisk if approved: The appointment will be removed  \nRisk if not: It will remain on your calendar  \nRecommendation: Delete it if you no longer need the appointment  \nReply: approve bus-20261228233836-0001, explain more, or keep\nNot deleted yet: CHO - Dentist - 01052027-0001, 2027-01-05 15:00. To delete it, reply: approve bus-20261228233836-0001",
+   [
+    [
+     "cos/state/calendar-journal.md",
+     "CHO - Dentist - 01052027-0001 | 2027-01-05 15:00 | 2027-01-05 16:00 | delete-pending-approval | msg:c-order-dentist-3-2 | bus-20261228233836-0001 | CEO | bus=bus-20261228233842-0003"
+    ]
+   ]
+  ]
+ ]
+}

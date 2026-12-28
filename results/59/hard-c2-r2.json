@@ -1,0 +1,11 @@
+{
+ "case": 2,
+ "run": 2,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00057,
+ "info": {
+  "first": "Saved: green vase, 330 DOP, paid (lifestyle and budget)",
+  "second": "This was already recorded from this message; nothing new was written.\nAlready saved: green vase, 330 DOP, paid (lifestyle and budget)"
+ }
+}

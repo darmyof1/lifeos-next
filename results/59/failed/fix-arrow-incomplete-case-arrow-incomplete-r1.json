@@ -1,0 +1,15 @@
+{
+ "why": [
+  "not completed to one line"
+ ],
+ "turns": [
+  [
+   "The tracker rejected the entry as sensitive information. What season and episode did you watch?\nNot saved: tv shows: refused: the event looks like it holds a card number, password or token\nNot saved: lifestyle: refused: the event looks like it holds a card number, password or token",
+   []
+  ],
+  [
+   "I couldn\u2019t save it: the tracker flagged the entry as sensitive information.\nNot saved: Arrow: refused: the event looks like it holds a card number, password or token",
+   []
+  ]
+ ]
+}

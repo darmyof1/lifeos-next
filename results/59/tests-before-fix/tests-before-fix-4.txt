@@ -1,0 +1,155 @@
+✖ 59-4a one Saved line per stored event, from the program, with no event ID (267.905483ms)
+✖ 59-4b the model's text stays above; lines it wrote itself are dropped (266.428835ms)
+✖ 59-4c a refused event is a Not saved line with the reason (262.470213ms)
+✖ 59-4d a refusal that the agent then corrects leaves only the Saved line (245.089277ms)
+✖ 59-4e the model claims a save and nothing was stored: the answer says so (180.275318ms)
+✔ 59-4f the same purchase sent twice in one turn gives one line (260.09576ms)
+✖ 59-4g a delete question: the line says nothing is deleted and what to reply (255.166693ms)
+✖ 59-4h a calendar entry and a record in a note (263.437219ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 1
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2099.795787
+
+✖ failing tests:
+
+test at app/tests/saved.test.js:11:1
+✖ 59-4a one Saved line per stored event, from the program, with no event ID (267.905483ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'Saved: test-lamp, 40 USD, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/saved.test.js:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Saved: test-lamp, 40 USD, paid (lifestyle and budget)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/saved.test.js:15:1
+✖ 59-4b the model's text stays above; lines it wrote itself are dropped (266.428835ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Saved: a car\nAnything else?'
+  - 'Anything else?\nSaved: test-lamp, 40 USD, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/saved.test.js:17:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: a car\nAnything else?',
+    expected: 'Anything else?\nSaved: test-lamp, 40 USD, paid (lifestyle and budget)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/saved.test.js:19:1
+✖ 59-4c a refused event is a Not saved line with the reason (262.470213ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\nNot saved: plant: unknown topic/. Input:
+  
+  'Sorry.'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/saved.test.js:21:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Sorry.',
+    expected: /\nNot saved: plant: unknown topic/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/saved.test.js:23:1
+✖ 59-4d a refusal that the agent then corrects leaves only the Saved line (245.089277ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'Saved: test-lamp, 40 USD, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/saved.test.js:25:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Saved: test-lamp, 40 USD, paid (lifestyle and budget)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/saved.test.js:27:1
+✖ 59-4e the model claims a save and nothing was stored: the answer says so (180.275318ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Nothing new was saved from this message\.$/. Input:
+  
+  'Recorded your lamp.'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/saved.test.js:29:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Recorded your lamp.',
+    expected: /Nothing new was saved from this message\.$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/saved.test.js:35:1
+✖ 59-4g a delete question: the line says nothing is deleted and what to reply (255.166693ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'Not deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/saved.test.js:38:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Not deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/saved.test.js:40:1
+✖ 59-4h a calendar entry and a record in a note (263.437219ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'Saved: calendar: dentist, 2027-01-05 15:00 to 16:00\n' +
+  -   'Saved: lifestyle: Rocky, got a bath'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/saved.test.js:42:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Saved: calendar: dentist, 2027-01-05 15:00 to 16:00\nSaved: lifestyle: Rocky, got a bath',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

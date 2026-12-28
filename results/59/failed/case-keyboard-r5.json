@@ -1,0 +1,20 @@
+{
+ "why": [
+  "not exactly one purchase"
+ ],
+ "turns": [
+  [
+   "Saved: mechanical keyboard, 89 USD, paid (ecommerce purchases and budget)",
+   [
+    [
+     "cfo/state/budget.md",
+     "2026-12-28 | Purchase: mechanical keyboard | paid | USD 89 | owner: CLO | run: msg:keyboard-5-0 | event: bus-20261228090624-0001"
+    ],
+    [
+     "clo/state/ecommerce-purchases.md",
+     "2026-12-28 | \u2014 | mechanical keyboard | 89 USD | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | paid | msg:keyboard-5-0 | bus-20261228090624-0001"
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,161 @@
+✖ 59-2a purchase, then a record without a topic of the same item and owner: only the purchase is stored, and the result says so (62.434986ms)
+✖ 59-2b the item may be named shorter in one of the two (55.314867ms)
+✖ 59-2c a record that reads as a purchase and comes FIRST is refused, so only the purchase can be stored (41.077908ms)
+✔ 59-2d the agent can say it is no purchase: new true stores the record (41.065107ms)
+✖ 59-2e a record in a topic with its own fields stays allowed beside the purchase (41.216509ms)
+✖ 59-2f same owner, topic and numbers in one message: the second is a duplicate and the agent is told how to add a real second one (30.54577ms)
+✖ 59-2g 30 minutes in the morning and 30 in the evening give two when the agent says new true (29.648204ms)
+✖ 59-2h another message with the same numbers is stored (33.002343ms)
+✖ 59-2i field names match without capitals, spaces, hyphens and underscores (28.88936ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 1
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 490.093394
+
+✖ failing tests:
+
+test at bus/tests/step59-doubles.test.js:10:1
+✖ 59-2a purchase, then a record without a topic of the same item and owner: only the purchase is stored, and the result says so (62.434986ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261228084315-0002","state":"done","landed":["clo/lifestyle.md"]}
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-doubles.test.js:12:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-doubles.test.js:14:1
+✖ 59-2b the item may be named shorter in one of the two (55.314867ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261228084316-0002","state":"done","landed":["clo/lifestyle.md"]}
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-doubles.test.js:15:129)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-doubles.test.js:17:1
+✖ 59-2c a record that reads as a purchase and comes FIRST is refused, so only the purchase can be stored (41.077908ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-doubles.test.js:19:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-doubles.test.js:25:1
+✖ 59-2e a record in a topic with its own fields stays allowed beside the purchase (41.216509ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"error":"the columns of topic \"workouts\" are not known to the bus; log a note without values instead","topics":["workouts","sleep"]}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-doubles.test.js:28:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-doubles.test.js:32:1
+✖ 59-2f same owner, topic and numbers in one message: the second is a duplicate and the agent is told how to add a real second one (30.54577ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"error":"the columns of topic \"workouts\" are not known to the bus; log a note without values instead","topics":["workouts","sleep"]}
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-doubles.test.js:34:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-doubles.test.js:36:1
+✖ 59-2g 30 minutes in the morning and 30 in the evening give two when the agent says new true (29.648204ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"error":"the columns of topic \"workouts\" are not known to the bus; log a note without values instead","topics":["workouts","sleep"]}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-doubles.test.js:38:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-doubles.test.js:40:1
+✖ 59-2h another message with the same numbers is stored (33.002343ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-doubles.test.js:41:121)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bus/tests/step59-doubles.test.js:43:1
+✖ 59-2i field names match without capitals, spaces, hyphens and underscores (28.88936ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"error":"unknown column \"Measurement-Details\", \"next_checkup date\" for topic \"body\"; use the names in columns. Nothing was written.","columns":["date","measurement details (weight, waist)","next check-up date","run ID","event ID"]}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step59-doubles.test.js:47:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

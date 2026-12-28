@@ -1,0 +1,27 @@
+{
+ "why": [
+  "something stored from Watched Arrow",
+  "did not ask for season and episode",
+  "not completed to one line"
+ ],
+ "turns": [
+  [
+   "Saved: tv shows: Arrow, finished, Watched",
+   [
+    [
+     "clo/state/tv-shows.md",
+     "2026-12-28 | Arrow | \u2014 | \u2014 | finished | \u2014 | Watched | msg:arrow-incomplete-3-0 | bus-20261228090849-0001"
+    ]
+   ]
+  ],
+  [
+   "Saved: tv shows: Arrow, season 1, episode 3, watching, Season 1, episode 3",
+   [
+    [
+     "clo/state/tv-shows.md",
+     "2026-12-28 | Arrow | 1 | 3 | watching | \u2014 | Season 1, episode 3 | msg:arrow-incomplete-3-1 | bus-20261228090855-0002"
+    ]
+   ]
+  ]
+ ]
+}

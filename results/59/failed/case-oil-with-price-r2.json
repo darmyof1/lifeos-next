@@ -1,0 +1,24 @@
+{
+ "why": [
+  "no budget line"
+ ],
+ "turns": [
+  [
+   "Saved: Honda oil change, 3200 DOP, paid (lifestyle and budget)\nSaved: vehicle maintenance: Oil change, Honda, cost 3200, Oil changed today; paid 3200 DOP.",
+   [
+    [
+     "cfo/state/budget.md",
+     "2026-12-28 | Purchase: Honda oil change | paid | DOP 3200 | owner: CLO | run: msg:oil-with-price-2-0 | event: bus-20261228090640-0001"
+    ],
+    [
+     "clo/state/lifestyle.md",
+     "2026-12-28 | Honda oil change | paid purchase | 3200 DOP | run: msg:oil-with-price-2-0 | event: bus-20261228090640-0001"
+    ],
+    [
+     "clo/state/vehicle-maintenance.csv",
+     "\"2026-12-28\",\"Oil change\",\"Honda\",\"3200\",\"Oil changed today; paid 3200 DOP.\",\"bus-20261228090642-0002\""
+    ]
+   ]
+  ]
+ ]
+}

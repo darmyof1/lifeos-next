@@ -1,0 +1,39 @@
+✔ 59-4a one Saved line per stored event, from the program, with no event ID (314.533279ms)
+✔ 59-4b the model's text stays above; lines it wrote itself are dropped (290.406424ms)
+✔ 59-4c a refused event is a Not saved line with the reason (271.203597ms)
+✔ 59-4d a refusal that the agent then corrects leaves only the Saved line (277.027789ms)
+✔ 59-4e the model claims a save and nothing was stored: the answer says so (213.356673ms)
+✔ 59-4f the same purchase sent twice in one turn gives one line (289.66218ms)
+✔ 59-4g a delete question: the line says nothing is deleted and what to reply (285.204515ms)
+✔ 59-4h a calendar entry and a record in a note (292.166394ms)
+✖ 59-4i two refusals of the same thing give one line, the last one (271.718159ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2606.671377
+
+✖ failing tests:
+
+test at app/tests/saved.test.js:44:1
+✖ 59-4i two refusals of the same thing give one line, the last one (271.718159ms)
+  AssertionError [ERR_ASSERTION]: Sorry.
+  Not saved: nothing here: missing item (record.logged needs owner cho, clo or cfo, item, and a note)
+  Not saved: plant: unknown topic "nothing here" for clo
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/saved.test.js:47:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

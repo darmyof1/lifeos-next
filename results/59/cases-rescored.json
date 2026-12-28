@@ -1,0 +1,42 @@
+[
+ {
+  "run": "case-keyboard-r1",
+  "why": []
+ },
+ {
+  "run": "case-keyboard-r2",
+  "why": []
+ },
+ {
+  "run": "case-keyboard-r3",
+  "why": []
+ },
+ {
+  "run": "case-keyboard-r4",
+  "why": []
+ },
+ {
+  "run": "case-keyboard-r5",
+  "why": []
+ },
+ {
+  "run": "case-oil-with-price-r1",
+  "why": []
+ },
+ {
+  "run": "case-oil-with-price-r2",
+  "why": []
+ },
+ {
+  "run": "case-oil-with-price-r3",
+  "why": []
+ },
+ {
+  "run": "case-oil-with-price-r4",
+  "why": []
+ },
+ {
+  "run": "case-oil-with-price-r5",
+  "why": []
+ }
+]
