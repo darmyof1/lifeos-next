@@ -1,4 +1,4 @@
-// verify58.mjs <bus db> <workspaces folder> : the bus's own read-back check on a scratch copy, as one line of JSON: lines missing, lines doubled, older lines changed. Never writes.
+// verify.mjs <bus db> <workspaces folder> : the bus's own read-back check on a scratch copy, as one line of JSON: lines missing, lines doubled, older lines changed. Never writes.
 import { openStore } from "../bus/src/store.js";
 import { createWriters } from "../bus/src/writers.js";
 const [db, root] = process.argv.slice(2);

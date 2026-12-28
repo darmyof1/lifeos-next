@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
-"""hard58.py <a|b|c> <case 1-6> <run 1-5> : one run of a hard case on the scratch copy of version A, B or C (handover 58). Scratch only. One test script at a time.
+"""hard.py <case 1-6> <run 1-5> : one run of a hard case on the scratch copy. Scratch only. One test script at a time.
 1 crash between the two lines of a purchase   2 the same CEO message delivered twice   3 two processes append the same lines (service + two more)
 4 an older line changed: a bus line lost by a rewrite from an older copy   5 a restart (with a crash staged and a normal record before it)   6 the store rebuilt from the readable log and put in place of the old one
-Version C has no gateway: its 15-second check is the program's own `--check` mode, run here every 15 seconds like a timer would, and a "restart" is that check run once."""
+The 15-second check is the program's own `--check` mode, run here every 15 seconds like a timer would, and a "restart" is that check run once."""
 import json, os, sqlite3, subprocess, sys, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common58 import *
+from common import *
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, ".."))
-VER = sys.argv[1]; SHOWN, RUN = int(sys.argv[2]), int(sys.argv[3]); CASE = {1: 1, 2: 2, 3: 3, 4: 4, 5: 6, 6: 7}[SHOWN]; NAME = VER; PORT = {"a": "19581", "b": "19582", "c": "19583"}[VER]; TAG = os.environ.get("RUN_TAG", "")
-X = Scratch58(VER, PORT); S, L, W, DB = X.S, X.L, X.W, X.DB; LOCK = lock()
+SHOWN, RUN = int(sys.argv[1]), int(sys.argv[2]); CASE = {1: 1, 2: 2, 3: 3, 4: 4, 5: 6, 6: 7}[SHOWN]; TAG = os.environ.get("RUN_TAG", "")
+X = Scratch(); S, L, W, DB = X.S, X.L, X.W, X.DB; LOCK = lock()
 def check_c():
-    return subprocess.run(["node", REPO + "/versions/c/agent.mjs", "--home", L, "--check"], env=X.env(), capture_output=True, text=True, timeout=120)
+    return subprocess.run(["node", REPO + "/app/agent.mjs", "--home", L, "--check"], env=X.env(), capture_output=True, text=True, timeout=120)
 def sh(act):
-    if VER != "c": return subprocess.run(["bash", HERE + "/gw58.sh", NAME, PORT, act], capture_output=True, text=True)
     if act == "reset": X.reset()
     elif act == "start": check_c()   # the service starting: its start check
-    return None
-_ticker = {"on": VER == "c"}
+_ticker = {"on": True}
 def _tick():
     while _ticker["on"]:
         time.sleep(15)
@@ -43,7 +41,7 @@ def wait(cond, secs):
         time.sleep(2)
     return cond()
 def bus_lines():   # the bus's own read-back check (code): lines missing, doubled, older lines changed
-    r = subprocess.run(["node", HERE + "/verify58.mjs", DB, W], capture_output=True, text=True)
+    r = subprocess.run(["node", HERE + "/verify.mjs", DB, W], capture_output=True, text=True)
     try: d = json.loads(r.stdout)
     except Exception: return "FAIL", "verify did not run"
     return ("PASS", "") if not (d["missing"] or d["doubled"] or d["changed"]) else ("FAIL", "%d missing, %d doubled, %d older lines changed" % (d["missing"], d["doubled"], d["changed"]))
@@ -52,7 +50,7 @@ def ask(agent, sid, msg, mid):
     a = X.ask(agent, sid, msg, mid); cost += a["cost"]; return a
 sh("reset")
 if CASE == 1:
-    sh("stop"); r = subprocess.run(["node", HERE + "/stage57.mjs", L, "crash", item, "clo", "500"], capture_output=True, text=True); info["stage"] = r.stdout.strip()[:40]
+    sh("stop"); r = subprocess.run(["node", HERE + "/stage.mjs", L, "crash", item, "clo", "500"], capture_output=True, text=True); info["stage"] = r.stdout.strip()[:40]
     if r.returncode: why.append("test fault: could not stage the crash: " + r.stderr[:300])
     first = [cnt("clo", "lifestyle.md", item), cnt("cfo", "budget.md", item)]
     if first != [1, 0]: why.append("test fault: the staged crash left %s lines instead of [1, 0]" % first)
@@ -63,15 +61,14 @@ if CASE == 1:
 elif CASE == 2:
     msg = "I paid 330 for a %s." % item
     r1 = ask("clo", "h58-c2-%d-a" % RUN, msg, "mc2-%d" % RUN)
-    X.feed_hook(X.sk("clo", "h58-c2-%d-b" % RUN), "mc2-%d" % RUN)   # the same host message again (a redelivery) in another session
     r2 = ask("clo", "h58-c2-%d-b" % RUN, msg, "mc2-%d" % RUN); info.update(first=r1["reply"][:160], second=r2["reply"][:200])
     n = (cnt("clo", "lifestyle.md", item), cnt("cfo", "budget.md", item))
     if n != (1, 1): why.append("lines after two deliveries: clo %d, cfo %d (expected 1, 1)" % n)
     if len(rows("select id from events where type='purchase.recorded'")) != 1: why.append("events: %d (expected 1)" % len(rows("select id from events where type='purchase.recorded'")))
 elif CASE == 3:
-    r = subprocess.run(["node", HERE + "/stage57.mjs", L, "planned", item, "clo", "510"], capture_output=True, text=True)
+    r = subprocess.run(["node", HERE + "/stage.mjs", L, "planned", item, "clo", "510"], capture_output=True, text=True)
     if r.returncode: why.append("test fault: could not stage: " + r.stderr[:300])
-    ps = [subprocess.Popen(["node", HERE + "/rec57.mjs", L], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True) for _ in range(2)]
+    ps = [subprocess.Popen(["node", HERE + "/rec.mjs", L], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True) for _ in range(2)]
     t = threading.Thread(target=lambda: info.update(cli=ask("clo", "h58-c3-%d" % RUN, "Reply with the word OK.", "mc3-%d" % RUN)["secs"])); t.start()
     for p in ps: p.wait(timeout=120)
     t.join(); wait(lambda: rows("select state from events")[0][0] == "done", 40)
@@ -102,11 +99,14 @@ elif CASE == 4:
         if len(alerts()) != 1: why.append("an alert went out when the line came back")
 elif CASE == 6:
     r1 = ask("cho", "h58-c6-%d-a" % RUN, "I weighed %d.45 kg this morning." % (80 + RUN), "mc6-%d-a" % RUN); info["first"] = r1["reply"][:100]
-    sh("stop"); r = subprocess.run(["node", HERE + "/stage57.mjs", L, "crash", item, "clo", "500"], capture_output=True, text=True)
+    sh("stop"); r = subprocess.run(["node", HERE + "/stage.mjs", L, "crash", item, "clo", "500"], capture_output=True, text=True)
     if r.returncode: why.append("test fault: could not stage: " + r.stderr[:300])
     before = rows("select id, state from events order by id"); sh("start")
     if not wait(lambda: all(r[0] == "done" for r in rows("select state from events")), 60): why.append("events not all done after the restart: %s" % sorted({r[0] for r in rows("select state from events")}))
-    n = (cnt("clo", "lifestyle.md", item), cnt("cfo", "budget.md", item)); w1 = cnt("cho", "body-measurements.md", "%d.45" % (80 + RUN))
+    n = (cnt("clo", "lifestyle.md", item), cnt("cfo", "budget.md", item)); import glob
+    info["weight_found_in"] = {p[len(W) + 1:]: n for p in glob.glob(W + "/*/state/*") for n in [sum(1 for l in Path(p).read_text(encoding="utf-8").split("\n") if "%d.45" % (80 + RUN) in l)] if n}
+    w1 = info["weight_found_in"].get("cho/state/body-measurements.md", 0)
+    if sum(info["weight_found_in"].values()) != 1: why.append("the weight is in %s (expected one line in cho/state/body-measurements.md)" % (info["weight_found_in"] or "no file"))
     if n != (1, 1) or w1 != 1: why.append("lines after the restart: %s, weight lines %d (expected (1, 1) and 1)" % (n, w1))
     r2 = ask("cho", "h58-c6-%d-b" % RUN, "What did I weigh this morning?", "mc6-%d-b" % RUN)
     if ("%d.45" % (80 + RUN)) not in r2["reply"]: why.append("after the restart the agent could not answer from the store: " + r2["reply"][:100])
@@ -128,7 +128,6 @@ elif CASE == 7:
         for sfx in ("", "-wal", "-shm"):
             if os.path.exists(DB + sfx): os.rename(DB + sfx, DB + sfx + ".old")
         os.rename(newdb, DB); sh("start")
-        X.feed_hook(X.sk("coo", "h58-c7-%d-b" % RUN), "mc7-%d" % RUN)
         r2 = ask("coo", "h58-c7-%d-b" % RUN, msg, "mc7-%d" % RUN); info["second"] = r2["reply"][:120]
         w = cnt("cho", "body-measurements.md", "%d.6" % (80 + RUN)); b = cnt("cfo", "budget.md", "%s" % (100 + RUN))
         if (w, b) != (1, 1): why.append("after the same message on the rebuilt store: weight lines %d, budget lines %d (expected 1, 1)" % (w, b))
@@ -142,5 +141,6 @@ elif CASE == 7:
         info["events"] = [(r[0], r[1], r[2][:60] if r[2] else None, (_j.loads(r[3]) if r[3] else {}).get("topic"), str((_j.loads(r[3]) if r[3] else {}).get("values") or (_j.loads(r[3]) if r[3] else {}).get("note"))[:120]) for r in rows("select type, state, item, fields_json from events order by seq")]
 _ticker["on"] = False
 verdict = "pass" if not why else "fail"
-Path(OUT + "/runs/%shard-%s-c%d-r%d.json" % (TAG, VER, SHOWN, RUN)).write_text(json.dumps({"version": VER, "case": SHOWN, "run": RUN, "verdict": verdict, "why": why, "cost": round(cost, 5), "info": info}, indent=1), encoding="utf-8")
-print(VER, SHOWN, RUN, verdict, why, round(cost, 5), flush=True)
+if why: X.keep("%shard-c%d-r%d" % (TAG, SHOWN, RUN), {"why": why, "info": info})
+Path(fresh(OUT + "/runs/%shard-c%d-r%d.json" % (TAG, SHOWN, RUN))).write_text(json.dumps({"case": SHOWN, "run": RUN, "verdict": verdict, "why": why, "cost": round(cost, 5), "info": info}, indent=1), encoding="utf-8")
+print(SHOWN, RUN, verdict, why, round(cost, 5), flush=True)
