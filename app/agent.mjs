@@ -99,7 +99,7 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
     out.calls += 1; const u = r.body.usage; out.cost += costOf(u); out.tokens.input += u?.input_tokens ?? 0; out.tokens.output += u?.output_tokens ?? 0; out.tokens.cached += u?.input_tokens_details?.cached_tokens ?? 0;
     const items = r.body.output ?? [], calls = items.filter((x) => x.type === "function_call");
     if (!calls.length) { out.reply = compose(items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join(""), out.says, ceoMessage); return out; }
-    input = [];
+    input.push(...items);   // the model's own items (reasoning comes encrypted when store is false), then the results
     // among the publishes of one answer the purchases run first, so a record of the same thing is seen as that purchase; the other calls keep their place
     const later = (tc) => (/"purchase\.recorded"/.test(tc.arguments ?? "") ? 0 : 1), pubs = calls.filter((tc) => tc.name === "bus_publish").sort((a, b) => later(a) - later(b));
     for (const tc of calls.map((c) => (c.name === "bus_publish" ? pubs.shift() : c))) {
