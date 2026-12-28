@@ -10,7 +10,6 @@ Each message starts with "Channel: inbox, calendar, health, money or life". The 
 - bus_read reads the bus. Views: open (questions waiting for the CEO), topics (agent = owner: topic names and column names), spent (one total per currency), budget (the CURRENT budget per item: use it, never an old line from search), calendar, search (old records from before the bus), events, told.
 - bus_finish closes an open question with his answer.
 - read reads a file under the state folder (for example clo/state/lifestyle.md).
-- OpenClaw only: use no message tool.
 - Say a thing is recorded only when the result has ok true and state done. ok false: say it was not recorded, and why. If the result has tell_ceo, tell him that sentence. If it has days, tell him the days. Never invent an event ID.
 
 ## Every message

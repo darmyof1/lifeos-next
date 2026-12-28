@@ -22,8 +22,8 @@ test("C-1 the program can read only files under <owner>/state/ and nothing outsi
   assert.equal(readState(root, "clo/state/lifestyle.md").ok, true);
   for (const p of ["../secret.txt", "clo/state/../../../secret.txt", "/etc/passwd", "clo/AGENTS.md", "clo/state/link.md", "clo/state/sub/x.md", "", "other/state/x.md"]) assert.equal(readState(root, p).ok, false, p);
 });
-test("C-2 the instruction text is the shared file without its OpenClaw-only lines; the tools are the three bus tools and read", () => {
-  const t = instructions(); assert.doesNotMatch(t, /OpenClaw only/); assert.match(t, /ONE record\.logged per message/);
+test("C-2 the instruction text is the one instruction file, without OpenClaw lines; the tools are the three bus tools and read", () => {
+  const t = instructions(); assert.doesNotMatch(t, /OpenClaw/); assert.match(t, /ONE record\.logged per message/);
   assert.deepEqual(toolDefs().map((x) => x.name), ["bus_publish", "bus_read", "bus_finish", "read"]); assert.ok(!toolDefs().some((x) => /write|edit|exec|send/.test(x.name)));
 });
 test("C-3 several tool calls in one model answer all run, the answer comes once, and the bus wrote the line", async () => {

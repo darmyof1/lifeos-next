@@ -1,6 +1,6 @@
-// Version C of handover 58: ONE agent in our own program, without OpenClaw. Scratch only.
+// The LifeOS assistant: ONE agent in our own program on the event bus (version C of handover 58, chosen by the CEO). Scratch only.
 // A message comes in with its channel and session; the program calls the model API, runs the tool calls (several per message work) against the bus code
-// in this process, and returns ONE answer as JSON on stdout. The instruction text is versions/INSTRUCTIONS-ONE.md without its OpenClaw-only lines.
+// in this process, and returns ONE answer as JSON on stdout. The instruction text is app/INSTRUCTIONS.md.
 // File reading is limited to <home>/workspaces/<owner>/state/<file>; nothing can be written except through the bus. The model key is read from the
 // environment (OPENAI_API_KEY) and is never printed or stored.
 // usage: echo "message" | node agent.mjs --home <loop1 folder> --channel health --session s1 --message-id m1 [--model gpt-6-luna]
@@ -9,10 +9,10 @@ import path from "node:path";
 import { execFile } from "node:child_process";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
-import { openStore } from "../../bus/src/store.js";
-import { createBus } from "../../bus/src/bus.js";
-import { TOOL_SPECS } from "../../bus/src/toolspec.js";
-import { makeChecker } from "../../bus/src/checker.js";
+import { openStore } from "../bus/src/store.js";
+import { createBus } from "../bus/src/bus.js";
+import { TOOL_SPECS } from "../bus/src/toolspec.js";
+import { makeChecker } from "../bus/src/checker.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const AGENT = "coo";                       // the bus knows the one agent as the COO: it may publish for every owner
@@ -23,10 +23,10 @@ const HISTORY = 12, ROUNDS = 12, TRIES = 3, BACKOFF = (process.env.C_BACKOFF_MS 
 const arg = (n, d = null) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; };
 const model = arg("model", "gpt-6-luna"), baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
 
-// ---- the instruction text (one file; the lines about OpenClaw are left out)
-export const instructions = () => fs.readFileSync(path.join(HERE, "..", "INSTRUCTIONS-ONE.md"), "utf8").split("\n").filter((l) => !/OpenClaw only/i.test(l)).join("\n");
+// ---- the instruction text (one file)
+export const instructions = () => fs.readFileSync(path.join(HERE, "INSTRUCTIONS.md"), "utf8");
 
-// ---- the tools: the same three bus tools as in version B (one shared definition) and a read tool limited to the state folders
+// ---- the tools: the three bus tools (one shared definition) and a read tool limited to the state folders
 const READ_SPEC = { name: "read", description: "Read one file under the state folder, for example clo/state/lifestyle.md. Nothing else can be read or written.", parameters: { type: "object", properties: { path: { type: "string", description: "owner/state/file" } }, required: ["path"], additionalProperties: false } };
 export const toolDefs = () => [TOOL_SPECS.bus_publish, TOOL_SPECS.bus_read, TOOL_SPECS.bus_finish, READ_SPEC].map((t) => ({ type: "function", name: t.name, description: t.description, parameters: t.parameters }));
 export function readState(rootDir, p) {
