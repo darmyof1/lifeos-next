@@ -1,17 +1,7 @@
-# REPORT-59, Part 1: make version C correct (scratch only; nothing live was changed, restarted or installed)
-2026-12-28. About 45 minutes of the 5 hours; 0.10 USD of 5. Part 2 is not started.
+# REPORT-59: version C made correct (Part 1), then a Slack test channel (Part 2). Nothing of the five agents was changed or restarted.
+2026-12-28. Part 1: about 45 minutes of 5 hours. Part 2: about 2 hours of 3, your Slack steps included. About 0.16 USD of 5.
 
-## Points
-| Point | State | Note |
-|---|---|---|
-| 0 Tidy | done | One program in app/. Versions A, B and the unused scripts are removed (tag h58-end keeps them). |
-| 1 Deletes | done | Code reads your message; the model's flags alone do nothing. Stricter than asked, see below. |
-| 2 Same fact twice | done | Purchase plus topic-less record gives the purchase only; same owner, topic, numbers gives one. |
-| 3 Topics with fields | done | YAML definitions, checked before storing, typed values. Two paths not tried with the real model, see below. |
-| 4 Saved lines | done | The program writes them from the read-back result. |
-| 5 Privacy | done | store is now false. |
-| 6 Check | done | One round; two faults fixed, the affected cases run again. |
-| 7 Report | done | |
+Part 1 points 0 to 7 are all done: tidy (tag h58-end keeps A and B), deletes checked by code, doubles, topic definitions, program-made Saved lines, store false, one check round, report.
 
 ## Check (point 6)
 Unit tests on Node 24.22: 209 of 209 (149 at the start, plus 10 of the program). Each fix had a test that failed first (~/handover/h59/tests-before-fix-*.txt).
@@ -57,24 +47,32 @@ Kept by us: the last 12 messages per conversation in c-history.sqlite, sent agai
 Source (read 2026-12-28): https://developers.openai.com/api/docs/guides/your-data.md and https://developers.openai.com/api/docs/guides/reasoning.md
 Search used: "OpenAI API data controls Responses API store false retention 30 days abuse monitoring logs previous_response_id" (openai.com sites only; no project details sent).
 
-## Size
-| | before (h58-end) | after |
-|---|---|---|
-| words of instructions | 980 | 1108 |
-| rules | 21 | 23 |
-| program, lines of code | 113 | 127 |
-| bus, lines of code | 1078 | 1297 |
-| topic definitions | 0 | 144 lines of YAML |
+## Size (end of Part 1)
+Words of instructions 980 to 1108, rules 21 to 23; program 113 to 127 lines of code, bus 1078 to 1297; 144 lines of topic YAML.
 
 ## What I would remove
-- bus/index.js and openclaw.plugin.json: the plugin for OpenClaw, no longer used by the program.
-- The five-agent parts of the bus: waking other agents, question.asked, "who may publish what".
-- practice/practice.json and practice2.json: old practice lists.
+The OpenClaw plugin (bus/index.js, openclaw.plugin.json), the five-agent parts of the bus (waking others, question.asked, who may publish what) and the old practice lists.
 
 ## Small things seen, not fixed
-- The model often leaves out "item" on its first try and needs a second call.
-- The model adds a note that repeats the values ("Today's measurements."), and it shows in the Saved line.
-- The secret scan refuses any host message ID of 40 characters or more. Slack's are short; check it in Part 2.
+The model often omits "item" on its first try and adds notes that repeat the values. The secret scan refuses message IDs of 40 characters or more (ours are about 24).
 
 ## One mistake of mine during the work
 While collecting line counts I added a command that would have run the scripts in ops/ (backup, restore, kill switch). Auto mode blocked it; nothing ran, and I did not retry it.
+
+# Part 2: the Slack test channel
+Running: systemd user service lifeos-next, folder ~/lifeos-next-service, channels next-inbox and next-life, invented data only. It connected to Slack and reports ready.
+| Point | State |
+|---|---|
+| 1-2 App, tokens | done: your app, rights chat:write, groups:history, groups:read; tokens.py hides typing, file mode 600 |
+| 3 Own service | done: own code copy, store and synthetic state; calendar writes only its journal, nothing goes to Google |
+| 4 Connector rules | done, each with a test against a fake Slack (app/tests/service.test.js) |
+| 5 Outside check | done: every minute; one phone alert when down or the 15-second check is 5 minutes old |
+| Your additions | 1 USD per AST day, then "Daily limit reached, not saved" and one alert; tokens.py says only ok or what is wrong |
+| 7 Before you | real program and model, fake Slack, 4 of 4: killed mid-message, same message twice, three quickly, stopped 2 minutes (with a thread) |
+Unit tests: 241 of 241. Raw results: results/59.
+Stop: bash ~/lifeos-next-service/stop.sh (starts again at reboot). Remove everything, tokens too: bash ~/lifeos-next-service/remove.sh
+Not proven, watch for it in your test:
+- No real message has gone through real Slack yet: posting, changing the answer and catching up are proven against the fake only.
+- Killed between posting "Working on it" and noting it, the service looks its own post up in Slack; that path has no test.
+- Catch-up looks at threads under messages of the last 7 days.
+- Quiet hours are off here, so a sleep or budget proposal comes at once at any hour.

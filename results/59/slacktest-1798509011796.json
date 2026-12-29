@@ -1,0 +1,36 @@
+[
+ {
+  "name": "stopped-mid-message",
+  "ok": true,
+  "killedBeforeAnswer": true,
+  "posts": 1,
+  "hammock": 1,
+  "bucket": 1,
+  "answer": "Saved: blue hammock, 310 DOP, paid (lifestyle and budget)\nSaved: red bucket, 95 DOP, paid (lifestyle and budget)"
+ },
+ {
+  "name": "same-message-twice",
+  "ok": true,
+  "answers": 1,
+  "lines": 1,
+  "answer": "Saved: green ladder, 120 DOP, paid (lifestyle and budget)"
+ },
+ {
+  "name": "three-quickly",
+  "ok": true,
+  "answers": [
+   "Saved: tall candle, 40 DOP, paid (lifestyle and budget)",
+   "Saved: soft towel, 50 DOP, paid (lifestyle and budget)",
+   "The soft towel cost 50 DOP."
+  ]
+ },
+ {
+  "name": "stopped-2-minutes",
+  "ok": true,
+  "answers": [
+   "Saved: red kite, 60 DOP, paid (lifestyle and budget)",
+   "Saved: body measurements: weight 81.4 kg, morning, Weighed this morning.",
+   "60 DOP."
+  ]
+ }
+]
