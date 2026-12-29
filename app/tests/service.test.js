@@ -115,3 +115,7 @@ t_("F10 a message with only a picture or file: a plain answer, no model call", a
   w.slack.say("next-life", "", { subtype: "file_share", files: [{ id: "F1" }] }); await w.finals(1);
   assert.equal(w.answers()[0], "I can only read text for now. Nothing was saved."); assert.equal(w.model.calls.length, 0);
 });
+t_("G14 a picture with text reaches the program as a message with a file", async (w) => {
+  w.slack.say("next-life", "what is this animal?", { subtype: "file_share", files: [{ id: "F1" }] }); await w.finals(1);
+  assert.equal(w.answers()[0], "I can't see pictures yet. Nothing was saved.");
+});

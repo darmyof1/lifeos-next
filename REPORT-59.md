@@ -69,9 +69,10 @@ Running: systemd user service lifeos-next, folder ~/lifeos-next-service, channel
 | 5 Outside check | done: every minute; one phone alert when down or the 15-second check is 5 minutes old |
 | Your additions | 1 USD per AST day, then "Daily limit reached, not saved" and one alert; tokens.py says only ok or what is wrong |
 | 7 Before you | real program and model, fake Slack, 4 of 4: killed mid-message, same message twice, three quickly, stopped 2 minutes (with a thread) |
-Unit tests: 266 of 266. Raw results: results/59, his test in results/59/slack.
+Unit tests: see below. Raw results: results/59, his test in results/59/slack.
 Stop: bash ~/lifeos-next-service/stop.sh (starts again at reboot). Remove everything, tokens too: bash ~/lifeos-next-service/remove.sh
 ## Ten fixes after your test
 All ten done, each with a test that failed first. Real model: delete with yes 10 of 10 and approve <ID> 10 of 10; five other cases 5 of 5.
 One run showed an extra model sentence above the delete question (the delete was right): fixed, all reruns from the start.
 Not proven: a picture or file against real Slack. The old plants topic in the test store still has no required fields.
+Second test: a change that does not name the thing waits for a yes; pictures with text; "Nothing is waiting for a yes." Real model 5 of 5 each, 279 unit tests.

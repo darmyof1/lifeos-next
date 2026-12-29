@@ -9,7 +9,7 @@ import { planCalendar, readJournal, currentEntries, inRange } from "./calendar.j
 import { LIMITS, AGENTS, RECORD_FILE } from "./config.js";
 import { norm, closest } from "./names.js";
 import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
-import { approvalIn, orderIn, namedEntries } from "./ceo.js";
+import { approvalIn, orderIn, namedEntries, namesIt, titleOf } from "./ceo.js";
 import { sayFor } from "./say.js";
 import { loadDef, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields } from "./topicdef.js";
 
@@ -137,6 +137,35 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (hit) redo.used.add(hit.id);
     return hit ?? null;
   }
+  // NAMED OR CONFIRMED (the CEO, after the second Slack test): a change to an existing record happens at once only when his message names the thing,
+  // also when the model picked the record. Otherwise nothing is stored and he is shown the one record and asked. No exception for a recent one.
+  function namedOrConfirmed(ev, params, message) {
+    const changing = ev.type === "purchase.recorded" && ["corrected", "refunded"].includes(ev.status), owner = ev.type === "owner.changed", move = ev.type === "calendar.requested" && !!ev.fields.moves;
+    if (!changing && !owner && !move) return null;
+    const when = (ts) => new Date(ts - 4 * 3600000).toISOString().slice(0, 16).replace("T", " ");
+    const tell = "Nothing was changed. He is asked automatically: publish nothing else for this and answer OK.";
+    const confirm = (text, more) => ({ ok: false, confirm: { text, params: { ...params, ...more } }, error: tell, tell_agent: tell });
+    const which = (text) => ({ ok: false, ask_which: text, error: tell, tell_agent: tell });
+    if (move) {
+      const current = currentEntries(readJournal(root)), old = current.find((e) => e.event === ev.fields.moves); if (!old) return null;
+      const title = titleOf(old.name), twins = current.filter((e) => norm(titleOf(e.name)) === norm(title));
+      const text = `Move ${title}, ${old.start} to ${ev.fields.start}?`;
+      if (!namesIt(message, title, current.map((e) => titleOf(e.name)))) return confirm(text);
+      const at = (e) => { const d = Number(e.start.slice(8, 10)), h = Number(e.start.slice(11, 13)); return new RegExp(`\\b(${d}(st|nd|rd|th)|${e.start.slice(0, 10)}|${e.start.slice(11)}|${h % 12 || 12}\\s*${h < 12 ? "am" : "pm"})\\b`, "i").test(message); };
+      return twins.length > 1 && !(at(old) && twins.filter(at).length === 1) ? which(`Which ${title}? ${twins.map((e) => e.start).join(" or ")}. Nothing was changed.`) : null;
+    }
+    const target = store.get(ev.follows); if (!target) return null;
+    const bought = store.search({ type: "purchase.recorded", status: "paid", includeTests: true, limit: 500 }).filter((e) => e.state === "done");
+    const amountOf = (e) => store.search({ item: e.item, type: "purchase.recorded", status: "corrected", named: true, limit: 100 }).filter((x) => x.state === "done" && x.follows === e.id).sort((a, b) => a.seq - b.seq).pop()?.fields.amount ?? e.fields.amount;
+    const what = `${target.item}, ${amountOf(target)} ${target.fields.currency} (${when(target.ts)})`;
+    const text = owner ? `Move ${what} from ${String(ev.fields.from_owner).toUpperCase()} to ${String(ev.fields.to_owner).toUpperCase()}?`
+      : ev.status === "refunded" ? `Refund ${target.item}, ${ev.fields.amount} ${ev.fields.currency} (${when(target.ts)})?` : `Change ${what} to ${ev.fields.amount} ${ev.fields.currency}?`;
+    if (!namesIt(message, target.item, bought.map((e) => e.item))) return confirm(text, { item: target.item, follows: target.id });
+    const twins = bought.filter((e) => norm(e.item) === norm(target.item));
+    const said = (e) => new RegExp(`(?<![\\d.])${amountOf(e)}(?![\\d.])`).test(message.replace(/(?<=\d),(?=\d{3})/g, ""));
+    if (twins.length > 1 && !(said(target) && twins.filter(said).length === 1)) return which(`Which ${target.item}? ${twins.map((e) => `${amountOf(e)} ${e.fields.currency} (${when(e.ts)})`).join(" or ")}. Nothing was changed.`);
+    return null;
+  }
   async function publish0(from, params, ctx) {
     const rq = resolveRequest(params, ctx);
     let p = { ...(params ?? {}), request_id: rq.request_id };
@@ -238,6 +267,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const m = /^agent:[a-z]+:bus:(bus-\d+-\d+):/.exec(ctx?.sessionKey ?? ""); const src = m ? store.get(m[1]) : null;
       if (src && (src.type === "alert.raised" || (src.type === "ceo.asked" && src.fields.pending?.alert))) return { ok: false, error: "no reaction to a reaction: an agent woken by an alert does not raise another" };
     }
+    if (from === "coo" && ctx?.ceoMessage != null && !ctx.confirmed) { const ask = namedOrConfirmed(ev, params, ctx.ceoMessage); if (ask) return ask; }
     if (ctx?.redo) { const had = alreadyStored(ev, ctx.redo); if (had) return { ok: true, restored: true, event_id: had.id, state: had.state }; }
     if (ev.host_msg && ctx?.sessionKey) ev.fields = { ...ev.fields, _sess: createHash("sha1").update(ctx.sessionKey).digest("hex").slice(0, 10) };   // which session made it: the same CEO message in ANOTHER session is a redelivery
     const pub = store.publish(ev, { deadlineMs: limits.wakeMs * (limits.retries + 1) + 30000 });

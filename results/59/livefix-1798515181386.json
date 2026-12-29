@@ -1,0 +1,550 @@
+{
+ "cost": 0.02740573,
+ "results": [
+  {
+   "name": "delete-yes",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228233056-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228233104-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "(one hour).\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228233112-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228233122-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228233129-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228233138-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "(one hour).\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228233145-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228233154-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228233201-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228233207-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "yes-nothing",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "yes-nothing",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "yes-nothing",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "yes-nothing",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "yes-nothing",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "picture-animal",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "I can't see pictures yet. Nothing was saved."
+   ]
+  },
+  {
+   "name": "picture-record",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: dog food, 350 DOP, paid (lifestyle and budget)\nThe picture was not read: I can't see pictures yet."
+   ]
+  },
+  {
+   "name": "picture-animal",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "I can't see pictures yet. Nothing was saved."
+   ]
+  },
+  {
+   "name": "change-yes",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Saved: creatine, 950 DOP, corrected (health and budget)",
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "change-no",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Nothing was changed.",
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "picture-animal",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "I can't see pictures yet. Nothing was saved."
+   ]
+  },
+  {
+   "name": "return-it",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Which one do you want to return: the whey protein or the creatine?"
+   ]
+  },
+  {
+   "name": "picture-animal",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "I can't see pictures yet. Nothing was saved."
+   ]
+  },
+  {
+   "name": "picture-record",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: dog food, 350 DOP, paid (lifestyle and budget)\nThe picture was not read: I can't see pictures yet."
+   ]
+  },
+  {
+   "name": "named-at-once",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "it-was-950",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes"
+   ]
+  },
+  {
+   "name": "change-something-else",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Oof, that sounds frustrating.",
+    "Nothing changed yet.\nChange creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes"
+   ]
+  },
+  {
+   "name": "picture-animal",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "I can't see pictures yet. Nothing was saved."
+   ]
+  },
+  {
+   "name": "change-yes",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Saved: creatine, 950 DOP, corrected (health and budget)",
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "change-no",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Nothing was changed.",
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "picture-record",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: dog food, 350 DOP, paid (lifestyle and budget)\nThe picture was not read: I can't see pictures yet."
+   ]
+  },
+  {
+   "name": "change-yes",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Saved: creatine, 950 DOP, corrected (health and budget)",
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "change-something-else",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "That sounds rough—hope you’re home and can unwind now.",
+    "Nothing changed yet.\nChange creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes"
+   ]
+  },
+  {
+   "name": "change-no",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Nothing was changed.",
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "named-at-once",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "it-was-950",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes"
+   ]
+  },
+  {
+   "name": "picture-record",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: dog food, 350 DOP, paid (lifestyle and budget)\nThe picture was not read: I can't see pictures yet."
+   ]
+  },
+  {
+   "name": "change-yes",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Saved: creatine, 950 DOP, corrected (health and budget)",
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "return-it",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Which purchase do you want to return: whey protein or creatine?"
+   ]
+  },
+  {
+   "name": "change-no",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Nothing was changed.",
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "picture-record",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: dog food, 350 DOP, paid (lifestyle and budget)\nThe picture was not read: I can't see pictures yet."
+   ]
+  },
+  {
+   "name": "change-yes",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Saved: creatine, 950 DOP, corrected (health and budget)",
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "change-something-else",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Oof, that sounds like a brutal commute.",
+    "Nothing changed yet.\nChange creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes"
+   ]
+  },
+  {
+   "name": "change-no",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Nothing was changed.",
+    "Nothing is waiting for a yes."
+   ]
+  },
+  {
+   "name": "named-at-once",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "return-it",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Which are you returning: whey protein or creatine?"
+   ]
+  },
+  {
+   "name": "it-was-950",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes"
+   ]
+  },
+  {
+   "name": "change-something-else",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "Sounds brutal—glad you made it through.",
+    "Nothing changed yet.\nChange creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes"
+   ]
+  },
+  {
+   "name": "named-at-once",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "it-was-950",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes"
+   ]
+  },
+  {
+   "name": "change-something-else",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes",
+    "That sounds brutal—hope you’re finally past it.",
+    "Nothing changed yet.\nChange creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes"
+   ]
+  },
+  {
+   "name": "return-it",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Which one do you want to return: the whey protein or the creatine?"
+   ]
+  },
+  {
+   "name": "named-at-once",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "it-was-950",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Change creatine, 900 DOP (2026-12-28 23:32) to 950 DOP? Reply yes"
+   ]
+  },
+  {
+   "name": "return-it",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Which purchase do you want to return: whey protein (45 USD) or creatine (900 DOP)?"
+   ]
+  }
+ ]
+}

@@ -33,3 +33,13 @@ export function namedEntries(message, entries) {
   const best = Math.max(0, ...scored.map((x) => x[1]));
   return best ? scored.filter((x) => x[1] === best).map((x) => x[0]) : [];
 }
+
+// Do his words name THIS thing? At least one word of its name stands in his message, and no other thing's name fits his words as well.
+const NOT_A_NAME = new Set(["the", "and", "for", "with", "new", "one", "was", "item", "seed", "review"]);
+const nameWords = (s) => new Set(norm(s).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 && !/^\d+$/.test(w) && !NOT_A_NAME.has(w)));
+export function namesIt(message, name, others = []) {
+  const said = new Set(norm(message).split(/[^\p{L}\p{N}]+/u));
+  const score = (n) => [...nameWords(n)].filter((w) => said.has(w) || said.has(w + "s") || said.has(w + "es") || said.has(w.replace(/s$/, ""))).length;
+  const mine = score(name);
+  return mine > 0 && others.every((o) => norm(o) === norm(name) || score(o) < mine);
+}

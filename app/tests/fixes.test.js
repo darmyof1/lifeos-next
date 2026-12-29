@@ -8,9 +8,9 @@ import { mkHome, fakeModel, say, callsOf, AGENT } from "./helpers.mjs";
 
 // The ten fixes after the CEO's Slack test (handover 59). One home = one test store; each message is one run of the real program against a fake model.
 let n = 0;
-const send = async (home, message, script = [say("OK")], { session = "s1", id = "m" + ++n } = {}) => {
+const send = async (home, message, script = [say("OK")], { session = "s1", id = "m" + ++n, file = false } = {}) => {
   const m = await fakeModel(script);
-  const r = await new Promise((resolve) => { const p = spawn(process.execPath, [AGENT, "--home", home, "--channel", "life", "--session", session, "--message-id", id], { env: { ...process.env, OPENAI_API_KEY: "test-not-a-key", OPENAI_BASE_URL: m.url, C_BACKOFF_MS: "0,0,0" } }); let o = ""; p.stdout.on("data", (d) => (o += d)); p.on("close", () => resolve(JSON.parse(o.trim().split("\n").pop()))); p.stdin.end(message); });
+  const r = await new Promise((resolve) => { const p = spawn(process.execPath, [AGENT, "--home", home, "--channel", "life", "--session", session, "--message-id", id, ...(file ? ["--file"] : [])], { env: { ...process.env, OPENAI_API_KEY: "test-not-a-key", OPENAI_BASE_URL: m.url, C_BACKOFF_MS: "0,0,0" } }); let o = ""; p.stdout.on("data", (d) => (o += d)); p.on("close", () => resolve(JSON.parse(o.trim().split("\n").pop()))); p.stdin.end(message); });
   m.close(); return { ...r, models: m.calls };
 };
 const journal = (home) => { const p = path.join(home, "workspaces", "cos", "state", "calendar-journal.md"); return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : ""; };
@@ -82,7 +82,6 @@ test("F4e the answer asked him something else too: nothing is deleted and he is 
   await nothing(home, await send(home, "yes"));
 });
 test("F4f 'yes but not now' is not a plain yes", async () => { const { home } = await asked(); await send(home, "yes but not now"); assert.equal(count(home, "deleted"), 0); });
-test("F4g a yes with no delete waiting goes to the model", async () => { const r = await send(mkHome(), "yes", [say("Yes to what?")]); assert.equal(r.reply, "Yes to what?"); });
 // 6
 const plants = (req) => pub({ type: "topic.created", owner: "clo", name: "plants", fields: [{ name: "date", type: "date", required: req }, { name: "plant", type: "text", required: req }, { name: "what I did", type: "text", required: req }, { name: "how it looks", type: "text" }] });
 test("F6 a new topic needs required fields, says which, never requires the date, and code fills the date", async () => {
@@ -94,11 +93,6 @@ test("F6 a new topic needs required fields, says which, never requires the date,
 });
 // 7
 const buy = (item, amount) => [callsOf(pub({ type: "purchase.recorded", item, status: "paid", amount, currency: "DOP", owner: "cho" })), say("")];
-test("F7 'change 900 to 950': one purchase with that amount is corrected by code and shown", async () => {
-  const home = mkHome(); await send(home, "900 for creatine", buy("creatine", 900));
-  const r = await send(home, "change 900 to 950", [500]);
-  assert.equal(r.reply, "Saved: creatine, 950 DOP, corrected (health and budget)"); assert.equal(r.models.length, 0);
-});
 test("F7b two purchases with that amount: it asks which", async () => {
   const home = mkHome(); await send(home, "900 for creatine", buy("creatine", 900)); await send(home, "900 for a scale", buy("scale", 900));
   const r = await send(home, "change 900 to 950", [500]); assert.match(r.reply, /^Which one.*creatine.*scale.*\?/); assert.equal(events(home).length, 2);
@@ -139,4 +133,74 @@ test("F8c a restated calendar entry or new topic is dropped; a warning about a c
 });
 test("F5b nothing of the model stands above the delete question about confirming or the program", async () => {
   const { q, id } = await asked({ extra: "The program asks you to confirm." }); assert.equal(q.reply, QUESTION(id));
+});
+
+// ---- named or confirmed: a change to an existing record happens at once only when his message names the thing
+const fix = (item, amount, o = {}) => [callsOf(pub({ type: "purchase.recorded", item, status: "corrected", amount, currency: "DOP", ...o })), say("")];
+const changes = (home) => events(home).filter((e) => e.type === "purchase.recorded" && e.status !== "paid").length;
+const bought = async () => { const home = mkHome(); await send(home, "900 for creatine", buy("creatine", 900)); return home; };
+const ASK = /^Change creatine, 900 DOP \(\d{4}-\d\d-\d\d \d\d:\d\d\) to 950 DOP\? Reply yes$/;
+const DONE = "Saved: creatine, 950 DOP, corrected (health and budget)";
+const NOTHING = "Nothing is waiting for a yes.";
+test("G1 'the creatine was 950' names it: at once", async () => {
+  const home = await bought(); assert.equal((await send(home, "the creatine was 950", fix("creatine", 950))).reply, DONE);
+});
+test("G1b the model picks a record his words do not name: nothing changes, he is asked", async () => {
+  const home = await bought(); await send(home, "900 for a duvet", buy("duvet", 900));
+  const r = await send(home, "the creatine was 950", fix("duvet", 950)); assert.equal(changes(home), 0, r.reply); assert.match(r.reply, /^Change duvet, 900 DOP .*\? Reply yes$/);
+});
+test("G2 'change 900 to 950' shows the one that fits and waits; yes changes it; a second yes finds nothing", async () => {
+  const home = await bought(); const q = await send(home, "change 900 to 950", [500]); assert.match(q.reply, ASK); assert.equal(changes(home), 0);
+  const y = await send(home, "yes", [500]); assert.equal(y.reply, DONE); assert.equal(changes(home), 1);
+  assert.equal((await send(home, "yes", [500])).reply, NOTHING); assert.equal(changes(home), 1);
+});
+test("G3 then no: nothing changes, and a later yes finds nothing", async () => {
+  const home = await bought(); await send(home, "change 900 to 950", [500]);
+  assert.equal((await send(home, "no", [500])).reply, "Nothing was changed."); assert.equal((await send(home, "yes", [500])).reply, NOTHING); assert.equal(changes(home), 0);
+});
+test("G4 something else in between: the yes changes nothing and he is asked again", async () => {
+  const home = await bought(); await send(home, "change 900 to 950", [500]); await send(home, "traffic was bad");
+  const r = await send(home, "yes", [500]); assert.equal(changes(home), 0); assert.match(r.reply, /^Nothing changed yet\.\nChange creatine.*Reply yes$/);
+  assert.equal((await send(home, "yes", [500])).reply, DONE);
+});
+test("G4b another conversation: nothing changes, he is asked there", async () => {
+  const home = await bought(); await send(home, "change 900 to 950", [500]);
+  const r = await send(home, "yes", [500], { session: "s1:thread" }); assert.equal(changes(home), 0); assert.match(r.reply, /Nothing changed yet/);
+});
+test("G5 'it was 950' right after the purchase asks, and 'return it' asks", async () => {
+  const home = await bought(); const r = await send(home, "it was 950", fix("creatine", 950)); assert.match(r.reply, ASK); assert.equal(changes(home), 0);
+  const back = await send(home, "return it", [callsOf(pub({ type: "purchase.recorded", item: "creatine", status: "refunded", amount: 900, currency: "DOP" })), say("Done, I refunded it.")]);
+  assert.match(back.reply, /^Refund creatine, 900 DOP \(.*\)\? Reply yes$/); assert.equal(changes(home), 0);
+});
+test("G6 an owner change: unnamed asks, named at once", async () => {
+  const home = await bought(); const move = [callsOf(pub({ type: "owner.changed", item: "creatine", to_owner: "clo" })), say("")];
+  const r = await send(home, "that one is lifestyle", move); assert.match(r.reply, /^Move creatine, 900 DOP .* to CLO\? Reply yes$/); assert.equal(events(home).length, 1);
+  await send(home, "the creatine is lifestyle", move); assert.equal(events(home).filter((e) => e.type === "owner.changed").length, 1);
+});
+test("G7 a calendar move: unnamed asks, yes moves; named at once", async () => {
+  const home = mkHome(); await send(home, "dentist on Jan 5 at 3pm", add("Dentist")); const id = events(home)[0].id;
+  const move = [callsOf(pub({ type: "calendar.requested", title: "Dentist", domain: "CHO", start: "2027-01-07 15:00", moves: id })), say("")];
+  const r = await send(home, "move it to the 7th", move); assert.equal(r.reply, "Move Dentist, 2027-01-05 15:00 to 2027-01-07 15:00? Reply yes"); assert.equal(count(home, "moved"), 0);
+  await send(home, "yes", [500]); assert.equal(count(home, "moved"), 1);
+  const h2 = mkHome(); await send(h2, "dentist on Jan 5 at 3pm", add("Dentist"));
+  await send(h2, "move the dentist to the 7th", [callsOf(pub({ type: "calendar.requested", title: "Dentist", domain: "CHO", start: "2027-01-07 15:00", moves: events(h2)[0].id })), say("")]); assert.equal(count(h2, "moved"), 1);
+});
+test("G8 two of the same name: he is asked which, also when the model picked one", async () => {
+  const home = await bought(); await send(home, "1200 for creatine", buy("creatine", 1200)); const first = events(home)[0].id;
+  const r = await send(home, "the creatine was 950", fix("creatine", 950, { follows: first })); assert.equal(changes(home), 0, r.reply); assert.match(r.reply, /which/i);
+});
+test("G9 a yes that answers the model's own question goes to the model", async () => {
+  const home = mkHome(); await send(home, "track my books", [say("With title and author?")]);
+  assert.equal((await send(home, "yes", [say("Good, noted.")])).models.length, 1);
+});
+test("G11 a yes with nothing waiting", async () => { assert.equal((await send(mkHome(), "yes", [500])).reply, NOTHING); });
+// ---- a picture with text
+const file = (home, message, script) => send(home, message, script, { file: true });
+test("G12 a question about a picture", async () => {
+  const r = await file(mkHome(), "what is this animal?", [say("Please upload the photo so I can look.")]);
+  assert.equal(r.reply, "I can't see pictures yet. Nothing was saved."); assert.match(JSON.stringify(r.models[0].input), /cannot see/);
+});
+test("G13 a picture and something to record: saved, and the picture was not read", async () => {
+  const r = await file(mkHome(), "900 for creatine", [buy("creatine", 900)[0], say("Could you send the picture again?")]);
+  assert.equal(r.reply, "Saved: creatine, 900 DOP, paid (health and budget)\nThe picture was not read: I can't see pictures yet.");
 });

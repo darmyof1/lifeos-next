@@ -51,9 +51,11 @@ export function openHistory(home) {
   db.exec("create table if not exists msgs (id integer primary key autoincrement, scope text not null, role text not null, content text not null, ts integer not null)");
   // his very next message after a delete question (and only that one, also when it is done again) sees the question
   db.exec("create table if not exists asked (k integer primary key, v text not null)");
-  const setAsked = (v) => (v ? db.prepare("insert into asked (k, v) values (1,?) on conflict(k) do update set v = excluded.v").run(JSON.stringify(v)) : db.prepare("delete from asked").run());
+  const setAsked = (v) => (v ? db.prepare("insert into asked (k, v) values (1,?) on conflict(k) do update set v = excluded.v").run(JSON.stringify(v)) : db.prepare("delete from asked where k = 1").run());
+  const pending = () => { const r = db.prepare("select v from asked where k = 2").get(), v = r ? JSON.parse(r.v) : null; return v && Date.now() - v.ts < 86400000 ? v : null; };   // a change he was asked about and has not answered
+  const setPending = (v) => (v ? db.prepare("insert into asked (k, v) values (2,?) on conflict(k) do update set v = excluded.v").run(JSON.stringify({ ...v, ts: Date.now() })) : db.prepare("delete from asked where k = 2").run());
   const asked = (messageId) => { const r = db.prepare("select v from asked where k = 1").get(); if (!r) return null; const v = JSON.parse(r.v); if (v.seen && v.seen !== messageId) { setAsked(null); return null; } setAsked({ ...v, seen: messageId ?? "-" }); return v; };
-  return { asked, setAsked, last: (scope) => db.prepare("select role, content from (select id, role, content from msgs where scope = ? order by id desc limit ?) order by id").all(scope, HISTORY),
+  return { asked, setAsked, pending, setPending, last: (scope) => db.prepare("select role, content from (select id, role, content from msgs where scope = ? order by id desc limit ?) order by id").all(scope, HISTORY),
            add: (scope, role, content) => db.prepare("insert into msgs (scope, role, content, ts) values (?,?,?,?)").run(scope, role, content, Date.now()), close: () => db.close() };
 }
 
@@ -81,18 +83,20 @@ function addSay(says, say) {
   if (says.some((s) => (say.id && s.id === say.id && s.saved) || s.text === say.text)) return;   // one line per event
   says.push(say);
 }
-export function compose(text, says, message) {
-  let { own } = cleanOwn(text, says, message);
+export function compose(text, says, message, file = false) {
+  let { own } = cleanOwn(text, says, message, file);
   if (says.length && /^(ok|okay|done|noted)[.!]?$/i.test(own)) own = "";
   const claims = /^(recorded|saved|logged|added|noted)\b|\bI(?:'ve| have)? (recorded|saved|logged|added)\b/i.test(own) && !says.some((s) => s.saved) && !String(message ?? "").trim().endsWith("?");
   return [own, ...says.map((s) => s.text), ...(claims ? ["Nothing new was saved from this message."] : [])].filter(Boolean).join("\n");
 }
 
+const FILE_NOTE = "A picture or file came with this message. You cannot see it. Record only what his words say. Never ask him to send or upload it.";
+const NO_PICTURES = "I can't see pictures yet.";
 // ---- one turn: messages in, tool calls run, ONE answer out
-export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null, pre = null }) {
+export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null, pre = null, file = false }) {
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [...(pre?.says ?? [])], error: null, ask: null };
   let other = false;   // something in this answer besides a delete question asks him
-  let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}${pre?.note ? "\n(" + pre.note + ")" : ""}` }];
+  let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}${pre?.note ? "\n(" + pre.note + ")" : ""}${file ? "\n(" + FILE_NOTE + ")" : ""}` }];
   const tools = toolDefs();
   // his own words in this conversation, for the checks on what the agent claims he said; a woken agent (no message) has none
   const ceoWords = ceoMessage === null ? [] : [...hist.last(scope).filter((m) => m.role === "user").map((m) => m.content.replace(/^Channel: \w+\n/, "")), ceoMessage];
@@ -113,7 +117,7 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       const c = cleanOwn(said_, out.says, ceoMessage);
       if (c.approval && ceoMessage !== null && !out.says.some((s) => s.del)) addSay(out.says, await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: said_, ceoWords }));
       const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, ceoMessage).own, root, other });
-      out.says = y.says; out.ask = y.ask; out.reply = compose(said_, out.says, ceoMessage); return out;
+      out.says = y.says; out.ask = y.ask; out.other = other; out.reply = compose(said_, out.says, ceoMessage, file); return out;
     }
     input.push(...items);   // the model's own items (reasoning comes encrypted when store is false), then the results
     // among the publishes of one answer the purchases run first, so a record of the same thing is seen as that purchase; the other calls keep their place
@@ -147,7 +151,7 @@ export async function check(home, alertCommand = process.env.BUS_ALERT_COMMAND) 
   await checker.tick(); store.close();
 }
 // ---- one message of the CEO from start to end: used by the command line below and by the service
-export async function handle({ home, channel = "inbox", session = null, messageId = null, text, budget = null, redo = null, alertCommand = process.env.BUS_ALERT_COMMAND }) {
+export async function handle({ home, channel = "inbox", session = null, messageId = null, text, budget = null, redo = null, file = false, alertCommand = process.env.BUS_ALERT_COMMAND }) {
   const root = path.join(home, "workspaces"), busDir = path.join(home, "bus"); fs.mkdirSync(busDir, { recursive: true });
   const store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log") }), hist = openHistory(home);
   try {
@@ -162,10 +166,13 @@ export async function handle({ home, channel = "inbox", session = null, messageI
     bus = createBus({ store, root, wake, notify: async (n) => { fs.appendFileSync(notifyFile, JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; }, alert, allowedTypes: TYPES, limits: { retries: 2, wakeMs: 120000 }, reactionsFile: path.join(busDir, "reactions.json") });
     await bus.recover();
     const t0 = Date.now(), scope = session ?? channel, marker = hist.asked(messageId), lastAnswer = hist.last(scope).filter((m) => m.role === "assistant").pop()?.content ?? null;
-    const pre = await beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer });
+    const pre = await beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending: hist.pending() });
     const r = pre && pre.reply !== undefined ? { reply: pre.reply, cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: pre.says, ask: pre.ask, error: null }
-      : await runTurn({ bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre });
-    hist.setAsked(r.ask ? { scope, ...r.ask } : null);
+      : await runTurn({ bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre, file });
+    if (file && !r.error) r.reply = r.says.length || r.other ? `${r.reply}\nThe picture was not read: ${NO_PICTURES}` : `${NO_PICTURES} Nothing was saved.`;
+    hist.setAsked(r.ask ? { scope, ...r.ask } : r.other || /\?/.test(r.reply) ? { scope, kind: "other" } : null);
+    if (r.ask?.kind === "change") hist.setPending({ params: r.ask.params, text: r.ask.text });
+    else if (pre?.drop || r.says.some((s) => s.changed)) hist.setPending(null);
     hist.add(scope, "user", `Channel: ${channel}\n${text}`); hist.add(scope, "assistant", r.reply);
     await bus.verify();
     return { ...r, cost: r.cost + total.cost, calls: r.calls + total.calls, secs: Math.round((Date.now() - t0) / 100) / 10 };
@@ -173,7 +180,7 @@ export async function handle({ home, channel = "inbox", session = null, messageI
 }
 async function main() {
   if (process.argv.includes("--check")) { await check(path.resolve(arg("home"))); return console.log(JSON.stringify({ checked: true })); }
-  const r = await handle({ home: path.resolve(arg("home")), channel: arg("channel", "inbox"), session: arg("session"), messageId: arg("message-id"), text: fs.readFileSync(0, "utf8").trim() });
+  const r = await handle({ home: path.resolve(arg("home")), channel: arg("channel", "inbox"), session: arg("session"), messageId: arg("message-id"), file: process.argv.includes("--file"), text: fs.readFileSync(0, "utf8").trim() });
   console.log(JSON.stringify({ reply: r.reply, cost: r.cost, calls: r.calls, tokens: r.tokens, tools: r.tools, error: r.error, secs: r.secs }));
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch((e) => { console.log(JSON.stringify({ reply: "I could not finish. Nothing was recorded.", cost: 0, calls: 0, tools: [], error: "program error: " + String(e.message).slice(0, 120) })); process.exit(0); });

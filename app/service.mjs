@@ -33,6 +33,7 @@ const db = new DatabaseSync(path.join(HOME, "inbox.sqlite"));
 db.exec(`pragma journal_mode = wal; create table if not exists msgs (id integer primary key autoincrement, channel text not null, ts text not null, thread_ts text, text text not null,
   state text not null default 'new', ack_ts text, answer text, attempts integer not null default 0, unique(channel, ts));
   create table if not exists kv (k text primary key, v text not null)`);
+try { db.exec("alter table msgs add column file integer not null default 0"); } catch { /* the column is there */ }   // 1: a picture or file came with the message
 const get = (k) => db.prepare("select v from kv where k = ?").get(k)?.v ?? null;
 const set = (k, v) => db.prepare("insert into kv (k, v) values (?,?) on conflict(k) do update set v = excluded.v").run(k, String(v));
 const update = (id, o) => db.prepare(`update msgs set ${Object.keys(o).map((k) => k + " = ?").join(", ")} where id = ?`).run(...Object.values(o), id);
@@ -60,7 +61,7 @@ function receive(m) {
   const text = unescape(String(m.text ?? "")).trim();
   if ((!text && !m.files?.length && m.subtype !== "file_share") || Number(m.ts) <= Number(get("first_start"))) return;   // a picture or file alone is answered too
   const thread = m.thread_ts && m.thread_ts !== m.ts ? m.thread_ts : null;
-  const r = db.prepare("insert or ignore into msgs (channel, ts, thread_ts, text) values (?,?,?,?)").run(m.channel, m.ts, thread, text);
+  const r = db.prepare("insert or ignore into msgs (channel, ts, thread_ts, text, file) values (?,?,?,?,?)").run(m.channel, m.ts, thread, text, m.files?.length || m.subtype === "file_share" ? 1 : 0);
   if (!r.changes) return;
   const id = Number(r.lastInsertRowid);
   signChain = signChain.then(() => firstSign(id)).catch(() => log("could not show the first sign"));
@@ -116,7 +117,7 @@ async function turn(m) {
   if (m.thread_ts) seedThread(m, session);
   let answer;
   try {
-    const r = await handle({ home: HOME, channel: area, session, messageId: `${area}-${m.ts}`, text: m.text, budget, redo: redo ? { before, used: new Set() } : null, alertCommand: ALERT });
+    const r = await handle({ home: HOME, channel: area, session, messageId: `${area}-${m.ts}`, text: m.text, file: !!m.file, budget, redo: redo ? { before, used: new Set() } : null, alertCommand: ALERT });
     answer = r.reply || "OK";
     if (r.error === "daily limit") limitAlert();
     else if (r.error && !r.says.some((s) => s.saved)) answer = "Not saved: the model did not answer. Send it again later.";

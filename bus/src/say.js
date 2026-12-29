@@ -24,12 +24,16 @@ export function describe(ev) {   // what a stored event holds, in words
 }
 export function sayFor(params, r, ev) {
   const s = lineFor(params, r, ev);
-  return s && params.delete_of ? { ...s, del: true } : s;
+  const change = params.type === "owner.changed" || !!params.moves || ["corrected", "refunded"].includes(params.status);
+  return s && params.delete_of ? { ...s, del: true } : s && change && s.saved ? { ...s, changed: true } : s;
 }
 function lineFor(params, r, ev) {
   const key = keyFor(params), what = params.item || params.title || params.name || params.topic || "that";
   if (params.type === "alert.raised" || params.type === "ceo.asked" || params.type === "question.asked") return null;
+  if (r.confirm) return { saved: false, key, confirm: r.confirm, text: `${r.confirm.text} Reply yes` };
+  if (r.ask_which) return { saved: false, key, which: true, text: r.ask_which };
   if (!r.ok) {
+    if (r.which && !r.not_deleted) return { saved: false, key, which: true, text: `Which ${what}? ${r.which.map((e) => `${e.amount} ${e.currency ?? "DOP"}${e.date ? " (" + e.date + ")" : ""}${e.owner ? ", " + e.owner.toUpperCase() : ""}`).join(" or ")}. Nothing was changed.` };
     if (r.not_deleted) return { saved: false, key, text: r.which.length ? `Not deleted: which one? ${r.which.map((e) => `${e.name}, ${e.start} (reply: delete ${e.event_id})`).join("; ")}` : "Not deleted: which one? Name the calendar entry" };
     if (r.missing) return { saved: false, key, text: `Not saved: ${params.topic || what}: missing ${r.missing.join(", ")}` };
     return { saved: false, key, text: `Not saved: ${what}: ${short(r.error)}` };

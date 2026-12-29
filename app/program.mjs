@@ -7,16 +7,19 @@ export const waitingDeletes = (root) => { const rows = readJournal(root); return
 const question = (e, yes) => `Delete ${titleOf(e.name)}, ${e.start}? Reply ${yes ? "yes, or " : ""}approve ${e.event}`;
 // a plain yes: "yes", "yes please", "yes, delete it" and nothing else
 export const PLAIN_YES = /^\s*(yes|yeah|yep)(\s*,?\s*(please|do it|go ahead|(please\s+)?(delete|remove|cancel) (it|that)))*\s*[.!]*\s*$/i;
+const CHANGE_YES = /^\s*(yes|yeah|yep)(\s*,?\s*(please|do it|go ahead|(please\s+)?(change|move|refund|correct) (it|that)))*\s*[.!]*\s*$/i;
+const PLAIN_NO = /^\s*(no|nope|no thanks|no, thanks|don'?t)\s*[.!]*\s*$/i;
+const NOTHING_WAITING = "Nothing is waiting for a yes.";
 const ONLY_APPROVE = /^(?:(?:yes|ok|okay|sure|please|i|and)\b[\s,:!-]*)*approve\s+[\w-]+[\s.!]*$/i;
 const CHANGE = /^\s*(?:please\s+)?(?:change|correct|update|fix)\s+(?:the\s+)?(?:(?:amount|price)\s+)?(?:from\s+)?(?:(?:rd|us)?\$\s*)?(\d[\d,]*(?:\.\d+)?)\s*(?:dop|usd|pesos)?\s+(?:to|->|→)\s+(?:(?:rd|us)?\$\s*)?(\d[\d,]*(?:\.\d+)?)\s*(?:dop|usd|pesos)?(?:\s+please)?[\s.!]*$/i;
 const RECENT_DAYS = 30;
 const day = (ts) => new Date(ts - 4 * 3600000).toISOString().slice(0, 10);
 
 // Returns null (the model takes the message), { reply, says, ask } (done, no model) or { says, note, ids } (partly done; the model does the rest).
-export async function beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer }) {
+export async function beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending }) {
   const says = [];
   const publish = async (params, extra = {}) => { const { say, ...r } = await bus.publish("coo", params, { sessionKey, ceoMessage: text, ceoWords: [text], ...extra }); if (say) says.push(say); return r; };
-  const done = (more = []) => ({ reply: [...says.map((s) => s.text), ...more].join("\n"), says, ask: null });
+  const done = (more = []) => { const y = offerYes({ says, own: "", root, other: false }); return { reply: [...y.says.map((s) => s.text), ...more].join("\n"), says: y.says, ask: y.ask }; };
   const rows = readJournal(root), current = currentEntries(rows);
 
   // done again after a stop: this message already deleted something
@@ -35,19 +38,27 @@ export async function beforeModel({ bus, root, scope, sessionKey, messageId, tex
     return only ? done() : { says, ids: new Set(mentioned), note: `The program already handled his approval: ${says.map((s) => s.text).join("; ")}. Do not publish that delete; do the rest of his message.` };
   }
 
-  // a plain yes (fix 4): only as his very next message after the program's question, same conversation, one delete waiting, nothing else asked
-  if (PLAIN_YES.test(text)) {
-    const waiting = waitingDeletes(root);
-    if (!waiting.length) return null;
-    if (marker && marker.scope === scope && marker.alone && waiting.length === 1 && waiting[0].event === marker.id) {
+  // "no" to the question just asked about a change
+  if (PLAIN_NO.test(text) && marker?.kind === "change") return { reply: "Nothing was changed.", says: [], ask: null, drop: true };
+
+  // a yes: acts only as his very next message after the program's question, same conversation, one thing waiting, nothing else asked
+  const yesDelete = PLAIN_YES.test(text), yesChange = CHANGE_YES.test(text);
+  if (yesDelete || yesChange) {
+    const waiting = waitingDeletes(root), next = marker?.scope === scope && marker.alone;
+    if (yesChange && next && marker.kind === "change" && pending) { await publish(pending.params, { confirmed: true }); return { ...done(), drop: true }; }
+    if (yesDelete && next && marker.kind === "delete" && waiting.length === 1 && waiting[0].event === marker.id) {
       await publish({ type: "calendar.requested", delete_of: marker.id, ceo_words: text.slice(0, 300) }, { yes: marker.id });
       return done();
     }
-    const open = bus.store.search({ type: "ceo.asked", includeTests: true, limit: 50 }).some((e) => e.state === "open");
-    const about = /^Delete .+\? Reply /m.test(lastAnswer ?? "");
-    if (!marker && !about && (open || /\?/.test(lastAnswer ?? ""))) return null;   // the yes answers something else; the model cannot delete with it
-    if (waiting.length === 1) return { reply: `Nothing deleted yet.\n${question(waiting[0], true)}`, says: [], ask: { id: waiting[0].event, alone: true } };
-    return { reply: ["Nothing deleted: more than one delete is waiting.", ...waiting.map((e) => question(e, false))].join("\n"), says: [], ask: { id: waiting[0].event, alone: false } };
+    const about = /^(Delete|Change|Refund|Move) .+\? /m.test(lastAnswer ?? "");
+    const open = bus.store.search({ type: "ceo.asked", includeTests: true, limit: 50 }).some((e) => e.state === "open" && Date.now() - e.ts < 15 * 60000);
+    if (!about && (marker?.kind === "other" || (!marker && (open || /\?/.test(lastAnswer ?? ""))))) return null;   // the yes answers something else; the model can delete or change nothing with it
+    const dels = yesDelete ? waiting : [], change = yesChange ? pending : null;
+    if (!dels.length && !change) return { reply: NOTHING_WAITING, says: [], ask: null };
+    if (dels.length === 1 && !change) return { reply: `Nothing deleted yet.\n${question(dels[0], true)}`, says: [], ask: { kind: "delete", id: dels[0].event, alone: true } };
+    if (!dels.length) return { reply: `Nothing changed yet.\n${change.text} Reply yes`, says: [], ask: { kind: "change", alone: true, params: change.params, text: change.text } };
+    const head = change ? "Nothing deleted or changed: more than one thing is waiting." : "Nothing deleted: more than one delete is waiting.";
+    return { reply: [head, ...dels.map((e) => question(e, false)), ...(change ? [`${change.text} Say it with its name to confirm`] : [])].join("\n"), says: [], ask: { kind: "delete", id: dels[0].event, alone: false } };
   }
 
   // "change 900 to 950" (fix 7): one recent purchase with that amount is corrected; more than one is asked
@@ -57,7 +68,7 @@ export async function beforeModel({ bus, root, scope, sessionKey, messageId, tex
     const all = bus.store.search({ type: "purchase.recorded", includeTests: true, limit: 500 }).filter((e) => e.state === "done").sort((a, b) => a.seq - b.seq);
     const amount = new Map(); for (const e of all) { if (e.status === "paid") amount.set(e.id, e.fields.amount); else if (e.status === "corrected" && amount.has(e.follows)) amount.set(e.follows, e.fields.amount); }
     const fit = all.filter((e) => e.status === "paid" && amount.get(e.id) === from && Date.now() - e.ts < RECENT_DAYS * 86400000);
-    if (fit.length > 1) return { reply: `Which one should I change to ${to}: ${fit.map((e) => `${e.item}, ${from} ${e.fields.currency} (${day(e.ts)})`).join(" or ")}?`, says: [], ask: null };
+    if (fit.length > 1) return { reply: `Which one should I change to ${to}: ${fit.map((e) => `${e.item}, ${from} ${e.fields.currency} (${day(e.ts)} ${new Date(e.ts - 4 * 3600000).toISOString().slice(11, 16)})`).join(" or ")}?`, says: [], ask: null };
     if (fit.length === 1) {
       const r = await publish({ type: "purchase.recorded", item: fit[0].item, status: "corrected", amount: to, currency: fit[0].fields.currency, follows: fit[0].id });
       return done(r.reaction?.proposal ? [r.reaction.proposal] : []);
@@ -74,10 +85,10 @@ const REPEATS = /\b(i(['’]ve| have)? (also )?(saved|recorded|logged|added|note
 // what only restates a Saved line: the time of a calendar entry just saved, the fields of a topic just made. A clash or a proposal is news and stays.
 const RESTATES = [[/^(Already saved|Saved): calendar:/, /\b\d{1,2}(:\d\d)?\s*[ap]\.?m\b|\b\d{1,2}:\d\d\b|\bappointment\b|\bon (your|the) calendar\b/i], [/^Saved: new topic/, /./]];   // the line of a new topic says it all
 const NEWS = /\b(overlaps?|clash(es)?|conflicts?|proposal|propose|heads[- ]up)\b/i;
-export function cleanOwn(text, says, message) {
+export function cleanOwn(text, says, message, file = false) {
   const lines = String(text ?? "").split("\n").filter((l) => !OWN_LINES.test(l));
   const block = lines.filter((l) => LABEL.test(l)).length >= 3;
-  const deleting = says.some((s) => s.del), saved = says.some((s) => s.saved) && !String(message ?? "").trim().endsWith("?");
+  const changeAsked = says.some((s) => s.confirm || s.which), deleting = says.some((s) => s.del), saved = says.some((s) => s.saved) && !String(message ?? "").trim().endsWith("?");
   let approval = false;
   const own = lines.map((line) => {
     if (block && LABEL.test(line)) { approval = true; return ""; }
@@ -85,6 +96,8 @@ export function cleanOwn(text, says, message) {
       const which = /^\W*which\b/i.test(s);
       if (ASKS_APPROVAL.test(s) && !which) { approval = true; return false; }
       if (/\bthe (CEO|program)\b/i.test(s)) return false;
+      if (file && /\b(picture|photo|image|file|upload\w*|attach\w*)\b/i.test(s)) return false;   // the program says itself what happened to a picture
+      if (changeAsked && !which && !NEWS.test(s)) return false;   // the program asks him; nothing of the model's stands beside that question
       if (says.some((x) => x.ask) && !which && !NEWS.test(s) && /\b(confirm\w*|reply)\b/i.test(s)) return false;
       if (deleting && !which && /\b(delet|remov|cancel|approv)/i.test(s)) return false;
       if (!saved || s.endsWith("?") || NEWS.test(s)) return true;
@@ -100,10 +113,12 @@ export async function requestInstead({ bus, root, sessionKey, message, modelText
   if (fit.length === 1) { const { say } = await bus.publish("coo", { type: "calendar.requested", delete_of: fit[0].event, ceo_words: message.slice(0, 300) }, { sessionKey, ceoMessage: message, ceoWords }); if (say) return say; }
   return { saved: false, del: true, key: "no-request", text: "Nothing was requested: name the calendar entry to delete." };
 }
-// "Reply yes" is offered only when a yes can work: one question, one delete waiting, and the answer asks him nothing else.
+// "Reply yes" is offered only when a yes can work: one question, one thing waiting, and the answer asks him nothing else.
 export function offerYes({ says, own, root, other }) {
-  const asks = says.filter((s) => s.ask);
+  const asks = says.filter((s) => s.ask || s.confirm);
   if (!asks.length) return { says, ask: null };
-  const alone = asks.length === 1 && waitingDeletes(root).length === 1 && !other && !says.some((s) => !s.saved) && !/\?|\b(which|please|let me know|tell me|reply|proposal)\b/i.test(own);
-  return { says: alone ? says : says.map((s) => (s.ask ? { ...s, text: s.text.replace("Reply yes, or approve", "Reply approve") } : s)), ask: { id: asks[0].ask, alone } };
+  const one = asks[0];
+  const alone = asks.length === 1 && (!one.ask || waitingDeletes(root).length === 1) && !other && !says.some((s) => !s.saved && s !== one) && !/\?|\b(which|please|let me know|tell me|reply|proposal)\b/i.test(own);
+  const shown = alone ? says : says.map((s) => (s.ask ? { ...s, text: s.text.replace("Reply yes, or approve", "Reply approve") } : s.confirm ? { ...s, text: s.text.replace(/ Reply yes$/, " Say it with its name to confirm") } : s));
+  return { says: shown, ask: one.ask ? { kind: "delete", id: one.ask, alone } : { kind: "change", alone, params: one.confirm.params, text: one.confirm.text } };
 }

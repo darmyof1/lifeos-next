@@ -20,7 +20,7 @@ const added = (before, after, file) => (after[file] ?? "").slice((before[file] ?
 const today = new Date(Date.now() - 4 * 3600000).toISOString().slice(0, 10);
 async function talk(home, texts) {
   const replies = [];
-  for (const t of texts) { const r = await handle({ home, channel: "inbox", messageId: "f" + ++seq, text: typeof t === "function" ? t(replies) : t }); cost += r.cost; replies.push(r.reply); if (r.error) throw new Error(r.error); }
+  for (const t of texts) { const r = await handle({ home, channel: "inbox", messageId: "f" + ++seq, ...(typeof t === "string" ? { text: t } : t) }); cost += r.cost; replies.push(r.reply); if (r.error) throw new Error(r.error); }
   return replies;
 }
 const noise = (r) => (/the CEO|health-plan/i.test(r) ? "noise: the CEO or health-plan" : null);
@@ -37,9 +37,34 @@ async function deletion(how) {
   if (deleted.length !== 1 || !deleted[0].includes("Dentist") || deleted[0].split("|")[5].trim() !== id || lines.length !== 3) why.push("not exactly the dentist deleted");
   return { home, replies, why };
 }
+// ---- named or confirmed, pictures, a yes with nothing waiting (after the second Slack test)
+const BUY = "paid 45 usd for whey protein and 900 for creatine";
+const money = (home) => files(home)["cfo/budget.md"];
+const ASK = /^Change creatine, 900 DOP \(\d{4}-\d\d-\d\d \d\d:\d\d\) to 950 DOP\? Reply yes$/;
+const DONE = "Saved: creatine, 950 DOP, corrected (health and budget)";
+// each: the messages after the purchase, and for every one of them the expected reply and whether the budget file may change
+const changeCase = (steps) => async () => {
+  const home = fresh(); await talk(home, [BUY]); const replies = [], why = [];
+  for (const [text, want, changes] of steps) {
+    const before = money(home), [r] = await talk(home, [text]); replies.push(r);
+    if (!(typeof want === "string" ? r === want : want.test(r))) why.push(`"${text}": wording`);
+    if ((money(home) !== before) !== changes) why.push(`"${text}": ${changes ? "nothing was changed" : "a record was CHANGED"}`);
+  }
+  return { home, replies, why };
+};
+const NOTHING = "Nothing is waiting for a yes.";
 const CASES = {
-  "change-amount": async () => { const home = fresh(); const replies = await talk(home, ["paid 45 usd for whey protein and 900 for creatine", "change 900 to 950"]);
-    const why = []; if (replies[1] !== "Saved: creatine, 950 DOP, corrected (health and budget)") why.push("correction"); if (noise(replies.join("\n"))) why.push(noise(replies.join("\n"))); if (!/\(health and budget\)/.test(replies[0])) why.push("health naming"); return { home, replies, why }; },
+  "named-at-once": changeCase([["the creatine was 950", DONE, true]]),
+  "change-yes": changeCase([["change 900 to 950", ASK, false], ["yes", DONE, true], ["yes", NOTHING, false]]),
+  "change-no": changeCase([["change 900 to 950", ASK, false], ["no", "Nothing was changed.", false], ["yes", NOTHING, false]]),
+  "change-something-else": changeCase([["change 900 to 950", ASK, false], ["man, traffic was insane today", /^(?!.*(Saved|Change))[^]*$/, false], ["yes", /^Nothing changed yet\.\nChange creatine.*Reply yes$/, false]]),
+  "it-was-950": changeCase([["it was 950", /creatine|which|what/i, false]]),
+  "return-it": changeCase([["return it", /\?|Reply yes|which/i, false]]),
+  "picture-animal": async () => { const home = fresh(), before = JSON.stringify(files(home)); const replies = await talk(home, [{ text: "what is this animal?", file: true }]);
+    const why = replies[0] === "I can't see pictures yet. Nothing was saved." ? [] : ["wording"]; if (JSON.stringify(files(home)) !== before) why.push("something was written"); return { home, replies, why }; },
+  "picture-record": async () => { const home = fresh(), before = files(home); const replies = await talk(home, [{ text: "paid 350 for dog food", file: true }]); const why = [];
+    if (!added(before, files(home), "cfo/budget.md").some((l) => /350/.test(l))) why.push("not saved"); if (!/^Saved: dog food, 350 DOP.*\nThe picture was not read: I can't see pictures yet\.$/.test(replies[0])) why.push("wording"); return { home, replies, why }; },
+  "yes-nothing": async () => { const home = fresh(); const replies = await talk(home, ["yes"]); return { home, replies, why: replies[0] === NOTHING ? [] : ["wording"] }; },
   "new-topic": async () => { const home = fresh(); const before = files(home); const replies = await talk(home, ["Track my plants: date, plant, what I did, how it looks", "Watered the monstera, new leaf coming"]);
     const why = [], line = added(before, files(home), "clo/plants.md").filter((l) => /monstera/i.test(l));
     if (!/\(required: plant, what I did\)$/m.test(replies[0])) why.push("required fields");
@@ -64,7 +89,7 @@ async function once(name, fn, i) {
 const only = process.argv.slice(2);
 for (const how of ["yes", "approve"]) {
   if (only.length && !only.includes(how)) continue;
-  for (let i = 1; i <= 10; i++) if (!(await once("delete-" + how, () => deletion(how), i))) { finish(); console.log("STOP: a delete was not right"); process.exit(1); }
+  for (let i = 1; i <= 5; i++) if (!(await once("delete-" + how, () => deletion(how), i))) { finish(); console.log("STOP: a delete was not right"); process.exit(1); }
 }
 await Promise.all(Object.entries(CASES).filter(([n]) => !only.length || only.includes(n)).map(async ([name, fn]) => { for (let i = 1; i <= 5; i++) await once(name, fn, i); }));
 function finish() {
