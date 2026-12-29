@@ -1,0 +1,1 @@
+{"name":"lifeos-next-app","version":"0.1.0","type":"module","private":true,"dependencies":{"@slack/socket-mode":"3.2.1","@slack/web-api":"8.10.0"}}

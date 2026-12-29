@@ -122,6 +122,21 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     }
     return { ok: true, paid: fit[0] };
   }
+  // A message done again after a stop (Part 2): what the first attempt stored is not stored again, even when the agent words it differently the second time.
+  // redo = { before: the newest event when the message was taken up again, used: the events already matched }. Each stored event answers one new publish.
+  function alreadyStored(ev, redo) {
+    if (!["purchase.recorded", "record.logged"].includes(ev.type) || !ev.request_id) return null;
+    const words = (s) => norm(s).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
+    const near = (a, b) => words(a).some((w) => words(b).some((v) => v.startsWith(w) || w.startsWith(v)));
+    const numbers = (f) => [...new Set(JSON.stringify([f.values ?? null, f.note ?? ""]).match(/\d+(?:\.\d+)?/g) ?? [])].sort().join("|");
+    const hit = store.db.prepare("select * from events where request_id = ? and type = ? and seq <= ? and state != 'failed' order by seq").all(ev.request_id, ev.type, redo.before).find((o) => {
+      if (redo.used.has(o.id)) return false; const f = JSON.parse(o.fields_json);
+      if (ev.type === "purchase.recorded") return f.amount === ev.fields.amount && f.currency === ev.fields.currency && o.status === ev.status;
+      return f.owner === ev.fields.owner && norm(f.topic ?? "") === norm(ev.fields.topic ?? "") && numbers(f) === numbers(ev.fields) && (numbers(f) !== "" || near(`${o.item} ${f.note}`, `${ev.item} ${ev.fields.note}`));
+    });
+    if (hit) redo.used.add(hit.id);
+    return hit ?? null;
+  }
   async function publish0(from, params, ctx) {
     const rq = resolveRequest(params, ctx);
     let p = { ...(params ?? {}), request_id: rq.request_id };
@@ -218,6 +233,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const m = /^agent:[a-z]+:bus:(bus-\d+-\d+):/.exec(ctx?.sessionKey ?? ""); const src = m ? store.get(m[1]) : null;
       if (src && (src.type === "alert.raised" || (src.type === "ceo.asked" && src.fields.pending?.alert))) return { ok: false, error: "no reaction to a reaction: an agent woken by an alert does not raise another" };
     }
+    if (ctx?.redo) { const had = alreadyStored(ev, ctx.redo); if (had) return { ok: true, restored: true, event_id: had.id, state: had.state }; }
     if (ev.host_msg && ctx?.sessionKey) ev.fields = { ...ev.fields, _sess: createHash("sha1").update(ctx.sessionKey).digest("hex").slice(0, 10) };   // which session made it: the same CEO message in ANOTHER session is a redelivery
     const pub = store.publish(ev, { deadlineMs: limits.wakeMs * (limits.retries + 1) + 30000 });
     const stored = pub.event;

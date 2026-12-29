@@ -45,7 +45,7 @@ export function nowLine(ms) {
 }
 
 // ---- history: the last messages of a thread (or of the channel when there is no thread), kept in SQLite
-function openHistory(home) {
+export function openHistory(home) {
   const db = new DatabaseSync(path.join(home, "c-history.sqlite"));
   db.exec("create table if not exists msgs (id integer primary key autoincrement, scope text not null, role text not null, content text not null, ts integer not null)");
   return { last: (scope) => db.prepare("select role, content from (select id, role, content from msgs where scope = ? order by id desc limit ?) order by id").all(scope, HISTORY),
@@ -85,20 +85,23 @@ export function compose(text, says, message) {
 }
 
 // ---- one turn: messages in, tool calls run, ONE answer out
-export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null }) {
+export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null }) {
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [], error: null };
   let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}` }];
   const tools = toolDefs();
   // his own words in this conversation, for the checks on what the agent claims he said; a woken agent (no message) has none
   const ceoWords = ceoMessage === null ? [] : [...hist.last(scope).filter((m) => m.role === "user").map((m) => m.content.replace(/^Channel: \w+\n/, "")), ceoMessage];
   for (let round = 0; round < ROUNDS; round++) {
+    if (budget && !budget.ok()) {   // the service's daily limit (Part 2)
+      out.error = "daily limit"; out.reply = compose(out.says.some((s) => s.saved) ? "Daily limit reached. Only what is listed below was saved." : "Daily limit reached, not saved.", out.says, ceoMessage); return out;
+    }
     const r = await callModel({ instructions: system, input, tools, store: false });   // 59 point 5: nothing is kept as a stored response; the turn's items are sent again by us
     if (!r.ok) {
       out.error = "model call failed after " + TRIES + " tries (" + r.error + ")";
       out.reply = out.says.some((s) => s.saved) ? compose("I could not finish: the model did not answer. Only what is listed below was saved.", out.says, ceoMessage) : compose("I could not finish: the model did not answer. Nothing was recorded.", out.says, ceoMessage);
       return out;
     }
-    out.calls += 1; const u = r.body.usage; out.cost += costOf(u); out.tokens.input += u?.input_tokens ?? 0; out.tokens.output += u?.output_tokens ?? 0; out.tokens.cached += u?.input_tokens_details?.cached_tokens ?? 0;
+    out.calls += 1; const u = r.body.usage; out.cost += costOf(u); budget?.add(costOf(u)); out.tokens.input += u?.input_tokens ?? 0; out.tokens.output += u?.output_tokens ?? 0; out.tokens.cached += u?.input_tokens_details?.cached_tokens ?? 0;
     const items = r.body.output ?? [], calls = items.filter((x) => x.type === "function_call");
     if (!calls.length) { out.reply = compose(items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join(""), out.says, ceoMessage); return out; }
     input.push(...items);   // the model's own items (reasoning comes encrypted when store is false), then the results
@@ -110,7 +113,7 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       out.tools.push(name);
       if (!result) {
         try {
-          if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords }); addSay(out.says, say); result = rest; }
+          if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo }); addSay(out.says, say); result = rest; }
           else if (name === "bus_read") result = bus.read(AGENT, args);
           else if (name === "bus_finish") result = bus.finish(AGENT, args);
           else if (name === "read") result = readState(root, args.path);
@@ -124,32 +127,37 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
 }
 
 // ---- main
-async function check(home) {   // the service's own 15-second check (a timer or cron runs it): complete half-written events, then look for lost, doubled or changed lines
+export async function check(home, alertCommand = process.env.BUS_ALERT_COMMAND) {   // the service's own 15-second check (a timer or cron runs it): complete half-written events, then look for lost, doubled or changed lines
   const busDir = path.join(home, "bus"), store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log") });
-  const alert = process.env.BUS_ALERT_COMMAND ? async (t) => { try { execFile(process.env.BUS_ALERT_COMMAND, ["LifeOS", t], { timeout: 15000 }, () => {}).unref?.(); } catch { /* an alert never blocks */ } } : null;
+  const alert = alertCommand ? async (t) => { try { execFile(alertCommand, ["LifeOS", t], { timeout: 15000 }, () => {}).unref?.(); } catch { /* an alert never blocks */ } } : null;
   const checker = makeChecker({ run: async () => { await bus.recover(); await bus.verify(); }, alert });
   const bus = createBus({ store, root: path.join(home, "workspaces"), wake: async () => ({ ok: false }), alert, allowedTypes: TYPES, notify: async (n) => { fs.appendFileSync(process.env.BUS_NOTIFY_RECORD || path.join(busDir, "notices.jsonl"), JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; } });
-  await checker.tick(); store.close(); console.log(JSON.stringify({ checked: true }));
+  await checker.tick(); store.close();
+}
+// ---- one message of the CEO from start to end: used by the command line below and by the service
+export async function handle({ home, channel = "inbox", session = null, messageId = null, text, budget = null, redo = null, alertCommand = process.env.BUS_ALERT_COMMAND }) {
+  const root = path.join(home, "workspaces"), busDir = path.join(home, "bus"); fs.mkdirSync(busDir, { recursive: true });
+  const store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log") }), hist = openHistory(home);
+  try {
+    const sessionKey = `agent:${AGENT}:explicit:${session ?? channel}`; if (messageId) store.recordInbound(sessionKey, String(messageId));
+    const system = instructions();
+    const notifyFile = process.env.BUS_NOTIFY_RECORD || path.join(busDir, "notices.jsonl");
+    const alert = alertCommand ? async (t) => { try { execFile(alertCommand, ["LifeOS", t], { timeout: 15000 }, () => {}).unref?.(); } catch { /* an alert never blocks */ } } : null;
+    let bus;
+    const total = { cost: 0, calls: 0 };
+    // a reaction wakes the SAME agent: one model turn on the event's message; its answer is the proposal
+    const wake = async ({ sessionKey: sk, message }) => { const r = await runTurn({ bus, hist, root, scope: sk, sessionKey: sk, text: message, system, budget }); total.cost += r.cost; total.calls += r.calls; return r.error ? { ok: false, error: r.error } : { ok: true, text: r.reply }; };
+    bus = createBus({ store, root, wake, notify: async (n) => { fs.appendFileSync(notifyFile, JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; }, alert, allowedTypes: TYPES, limits: { retries: 2, wakeMs: 120000 }, reactionsFile: path.join(busDir, "reactions.json") });
+    await bus.recover();
+    const t0 = Date.now(), scope = session ?? channel, r = await runTurn({ bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo });
+    hist.add(scope, "user", `Channel: ${channel}\n${text}`); hist.add(scope, "assistant", r.reply);
+    await bus.verify();
+    return { ...r, cost: r.cost + total.cost, calls: r.calls + total.calls, secs: Math.round((Date.now() - t0) / 100) / 10 };
+  } finally { hist.close(); store.close(); }
 }
 async function main() {
-  if (process.argv.includes("--check")) return check(path.resolve(arg("home")));
-  const home = path.resolve(arg("home")), root = path.join(home, "workspaces");
-  const text = fs.readFileSync(0, "utf8").trim(), channel = arg("channel", "inbox"), session = arg("session"), mid = arg("message-id");
-  const busDir = path.join(home, "bus"); fs.mkdirSync(busDir, { recursive: true });
-  const store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log") }), hist = openHistory(home);
-  const sessionKey = `agent:${AGENT}:explicit:${session ?? channel}`; if (mid) store.recordInbound(sessionKey, String(mid));
-  const system = instructions();
-  const notifyFile = process.env.BUS_NOTIFY_RECORD || path.join(busDir, "notices.jsonl");
-  const alert = process.env.BUS_ALERT_COMMAND ? async (t) => { try { execFile(process.env.BUS_ALERT_COMMAND, ["LifeOS", t], { timeout: 15000 }, () => {}).unref?.(); } catch { /* an alert never blocks */ } } : null;
-  let bus;
-  // a reaction wakes the SAME agent: one model turn on the event's message; its answer is the proposal
-  const wake = async ({ sessionKey: sk, message }) => { const r = await runTurn({ bus, hist, root, scope: sk, sessionKey: sk, text: message, system }); total.cost += r.cost; total.calls += r.calls; return r.error ? { ok: false, error: r.error } : { ok: true, text: r.reply }; };
-  const total = { cost: 0, calls: 0 };
-  bus = createBus({ store, root, wake, notify: async (n) => { fs.appendFileSync(notifyFile, JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; }, alert, allowedTypes: TYPES, limits: { retries: 2, wakeMs: 120000 }, reactionsFile: path.join(busDir, "reactions.json") });
-  await bus.recover();
-  const t0 = Date.now(), r = await runTurn({ bus, hist, root, scope: session ?? channel, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text });
-  hist.add(session ?? channel, "user", `Channel: ${channel}\n${text}`); hist.add(session ?? channel, "assistant", r.reply);
-  await bus.verify(); hist.close(); store.close();
-  console.log(JSON.stringify({ reply: r.reply, cost: r.cost + total.cost, calls: r.calls + total.calls, tokens: r.tokens, tools: r.tools, error: r.error, secs: Math.round((Date.now() - t0) / 100) / 10 }));
+  if (process.argv.includes("--check")) { await check(path.resolve(arg("home"))); return console.log(JSON.stringify({ checked: true })); }
+  const r = await handle({ home: path.resolve(arg("home")), channel: arg("channel", "inbox"), session: arg("session"), messageId: arg("message-id"), text: fs.readFileSync(0, "utf8").trim() });
+  console.log(JSON.stringify({ reply: r.reply, cost: r.cost, calls: r.calls, tokens: r.tokens, tools: r.tools, error: r.error, secs: r.secs }));
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch((e) => { console.log(JSON.stringify({ reply: "I could not finish. Nothing was recorded.", cost: 0, calls: 0, tools: [], error: "program error: " + String(e.message).slice(0, 120) })); process.exit(0); });

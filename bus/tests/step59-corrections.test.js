@@ -60,3 +60,15 @@ test("C2 the same when only the item names the thing, and without a topic", asyn
 test("C3 the same thing with the same numbers is still one", async () => {
   const t = workouts(); await rec(t, "walk", { what: "walk", minutes: "30" }); const r = await rec(t, "walking", { what: "walking", minutes: "30" }); assert.equal(r.stored, false, JSON.stringify(r));
 });
+
+// Part 2: a message that was being worked on when the service stopped is done again, once
+test("R1 done again after a stop: what was already stored is not stored twice, in other words either", async () => {
+  const t = workouts(); const ctx = (redo) => ({ redo });
+  await t.bus.publish("coo", { type: "purchase.recorded", item: "lamp", status: "paid", amount: 40, owner: "clo", request_id: "m" });
+  await t.bus.publish("coo", { type: "record.logged", owner: "clo", item: "bad night", note: "slept badly", request_id: "m" });
+  const redo = { before: 2, used: new Set() };
+  await t.bus.publish("coo", { type: "purchase.recorded", item: "desk lamp", status: "paid", amount: 40, owner: "clo", request_id: "m" }, ctx(redo));
+  await t.bus.publish("coo", { type: "record.logged", owner: "clo", item: "night", note: "a bad night of sleep", request_id: "m" }, ctx(redo));
+  await t.bus.publish("coo", { type: "record.logged", owner: "clo", item: "ran", note: "ran a little", request_id: "m" }, ctx(redo));
+  assert.deepEqual(t.store.search({ limit: 20 }).length, 3, "only the run is new");
+});

@@ -1,0 +1,9 @@
+[Unit]
+Description=LifeOS Next test service (Slack test channels, invented data)
+[Service]
+ExecStart=@NODE@ %h/lifeos-next-service/code/app/service.mjs
+Restart=always
+RestartSec=10
+UMask=0077
+[Install]
+WantedBy=default.target

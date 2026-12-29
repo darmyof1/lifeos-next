@@ -1,0 +1,5 @@
+[Unit]
+Description=LifeOS Next outside check
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env bash %h/lifeos-next-service/code/app/watch.sh

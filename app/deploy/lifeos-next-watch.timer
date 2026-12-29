@@ -1,0 +1,7 @@
+[Unit]
+Description=LifeOS Next outside check, every minute
+[Timer]
+OnActiveSec=2min
+OnUnitActiveSec=1min
+[Install]
+WantedBy=timers.target
