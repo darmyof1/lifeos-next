@@ -1,0 +1,8 @@
+name: dental care
+owner: cho
+fields:
+  - {name: date, type: date, column: "date of procedure"}
+  - {name: procedure type, type: text, required: true}
+  - {name: details, type: text, column: "supplied clinical/admin details"}
+  - {name: follow-up, type: text, column: "follow-up required"}
+  - {name: next check-up date, type: date}

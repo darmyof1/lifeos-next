@@ -1,0 +1,11 @@
+name: plants
+owner: clo
+fields:
+  - name: date
+    type: date
+  - name: plant
+    type: text
+  - name: what I did
+    type: text
+  - name: how it looks
+    type: text
