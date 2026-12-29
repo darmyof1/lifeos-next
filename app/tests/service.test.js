@@ -111,3 +111,7 @@ test("W1 the outside check: one alert when the service is down or the 15-second 
   const n = () => (fs.existsSync(alerts) ? fs.readFileSync(alerts, "utf8").split("\n").filter(Boolean).length : 0), beat = (age) => { fs.writeFileSync(path.join(dir, "heartbeat"), ""); const t = new Date(Date.now() - age * 1000); fs.utimesSync(path.join(dir, "heartbeat"), t, t); };
   beat(10); run("true"); assert.equal(n(), 0); run("false"); run("false"); assert.equal(n(), 1); run("true"); beat(400); run("true"); run("true"); assert.equal(n(), 2);
 });
+t_("F10 a message with only a picture or file: a plain answer, no model call", async (w) => {
+  w.slack.say("next-life", "", { subtype: "file_share", files: [{ id: "F1" }] }); await w.finals(1);
+  assert.equal(w.answers()[0], "I can only read text for now. Nothing was saved."); assert.equal(w.model.calls.length, 0);
+});

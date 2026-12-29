@@ -58,7 +58,7 @@ function receive(m) {
   if (m.type !== "message" || !channels.has(m.channel) || m.user !== CEO || m.bot_id) return;
   if (m.subtype && !["thread_broadcast", "file_share"].includes(m.subtype)) return;   // edits, deletions, joins
   const text = unescape(String(m.text ?? "")).trim();
-  if (!text || Number(m.ts) <= Number(get("first_start"))) return;
+  if ((!text && !m.files?.length && m.subtype !== "file_share") || Number(m.ts) <= Number(get("first_start"))) return;   // a picture or file alone is answered too
   const thread = m.thread_ts && m.thread_ts !== m.ts ? m.thread_ts : null;
   const r = db.prepare("insert or ignore into msgs (channel, ts, thread_ts, text) values (?,?,?,?)").run(m.channel, m.ts, thread, text);
   if (!r.changes) return;
@@ -108,6 +108,7 @@ async function drain() {
 async function turn(m) {
   const area = channels.get(m.channel), redo = m.state === "working";
   if (m.attempts >= 3) return update(m.id, { state: "answered", answer: "Not finished: this message stopped the program three times. Ask what was saved before you send it again." });
+  if (!m.text) { forgetAsked(); return update(m.id, { state: "answered", answer: "I can only read text for now. Nothing was saved." }); }
   const before = redo ? newestSeq() : 0;   // done again: everything this message stored the first time is in the store by now
   update(m.id, { state: "working", attempts: m.attempts + 1 });
   if (!budget.ok()) { limitAlert(); return update(m.id, { state: "answered", answer: "Daily limit reached, not saved." }); }
@@ -126,6 +127,7 @@ async function turn(m) {
   }
   update(m.id, { state: "answered", answer });
 }
+function forgetAsked() { const h = openHistory(HOME); h.setAsked(null); h.close(); }   // it was his next message: a later yes is not about the delete question
 function mirror(area, text, answer) { const h = openHistory(HOME); h.add(area, "user", `Channel: ${area}\n${text}`); h.add(area, "assistant", answer); h.close(); }
 // a thread is its own conversation; it starts with the message it hangs under and the answer to it
 function seedThread(m, session) {

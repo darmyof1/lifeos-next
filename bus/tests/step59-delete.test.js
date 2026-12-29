@@ -41,8 +41,9 @@ for (const [name, msg] of [
   const t = mk(); await ask(t); const r = await del(t, msg, { approved: true });
   assert.equal(count(t, "deleted"), 0, JSON.stringify(r)); assert.notEqual(r.deleted !== undefined, true);
 });
-test("59-1f approve for an entry with no pending request: a pending request is made and he is asked, nothing is deleted", async () => {
-  const t = mk(); await pending(t, await del(t, "approve seed-evt-16", { approved: true }));
+test("59-1f approve with the exact ID deletes, also when nothing was pending (changed by the CEO after the Slack test)", async () => {
+  const t = mk(); const r = await del(t, "approve seed-evt-16", { approved: true });
+  assert.equal(r.ok, true, JSON.stringify(r)); assert.equal(count(t, "delete-pending-approval"), 1); assert.equal(count(t, "deleted"), 1);
 });
 test("59-1g without the CEO's message (a woken agent) the model cannot approve or order", async () => {
   const t = mk(); await ask(t);
@@ -64,4 +65,13 @@ for (const [name, msg, words] of [
 test("59-1j a second question while one is pending says it waits, and writes nothing", async () => {
   const t = mk(); await ask(t); const r = await del(t, "did you remove it?", { ceo_words: "remove it" }, "r9");
   await pending(t, r); assert.match(r.tell_ceo, /approve seed-evt-16/);
+});
+test("59-fix-2 a wrong status is put right by a new entry; the old one is not edited", async () => {
+  const t = mk(); await ask(t); const old = t.bus.store.search({ type: "calendar.requested", includeTests: true })[0];
+  assert.equal(old.status, "delete-pending-approval");
+  t.bus.store.db.prepare("update events set status = 'deleted' where id = ?").run(old.id);   // what the earlier program wrote
+  const id = t.bus.store.correctStatus(old.id, "delete-pending-approval", "nothing was deleted");
+  assert.notEqual(id, old.id); assert.equal(t.bus.store.get(old.id).status, "deleted");
+  const seen = t.bus.read("coo", { view: "events", type: "calendar.requested" }).events.find((e) => e.event_id === old.id);
+  assert.equal(seen.status, "delete-pending-approval"); assert.equal(seen.corrected_by, id);
 });

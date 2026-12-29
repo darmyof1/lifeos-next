@@ -18,6 +18,7 @@ export function createDailyLog(dir, now = () => Date.now()) {
   return {
     event: (r) => put(`${r.id} ${r.type}${r.status ? " " + r.status : ""}${r.item ? ` "${oneLine(r.item)}"` : ""} from ${r.from_agent}${r.to_agent ? " to " + r.to_agent : ""}`, "event", r),
     state: (id, o) => put(`${id} ${o.state}`, "state", { id, ...o }),
+    status: (id, status) => put(`${id} ${status}`, "status", { id, status }),
     line: (w) => put(`${w.event_id}${w.tag} ${w.agent}/${w.file}`, "line", w),
     written: (event_id, tag) => put(`${event_id}${tag}`, "written", { event_id, tag }),
     notice: (event_id, text, ts) => put(`${event_id}`, "notice", { event_id, text, ts }),
@@ -43,6 +44,7 @@ export function rebuildStore(dir, store) {
   for (const { kind, obj } of readLog(dir)) {
     if (kind === "event") { store.restoreEvent(obj); r.events++; }
     else if (kind === "state") { store.restoreState(obj); r.states++; }
+    else if (kind === "status") { store.restoreStatus(obj); r.states++; }
     else if (kind === "line") { store.addWrite(obj.event_id, obj.tag, obj.agent, obj.file, obj.line, { quiet: true }); r.lines++; }
     else if (kind === "written") { store.markWrite(obj.event_id, obj.tag, { quiet: true }); r.written++; }
     else if (kind === "notice") { store.restoreNotice(obj); r.notices++; }

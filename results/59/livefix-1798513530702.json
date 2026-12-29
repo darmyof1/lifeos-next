@@ -1,0 +1,510 @@
+{
+ "cost": 0.029724800000000003,
+ "results": [
+  {
+   "name": "delete-yes",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230201-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230209-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "(one hour).\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230219-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230225-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230233-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 6,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230242-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 7,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230249-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 8,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230256-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 9,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230304-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 10,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230312-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230318-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230326-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230333-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "(AST).\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230343-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230352-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 6,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230357-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 7,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230404-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 8,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230412-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 9,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230420-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 10,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230428-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "change-amount",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: whey protein, 45 USD, paid (health and budget)\nSaved: creatine, 900 DOP, paid (health and budget)",
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "short-sleep",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 4.5 hours; feels terrible."
+   ]
+  },
+  {
+   "name": "weight-and-sleep",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 7 hours.\nSaved: body measurements: weight 79.8 kg, waist 89 cm"
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: plants: 2026-12-28, monstera, watered, new leaf coming"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "change-amount",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: whey protein, 45 USD, paid (health and budget)\nSaved: creatine, 900 DOP, paid (health and budget)",
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "tv-note",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: tv shows: Arrow, season 1, episode 2, watching",
+    "Saved: tv shows: Arrow, dropped"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "weight-and-sleep",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 7 hours.\nSaved: body measurements: weight 79.8 kg, waist 89 cm"
+   ]
+  },
+  {
+   "name": "short-sleep",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Proposal: Keep tomorrow light and defer nonessential tasks.\nSaved: health: sleep, Slept 4.5 hours; feels terrible."
+   ]
+  },
+  {
+   "name": "change-amount",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: whey protein, 45 USD, paid (health and budget)\nSaved: creatine, 900 DOP, paid (health and budget)",
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "change-amount",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: whey protein, 45 USD, paid (health and budget)\nSaved: creatine, 900 DOP, paid (health and budget)",
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "short-sleep",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 4.5 hours; feels terrible."
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: plants: 2026-12-28, monstera, watered, new leaf coming"
+   ]
+  },
+  {
+   "name": "tv-note",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: tv shows: Arrow, season 1, episode 2, watching",
+    "Saved: tv shows: Arrow, dropped"
+   ]
+  },
+  {
+   "name": "weight-and-sleep",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 7 hours\nSaved: body measurements: weight 79.8 kg, waist 89 cm"
+   ]
+  },
+  {
+   "name": "change-amount",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: whey protein, 45 USD, paid (health and budget)\nSaved: creatine, 900 DOP, paid (health and budget)",
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "short-sleep",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Only slept 4.5 hours; feel terrible."
+   ]
+  },
+  {
+   "name": "weight-and-sleep",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 7 hours.\nSaved: body measurements: weight 79.8 kg, waist 89 cm"
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: plants: 2026-12-28, monstera, watered, new leaf coming"
+   ]
+  },
+  {
+   "name": "short-sleep",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 4.5 hours; feels terrible."
+   ]
+  },
+  {
+   "name": "tv-note",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: tv shows: Arrow, season 1, episode 2, watching",
+    "Saved: tv shows: Arrow, dropped"
+   ]
+  },
+  {
+   "name": "weight-and-sleep",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: body measurements: weight 79.8 kg, waist 89 cm, Measurements in kg and cm; taken Monday 2026-12-28.\nSaved: health: sleep, Slept 7 hours on Monday 2026-12-28."
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: new topic Plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: Plants: 2026-12-28, monstera, watered, new leaf coming"
+   ]
+  },
+  {
+   "name": "tv-note",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: tv shows: Arrow, season 1, episode 2, watching",
+    "Saved: tv shows: Arrow, dropped"
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: plants: 2026-12-28, monstera, watered, new leaf coming"
+   ]
+  },
+  {
+   "name": "tv-note",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: tv shows: Arrow, season 1, episode 2, watching",
+    "Saved: tv shows: Arrow, dropped"
+   ]
+  }
+ ]
+}

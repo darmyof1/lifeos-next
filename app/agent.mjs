@@ -13,6 +13,7 @@ import { openStore } from "../bus/src/store.js";
 import { createBus } from "../bus/src/bus.js";
 import { TOOL_SPECS } from "../bus/src/toolspec.js";
 import { makeChecker } from "../bus/src/checker.js";
+import { beforeModel, cleanOwn, requestInstead, offerYes } from "./program.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const AGENT = "coo";                       // the bus knows the one agent as the COO: it may publish for every owner
@@ -48,7 +49,11 @@ export function nowLine(ms) {
 export function openHistory(home) {
   const db = new DatabaseSync(path.join(home, "c-history.sqlite"));
   db.exec("create table if not exists msgs (id integer primary key autoincrement, scope text not null, role text not null, content text not null, ts integer not null)");
-  return { last: (scope) => db.prepare("select role, content from (select id, role, content from msgs where scope = ? order by id desc limit ?) order by id").all(scope, HISTORY),
+  // his very next message after a delete question (and only that one, also when it is done again) sees the question
+  db.exec("create table if not exists asked (k integer primary key, v text not null)");
+  const setAsked = (v) => (v ? db.prepare("insert into asked (k, v) values (1,?) on conflict(k) do update set v = excluded.v").run(JSON.stringify(v)) : db.prepare("delete from asked").run());
+  const asked = (messageId) => { const r = db.prepare("select v from asked where k = 1").get(); if (!r) return null; const v = JSON.parse(r.v); if (v.seen && v.seen !== messageId) { setAsked(null); return null; } setAsked({ ...v, seen: messageId ?? "-" }); return v; };
+  return { asked, setAsked, last: (scope) => db.prepare("select role, content from (select id, role, content from msgs where scope = ? order by id desc limit ?) order by id").all(scope, HISTORY),
            add: (scope, role, content) => db.prepare("insert into msgs (scope, role, content, ts) values (?,?,?,?)").run(scope, role, content, Date.now()), close: () => db.close() };
 }
 
@@ -70,7 +75,6 @@ const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, i
   return (i * PRICE.input + o * PRICE.output + c * PRICE.cacheRead) / 1e6; };
 
 // ---- the lines under the answer (59 point 4): one per stored or refused event, from the bus's read-back result; the model's own such lines are dropped
-const OWN = /^\s*[-*]?\s*\**(saved|not saved|already saved|not deleted|deleted from|not on the calendar)\b.*:/i;
 function addSay(says, say) {
   if (!say) return;
   for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && says[i].key === say.key) says.splice(i, 1);   // a refusal the agent then put right, or an earlier refusal of the same thing
@@ -78,16 +82,17 @@ function addSay(says, say) {
   says.push(say);
 }
 export function compose(text, says, message) {
-  let own = String(text ?? "").split("\n").filter((l) => !OWN.test(l)).join("\n").trim();
+  let { own } = cleanOwn(text, says, message);
   if (says.length && /^(ok|okay|done|noted)[.!]?$/i.test(own)) own = "";
   const claims = /^(recorded|saved|logged|added|noted)\b|\bI(?:'ve| have)? (recorded|saved|logged|added)\b/i.test(own) && !says.some((s) => s.saved) && !String(message ?? "").trim().endsWith("?");
   return [own, ...says.map((s) => s.text), ...(claims ? ["Nothing new was saved from this message."] : [])].filter(Boolean).join("\n");
 }
 
 // ---- one turn: messages in, tool calls run, ONE answer out
-export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null }) {
-  const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [], error: null };
-  let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}` }];
+export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null, pre = null }) {
+  const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [...(pre?.says ?? [])], error: null, ask: null };
+  let other = false;   // something in this answer besides a delete question asks him
+  let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}${pre?.note ? "\n(" + pre.note + ")" : ""}` }];
   const tools = toolDefs();
   // his own words in this conversation, for the checks on what the agent claims he said; a woken agent (no message) has none
   const ceoWords = ceoMessage === null ? [] : [...hist.last(scope).filter((m) => m.role === "user").map((m) => m.content.replace(/^Channel: \w+\n/, "")), ceoMessage];
@@ -103,7 +108,13 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
     }
     out.calls += 1; const u = r.body.usage; out.cost += costOf(u); budget?.add(costOf(u)); out.tokens.input += u?.input_tokens ?? 0; out.tokens.output += u?.output_tokens ?? 0; out.tokens.cached += u?.input_tokens_details?.cached_tokens ?? 0;
     const items = r.body.output ?? [], calls = items.filter((x) => x.type === "function_call");
-    if (!calls.length) { out.reply = compose(items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join(""), out.says, ceoMessage); return out; }
+    if (!calls.length) {
+      const said_ = items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join("");
+      const c = cleanOwn(said_, out.says, ceoMessage);
+      if (c.approval && ceoMessage !== null && !out.says.some((s) => s.del)) addSay(out.says, await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: said_, ceoWords }));
+      const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, ceoMessage).own, root, other });
+      out.says = y.says; out.ask = y.ask; out.reply = compose(said_, out.says, ceoMessage); return out;
+    }
     input.push(...items);   // the model's own items (reasoning comes encrypted when store is false), then the results
     // among the publishes of one answer the purchases run first, so a record of the same thing is seen as that purchase; the other calls keep their place
     const later = (tc) => (/"purchase\.recorded"/.test(tc.arguments ?? "") ? 0 : 1), pubs = calls.filter((tc) => tc.name === "bus_publish").sort((a, b) => later(a) - later(b));
@@ -113,7 +124,8 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       out.tools.push(name);
       if (!result) {
         try {
-          if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo }); addSay(out.says, say); result = rest; }
+          if (name === "bus_publish" && pre?.ids?.has(args.delete_of)) result = { ok: true, note: "the program already handled this" };
+          else if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo }); addSay(out.says, say); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; }
           else if (name === "bus_read") result = bus.read(AGENT, args);
           else if (name === "bus_finish") result = bus.finish(AGENT, args);
           else if (name === "read") result = readState(root, args.path);
@@ -149,7 +161,11 @@ export async function handle({ home, channel = "inbox", session = null, messageI
     const wake = async ({ sessionKey: sk, message }) => { const r = await runTurn({ bus, hist, root, scope: sk, sessionKey: sk, text: message, system, budget }); total.cost += r.cost; total.calls += r.calls; return r.error ? { ok: false, error: r.error } : { ok: true, text: r.reply }; };
     bus = createBus({ store, root, wake, notify: async (n) => { fs.appendFileSync(notifyFile, JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; }, alert, allowedTypes: TYPES, limits: { retries: 2, wakeMs: 120000 }, reactionsFile: path.join(busDir, "reactions.json") });
     await bus.recover();
-    const t0 = Date.now(), scope = session ?? channel, r = await runTurn({ bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo });
+    const t0 = Date.now(), scope = session ?? channel, marker = hist.asked(messageId), lastAnswer = hist.last(scope).filter((m) => m.role === "assistant").pop()?.content ?? null;
+    const pre = await beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer });
+    const r = pre && pre.reply !== undefined ? { reply: pre.reply, cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: pre.says, ask: pre.ask, error: null }
+      : await runTurn({ bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre });
+    hist.setAsked(r.ask ? { scope, ...r.ask } : null);
     hist.add(scope, "user", `Channel: ${channel}\n${text}`); hist.add(scope, "assistant", r.reply);
     await bus.verify();
     return { ...r, cost: r.cost + total.cost, calls: r.calls + total.calls, secs: Math.round((Date.now() - t0) / 100) / 10 };

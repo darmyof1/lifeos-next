@@ -1,0 +1,537 @@
+{
+ "cost": 0.0291086,
+ "results": [
+  {
+   "name": "delete-yes",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "You didn’t give an end time, so I used 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225440-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Your dentist appointment is set for tomorrow, December 29, from 3:00 to 4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225447-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Your dentist appointment is set for tomorrow, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225453-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "No end time was given, so I used 3:00–4:00 pm.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225500-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "It’s scheduled for tomorrow, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225507-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 6,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "It’s scheduled for tomorrow, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225514-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 7,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "It’s set for Tuesday, December 29, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225521-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 8,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "You’re booked for the dentist tomorrow, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225530-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 9,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225538-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 10,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Your dentist appointment is set for tomorrow, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225545-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "OK. The appointment is set for 3:00–4:00 PM tomorrow.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225550-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Your dentist appointment is set for tomorrow, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225557-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "You didn’t specify an end time, so I used 3:00–4:00 pm.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225605-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "OK. The appointment is set for 3:00–4:00 pm tomorrow.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225612-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "You’re scheduled for the dentist tomorrow, December 29, from 3:00 to 4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225620-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 6,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Your dentist appointment is set for tomorrow, December 29, from 3:00 to 4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225625-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 7,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Your dentist appointment is set for tomorrow, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225632-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 8,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "The appointment is set for 3:00–4:00 PM tomorrow.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225639-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 9,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "You’re scheduled for the dentist tomorrow, December 29, from 3:00 to 4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225646-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-approve",
+   "run": 10,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "It’s set for tomorrow, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228225653-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "change-amount",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: whey protein, 45 USD, paid (health and budget)\nSaved: creatine, 900 DOP, paid (health and budget)",
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 2,
+   "pass": false,
+   "why": [
+    "noisy: OK. The dentist appointment is set for 3:00–4:00 p.m. tomorrow.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ],
+   "replies": [
+    "OK. The dentist appointment is set for 3:00–4:00 p.m. tomorrow.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-FMabUD"
+  },
+  {
+   "name": "weight-and-sleep",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 7 hours.\nSaved: body measurements: weight 79.8 kg, waist 89 cm"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 3,
+   "pass": false,
+   "why": [
+    "noisy: It’s set for 3:00–4:00 PM tomorrow.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ],
+   "replies": [
+    "It’s set for 3:00–4:00 PM tomorrow.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-CFkfxC"
+  },
+  {
+   "name": "change-amount",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: whey protein, 45 USD, paid (health and budget)\nSaved: creatine, 900 DOP, paid (health and budget)",
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 1,
+   "pass": false,
+   "why": [
+    "more than the Saved line"
+   ],
+   "replies": [
+    "Made the plants tracker. Plant and what you did are required; date and how it looks are optional.\nSaved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: plants: 2026-12-28, monstera, watered, new leaf coming"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-Xfcg1w"
+  },
+  {
+   "name": "short-sleep",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 4.5 hours; feel terrible."
+   ]
+  },
+  {
+   "name": "tv-note",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: tv shows: Arrow, season 1, episode 2, watching",
+    "Saved: tv shows: Arrow, dropped"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 4,
+   "pass": false,
+   "why": [
+    "noisy: It’s set for 3:00–4:00 PM tomorrow.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ],
+   "replies": [
+    "It’s set for 3:00–4:00 PM tomorrow.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-uYziVn"
+  },
+  {
+   "name": "change-amount",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: whey protein, 45 USD, paid (health and budget)\nSaved: creatine, 900 DOP, paid (health and budget)",
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 5,
+   "pass": false,
+   "why": [
+    "noisy: It’s set for tomorrow, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ],
+   "replies": [
+    "It’s set for tomorrow, 3:00–4:00 PM.\nSaved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-ZTixcW"
+  },
+  {
+   "name": "weight-and-sleep",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 7 hours.\nSaved: body measurements: weight 79.8 kg, waist 89 cm"
+   ]
+  },
+  {
+   "name": "short-sleep",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 4.5 hours; feel terrible."
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 2,
+   "pass": false,
+   "why": [
+    "more than the Saved line"
+   ],
+   "replies": [
+    "I set up plant tracking. The required fields are **plant** and **what I did**; date and how it looks are optional.\nSaved: new topic Plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: Plants: 2026-12-28, monstera, watered, new leaf coming"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-2jaLkb"
+  },
+  {
+   "name": "change-amount",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: whey protein, 45 USD, paid (health and budget)\nSaved: creatine, 900 DOP, paid (health and budget)",
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "short-sleep",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Only slept 4.5 hours; feel terrible."
+   ]
+  },
+  {
+   "name": "tv-note",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: tv shows: Arrow, season 1, episode 2, watching",
+    "Saved: tv shows: Arrow, dropped"
+   ]
+  },
+  {
+   "name": "change-amount",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: whey protein, 45 USD, paid (health and budget)\nSaved: creatine, 900 DOP, paid (health and budget)",
+    "Saved: creatine, 950 DOP, corrected (health and budget)"
+   ]
+  },
+  {
+   "name": "weight-and-sleep",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 7 hours.\nSaved: body measurements: weight 79.8 kg, waist 89 cm"
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 3,
+   "pass": false,
+   "why": [
+    "more than the Saved line"
+   ],
+   "replies": [
+    "Plants tracking is set up. “Plant” and “what I did” are required; “date” and “how it looks” are optional.\nSaved: new topic Plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: Plants: 2026-12-28, monstera, watered, new leaf coming"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-TTFwRR"
+  },
+  {
+   "name": "short-sleep",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 4.5 hours; feel terrible."
+   ]
+  },
+  {
+   "name": "weight-and-sleep",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 7 hours.\nSaved: body measurements: weight 79.8 kg, waist 89 cm, 22:57 AST"
+   ]
+  },
+  {
+   "name": "tv-note",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: tv shows: Arrow, season 1, episode 2, watching",
+    "Saved: tv shows: Arrow, dropped"
+   ]
+  },
+  {
+   "name": "weight-and-sleep",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept 7 hours.\nSaved: body measurements: weight 79.8 kg, waist 89 cm"
+   ]
+  },
+  {
+   "name": "short-sleep",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: health: sleep, Slept only 4.5 hours; feel terrible."
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 4,
+   "pass": false,
+   "why": [
+    "more than the Saved line"
+   ],
+   "replies": [
+    "I made the plants tracker. Plant and what you did are required; date and how it looks are optional.\nSaved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: plants: 2026-12-28, monstera, watered, new leaf coming"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-W8XqYt"
+  },
+  {
+   "name": "tv-note",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: tv shows: Arrow, season 1, episode 2, watching",
+    "Saved: tv shows: Arrow, dropped"
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 5,
+   "pass": false,
+   "why": [
+    "more than the Saved line"
+   ],
+   "replies": [
+    "Plants tracking is set up. Plant and what you did are required; date and how it looks are optional.\nSaved: new topic Plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: Plants: 2026-12-28, monstera, watered, new leaf coming"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-p8o5Ag"
+  },
+  {
+   "name": "tv-note",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: tv shows: Arrow, season 1, episode 2, watching",
+    "Saved: tv shows: Arrow, season 1, episode 2, dropped"
+   ]
+  }
+ ]
+}

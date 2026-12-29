@@ -142,7 +142,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     let p = { ...(params ?? {}), request_id: rq.request_id };
     if (p.type === "calendar.requested" && p.delete_of && from === "coo") {   // 59 point 1: approved and order come from the CEO's message of this turn, never from the model's flags alone
       const msg = ctx?.ceoMessage ?? "";
-      p = { ...p, approved: approvalIn(msg, p.delete_of), order: p.order === true && orderIn(msg, p.ceo_words) };
+      p = { ...p, approved: approvalIn(msg, p.delete_of) || ctx?.yes === p.delete_of, order: p.order === true && orderIn(msg, p.ceo_words) };
       if (!p.ceo_words && msg) p.ceo_words = msg.slice(0, 300);
       const open = currentEntries(readJournal(root));
       if (p.order && !p.approved && open.some((e) => e.event === p.delete_of)) {   // an order counts only for the ONE entry his message names
@@ -154,6 +154,11 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (!v.ok) return { ok: false, error: v.error };
     const ev = v.ev; ev.host_msg = rq.host; ev.woken = rq.woken === true;
     if (allowedTypes && !allowedTypes.includes(ev.type)) return { ok: false, error: `${ev.type} is not on the bus yet (allowed now: ${allowedTypes.join(", ")}); do it the old way` };
+    if (ev.type === "topic.created" && ev.fields.def && ctx?.ceoMessage != null) {   // fix 6: sensible required fields; the date is never one, code fills it
+      for (const f of ev.fields.def.fields) if (f.type === "date" || squash(f.name) === "date") delete f.required;
+      ev.fields.required = ev.fields.def.fields.filter((f) => f.required).map((f) => f.name);
+      if (!ev.fields.required.length && !/\b(nothing|none|no fields?)\b.{0,20}\brequired/i.test(ctx.ceoMessage)) return { ok: false, error: "not saved: mark as required the fields a line would mean nothing without (never the date), then publish again" };
+    }
     if (ev.type === "topic.created") {   // B9: refused when the name or the file exists; the same request is kept as one
       const same = store.search({ item: ev.item, type: "topic.created", named: true, limit: 20 }).find((e) => e.request_id && e.request_id === ev.request_id);
       if (same) return { ok: true, duplicate: true, event_id: same.id, state: same.state, file: same.fields.file, tell_ceo: "This topic was already made from this message; the first result stands.", note: "the same event was already stored" };
@@ -193,7 +198,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (t.error) return { ok: false, error: t.error, topics: t.topics };
       const def = ev.type === "record.logged" ? loadDef(root, ev.fields.owner, ev.fields.topic) : null;
       if (def) {   // 59 point 3: required fields, types and choices are checked BEFORE anything is stored
-        const c = checkValues(def, ev.fields.values, ev.fields.note, ctx?.ceoMessage ?? null, ctx?.ceoWords ?? null);
+        const c = checkValues(def, ev.fields.values, ev.fields.note, ctx?.ceoMessage ?? null, ctx?.ceoWords ?? null, astDay(now()));
         if (!c.ok) return { ok: false, missing: c.missing.length ? c.missing : undefined, fields: def.fields, error: `not saved: ${[c.missing.length ? `${def.name} needs ${c.missing.join(" and ")}: ask him for exactly these, then publish again with ALL values, the ones he gave before too` : "", ...c.errors].filter(Boolean).join("; ")}` };
         const cols = splitColumns(t.columns);
         ev.fields.data = c.data; ev.fields.said = said(def, c.data); ev.fields.values = toColumns(def, cols, c.data); ev.fields.note = ""; ev.fields.topic = def.name;
@@ -275,18 +280,21 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     return { ok: true, event_id: ev.id, state: "done", landed: store.writesOf(ev.id).map((w) => `${w.agent}/${w.file}`), follows: ev.follows ?? undefined };
   }
 
+  // fix 2: the status says what really happened to the journal, never what was asked
+  const outcomeOf = (ev, plan) => (plan.conflict ? "conflict" : plan.deleted ? "deleted" : plan.needsApproval || plan.waiting ? "delete-pending-approval" : ev.fields.moves ? "moved" : "written");
   async function calendar(ev) {
     const plan = planCalendar(ev, root);
-    if (plan.error) { store.setState(ev.id, "failed", { reason: plan.error }); return { ok: false, event_id: ev.id, error: plan.error }; }
+    if (plan.error) { store.setStatus(ev.id, "refused"); store.setState(ev.id, "failed", { reason: plan.error }); return { ok: false, event_id: ev.id, error: plan.error }; }
     store.tx(() => { for (const l of plan.lines) store.addWrite(ev.id, l.tag, l.agent, l.file, l.line); });
     writers.run(ev);
+    store.setStatus(ev.id, outcomeOf(ev, plan));
     const note = ev.fields.note ?? undefined;
     if (plan.conflict) {
       const r = await dispatcher.deliver(store.get(ev.id), `A calendar conflict: ${ev.fields.title} ${ev.fields.start} to ${ev.fields.end} overlaps ${plan.conflict.with}. The conflict line is already written. Propose the nearest free slot of the same length.`);
       return { ok: true, event_id: ev.id, state: store.get(ev.id).state, conflict: plan.conflict.with, proposal: r.answer ?? null, note };
     }
-    if (plan.waiting) { store.setState(ev.id, "done", { result: { pending_approval: true, already: true } }); return { ok: true, event_id: ev.id, state: "done", needs_approval: true, already_waiting: true, journal_event_id: plan.waiting, entry: plan.entry.name, start: plan.entry.start, end: plan.entry.end, tell_ceo: `Nothing is deleted. The delete of ${plan.entry.name} is already waiting: he must reply approve ${plan.waiting}.` }; }
-    if (plan.needsApproval) { store.setState(ev.id, "done", { result: { pending_approval: true } }); return { ok: true, event_id: ev.id, state: "done", needs_approval: true, journal_event_id: plan.needsApproval, entry: plan.entry.name, start: plan.entry.start, end: plan.entry.end, tell_ceo: `Nothing is deleted yet. To delete ${plan.entry.name} (${plan.entry.start} to ${plan.entry.end}) the CEO must reply: approve ${plan.needsApproval}. Post the seven approval items.` }; }
+    if (plan.waiting) { store.setState(ev.id, "done", { result: { pending_approval: true, already: true } }); return { ok: true, event_id: ev.id, state: "done", needs_approval: true, already_waiting: true, journal_event_id: plan.waiting, entry: plan.entry.name, start: plan.entry.start, end: plan.entry.end, tell_ceo: `Nothing is deleted. He is asked automatically (approve ${plan.waiting}): write nothing about it, answer OK.` }; }
+    if (plan.needsApproval) { store.setState(ev.id, "done", { result: { pending_approval: true } }); return { ok: true, event_id: ev.id, state: "done", needs_approval: true, journal_event_id: plan.needsApproval, entry: plan.entry.name, start: plan.entry.start, end: plan.entry.end, tell_ceo: `Nothing is deleted yet. He is asked automatically (approve ${plan.needsApproval}): write nothing about it, answer OK.` }; }
     if (plan.deleted) { store.setState(ev.id, "done", { result: { deleted: true } }); return { ok: true, event_id: ev.id, state: "done", deleted: plan.deleted, journal_event_id: ev.fields.delete_of, landed: ["cos/calendar-journal.md"] }; }
     store.setState(ev.id, "done", { result: { written: true } });
     const ad = ev.fields.all_day, days = ad ? { days: ad.days, first_day: ad.first_day, last_day: ad.last_day, tell_days: `All-day entry: ${ad.days} day${ad.days === 1 ? "" : "s"}, ${ad.first_day}${ad.days === 1 ? "" : " to " + ad.last_day} (stored as ${ev.fields.start} to ${ev.fields.end}). Tell the CEO the days.` } : {};
@@ -327,6 +335,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     return out;
   }
 
+  // a status corrected later (a new entry, the old one stays as it was) is shown as corrected
+  const shown = (e) => { const c = store.search({ type: "status.corrected", includeTests: true, limit: 100 }).find((x) => x.follows === e.id); return c ? { ...brief(e), status: c.status, corrected_by: c.id } : brief(e); };
   function read(caller, q = {}) {
     if (!AGENTS.includes(caller)) return { ok: false, error: "unknown caller" };
     const includeTests = q.include_tests === true;
@@ -350,7 +360,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (q.view === "told") {   // what the CEO told an agent: events made in that agent's own CEO session, and what the COO took for that agent's area
       if (!AGENTS.includes(q.agent)) return { ok: false, error: "name the agent (coo, cos, cho, cfo or clo)" };
       const rows = store.search({ item: q.item, includeTests, named: !!q.item, limit: 200 }).filter((e) => e.type !== "question.asked" && !e.woken && (e.from_agent === q.agent || (e.from_agent === "coo" && (e.fields.owner === q.agent || e.to_agent === q.agent))));
-      return { ok: true, view: "told", agent: q.agent, count: rows.length, told: rows.slice(0, 5).map((e) => ({ ...brief(e), told_via: e.from_agent === q.agent ? "the CEO told " + q.agent + " directly" : "the CEO told the COO, for " + q.agent })) };
+      return { ok: true, view: "told", agent: q.agent, count: rows.length, told: rows.slice(0, 5).map((e) => ({ ...shown(e), told_via: e.from_agent === q.agent ? "the CEO told " + q.agent + " directly" : "the CEO told the COO, for " + q.agent })) };
     }
     if (q.view === "calendar") {
       let rows = inRange(currentEntries(readJournal(root)), q.from, q.to);
@@ -384,7 +394,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     }
     const since = q.since_hours ? now() - q.since_hours * 3600 * 1000 : undefined;
     const rows = store.search({ agent: q.agent, item: q.item, status: q.status, type: q.type, since, includeTests, named: !!q.item, limit: Math.min(q.limit ?? 20, 100) });
-    const out = { ok: true, view: "events", count: rows.length, events: rows.map(brief), notices: store.notices(true).length };
+    const out = { ok: true, view: "events", count: rows.length, events: rows.map(shown), notices: store.notices(true).length };
     if (q.item && !rows.length) { out.found = false; out.closest = closest(q.item, store.itemNames()); }
     return out;
   }
@@ -418,6 +428,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
           const plan = planCalendar(ev, root); if (plan.error) continue;
           store.tx(() => { for (const l of plan.lines) store.addWrite(ev.id, l.tag, l.agent, l.file, l.line); });
           writers.run(ev);
+          store.setStatus(ev.id, outcomeOf(ev, plan));
         }
         if (store.writesOf(ev.id).every((w) => w.done)) store.setState(ev.id, "done", { result: { written: true, closed: "at start" } });
         continue;

@@ -35,7 +35,7 @@ test("59-4f the same purchase sent twice in one turn gives one line", async () =
 test("59-4g a delete question: the line says nothing is deleted and what to reply", async () => {
   const home = mkHome(); fs.writeFileSync(path.join(home, "workspaces", "cos", "state", "calendar-journal.md"), "name | start | end | status | run ID | event ID | requested by\nTax appointment | 2027-04-08 14:00 | 2027-04-08 15:00 | written | seed-run | seed-evt-16 | CEO\n");
   const { r } = await go([callsOf(["bus_publish", { type: "calendar.requested", delete_of: "seed-evt-16", ceo_words: "remove the tax appointment" }]), say("")], "Can you remove the tax appointment?", home);
-  assert.equal(r.reply, "Not deleted yet: Tax appointment, 2027-04-08 14:00. To delete it, reply: approve seed-evt-16");
+  assert.equal(r.reply, "Delete Tax appointment, 2027-04-08 14:00? Reply yes, or approve seed-evt-16");
 });
 test("59-4h a calendar entry and a record in a note", async () => {
   const { r } = await go([callsOf(["bus_publish", { type: "calendar.requested", title: "dentist", start: "2027-01-05 15:00" }], ["bus_publish", { type: "record.logged", owner: "clo", item: "Rocky", note: "got a bath" }]), say("")], "dentist on Jan 5 at 3pm; Rocky got a bath");

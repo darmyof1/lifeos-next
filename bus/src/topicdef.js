@@ -61,6 +61,13 @@ function typed(f, raw) {
   return { value: s.slice(0, 300) };
 }
 const NOTE_FIELD = /^(notes?|comments)$/;
+const DATE_SAID = /\b(yesterday|today|tomorrow|ago|last|monday|tuesday|wednesday|thursday|friday|saturday|sunday|jan(uary)?|feb(ruary)?|march|april|june|july|aug(ust)?|sep(tember)?|oct(ober)?|nov(ember)?|dec(ember)?)\b|\bmay \d|\b\d{1,2}(st|nd|rd|th)\b|\d{4}-\d\d-\d\d|\b\d{1,2}\/\d{1,2}\b/i;
+const FILLER = new Set("a an the i my of for is was it at on in to and with this that s e watched watching watch did done logged recorded saved slept weighed measured today entry".split(" "));
+function onlyRepeats(def, data, noteField) {
+  const words = (x) => String(x).toLowerCase().match(/[a-z]+|\d+(?:\.\d+)?/g) ?? [];
+  const known = words([def.name, ...def.fields.flatMap((f) => [f.name, f.unit ?? "", f === noteField ? "" : data[f.name] ?? ""])].join(" "));
+  return words(data[noteField.name]).every((w) => FILLER.has(w) || known.includes(w) || (w.length >= 4 && known.some((k) => k.startsWith(w.slice(0, 4)))));
+}
 // Correction B: the numbers he said: digits (also 79,8 and s1e2) and number words, in any of his messages of this conversation.
 const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 const ORDINALS = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth"];
@@ -81,7 +88,7 @@ export function numbersIn(texts) {
   return out;
 }
 // values: what the agent sent by name; note: its free text. Returns { ok, data } (typed values by field name) or { ok:false, missing, errors }.
-export function checkValues(def, values, note, message = null, words = null) {
+export function checkValues(def, values, note, message = null, words = null, today = null) {
   const data = {}, errors = [];
   const find = (key) => def.fields.find((f) => [f.name, f.column, f.unit ? f.name + f.unit : null, f.unit === "%" ? f.name + "percent" : null].some((n) => n && squash(n) === squash(key)));
   for (const [key, raw] of Object.entries(values ?? {})) {
@@ -103,6 +110,10 @@ export function checkValues(def, values, note, message = null, words = null) {
     if (words && !words.some((w) => new RegExp(`\\b${w}`, "i").test(message))) delete data[f.name];
   }
   for (const f of def.fields) if (data[f.name] === undefined && f.default !== undefined) data[f.name] = f.default;
+  // fix 6: the date is filled by code unless he gave one
+  if (today && message !== null) for (const f of def.fields.filter((x) => squash(x.name) === "date")) if (!DATE_SAID.test((words ?? [message]).join("\n"))) data[f.name] = today;
+  // fix 8: a note that only repeats the values says nothing
+  for (const f of def.fields.filter((x) => NOTE_FIELD.test(x.name))) if (data[f.name] !== undefined && onlyRepeats(def, data, f)) delete data[f.name];
   if (words !== null) {   // a number in a required field must be one he said; otherwise the agent made it up and it counts as missing
     const his = numbersIn(words), must = new Set([...def.fields.filter((f) => f.required).map((f) => f.name), ...Object.values(def.required_when ?? {}).flat(), ...(def.at_least_one ?? [])]);
     for (const f of def.fields) if (must.has(f.name) && typeof data[f.name] === "number" && !his.has(data[f.name])) delete data[f.name];

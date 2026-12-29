@@ -23,7 +23,7 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
     create table if not exists notices (nid integer primary key autoincrement, event_id text unique not null, ts integer not null, text text not null, shown integer not null default 0);`);
   const tx = (fn) => { db.exec("begin immediate"); try { const r = fn(); db.exec("commit"); return r; } catch (e) { db.exec("rollback"); throw e; } };
   const row = (r) => (r ? { ...r, fields: JSON.parse(r.fields_json), result: r.result_json ? JSON.parse(r.result_json) : null } : null);
-  const ymd = (t) => new Date(t).toISOString().replace(/[-:T]/g, "").slice(0, 14);
+  const ymd = (t) => new Date(t - 4 * 3600 * 1000).toISOString().replace(/[-:T]/g, "").slice(0, 14);
   const norm = (s) => String(s ?? "").toLowerCase().replace(/\s*\([^)]*\)\s*$/, "").trim().replace(/\s+/g, " ");   // "tea set (second one)" is the item "tea set"
   const keyOf = (ev) => createHash("sha256").update([ev.request_id, ev.type, ev.type === "record.logged" && ev.fields?.values && Object.values(ev.fields.values).some((v) => !/\d/.test(v)) ? "" : norm(ev.item), ev.status ?? "", ev.fields?.owner ?? "", ev.fields?.amount ?? "", ev.fields?.currency ?? "", ev.type === "question.asked" ? ev.fields.question : ev.type === "calendar.requested" ? ev.fields.start + "|" + ev.fields.end : ev.type === "record.logged" ? (ev.fields.values ? "values|" + ev.fields.topic + "|" + JSON.stringify(Object.entries(ev.fields.values).map(([k, x]) => [k.toLowerCase().trim(), String(x).toLowerCase().trim()]).sort()) : ev.fields.note + "|" + (ev.fields.file ?? "")) : ""].join("|")).digest("hex");
   // The same CEO message reaching another session again (a redelivery) makes the agent call the bus a second time, maybe with other words. Same request, same type, the other session,
@@ -86,6 +86,13 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
         L((d) => d.state(id, { state: e.state, reason: e.reason, result: e.result_json ? JSON.parse(e.result_json) : null, attempts: e.attempts, deadline: e.deadline, ts: now() }));
       });
     },
+    setStatus(id, status) { db.prepare("update events set status = ? where id = ?").run(status, id); L((d) => d.status(id, status)); },
+    // A wrong status is put right by a NEW entry; the old one is not edited.
+    correctStatus(id, status, why) {
+      const o = this.get(id), made = this.publish({ type: "status.corrected", from: "coo", to: null, request_id: "fix:" + id, item: o.item, status, follows: id, fields: { was: o.status, why }, new: false, test: 0, host_msg: false, woken: false }).event;
+      this.setState(made.id, "done"); return made.id;
+    },
+    restoreStatus(o) { db.prepare("update events set status = ? where id = ?").run(o.status, o.id); },
     // Atomic claim: only one process can take an event whose limit has passed (the plugin may be loaded in more than one process).
     claim(id, oldDeadline, newDeadline) { return db.prepare("update events set deadline = ? where id = ? and deadline = ? and state in ('accepted','delivered')").run(newDeadline, id, oldDeadline).changes === 1; },
     logCall: (from_agent, tool, outcome, event_id = null, detail = null) => db.prepare("insert into calls (ts, from_agent, tool, outcome, event_id, detail) values (?,?,?,?,?,?)").run(now(), String(from_agent), tool, outcome, event_id, detail ? String(detail).slice(0, 160) : null),

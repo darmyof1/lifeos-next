@@ -1,0 +1,106 @@
+{
+ "cost": 0.004867550000000002,
+ "results": [
+  {
+   "name": "calendar-noise",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 1,
+   "pass": false,
+   "why": [
+    "more than the Saved line"
+   ],
+   "replies": [
+    "Plants are set up with date, plant, what I did, and how it looks.\nSaved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: plants: 2026-12-28, monstera, watered, new leaf coming"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-oNestn"
+  },
+  {
+   "name": "calendar-noise",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "calendar-noise",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00"
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: plants: 2026-12-28, monstera, watered, new leaf coming"
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: plants: 2026-12-28, monstera, watered, new leaf coming"
+   ]
+  },
+  {
+   "name": "new-topic",
+   "run": 4,
+   "pass": false,
+   "why": [
+    "more than the Saved line"
+   ],
+   "replies": [
+    "Made.\nSaved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: plants: 2026-12-28, monstera, watered, new leaf coming"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-HIUKaY"
+  },
+  {
+   "name": "new-topic",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: new topic Plants with date, plant, what I did, how it looks (required: plant, what I did)",
+    "Saved: Plants: 2026-12-28, monstera, watered, new leaf coming"
+   ]
+  }
+ ]
+}

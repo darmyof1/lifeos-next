@@ -61,7 +61,6 @@ export function planCalendar(ev, root) {
     const pending = mine.some((r) => r.status === "delete-pending-approval");
     const mk = (status, tag) => ({ tag, agent, file, line: journalLine({ name: old.name, start: old.start, end: old.end, status, run, event: id, by, detail: detail([`bus=${ev.id}`]) }) });
     if (f.approved || f.order) {
-      if (f.approved && !pending && !f.order) return { lines: [mk("delete-pending-approval", ".1")], conflict: null, needsApproval: id, entry: old };   // nothing was waiting: ask him first
       return { lines: pending ? [mk("deleted", ".2")] : [mk("delete-pending-approval", ".1"), mk("deleted", ".2")], conflict: null, deleted: old.name };
     }
     if (pending) return { lines: [], conflict: null, waiting: id, entry: old };

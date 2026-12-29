@@ -1,0 +1,107 @@
+{
+ "cost": 0.00533221,
+ "results": [
+  {
+   "name": "delete-yes",
+   "run": 1,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230006-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 2,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230013-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 3,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230020-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 4,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230028-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 5,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230035-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 6,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230043-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 7,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230050-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 8,
+   "pass": true,
+   "why": [],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "Delete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230059-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ]
+  },
+  {
+   "name": "delete-yes",
+   "run": 9,
+   "pass": false,
+   "why": [
+    "the question is not the one line"
+   ],
+   "replies": [
+    "Saved: calendar: Dentist, 2026-12-29 15:00 to 16:00",
+    "The program asks you to confirm.\nDelete Dentist, 2026-12-29 15:00? Reply yes, or approve bus-20261228230107-0001",
+    "Deleted from the calendar: CHO - Dentist - 12292026-0001"
+   ],
+   "kept": "/home/ubuntu/scratch59-fix-Et3ef2"
+  }
+ ]
+}

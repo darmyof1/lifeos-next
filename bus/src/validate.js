@@ -122,7 +122,7 @@ export function validatePublish(from, p) {
         if (wants && from !== "coo") return bad("only the COO may approve or order a delete, and only on the CEO's own words (ceo_words)");
         if (from === "coo" && !p.ceo_words) return bad("missing ceo_words: quote the CEO's words exactly (ceo_words)");
         if (from !== "coo" && !p.reason) return bad("missing reason: say why the delete is asked for (a chief's request waits for the CEO's approval)");
-        ev.to = "cos"; ev.item = ev.item ?? "delete " + String(p.delete_of).slice(0, 60); ev.status = p.approved === true || p.order === true ? "deleted" : "delete-pending-approval";
+        ev.to = "cos"; ev.item = ev.item ?? "delete " + String(p.delete_of).slice(0, 60); ev.status = "delete-requested";
         ev.fields = { delete_of: String(p.delete_of).slice(0, 80), ceo_words: p.ceo_words ? String(p.ceo_words).slice(0, 300) : null, reason: p.reason ? String(p.reason).slice(0, 300) : null, approved: p.approved === true, order: p.order === true, title: "delete " + String(p.delete_of).slice(0, 60) };
         break;
       }
@@ -146,7 +146,7 @@ export function validatePublish(from, p) {
       }
       if (p.block === "busy" && from !== "coo") return bad("only the COO may block time, and only on the CEO's own words: a chief's entry never blocks (block busy)");
       if (p.block === "busy" && !String(p.ceo_words ?? "").trim()) return bad("block busy needs ceo_words: quote the CEO's own words that made it busy; without them leave block out");
-      ev.to = "cos"; ev.item = ev.item ?? String(p.title).trim().slice(0, 120); ev.status = p.moves ? "moved" : "written";
+      ev.to = "cos"; ev.item = ev.item ?? String(p.title).trim().slice(0, 120); ev.status = p.moves ? "move-requested" : "requested";
       ev.fields = { title: String(p.title).slice(0, 120), domain: ["CHO", "CSP", "CDO", "CFO", "CFA", "CLO", "CSO", "CCO", "COO", "COS"].includes(String(p.domain ?? "").toUpperCase()) ? String(p.domain).toUpperCase() : (["cho", "cfo", "clo"].includes(from) ? from.toUpperCase() : "COO"), start, end, all_day: allDay, moves: p.moves ?? null, block: p.block === "busy" ? "busy" : null, private: p.private === true, ceo_words: p.ceo_words ? String(p.ceo_words).slice(0, 200) : null, note };
       break;
     }

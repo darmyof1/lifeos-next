@@ -1,6 +1,8 @@
+import { titleOf } from "./ceo.js";
+
 // The line the CEO reads about one publish (handover 59 point 4). Made by code from the stored event and the read-back result, never by the model.
 // Returns { saved, text, key } or null (nothing to tell: a question, an alert, a repeat of what this message already holds). No event ID unless he needs it.
-const base = (file) => String(file ?? "").replace(/\.(md|csv)$/, "");
+const base = (file) => String(file ?? "").replace(/\.(md|csv)$/, "").replace(/^health-plan$/, "health");
 const money = (f) => `${f.amount} ${f.currency ?? "DOP"}`;
 const short = (e) => String(e ?? "not accepted").replace(/\s*(Nothing was written|Nothing was recorded)\.?/g, "").split(/(?<=\.)\s|;\s|:\s+(?=publish|use|give|bus_read)/)[0].replace(/[.:]$/, "").slice(0, 160);
 export const keyFor = (p) => [p.type, p.owner ?? "", String(p.topic || p.item || p.title || p.name || p.delete_of || "").toLowerCase()].join("|");
@@ -16,11 +18,15 @@ export function describe(ev) {   // what a stored event holds, in words
   if (ev.type === "record.logged") {
     if (f.said) return `${f.topic}: ${f.said}`;
     if (f.values) return `${f.topic}: ${Object.values(f.values).join(", ")}`;
-    return `${f.topic ? f.topic : base(f.file ?? RECORD_FILES[f.owner])}: ${ev.item}${f.note ? ", " + f.note : ""}`;
+    return `${f.topic ? f.topic : base(f.file ?? RECORD_FILES[f.owner])}: ${ev.item}${f.note && f.note.trim().toLowerCase() !== String(ev.item).trim().toLowerCase() ? ", " + f.note : ""}`;
   }
   return ev.item ?? ev.type;
 }
 export function sayFor(params, r, ev) {
+  const s = lineFor(params, r, ev);
+  return s && params.delete_of ? { ...s, del: true } : s;
+}
+function lineFor(params, r, ev) {
   const key = keyFor(params), what = params.item || params.title || params.name || params.topic || "that";
   if (params.type === "alert.raised" || params.type === "ceo.asked" || params.type === "question.asked") return null;
   if (!r.ok) {
@@ -33,7 +39,7 @@ export function sayFor(params, r, ev) {
   if (!ev) return null;
   if (ev.type === "calendar.requested") {
     const f = ev.fields;
-    if (r.needs_approval) return { saved: true, key, text: `Not deleted yet: ${r.entry}, ${r.start}. To delete it, reply: approve ${r.journal_event_id}` };
+    if (r.needs_approval) return { saved: true, key, ask: r.journal_event_id, text: `Delete ${titleOf(r.entry)}, ${r.start}? Reply yes, or approve ${r.journal_event_id}` };
     if (r.deleted) return { saved: true, key, text: `Deleted from the calendar: ${r.deleted}` };
     if (f.delete_of) return { saved: true, key, text: `Delete request already stored: ${f.delete_of}` };
     if (r.conflict) return { saved: false, key, text: `Not on the calendar: ${f.title} ${f.start} overlaps ${r.conflict} (noted as a conflict)` };
