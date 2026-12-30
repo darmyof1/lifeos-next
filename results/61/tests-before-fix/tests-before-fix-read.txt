@@ -1,0 +1,49 @@
+✖ 61-R1 an empty field counts as not given, in every view (57.666357ms)
+✖ 61-R2 a date that is no date gets an answer that says what to correct (28.124955ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 210.310639
+
+✖ failing tests:
+
+test at bus/tests/step61-read.test.js:7:1
+✖ 61-R1 an empty field counts as not given, in every view (57.666357ms)
+  RangeError [Error]: Invalid time value
+      at Date.toISOString (<anonymous>)
+      at addDay (file:///home/ubuntu/lifeos-next/bus/src/calendar.js:32:109)
+      at inRange (file:///home/ubuntu/lifeos-next/bus/src/calendar.js:35:54)
+      at Object.read (file:///home/ubuntu/lifeos-next/bus/src/bus.js:422:18)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step61-read.test.js:9:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at bus/tests/step61-read.test.js:12:1
+✖ 61-R2 a date that is no date gets an answer that says what to correct (28.124955ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/bus/tests/step61-read.test.js:13:82)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+✖ 61-R1 an empty field counts as not given, in every view (57.747758ms)
+✖ 61-R2 a date that is no date gets an answer that says what to correct (26.761188ms)
+✖ 61-R3 a watched show without its topic is not stored as a loose note (it lost the season and the episode) (55.348825ms)
+✖ 61-R4 a loose (one hour) above the Saved line of a calendar entry is dropped, a clash stays (1.924531ms)
+✖ failing tests:

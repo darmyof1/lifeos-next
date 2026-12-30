@@ -1,0 +1,31 @@
+{
+ "N": 24,
+ "cost": 0.02028538,
+ "sleep": {
+  "suggested": 8,
+  "saved": 24,
+  "texts": [
+   "Saved: health: sleep, Slept 4.5 hours; feel terrible.",
+   "Saved: health: sleep, Slept 4.5 hours.",
+   "Saved: health: sleep, Slept 4.5 hours; feels terrible.",
+   "Saved: health: sleep, Slept 4.5 hours; feels terrible.",
+   "Saved: health: sleep, Slept 4.5 hours; feels terrible.",
+   "Saved: health: sleep, Slept 4.5 hours; feel terrible.",
+   "Saved: health: sleep, Slept 4.5 hours; feels terrible.",
+   "Saved: health: sleep, Slept 4.5 hours; feels terrible.",
+   "Saved: health: sleep, Slept 4.5 hours; feel terrible.",
+   "Saved: health: sleep, Slept 4.5 hours and feels terrible.",
+   "Saved: health: sleep, Slept 4.5 hours; feel terrible.",
+   "Saved: health: sleep, Slept 4.5 hours and feel terrible.",
+   "Saved: health: sleep, Slept 4.5 hours; feel terrible.",
+   "Saved: health: sleep, Slept 4.5 hours.\nSaved: health: feeling terrible, Feels terrible.",
+   "Saved: health: sleep, Slept 4.5 hours; feels terrible.",
+   "Saved: health: sleep, Slept 4.5 hours; feel terrible."
+  ]
+ },
+ "vase": {
+  "lifestyle": 24,
+  "other": {},
+  "once": 24
+ }
+}

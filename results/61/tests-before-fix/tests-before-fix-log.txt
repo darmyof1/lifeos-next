@@ -1,0 +1,82 @@
+✖ 61-B fault 1: the log cannot be written: must not say Saved (60.458933ms)
+✖ 61-B fault 2: killed between the log and the database: the next start brings both to the same state (129.984197ms)
+✖ 61-B fault 3: a half line does not destroy the next one, and is counted (57.386317ms)
+✖ 61-B fault 4: the rebuild says how many lines it could not read (125.03317ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 504.904944
+
+✖ failing tests:
+
+test at ../../../tmp/claude-1001/s/468786673566/scratchpad/old/before.test.mjs:5:1
+✖ 61-B fault 1: the log cannot be written: must not say Saved (60.458933ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1001/s/468786673566/scratchpad/old/before.test.mjs:5:292)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../../tmp/claude-1001/s/468786673566/scratchpad/old/before.test.mjs:6:1
+✖ 61-B fault 2: killed between the log and the database: the next start brings both to the same state (129.984197ms)
+  AssertionError [ERR_ASSERTION]: events in the log and in the database
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1001/s/468786673566/scratchpad/old/before.test.mjs:9:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../../tmp/claude-1001/s/468786673566/scratchpad/old/before.test.mjs:10:1
+✖ 61-B fault 3: a half line does not destroy the next one, and is counted (57.386317ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1001/s/468786673566/scratchpad/old/before.test.mjs:10:419)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../../tmp/claude-1001/s/468786673566/scratchpad/old/before.test.mjs:11:1
+✖ 61-B fault 4: the rebuild says how many lines it could not read (125.03317ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1001/s/468786673566/scratchpad/old/before.test.mjs:11:451)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

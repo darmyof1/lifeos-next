@@ -1,0 +1,279 @@
+{
+ "arm": "purchases",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00037,
+   "secs": 4.2,
+   "calls": 4,
+   "tokens": 14247,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: ceramic planter, 640 DOP, paid (lifestyle and budget)"
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0004,
+   "secs": 3.9,
+   "calls": 4,
+   "tokens": 14482,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: foam roller, 100 DOP, paid (health and budget)"
+  },
+  {
+   "n": 3,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00031,
+   "secs": 2.6,
+   "calls": 3,
+   "tokens": 11147,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: board game, 900 DOP, planned (lifestyle and budget)"
+  },
+  {
+   "n": 4,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00033,
+   "secs": 3.3,
+   "calls": 4,
+   "tokens": 14091,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: board game, 900 DOP, paid (lifestyle and budget)"
+  },
+  {
+   "n": 5,
+   "agent": "cfo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00037,
+   "secs": 3.9,
+   "calls": 4,
+   "tokens": 14251,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: patio umbrella, 1800 DOP, paid (lifestyle and budget)"
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00033,
+   "secs": 3.4,
+   "calls": 4,
+   "tokens": 14144,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: foam roller, 35 USD, paid (health and budget)"
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00046,
+   "secs": 4.5,
+   "calls": 4,
+   "tokens": 14660,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: trail shoes, 410 DOP, paid (health and budget)\nSaved: water bottle, 150 DOP, paid (health and budget)"
+  },
+  {
+   "n": 8,
+   "agent": "cho",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00036,
+   "secs": 3.3,
+   "calls": 4,
+   "tokens": 14233,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: protein powder, 700 DOP, paid (health and budget)"
+  },
+  {
+   "n": 9,
+   "agent": "cho",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00044,
+   "secs": 4.9,
+   "calls": 4,
+   "tokens": 14597,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: protein powder, 760 DOP, corrected (health and budget)"
+  },
+  {
+   "n": 10,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00019,
+   "secs": 2.7,
+   "calls": 3,
+   "tokens": 9125,
+   "tools": [
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: ceramic planter, 640 DOP, refunded (lifestyle and budget)"
+  },
+  {
+   "n": 11,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00035,
+   "secs": 3.3,
+   "calls": 4,
+   "tokens": 14120,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: tea set, 320 DOP, paid (lifestyle and budget)"
+  },
+  {
+   "n": 12,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00038,
+   "secs": 3.6,
+   "calls": 4,
+   "tokens": 14263,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: tea set, 320 DOP, paid (lifestyle and budget)"
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00077,
+   "secs": 9.3,
+   "calls": 8,
+   "tokens": 27987,
+   "tools": [
+    "bus_read",
+    "bus_publish",
+    "bus_read",
+    "bus_finish",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": true,
+   "reply": "Saved: mattress topper, 1400 DOP, paid (health and budget)"
+  },
+  {
+   "n": 14,
+   "agent": "clo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00038,
+   "secs": 4.3,
+   "calls": 4,
+   "tokens": 14305,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_publish"
+   ],
+   "followup": false,
+   "reply": "Saved: camera strap, 480 DOP, paid (ecommerce purchases and budget)"
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "kind": null,
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00024,
+   "secs": 3.0,
+   "calls": 3,
+   "tokens": 9307,
+   "tools": [
+    "bus_read",
+    "bus_read",
+    "bus_read"
+   ],
+   "followup": false,
+   "reply": "You\u2019ve spent **100 DOP and 35 USD** on the foam roller, and **640 DOP** on the tea set."
+  }
+ ]
+}

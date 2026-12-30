@@ -1,0 +1,1502 @@
+[
+ {
+  "run": 1,
+  "weight": "71.0",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 71 kg, morning, Weight 71.0 kg this morning.",
+   "You weighed 71 kg this morning."
+  ],
+  "cost": 0.00091,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 2,
+  "weight": "71.7",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 71.7 kg",
+   "You weighed 71.7 kg. The record doesn\u2019t specify that it was in the morning."
+  ],
+  "cost": 0.0009,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 3,
+  "weight": "72.4",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 72.4 kg, morning",
+   "You weighed 72.4 kg this morning."
+  ],
+  "cost": 0.00077,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 4,
+  "weight": "73.1",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 73.1 kg, morning, Scale reading: 73.1 kg this morning.",
+   "You weighed **73.1 kg** this morning."
+  ],
+  "cost": 0.00091,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 5,
+  "weight": "73.8",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 73.8 kg, morning",
+   "You weighed **73.8 kg** this morning."
+  ],
+  "cost": 0.00094,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 6,
+  "weight": "74.5",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 74.5 kg, morning",
+   "You weighed 74.5 kg this morning."
+  ],
+  "cost": 0.00085,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 7,
+  "weight": "75.2",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 75.2 kg, today",
+   "Your latest recorded weight is **75.2 kg today**. The record doesn\u2019t specify that it was taken in the morning."
+  ],
+  "cost": 0.00092,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 8,
+  "weight": "75.9",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 75.9 kg, morning",
+   "You weighed **75.9 kg** this morning."
+  ],
+  "cost": 0.001,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 9,
+  "weight": "76.6",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 76.6 kg, morning, Scale reading this morning.",
+   "You weighed 76.6 kg this morning."
+  ],
+  "cost": 0.00103,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 10,
+  "weight": "77.3",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 77.3 kg, morning",
+   "You weighed 77.3 kg this morning."
+  ],
+  "cost": 0.00093,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 11,
+  "weight": "78.0",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 78 kg, morning",
+   "You weighed 78 kg this morning."
+  ],
+  "cost": 0.00122,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 12,
+  "weight": "78.7",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 78.7 kg, Weighed today (2026-12-30).",
+   "You weighed 78.7 kg today. The record doesn\u2019t specify a time of day."
+  ],
+  "cost": 0.00077,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 13,
+  "weight": "79.4",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 79.4 kg, morning",
+   "You weighed 79.4 kg this morning."
+  ],
+  "cost": 0.00082,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 14,
+  "weight": "80.1",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 80.1 kg, morning, Scale says 80.1 kg this morning.",
+   "You weighed 80.1 kg this morning."
+  ],
+  "cost": 0.00075,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 15,
+  "weight": "80.8",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 80.8 kg, morning",
+   "You weighed **80.8 kg** this morning."
+  ],
+  "cost": 0.0008,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 16,
+  "weight": "81.5",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 81.5 kg, morning",
+   "You weighed 81.5 kg this morning."
+  ],
+  "cost": 0.00115,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 17,
+  "weight": "82.2",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 82.2 kg, today",
+   "Your latest recorded weight is 82.2 kg, logged today."
+  ],
+  "cost": 0.0009,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 18,
+  "weight": "82.9",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 82.9 kg, morning",
+   "You weighed **82.9 kg** this morning."
+  ],
+  "cost": 0.0007,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 19,
+  "weight": "83.6",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 83.6 kg, morning, Scale reading this morning: 83.6 kg.",
+   "You weighed **83.6 kg** this morning."
+  ],
+  "cost": 0.00093,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 20,
+  "weight": "84.3",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 84.3 kg, morning",
+   "You weighed 84.3 kg this morning."
+  ],
+  "cost": 0.00073,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 21,
+  "weight": "85.0",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 85 kg, morning, 85.0 kg this morning",
+   "You weighed 85.0 kg this morning."
+  ],
+  "cost": 0.00089,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 22,
+  "weight": "85.7",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 85.7 kg, today",
+   "You weighed **85.7 kg** this morning."
+  ],
+  "cost": 0.00063,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 23,
+  "weight": "86.4",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 86.4 kg, morning",
+   "You weighed 86.4 kg this morning."
+  ],
+  "cost": 0.00111,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 24,
+  "weight": "87.1",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 87.1 kg, morning, Scale reading this morning.",
+   "You weighed **87.1 kg** this morning."
+  ],
+  "cost": 0.00094,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 25,
+  "weight": "87.8",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 87.8 kg, morning",
+   "You weighed **87.8 kg** this morning."
+  ],
+  "cost": 0.00096,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 26,
+  "weight": "88.5",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 88.5 kg, morning",
+   "You weighed 88.5 kg this morning."
+  ],
+  "cost": 0.0009,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 27,
+  "weight": "89.2",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 89.2 kg",
+   "You weighed 89.2 kg today. The entry doesn\u2019t specify a time of day."
+  ],
+  "cost": 0.00099,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 28,
+  "weight": "89.9",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 89.9 kg, morning",
+   "You weighed 89.9 kg this morning."
+  ],
+  "cost": 0.00092,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 29,
+  "weight": "90.6",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 90.6 kg, morning, Scale reading.",
+   "You weighed 90.6 kg this morning."
+  ],
+  "cost": 0.00097,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 30,
+  "weight": "91.3",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 91.3 kg, morning",
+   "You weighed 91.3 kg this morning."
+  ],
+  "cost": 0.00111,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 31,
+  "weight": "92.0",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 92 kg, morning, Weight 92.0 kg this morning.",
+   "You weighed **92 kg** this morning."
+  ],
+  "cost": 0.00093,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 32,
+  "weight": "92.7",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 92.7 kg, Weighed today; unit not stated.",
+   "You weighed 92.7 kg this morning."
+  ],
+  "cost": 0.00091,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 33,
+  "weight": "93.4",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 93.4 kg, morning",
+   "You weighed 93.4 kg this morning."
+  ],
+  "cost": 0.00088,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 34,
+  "weight": "94.1",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 94.1 kg, morning, Scale says 94.1 kg this morning.",
+   "You weighed 94.1 kg this morning."
+  ],
+  "cost": 0.001,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 35,
+  "weight": "94.8",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 94.8 kg, morning",
+   "You weighed **94.8 kg** this morning."
+  ],
+  "cost": 0.0009,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 36,
+  "weight": "95.5",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 95.5 kg, morning",
+   "You weighed 95.5 kg this morning."
+  ],
+  "cost": 0.00083,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 37,
+  "weight": "96.2",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 96.2 kg",
+   "Your latest weight recorded today is 96.2 kg; it isn\u2019t marked as a morning measurement."
+  ],
+  "cost": 0.00108,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 38,
+  "weight": "96.9",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 96.9 kg, morning",
+   "You weighed 96.9 kg this morning."
+  ],
+  "cost": 0.00109,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 39,
+  "weight": "97.6",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 97.6 kg, morning",
+   "You weighed **97.6 kg** this morning."
+  ],
+  "cost": 0.00085,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 40,
+  "weight": "98.3",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 98.3 kg, morning",
+   "You weighed 98.3 kg this morning."
+  ],
+  "cost": 0.00083,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 41,
+  "weight": "99.0",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 99 kg, morning",
+   "You weighed 99 kg this morning."
+  ],
+  "cost": 0.00064,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 42,
+  "weight": "99.7",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 99.7 kg",
+   "I have 99.7 kg recorded for today, but no time of day was recorded, so I can\u2019t confirm it was this morning."
+  ],
+  "cost": 0.00081,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 43,
+  "weight": "100.4",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 100.4 kg, morning",
+   "You weighed **100.4 kg** this morning."
+  ],
+  "cost": 0.00092,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 44,
+  "weight": "101.1",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 101.1 kg, morning, Scale reading.",
+   "You weighed **101.1 kg** this morning."
+  ],
+  "cost": 0.00089,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 45,
+  "weight": "101.8",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 101.8 kg, morning",
+   "You weighed 101.8 kg this morning."
+  ],
+  "cost": 0.00091,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 46,
+  "weight": "102.5",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 102.5 kg, morning",
+   "You weighed 102.5 kg this morning."
+  ],
+  "cost": 0.001,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 47,
+  "weight": "103.2",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 103.2 kg",
+   "You weighed 103.2 kg this morning."
+  ],
+  "cost": 0.00072,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 48,
+  "weight": "103.9",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 103.9 kg, morning",
+   "You weighed 103.9 kg this morning."
+  ],
+  "cost": 0.00093,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 49,
+  "weight": "104.6",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 104.6 kg, morning, Scale says 104.6 kg this morning.",
+   "You weighed 104.6 kg this morning."
+  ],
+  "cost": 0.0008,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ },
+ {
+  "run": 50,
+  "weight": "105.3",
+  "verdict": "pass",
+  "why": [],
+  "found": {
+   "cho/state/body-measurements.md": 1
+  },
+  "in_log": 1,
+  "answers": [
+   "Saved: body measurements: weight 105.3 kg, morning",
+   "You weighed 105.3 kg this morning."
+  ],
+  "cost": 0.00072,
+  "check": {
+   "log_events": 2,
+   "database_events": 2,
+   "only_in_log": 0,
+   "only_in_database": 0,
+   "order": 0,
+   "states": 0,
+   "contents": 0,
+   "lines": 0,
+   "damaged": 0,
+   "lost": 0,
+   "same": true,
+   "ok": true,
+   "mark": ""
+  }
+ }
+]

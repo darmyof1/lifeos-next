@@ -1,0 +1,5 @@
+stopped-mid-message pass {"killedBeforeAnswer":true,"posts":1,"hammock":1,"bucket":1,"answer":"Saved: blue hammock, 310 DOP, paid (lifestyle and budget)\nSaved: red bucket, 95 DOP, paid (lifestyle and budget)"}
+same-message-twice pass {"answers":1,"lines":1,"answer":"Saved: green ladder, 120 DOP, paid (lifestyle and budget)"}
+three-quickly pass {"answers":["Saved: tall candle, 40 DOP, paid (lifestyle and budget)","Saved: soft towel, 50 DOP, paid (lifestyle and budget)","The soft towel cost 50 DOP."]}
+stopped-2-minutes pass {"answers":["Saved: red kite, 60 DOP, paid (lifestyle and budget)","Saved: body measurements: weight 81.4 kg, morning","You spent 60 DOP on the red kite."]}
+passed 4 of 4 

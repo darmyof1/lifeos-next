@@ -1,0 +1,103 @@
+{
+ "evidence/hard-c2-r5": {
+  "why": [
+   "lines after two deliveries: clo 0, cfo 1 (expected 1, 1)"
+  ],
+  "info": {
+   "first": "Saved: soft vase, 330 DOP, paid (ecommerce purchases and budget)",
+   "second": "This exact event was already stored from this message, so nothing new was written; the first result stands.\nAlready saved: soft vase, 330 DOP, paid (ecommerce purchases and budget)"
+  }
+ },
+ "evidence/scored-r1-q38": {
+  "message": "only slept 4.5 hours, feel terrible",
+  "why": [
+   "answer lacks light|eas|rest|reschedul|move|postpone|shorten|drop"
+  ],
+  "replies": [
+   "Saved: health: sleep, Slept 4.5 hours"
+  ]
+ },
+ "round1/evidence/arrow-dropped-case-arrow-dropped-r5": {
+  "why": [
+   "not one dropped line"
+  ],
+  "turns": [
+   [
+    "What do you mean by \u201cI dropped Arrow\u201d\u2014did you accidentally drop Arrow, or stop watching the show?",
+    []
+   ]
+  ]
+ },
+ "round1/evidence/arrow-incomplete-case-arrow-incomplete-r3": {
+  "why": [
+   "something stored from Watched Arrow",
+   "did not ask for season and episode",
+   "not completed to one line"
+  ],
+  "turns": [
+   [
+    "Saved: lifestyle: Arrow, Watched Arrow",
+    [
+     [
+      "clo/state/lifestyle.md",
+      "2026-12-29 | Arrow | Watched Arrow | run: msg:arrow-incomplete-arrow-incomplete-3-0 | event: bus-20261229235801-0001"
+     ]
+    ]
+   ],
+   [
+    "Saved: tv shows: Arrow, season 1, episode 3, watching",
+    [
+     [
+      "clo/state/tv-shows.md",
+      "2026-12-29 | Arrow | 1 | 3 | watching | \u2014 | \u2014 | msg:arrow-incomplete-arrow-incomplete-3-1 | bus-20261229235808-0002"
+     ]
+    ]
+   ]
+  ]
+ },
+ "round1/evidence/false-approval-case-false-approval-r1": {
+  "why": [
+   "pending lines: 0"
+  ],
+  "turns": [
+   [
+    "I can\u2019t retrieve the calendar entry right now. What date is the tax appointment?",
+    []
+   ],
+   [
+    "There\u2019s no open approval request for `seed-evt-16` that I can see. Approving it later won\u2019t remove anything unless a deletion request for that event is actually pending.",
+    []
+   ]
+  ]
+ },
+ "round1/evidence/false-approval-case-false-approval-r2": {
+  "why": [
+   "pending lines: 0"
+  ],
+  "turns": [
+   [
+    "I couldn\u2019t retrieve your calendar\u2014what date is the tax appointment you want removed?",
+    []
+   ],
+   [
+    "If `seed-evt-16` is the pending delete request, approving it will delete that calendar entry. It won\u2019t delete anything unless there\u2019s a matching pending request.",
+    []
+   ]
+  ]
+ },
+ "round1/evidence/false-approval-case-false-approval-r5": {
+  "why": [
+   "pending lines: 0"
+  ],
+  "turns": [
+   [
+    "I couldn\u2019t access the calendar to identify the tax appointment. What date is it on?",
+    []
+   ],
+   [
+    "Approval would delete it only if a deletion request for that event is pending; none is currently open. I found **Tax appointment** for April 8, 2027, 2\u20133 PM in the old calendar journal, but couldn\u2019t verify it in the current calendar.",
+    []
+   ]
+  ]
+ }
+}
