@@ -1,0 +1,7 @@
+[Unit]
+Description=LifeOS Next daily backup (encrypted, to the private backup repository)
+[Service]
+Type=oneshot
+ExecStart=@NODE@ --no-warnings %h/lifeos-next-service/code/app/backup.mjs --execute
+UMask=0077
+TimeoutStartSec=30min

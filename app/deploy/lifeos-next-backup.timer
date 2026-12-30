@@ -1,0 +1,7 @@
+[Unit]
+Description=LifeOS Next daily backup at 02:40 in Santo Domingo
+[Timer]
+OnCalendar=*-*-* 02:40:00 America/Santo_Domingo
+Persistent=true
+[Install]
+WantedBy=timers.target

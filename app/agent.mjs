@@ -49,6 +49,7 @@ export function nowLine(ms) {
 // ---- history: the last messages of a thread (or of the channel when there is no thread), kept in SQLite
 export function openHistory(home) {
   const db = new DatabaseSync(path.join(home, "c-history.sqlite"));
+  db.exec("pragma busy_timeout = 15000");   // the backup holds a lock for a moment
   db.exec("create table if not exists msgs (id integer primary key autoincrement, scope text not null, role text not null, content text not null, ts integer not null)");
   // his very next message after a delete question (and only that one, also when it is done again) sees the question
   db.exec("create table if not exists asked (k integer primary key, v text not null)");

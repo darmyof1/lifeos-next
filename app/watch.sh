@@ -10,4 +10,8 @@ if [ -z "$why" ]; then
   [ "$age" -gt 300 ] && why="its 15-second check has not run for 5 minutes"
 fi
 if [ -z "$why" ]; then rm -f "$mark"; elif [ ! -e "$mark" ]; then "$ALERT" "LifeOS Next" "The test service: $why."; : > "$mark"; fi
+# the daily backup (once it is turned on): the newest one that was really SENT must not be older than 26 hours; so a dead timer is seen too
+NODE="${LIFEOS_NODE:-$(command -v node || echo /usr/bin/node)}"; HERE="$(cd "$(dirname "$0")" && pwd)"; bmark="$HOME_DIR/backup.alerted"
+bwhy="$(LIFEOS_HOME="$HOME_DIR" "$NODE" --no-warnings "$HERE/backup.mjs" --watch 2>/dev/null)" || bwhy="the check of the backup does not run"
+if [ -z "$bwhy" ]; then rm -f "$bmark"; elif [ ! -e "$bmark" ]; then "$ALERT" "LifeOS Next" "Backup: $bwhy."; : > "$bmark"; fi
 exit 0
