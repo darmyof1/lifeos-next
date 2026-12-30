@@ -24,3 +24,4 @@ Short on purpose: one line per decision, newest last. Older history is in the re
 - 2026-12-30: Stage 2 passed: 21 messages of the CEO in five channels, no wrong amount, date or place.
 - 2026-12-30: Handover 66 is accepted: a number keeps the unit he says; his standards are pounds, pounds, km and inches. The test service's store was built again from its log with his yes.
 - 2026-12-30: **Stage 3 passed.** The CEO restored the newest backup on his Mac with his own key: 127 files, 0 wrong; 55 events in store and log, the same; the program ran, saved and took back a record; the store built from the log alone was the same.
+- 2026-12-30: The CEO leaves this repo public for now and makes it private later. Until then every push during the rehearsal is compared with the real copy by a program first (HANDOVER-67.md, rule 7). It must be private before stage 5.

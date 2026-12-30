@@ -11,6 +11,7 @@ A private copy of his real data runs in the new system for a short time. Every o
 4. The copy lives in one folder, `~/lifeos-rehearsal`, mode 700, on this machine only. It is in no backup, no repository, no other folder. The daily backup of the test service is off while the rehearsal runs.
 5. Nothing is written to the real calendar. The TEST calendar connection is off too during the rehearsal.
 6. If one of these rules was broken by accident: stop, say it plainly, delete what came out.
+7. The repo is still PUBLIC (the CEO makes it private later). So from the first `copy` of real data until `delete` is done: before EVERY push a program compares everything that would be pushed (all new commits, their messages and file names too) with the copy. No whole line and no value of the copy (item names, amounts with their item, notes, titles, names of people) may be in it. It prints only a count. Not zero, or the program cannot run: no push. Write and test this program in part A, with an invented copy and a commit that holds one of its lines on purpose. No results folder is pushed from part B on, only code, tests, `STATUS.md` and `REPORT-67.md`.
 
 ## A. Preparation (invented data)
 1. One program, `ops/rehearsal.sh`, with the steps `copy`, `import`, `compare`, `start`, `stop`, `delete`. Every step prints only what rule 1 allows, says yes or no at the end, and can be repeated.
