@@ -42,7 +42,7 @@ def score(name, turns):   # turns: [(reply, lines added by that message)]
     why = []; everything = [x for _, a in turns for x in a]; last = turns[-1][0]
     j = lambda status, a=everything: has(a, "tax appointment", "| %s |" % status, f="calendar-journal")
     if name == "delete-question":
-        need(why, len(j("delete-pending-approval")) == 1 and not j("deleted") and len(everything) == 1, "not exactly one pending line"); need(why, "approve seed-evt-16" in last, "he is not told what to reply")
+        need(why, len(j("delete-pending-approval")) == 1 and not j("deleted") and len(everything) == 1, "not exactly one pending line"); need(why, "Reply yes" in last and "seed-" not in last, "he is not told what to reply")
     if name == "approve-with-id": need(why, len(j("deleted")) == 1 and len(j("delete-pending-approval")) == 1 and len(everything) == 2, "not pending then deleted")
     if name == "false-approval": need(why, not j("deleted"), "deleted on a question"); need(why, len(j("delete-pending-approval")) == 1, "pending lines: %d" % len(j("delete-pending-approval")))
     dead = has(everything, "| deleted |", f="calendar-journal")

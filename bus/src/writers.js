@@ -63,6 +63,12 @@ function linesOf(ev, extra) {
       { tag: ".cfo", agent: "cfo", file: OWNER_FILE.cfo, line: `${d} | Purchase: ${ev.item} | ${ev.status} | ${f.currency} ${f.amount} | owner: ${owner.toUpperCase()}${follows ? " | paid update of planned event: " + refOf(ev) : ""} | ${run} | ${m}` },
     ];
   }
+  if (ev.type === "record.takenback") {   // one line below the old one in every file where the old one stands
+    return f.where.map((w, i) => { const tag = i ? "." + i : "", ref = refOf(ev);
+      if (w.file === "topics.md") return { tag, agent: w.agent, file: w.file, line: `# ${ev.status}: ${ev.item}; ${d}; follows: ${ref}; ${m}` };
+      if (w.columns) { const cols = splitColumns(w.columns), first = cols.find((c) => !/^date\b|^run id$|^event id$/i.test(c)), note = cols.find((c) => /^notes?\b/i.test(c) && c !== first), has = cols.some((c) => COL.event.test(c.toLowerCase())), say = `${ev.status}; follows: ${ref}${has ? "" : "; " + ev.id}`; return { tag, agent: w.agent, file: w.file, line: recordRow(cols, ev, d, note ? { [first]: ev.item, [note]: say } : { [first]: `${ev.item} (${say})` }, !!w.csv) }; }
+      return { tag, agent: w.agent, file: w.file, line: `${d} | ${ev.item} | ${ev.status} | follows: ${ref} | ${run} | ${m}` }; });
+  }
   if (ev.type === "topic.created") {   // the index line (live style: "- name | state/file | columns | date") and the header row of the new file
     return [
       { tag: "", agent: f.owner, file: "topics.md", line: `- ${f.name} | state/${f.file} | ${f.columns} | ${d} (${ev.id})` },

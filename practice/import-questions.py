@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """import-questions.py [part] [of] : 20 questions with the REAL model on an imported INVENTED old folder (practice/oldfolder.mjs, 1200 ordinary lines more). The answers are
-known from the files. Every question has its own conversation. Prints pass or fail; the answers go to ~/handover/h64/runs."""
+known from the files. Every question has its own conversation. Prints pass or fail; the answers go to ~/handover/h65/runs."""
 import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
-part, of = int(sys.argv[1]), int(sys.argv[2]); D = H + "/scratch64-q%d" % part; TAG = os.environ.get("RUN_TAG", "")
+part, of = int(sys.argv[1]), int(sys.argv[2]); D = H + "/scratch65-q%d" % part; TAG = os.environ.get("RUN_TAG", "")
 shutil.rmtree(D, ignore_errors=True); os.makedirs(D)
 node = lambda *a: subprocess.run(["node", "--no-warnings", *a], capture_output=True, text=True, check=True).stdout
 truth = json.loads(node(REPO + "/practice/oldfolder.mjs", D + "/old", "1200")); node(REPO + "/app/import.mjs", "--from", D + "/old", "--home", D + "/home")

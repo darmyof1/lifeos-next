@@ -63,7 +63,7 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
   const row = (r) => (r ? { ...r, fields: JSON.parse(r.fields_json), result: r.result_json ? JSON.parse(r.result_json) : null } : null);
   const ymd = (t) => new Date(t - 4 * 3600 * 1000).toISOString().replace(/[-:T]/g, "").slice(0, 14);
   const norm = (s) => String(s ?? "").toLowerCase().replace(/\s*\([^)]*\)\s*$/, "").trim().replace(/\s+/g, " ");   // "tea set (second one)" is the item "tea set"
-  const keyOf = (ev) => createHash("sha256").update([ev.request_id, ev.type, ev.type === "record.logged" && ev.fields?.values && Object.values(ev.fields.values).some((v) => !/\d/.test(v)) ? "" : norm(ev.item), ev.status ?? "", ev.fields?.owner ?? "", ev.fields?.amount ?? "", ev.fields?.currency ?? "", ev.type === "question.asked" ? ev.fields.question : ev.type === "calendar.requested" ? ev.fields.start + "|" + ev.fields.end : ev.type === "record.logged" ? (ev.fields.values ? "values|" + ev.fields.topic + "|" + JSON.stringify(Object.entries(ev.fields.values).map(([k, x]) => [k.toLowerCase().trim(), String(x).toLowerCase().trim()]).sort()) : ev.fields.note + "|" + (ev.fields.file ?? "")) : ""].join("|")).digest("hex");
+  const keyOf = (ev) => createHash("sha256").update([ev.request_id, ev.type, ev.type === "record.logged" && ev.fields?.values && Object.values(ev.fields.values).some((v) => !/\d/.test(v)) ? "" : norm(ev.item), ev.status ?? "", ev.fields?.owner ?? "", ev.fields?.amount ?? "", ev.fields?.currency ?? "", ev.type === "question.asked" ? ev.fields.question : ev.type === "calendar.requested" ? ev.fields.start + "|" + ev.fields.end : ev.type === "record.logged" ? (ev.fields.values ? "values|" + ev.fields.topic + "|" + JSON.stringify(Object.entries(ev.fields.values).map(([k, x]) => [k.toLowerCase().trim(), String(x).toLowerCase().trim()]).sort()) : ev.fields.note + "|" + (ev.fields.file ?? "")) : ev.type === "record.takenback" ? ev.follows : ""].join("|")).digest("hex");
   // The same CEO message reaching another session again (a redelivery) makes the agent call the bus a second time, maybe with other words. Same request, same type, the other session,
   // and the same substance (record: owner, topic and every number; budget: amount, currency, period and a shared word; calendar: start, end and a shared word) = the same event.
   const STOP = new Set(["the", "a", "an", "my", "of", "with", "for", "and", "to", "budget", "monthly", "weekly", "yearly", "month", "week", "year", "new", "set"]);
@@ -89,6 +89,14 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
   }
   const SAME_AS = { "purchase.recorded": "imported.purchase", "owner.changed": "imported.move" };   // an old purchase counts, can be corrected and returned like a new one
   const hist = (id, state, note, ts) => db.prepare("insert into history (event_id, ts, state, note) values (?,?,?,?)").run(id, ts, state, note ?? null);
+  // What is taken back (handover 65): the last word about a record counts. A correction, a return or a move of a purchase goes with it. Read again only when the database changed.
+  let goneCache = { key: "", own: new Map(), all: new Set() }; const total = db.prepare("select total_changes() n"), version = db.prepare("pragma data_version");
+  function goneNow() {
+    const key = `${version.get().data_version}|${total.get().n}`; if (goneCache.key === key) return goneCache; const own = new Map();
+    for (const r of db.prepare("select * from events where type = 'record.takenback' and state = 'done' order by seq").all()) r.status === "put back" ? own.delete(r.follows) : own.set(r.follows, row(r));
+    const all = new Set(own.keys()); if (own.size) for (const r of db.prepare("select id, follows from events where follows is not null and (type in ('owner.changed', 'imported.move') or (type in ('purchase.recorded', 'imported.purchase') and status in ('corrected', 'refunded')))").all()) if (own.has(r.follows)) all.add(r.id);
+    return (goneCache = { key, own, all });
+  }
   const troubleSpots = (kind) => [path.join(path.dirname(path.resolve(file)), `alerted-${kind}`), path.join(os.tmpdir(), `lifeos-${createHash("sha256").update(path.resolve(file)).digest("hex").slice(0, 16)}-${kind}`)];
   const api = {
     db, tx, meta, setMeta, logDir,
@@ -137,6 +145,7 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
       });
     },
     byImportKey: (key) => row(db.prepare("select * from events where dedupe_key = ?").get("import:" + key)),
+    gone: () => goneNow().all, takenBack: () => goneNow().own,   // the IDs that do not count; what he took back himself, with the event that says so
     imported: (type = null) => db.prepare(`select * from events where type ${type ? "= ?" : "like 'imported.%'"} order by seq`).all(...(type ? [type] : [])).map(row),
     get: (id) => row(db.prepare("select * from events where id = ?").get(id)),
     // The only edit an event ever gets: its state (and reason/result with it). Every change is also written to history.
@@ -165,9 +174,9 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
     unfinished: () => db.prepare("select * from events where state in ('accepted','delivered') order by seq").all().map(row),
     recentSame({ type, item, status, owner, amount, sinceMs, excludeRequest }) {
       const rows = db.prepare("select * from events where type = ? and item_norm = ? and status = ? and ts >= ? and request_id != ? and state != 'failed' order by seq").all(type, norm(item), status, now() - sinceMs, excludeRequest);
-      return rows.map(row).find((r) => r.fields.owner === owner && r.fields.amount === amount) ?? null;
+      return rows.map(row).find((r) => !goneNow().all.has(r.id) && r.fields.owner === owner && r.fields.amount === amount) ?? null;
     },
-    search({ agent, item, status, type, since, includeTests = false, named = false, limit = 50 } = {}) {
+    search({ agent, item, status, type, since, includeTests = false, named = false, limit = 50, withTakenBack = false } = {}) {
       let q = "select * from events where 1=1"; const a = [];
       if (agent) { q += " and (from_agent = ? or to_agent = ?)"; a.push(agent, agent); }
       if (item) { q += " and item_norm = ?"; a.push(norm(item)); }
@@ -175,6 +184,7 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
       if (type) { const as = SAME_AS[type]; q += as ? " and type in (?, ?)" : " and type = ?"; a.push(type, ...(as ? [as] : [])); } else if (!item) q += " and type not like 'imported.%'";
       if (since) { q += " and ts >= ?"; a.push(since); }
       if (!includeTests && !named) q += " and test = 0";
+      const out = withTakenBack ? null : goneNow().all; if (out?.size) { q += " and id not in (select value from json_each(?))"; a.push(JSON.stringify([...out])); }
       q += " order by seq desc limit ?"; a.push(limit);
       return db.prepare(q).all(...a).map(row);
     },
@@ -214,7 +224,7 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
     recordInbound: (session_key, message_id) => db.prepare("insert into inbound (session_key, message_id, ts) values (?,?,?) on conflict(session_key) do update set message_id = excluded.message_id, ts = excluded.ts").run(session_key, String(message_id), now()),
     latestInbound: (session_key) => db.prepare("select message_id from inbound where session_key = ?").get(session_key)?.message_id ?? null,
     norm,
-    itemNames: () => db.prepare("select item, max(seq) s from events where item is not null and type in ('purchase.recorded','record.logged','budget.set','imported.purchase') group by item_norm order by s desc").all().map((r) => r.item),
+    itemNames: () => db.prepare("select item, max(seq) s from events where item is not null and type in ('purchase.recorded','record.logged','budget.set','imported.purchase') and id not in (select value from json_each(?)) group by item_norm order by s desc").all(JSON.stringify([...goneNow().all])).map((r) => r.item),
     notices: (onlyUnshown = false) => db.prepare(`select * from notices ${onlyUnshown ? "where shown = 0" : ""} order by nid`).all(),
     counts: () => ({ events: db.prepare("select count(*) c from events").get().c, unfinished: db.prepare("select count(*) c from events where state in ('accepted','delivered')").get().c, failed: db.prepare("select count(*) c from events where state = 'failed'").get().c, notices: db.prepare("select count(*) c from notices").get().c }),
     close: () => db.close(),

@@ -22,7 +22,7 @@ test("A2 'remove the tent from my shopping list' with the gym picked: nothing is
 test("A3 two dentist entries: nothing is deleted and both are offered", async () => {
   const t = mk(cal(DENT, "ev-d1"), cal("CHO - Dentist - 02052027-0001", "ev-d2", "2027-05-08"));
   const r = await order(t, "ev-d1", "delete the dentist", "delete the dentist"); untouched(t, r);
-  assert.deepEqual(r.which.map((x) => x.event_id), ["ev-d1", "ev-d2"]); assert.match(r.say.text, /which one.*ev-d1.*ev-d2/);
+  assert.deepEqual(r.which.map((x) => x.event_id), ["ev-d1", "ev-d2"]); assert.match(r.say.text, /^Which one should I delete: Dentist, 2027-04-08 14:00 or Dentist, 2027-05-08 14:00\?$/);
 });
 test("A4 the right entry, named by a title word or by its ID, is deleted", async () => {
   const t = mk(cal(DENT, "ev-d"), cal(BANK, "ev-b")); await order(t, "ev-d", "delete the dentist", "delete the dentist"); assert.equal(lines(journal(t), "| deleted |").length, 1);

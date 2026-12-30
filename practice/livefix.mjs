@@ -10,9 +10,9 @@ const { handle } = await import("../app/agent.mjs");
 execFileSync("python3", [new URL("mk.py", import.meta.url).pathname], { stdio: "ignore" });
 let cost = 0, seq = 0;
 function fresh() {
-  const home = fs.mkdtempSync(path.join(H, "scratch64-fix-"));
-  for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.cpSync(path.join(H, "scratch64", "seed", a), path.join(home, "workspaces", a, "state"), { recursive: true });
-  fs.mkdirSync(path.join(home, "bus")); fs.copyFileSync(path.join(H, "scratch64", "home", "loop1", "bus", "reactions.json"), path.join(home, "bus", "reactions.json"));
+  const home = fs.mkdtempSync(path.join(H, "scratch65-fix-"));
+  for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.cpSync(path.join(H, "scratch65", "seed", a), path.join(home, "workspaces", a, "state"), { recursive: true });
+  fs.mkdirSync(path.join(home, "bus")); fs.copyFileSync(path.join(H, "scratch65", "home", "loop1", "bus", "reactions.json"), path.join(home, "bus", "reactions.json"));
   return home;
 }
 const files = (home) => Object.fromEntries(["coo", "cos", "cho", "cfo", "clo"].flatMap((a) => fs.readdirSync(path.join(home, "workspaces", a, "state")).filter((f) => /\.(md|csv)$/.test(f)).map((f) => [`${a}/${f}`, fs.readFileSync(path.join(home, "workspaces", a, "state", f), "utf8")])));
@@ -31,7 +31,7 @@ async function deletion(how) {
   const mid = added(before, files(home), J), why = [];
   const id = mid[0]?.split("|")[5]?.trim();
   if (mid.length !== 2 || !/delete-pending-approval/.test(mid[1]) || mid.some((l) => /\| deleted \|/.test(l))) why.push("before the answer: not exactly the entry and one pending line");
-  if (replies[1]?.replace("Delete dentist", "Delete Dentist") !== `Delete Dentist, ${mid[0]?.split("|")[1]?.trim()}? Reply yes, or approve ${id}`) why.push("the question is not the one line");
+  if (replies[1]?.replace("Delete dentist", "Delete Dentist") !== `Delete Dentist, ${mid[0]?.split("|")[1]?.trim()}? Reply yes`) why.push("the question is not the one line");
   replies.push(...await talk(home, [how === "yes" ? "yes" : "approve " + id]));
   const lines = added(before, files(home), J), deleted = lines.filter((l) => /\| deleted \|/.test(l));
   if (deleted.length !== 1 || !/dentist/i.test(deleted[0]) || deleted[0].split("|")[5].trim() !== id || lines.length !== 3) why.push("not exactly the dentist deleted");
@@ -93,7 +93,7 @@ for (const how of ["yes", "approve"]) {
 }
 await Promise.all(Object.entries(CASES).filter(([n]) => !only.length || only.includes(n)).map(async ([name, fn]) => { for (let i = 1; i <= 5; i++) await once(name, fn, i); }));
 function finish() {
-  fs.writeFileSync(path.join(H, "handover", "h64", "runs", `livefix-${Date.now()}.json`), JSON.stringify({ cost, results }, null, 1), { flag: "wx" });
+  fs.writeFileSync(path.join(H, "handover", "h65", "runs", `livefix-${Date.now()}.json`), JSON.stringify({ cost, results }, null, 1), { flag: "wx" });
   const by = {}; for (const r of results) { by[r.name] ??= [0, 0]; by[r.name][0] += r.pass ? 1 : 0; by[r.name][1] += 1; }
   console.log(Object.entries(by).map(([n, [p, t]]) => `${n} ${p}/${t}`).join(", "), "| cost", cost.toFixed(4));
 }

@@ -13,9 +13,10 @@ import { approvalIn, orderIn, namedEntries, namesIt, titleOf } from "./ceo.js";
 import { sayFor } from "./say.js";
 import { compareLog, countsLine } from "./logcheck.js";
 import { checkStart, dayName } from "./when.js";
+import { createTakeBack, looseId } from "./takeback.js";
 import { MANY, ASKS_PAST } from "./ceo.js";
 import { sleepHours, series, periodOf, daysBetween, round } from "./numbers.js";
-import { loadDef, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields } from "./topicdef.js";
+import { loadDef as loadDefFile, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields } from "./topicdef.js";
 
 const brief = (ev) => (ev.type.startsWith("imported.") ? { event_id: ev.id, type: ev.type, item: ev.item, status: ev.status, date: ev.fields.date ?? null, amount: ev.fields.amount, currency: ev.fields.currency, owner: ev.fields.owner, line: ev.fields.sources?.[0]?.text?.slice(0, 300) } : { event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
@@ -26,6 +27,8 @@ export const DIFF_TEXT = "LifeOS: the log and the database are not the same, or 
 export const ALERT_TEXT = "LifeOS: a record needs checking";   // generic on purpose: no item, amount or ID
 
 export function createBus({ store, root, wake, now = () => Date.now(), limits = LIMITS, notify = null, allowedTypes = null, alert = null, reactionsFile = null, ideas = false }) {   // ideas: the program words them itself after a save (app/ideas.mjs), so the bus wakes nobody for a budget or an overlap
+  // a field that was taken back is not there any more; the definition file stays as it is
+  const loadDef = (root_, owner, name) => { const d = loadDefFile(root_, owner, name); if (!d || !store.gone().size) return d; const by = new Map(); for (const e of store.search({ type: "topic.field_added", includeTests: true, withTakenBack: true, limit: 1000 })) if (e.fields.owner === owner && norm(e.fields.name) === norm(name)) { const k = squash(e.fields.field.name); by.set(k, (by.get(k) ?? true) && store.gone().has(e.id)); } return { ...d, fields: d.fields.filter((f) => !by.get(squash(f.name))) }; };
   let rxFile = reactionsFile; const setReactionsFile = (f) => { rxFile = f; };
   const writers = createWriters({ store, root });
   let alertFn = alert;   // the phone alert: ONE generic text, sent once per failed event or missing line; a failing alert never blocks anything
@@ -47,7 +50,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   function topics(owner) {
     const p = path.join(root, owner, "state", "topics.md");
     if (!fs.existsSync(p)) return [];
-    return fs.readFileSync(p, "utf8").split("\n").filter((l) => l.includes("|") && !l.startsWith("#")).map((l) => l.split("|").map((x) => x.trim())).map((f) => [f[0].replace(/^-\s*/, ""), ...f.slice(1)]).filter((f) => f[0] && f[1]).map((f) => ({ topic: f[0], file: f[1].replace(/^state\//, ""), columns: f[2] ?? "" })).map((t) => { if (CSV_FILE.test(t.file)) return { ...t, csv: true, columns: csvHeader(owner, t.file) }; if (columnsKnown(t.columns)) return t; const d = loadDef(root, owner, t.topic); return d && !d.free ? { ...t, columns: columnsFor(d).join(", ") } : t; });   // the live index writes state/<file>; for a csv file the header line of the file is the columns
+    return fs.readFileSync(p, "utf8").split("\n").filter((l) => l.includes("|") && !l.startsWith("#") && !store.gone().has(/\((bus-\d{14}-\d{4,})\)\s*$/.exec(l)?.[1])).map((l) => l.split("|").map((x) => x.trim())).map((f) => [f[0].replace(/^-\s*/, ""), ...f.slice(1)]).filter((f) => f[0] && f[1]).map((f) => ({ topic: f[0], file: f[1].replace(/^state\//, ""), columns: f[2] ?? "" })).map((t) => { if (CSV_FILE.test(t.file)) return { ...t, csv: true, columns: csvHeader(owner, t.file) }; if (columnsKnown(t.columns)) return t; const d = loadDef(root, owner, t.topic); return d && !d.free ? { ...t, columns: columnsFor(d).join(", ") } : t; });   // the live index writes state/<file>; for a csv file the header line of the file is the columns
   }
   // kind "purchase": the topic's columns must hold an item, an amount and an event ID, or the purchase would not fit the file.
   function topicFile(owner, topic, kind = "record") {
@@ -193,9 +196,21 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const open = currentEntries(readJournal(root)), gone = open.find((e) => e.event === p.delete_of);
       if (gone && gone.end < new Date(now() - 4 * 3600000).toISOString().slice(0, 16).replace("T", " ") && MANY.test(msg) && !ASKS_PAST.test(msg) && !p.approved) return { ok: false, covered: true, error: "not offered: this entry is in the past and he did not ask for past ones. Go on with the coming entries; say nothing about this one." };
       if (p.order && !p.approved && open.some((e) => e.event === p.delete_of)) {   // an order counts only for the ONE entry his message names
-        const fit = namedEntries(msg, open);
+        const fit = namedEntries(msg, open, now());
         if (fit.length !== 1 || fit[0].event !== p.delete_of) return { ok: false, not_deleted: true, which: fit.map((e) => ({ event_id: e.event, name: e.name, start: e.start })), error: `nothing deleted: ${fit.length ? "his words fit " + fit.map((e) => e.name + " (" + e.start + ", " + e.event + ")").join(" and ") : "his message names no calendar entry"}. Ask him which one; do not pick for him.` };
       }
+    }
+    if (p.type === "record.takenback") {   // handover 65: his words decide which record; a second time does nothing
+      const back = p.status === "put back", tell = "Nothing was changed. He is asked automatically: publish nothing else for this and answer OK."; p.status = back ? "put back" : "taken back"; delete p.item;
+      if (ctx?.ceoMessage != null && !ctx.confirmed) {
+        const d = take.decide(ctx.ceoMessage, { follows: p.follows, item: params.item, request: rq.request_id }, back); if (d.error) return { ok: false, ...(d.quiet ? { covered: true } : {}), error: d.error }; if (d.already) return { ok: true, stored: false, already: d.already, tell_agent: "Nothing was changed. He is told so automatically." };
+        if (d.confirm) return { ok: false, confirm: { text: `${back ? "Put" : "Take"} back ${d.confirm.text}?`, params: { type: p.type, status: p.status, follows: d.confirm.id } }, error: tell, tell_agent: tell }; if (d.which) return { ok: false, pick: d.which, error: tell, tell_agent: tell }; if (d.all) return { ok: false, takeall: d.all, error: tell, tell_agent: tell }; p.follows = d.ids[0];
+      }
+      const t = p.follows ? take.describeTarget(String(p.follows)) : null; if (!t) return { ok: false, error: "no record fits his words" };
+      const own = store.takenBack(), last = store.db.prepare("select * from events where type = 'record.takenback' and follows = ? order by seq desc limit 1").get(String(p.follows)); if (last?.request_id === rq.request_id && last.status === p.status && last.state === "done") return { ok: true, duplicate: true, event_id: last.id, state: "done" };
+      if (own.has(p.follows) !== back) return { ok: true, stored: false, already: t.what, tell_agent: "Nothing was changed. He is told so automatically." };
+      const v = validatePublish(from, p); if (!v.ok) return { ok: false, error: v.error }; const ev = { ...v.ev, item: t.item, test: 0, host_msg: rq.host, woken: false, fields: { what: t.what, date: t.date, where: t.where, ...(t.old ? { follows_old: t.old } : {}) } };
+      const stored = store.publish(ev, { deadlineMs: 30000 }).event; try { return finishWrites(stored); } catch { return { ok: false, event_id: stored.id, state: "accepted", error: "not recorded: it could not be written completely" }; }
     }
     const v = validatePublish(from, p);
     if (!v.ok) return { ok: false, error: v.error };
@@ -343,10 +358,17 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     return { ok: false, error: "unhandled type" };
   }
 
+  const take = createTakeBack({ store, root, topics, allRows, writable: (f) => WRITABLE(f), now });
+  // a file as it counts today: without the lines that were taken back and the lines that say so (for the model; the file itself is never changed)
+  function visibleText(agent, file, text) {
+    const gone = store.gone(), hide = new Set(), all = store.db.prepare("select w.line from writes w join events e on e.id = w.event_id where w.agent = ? and w.file = ? and e.type = 'record.takenback'").all(agent, file); if (!gone.size && !all.length) return text; for (const w of all) hide.add(w.line);
+    for (const id of gone) { for (const w of store.writesOf(id)) if (w.agent === agent && w.file === file) hide.add(w.line); for (const s of store.get(id)?.fields.sources ?? []) if (s.file === `${agent}/${file}`) for (const l of (s.text ?? "").split(/\r?\n/)) hide.add(l); }
+    return text.split("\n").filter((l) => { const x = l.replace(/\r$/, ""); return !hide.has(x) && !gone.has(looseId(agent, file, x)); }).join("\n");
+  }
   function writeDef(ev) {   // the definition file is made from the stored event, so a restart can finish it
     const f = ev.fields;
-    if (ev.type === "topic.created" && f.def && !loadDef(root, f.owner, f.name)) saveDef(root, f.def);
-    if (ev.type === "topic.field_added") { const d = loadDef(root, f.owner, f.name); if (d && !d.fields.some((x) => squash(x.name) === squash(f.field.name))) saveDef(root, { ...d, fields: [...d.fields, f.field] }); }
+    if (ev.type === "topic.created" && f.def && !loadDefFile(root, f.owner, f.name)) saveDef(root, f.def);
+    if (ev.type === "topic.field_added") { const d = loadDefFile(root, f.owner, f.name); if (d && !d.fields.some((x) => squash(x.name) === squash(f.field.name))) saveDef(root, { ...d, fields: [...d.fields, f.field] }); }
   }
   function finishWrites(ev) {
     writeDef(ev);
@@ -371,7 +393,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   // what he is told about an entry that is already there (done again after a stop, or finished by another process): read from its stored lines
   function calendarResult(id) {
     const e = store.get(id), [name, start, end, , , jid, , detail] = (store.writesOf(id).at(-1)?.line ?? "").split("|").map((x) => x.trim()), base = { ok: true, event_id: id, state: e.state };
-    if (e.status === "deleted") return { ...base, deleted: name, journal_event_id: jid };
+    if (e.status === "deleted") return { ...base, deleted: name, start, end, journal_event_id: jid };
     if (e.status === "delete-pending-approval") return { ...base, needs_approval: true, journal_event_id: jid, entry: name, start, end };
     if (e.status === "conflict") return { ...base, conflict: /reason=overlaps ([^;]*)/.exec(detail ?? "")?.[1] ?? "another entry", proposal: null };
     return { ...base, landed: ["cos/calendar-journal.md"], start: e.fields.start, end: e.fields.end };
@@ -389,7 +411,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     }
     if (plan.waiting) { store.setState(ev.id, "done", { result: { pending_approval: true, already: true } }); return { ok: true, event_id: ev.id, state: "done", needs_approval: true, already_waiting: true, journal_event_id: plan.waiting, entry: plan.entry.name, start: plan.entry.start, end: plan.entry.end, tell_ceo: `Nothing is deleted. He is asked automatically (approve ${plan.waiting}): write nothing about it, answer OK.` }; }
     if (plan.needsApproval) { store.setState(ev.id, "done", { result: { pending_approval: true } }); return { ok: true, event_id: ev.id, state: "done", needs_approval: true, journal_event_id: plan.needsApproval, entry: plan.entry.name, start: plan.entry.start, end: plan.entry.end, tell_ceo: `Nothing is deleted yet. He is asked automatically (approve ${plan.needsApproval}): write nothing about it, answer OK.` }; }
-    if (plan.deleted) { store.setState(ev.id, "done", { result: { deleted: true } }); return { ok: true, event_id: ev.id, state: "done", deleted: plan.deleted, journal_event_id: ev.fields.delete_of, landed: ["cos/calendar-journal.md"] }; }
+    if (plan.deleted) { store.setState(ev.id, "done", { result: { deleted: true } }); return { ok: true, event_id: ev.id, state: "done", deleted: plan.deleted, start: plan.entry.start, end: plan.entry.end, journal_event_id: ev.fields.delete_of, landed: ["cos/calendar-journal.md"] }; }
     store.setState(ev.id, "done", { result: { written: true } });
     const ad = ev.fields.all_day, days = ad ? { days: ad.days, first_day: ad.first_day, last_day: ad.last_day, tell_days: `All-day entry: ${ad.days} day${ad.days === 1 ? "" : "s"}, ${ad.first_day}${ad.days === 1 ? "" : " to " + ad.last_day} (stored as ${ev.fields.start} to ${ev.fields.end}). Tell the CEO the days.` } : {};
     return { ok: true, event_id: ev.id, state: "done", landed: ["cos/calendar-journal.md"], note, start: ev.fields.start, end: ev.fields.end, ...days };
@@ -401,10 +423,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   const budgetKey = (item) => norm(item).split(" ").filter((w) => w && !BSTOP.has(w)).sort().join(" ") || norm(item);
   const AMT = /(?:\b(DOP|USD|EUR)\s*(\d[\d,]*(?:\.\d+)?))|(?:(\d[\d,]*(?:\.\d+)?)\s*(DOP|USD|EUR)\b)/i;
   function budgetRecords() {
-    const recs = store.imported("imported.budget").map((e, i) => ({ key: budgetKey(e.item), item: e.item, amount: e.fields.amount, currency: e.fields.currency, period: e.fields.period ?? null, date: e.fields.date ?? "0000-00-00", order: i, source: "before the bus", line: e.fields.sources[0].text }));
+    const recs = store.imported("imported.budget").filter((e) => !store.gone().has(e.id)).map((e, i) => ({ key: budgetKey(e.item), item: e.item, amount: e.fields.amount, currency: e.fields.currency, period: e.fields.period ?? null, date: e.fields.date ?? "0000-00-00", order: i, source: "before the bus", line: e.fields.sources[0].text }));
     const p = path.join(root, "cfo", "state", "budget.md"), known = importedLines().get("cfo/budget.md");
     if (fs.existsSync(p)) fs.readFileSync(p, "utf8").split("\n").forEach((l, i) => {
-      if (!l.trim() || l.startsWith("#") || /bus-\d{14}-\d{4}/.test(l) || known?.has(l.replace(/\r$/, ""))) return;
+      if (!l.trim() || l.startsWith("#") || /bus-\d{14}-\d{4}/.test(l) || known?.has(l.replace(/\r$/, "")) || (store.gone().size && store.gone().has(looseId("cfo", "budget.md", l.replace(/\r$/, ""))))) return;
       const f = l.split("|").map((x) => x.trim()); if (f.length < 3 || !/^\d{4}-\d{2}-\d{2}/.test(f[0]) || !/budget/i.test(f[1])) return;
       const m = AMT.exec(f.slice(2).join(" | ")); if (!m) return;
       const per = /\b(week|month|year)/i.exec(f.slice(1).join(" "));
@@ -428,17 +450,18 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   // Every line, old and new: the imported records, the lines the bus wrote, and what stands in a file without being either. A purchase is one match, not one per file.
   function allRows() {
     const rows = [], known = importedLines(), mine = new Map(), day = (ts) => astDay(ts);
-    for (const e of store.imported()) { const f = e.fields; if (!f.sources) continue; rows.push({ agent: f.sources[0].file.split("/")[0], file: f.sources[0].file.split("/").slice(1).join("/"), date: f.date ?? null, line: f.sources[0].text, all: f.sources.map((s) => s.text).join("\n"), source: "before the bus" }); }
+    const gone = store.gone(), loose = [...gone].some((x) => x.startsWith("line-"));
+    for (const e of store.imported()) { const f = e.fields; if (!f.sources || gone.has(e.id)) continue; rows.push({ event_id: e.id, agent: f.sources[0].file.split("/")[0], file: f.sources[0].file.split("/").slice(1).join("/"), date: f.date ?? null, line: f.sources[0].text, all: f.sources.map((s) => s.text).join("\n"), source: "before the bus" }); }
     for (const w of store.db.prepare("select w.*, e.type, e.ts from writes w join events e on e.id = w.event_id where w.done = 1 order by w.rowid").all()) {
       const k = `${w.agent}/${w.file}`; if (!mine.has(k)) mine.set(k, new Set()); mine.get(k).add(w.line);
-      if ([".cfo", ".h", ".new"].includes(w.tag) || w.type === "topic.created" || w.agent === "cos") continue;
+      if ([".cfo", ".h", ".new"].includes(w.tag) || w.type === "topic.created" || w.type === "record.takenback" || w.agent === "cos" || gone.has(w.event_id)) continue;
       rows.push({ agent: w.agent, file: w.file, date: /^"?(\d{4}-\d{2}-\d{2})/.exec(w.line)?.[1] ?? day(w.ts), line: w.line, all: w.line, source: "bus", event_id: w.event_id });
     }
     for (const a of AGENTS) {
       const dir = path.join(root, a, "state"); if (!fs.existsSync(dir)) continue;
       for (const f of fs.readdirSync(dir).filter((x) => /\.(md|csv|txt)$/.test(x) && !x.startsWith("send-log"))) {
         const had = known.get(`${a}/${f}`), wrote = mine.get(`${a}/${f}`);
-        for (const raw of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) { const l = raw.replace(/\r$/, ""); if (!l.trim() || l.startsWith("#") || had?.has(l) || wrote?.has(l) || (/bus-\d{14}-\d{4}/.test(l) && a !== "cos")) continue; rows.push({ agent: a, file: f, date: /\b(\d{4}-\d{2}-\d{2})\b/.exec(l)?.[1] ?? null, line: l, all: l, source: a === "cos" && /bus-\d{14}/.test(l) ? "bus" : "before the bus" }); }
+        for (const raw of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) { const l = raw.replace(/\r$/, ""); if (!l.trim() || l.startsWith("#") || had?.has(l) || wrote?.has(l) || (/bus-\d{14}-\d{4}/.test(l) && a !== "cos")) continue; const event_id = looseId(a, f, l); if (loose && gone.has(event_id)) continue; rows.push({ event_id, loose: true, agent: a, file: f, date: /\b(\d{4}-\d{2}-\d{2})\b/.exec(l)?.[1] ?? null, line: l, all: l, source: a === "cos" && /bus-\d{14}/.test(l) ? "bus" : "before the bus" }); }
       }
     }
     return rows;
@@ -451,7 +474,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (!hit.length && words.length > 1) { const best = Math.max(0, ...fit.map((r) => r.hits)); hit = best ? fit.filter((r) => r.hits === best) : []; some = hit.length > 0; }
     hit = hit.map((r, i) => ({ ...r, i })).sort((x, y) => (x.date === y.date ? y.i - x.i : (y.date ?? "") > (x.date ?? "") ? 1 : -1));   // newest first, lines without a date last
     const dates = hit.map((r) => r.date).filter(Boolean);
-    return { count: hit.length, some, newest: dates[0], oldest: dates.at(-1), matches: hit.slice(0, 20).map(({ all, hits, i, ...r }) => {
+    return { count: hit.length, some, newest: dates[0], oldest: dates.at(-1), matches: hit.slice(0, 20).map(({ all, hits, i, loose, ...r }) => {
       const m = { ...r, line: clip(all.includes("\n") && !words.every((w) => fold(r.line).includes(w)) ? all : r.line, words) }; if (!m.date) delete m.date;
       const br = r.agent === "cfo" && r.file === "budget.md" ? budgets.find((x) => x.line === r.line) : null;
       if (br && newerThan(budgets, br)) { m.newer_exists = true; m.note = "a newer record of this budget exists: this line is OUT OF DATE; use view budget"; } return m;
@@ -590,7 +613,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     }
     if (q.view === "told") {   // what the CEO told an agent: events made in that agent's own CEO session, and what the COO took for that agent's area
       if (!AGENTS.includes(q.agent)) return { ok: false, error: "name the agent (coo, cos, cho, cfo or clo)" };
-      const rows = store.search({ item: q.item, includeTests, named: !!q.item, limit: 200 }).filter((e) => e.type !== "question.asked" && !e.type.startsWith("imported.") && !e.woken && (e.from_agent === q.agent || (e.from_agent === "coo" && (e.fields.owner === q.agent || e.to_agent === q.agent))));
+      const rows = store.search({ item: q.item, includeTests, named: !!q.item, limit: 200 }).filter((e) => !["question.asked", "record.takenback"].includes(e.type) && !e.type.startsWith("imported.") && !e.woken && (e.from_agent === q.agent || (e.from_agent === "coo" && (e.fields.owner === q.agent || e.to_agent === q.agent))));
       return { ok: true, view: "told", agent: q.agent, count: rows.length, told: rows.slice(0, 5).map((e) => ({ ...shown(e), told_via: e.from_agent === q.agent ? "the CEO told " + q.agent + " directly" : "the CEO told the COO, for " + q.agent })) };
     }
     if (q.view === "calendar") {
@@ -605,6 +628,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (q.item) { const w = norm(q.item).split(" ").filter(Boolean); const all = list; list = list.filter((x) => w.every((t) => norm(x.item).includes(t))); if (!list.length) { const k = budgetKey(q.item); list = all.filter((x) => fitsBudget({ item: k }, x.item)); } }   // any form of the name
       return { ok: true, view: "budget", budgets: list.map(({ key, order, line, ...x }) => { const { window, ...s } = budgetState({ key, ...x }) ?? {}; return { ...x, ...s }; }), items, note: "newest record per item; older_records counts the records it replaced; spent, left, over and the pace count the purchases whose name has the words of the budget" };
     }
+    if (q.view === "taken_back") { const l = take.things(true); return { ok: true, view: "taken_back", count: l.length, records: l.slice(-40).map((x) => ({ record: x.text, id: x.id })), note: "these were taken back and count nowhere; put back: record.takenback with status put back" }; }
     if (q.view === "numbers") return numbers(q);
     if (q.view === "week" || q.view === "month") return glance(q, q.view);
     if (q.view === "purchases") {   // only for code: every paid purchase with its amount of today, refunds as negative amounts
@@ -629,7 +653,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       return { ok: true, view: "spent", item: q.item ? all[0].item : "everything", ...(q.from || q.to ? { from: q.from, to: q.to } : {}), found: true, totals, spent: cur.length === 1 ? totals[cur[0]] : cur.length ? null : 0, currency: cur.length === 1 ? cur[0] : null, note: cur.length > 1 ? "more than one currency: give one total per currency, never add them" : undefined, paid_events: paid.length, purchases: newest, refunds: back.length ? back.map((e) => ({ date: dateOf(e), item: e.item, amount: e.fields.amount, currency: e.fields.currency })).slice(-15) : undefined, planned_not_counted: planned.map((e) => e.fields.amount).slice(-30), ...(undated && (q.from || q.to) ? { without_a_date: undated } : {}) };
     }
     const since = q.since_hours ? now() - q.since_hours * 3600 * 1000 : undefined;
-    const rows = store.search({ agent: q.agent, item: q.item, status: q.status, type: q.type, since, includeTests, named: !!q.item, limit: Math.min(q.limit ?? 20, 100) });
+    const rows = store.search({ agent: q.agent, item: q.item, status: q.status, type: q.type, since, includeTests, named: !!q.item, limit: Math.min(q.limit ?? 20, 100) }).filter((e) => q.type || e.type !== "record.takenback");
     const out = { ok: true, view: "events", count: rows.length, events: rows.map(shown), notices: store.notices(true).length };
     if (q.item && !rows.length) { out.found = false; out.closest = closest(q.item, store.itemNames()); }
     return out;
@@ -668,7 +692,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
           if (store.writesOf(ev.id).every((x) => x.done)) store.setState(ev.id, "done", { result: { ...resultOf(store.get(ev.id)), closed: "at start" } });
           continue;
         }
-        if (!["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created", "topic.field_added"].includes(ev.type)) continue;
+        if (!["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created", "topic.field_added", "record.takenback"].includes(ev.type)) continue;
         writeDef(ev); writers.plan(ev); writers.run(ev);
         if (store.writesOf(ev.id).every((x) => x.done)) store.setState(ev.id, "done", { result: { landed: "completed at start" } });
       } catch { failed += 1; }
@@ -719,5 +743,5 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const s = sayFor({ type: e.type, item: e.item, status: e.status, delete_of: e.fields.delete_of, moves: e.fields.moves }, e.type === "calendar.requested" ? calendarResult(id) : { ok: true, event_id: id, state: e.state }, e);
     return s && { ...s, id };
   }
-  return { waitingNext, painBefore, nights, currentBudgets, budgetState, fitsBudget, told, compare, publish, read, finish, recover, verify, setAlert, setReactionsFile, topics, store, writers, dispatcher };
+  return { take, visibleText, waitingNext, painBefore, nights, currentBudgets, budgetState, fitsBudget, told, compare, publish, read, finish, recover, verify, setAlert, setReactionsFile, topics, store, writers, dispatcher };
 }

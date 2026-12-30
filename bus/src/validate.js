@@ -16,7 +16,7 @@ export function validatePublish(from, p) {
   const bad = (error) => ({ ok: false, error });
   if (!AGENTS.includes(from)) return bad("unknown sender: the host did not name one of the five agents");
   if (!p || typeof p !== "object") return bad("send an object with type and the fields for that type");
-  const ids = Object.fromEntries(["moves", "follows", "delete_of"].filter((k) => /^bus-\d+-\d+$/.test(p[k] ?? "")).map((k) => [k, "id"]));   // an event ID is made by code: its digits are no card number
+  const ids = Object.fromEntries(["moves", "follows", "delete_of"].filter((k) => /^(?:bus-\d+-\d+|line-[0-9a-f]{12})$/.test(p[k] ?? "")).map((k) => [k, "id"]));   // an event ID is made by code: its digits are no card number
   if (secretLike({ ...p, ...ids })) return bad("refused: the event looks like it holds a card number, password or token; leave it out");   // first, so no other error text can repeat a part of it
   if (!TYPES.includes(p.type)) return bad(`unknown type "${String(p.type).slice(0, 40)}": use one of ${TYPES.join(", ")}`);
   if (p.to !== undefined && !AGENTS.includes(p.to)) return bad(`unknown agent "${String(p.to).slice(0, 20)}": use one of ${AGENTS.join(", ")}`);
@@ -64,6 +64,11 @@ export function validatePublish(from, p) {
       const o = mayRequest(from, "topic.created", p.owner); if (o) return bad(o);
       const { required, ...field } = c.fields[0];   // a field added later is always optional
       ev.to = p.owner; ev.item = String(p.name).trim().slice(0, 60); ev.status = "changed"; ev.fields = { owner: p.owner, name: ev.item, field };
+      break;
+    }
+    case "record.takenback": {
+      const o = mayRequest(from, p.type); if (o) return bad(o); if (!p.follows) return bad("missing follows (record.takenback needs the record he means)");
+      ev.status = p.status === "put back" ? "put back" : "taken back"; ev.fields = {};
       break;
     }
     case "alert.raised": {

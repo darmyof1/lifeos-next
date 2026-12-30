@@ -1,5 +1,6 @@
 // What the CEO's OWN message of this turn allows (handover 59, point 1). Code decides: a flag set by the model counts for nothing by itself.
 // When in doubt the answer is no, and a delete then stays a pending request he can approve.
+import { daysSaid } from "./when.js";
 const norm = (s) => String(s ?? "").toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, " ").trim();
 const unquoted = (s) => String(s ?? "").split("\n").filter((l) => !/^\s*>/.test(l)).join("\n").replace(/"[^"]*"|“[^”]*”|«[^»]*»|(?<=^|\s)'[^']*'(?=\s|$|[.,!?])/g, " ");
 const sentences = (s) => String(s ?? "").split(/(?<=[.!?;])\s+|\n+/).map((x) => x.trim()).filter(Boolean);
@@ -26,14 +27,15 @@ export function orderIn(message, words) {
 // none, or more than one, means the caller deletes nothing and asks.
 const FILLER = new Set(["the", "and", "for", "with", "from", "delete", "remove", "cancel", "erase", "drop", "clear", "calendar", "entry", "event", "please", "list"]);
 export const titleOf = (name) => String(name).replace(/^[A-Z]{3} - /, "").replace(/ - \d{8}-\d{4}$/, "");
-export function namedEntries(message, entries) {
+export function namedEntries(message, entries, nowMs = Date.now()) {
   const byId = entries.filter((e) => new RegExp(`(?<![\\w-])${esc(e.event)}(?![\\w-])`, "i").test(message));
   if (byId.length) return byId;
   const words = (s) => norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const said = new Set(sentences(unquoted(message)).filter((s) => DELETE_WORD.test(s)).flatMap(words));
   const scored = entries.map((e) => [e, new Set(words(titleOf(e.name)).filter((w) => w.length > 2 && !FILLER.has(w) && (said.has(w) || said.has(w + "s")))).size]);
   const best = Math.max(0, ...scored.map((x) => x[1]));
-  return best ? scored.filter((x) => x[1] === best).map((x) => x[0]) : [];
+  const fit = best ? scored.filter((x) => x[1] === best).map((x) => x[0]) : []; if (fit.length < 2) return fit;
+  const d = daysSaid(message, new Date(nowMs - 4 * 3600000).toISOString().slice(0, 10)), day = d.named ? fit.filter((e) => d.days.has(e.start.slice(0, 10))) : []; return day.length ? day : fit;   // "the dentist on January 5": the day tells two of the same name apart
 }
 
 // Do his words name THIS thing? At least one word of its name stands in his message, and no other thing's name fits his words as well.

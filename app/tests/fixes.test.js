@@ -25,7 +25,7 @@ const asked = async ({ extra = "", session = "s1" } = {}) => {
   const id = events(home)[0].id; const q = await send(home, "Can you remove the dentist from the calendar?", askDel(id, extra), { session });
   return { home, id, q };
 };
-const QUESTION = (id) => `Delete Dentist, 2027-01-05 15:00? Reply yes, or approve ${id}`;
+const QUESTION = (id) => `Delete Dentist, 2027-01-05 15:00? Reply yes`;
 
 // 1
 const OWN = "What: Remove the dentist\nUsed for: Your calendar\nWhy now: You asked\nRisk if approved: gone\nRisk if not: stays\nRecommendation: Approve\nReply: approve bus-20270101000000-0009, explain more, or keep";
@@ -51,7 +51,7 @@ test("F2 the status in the store and the daily log is the outcome", async () => 
 test("F3 approve <ID> of an existing entry deletes it, also when nothing was pending, without the model", async () => {
   const home = mkHome(); await send(home, "dentist on Jan 5 at 3pm", add("Dentist")); const id = events(home)[0].id;
   const r = await send(home, "approve " + id, [500]);
-  assert.match(r.reply, /^Deleted from the calendar: .*Dentist/); assert.equal(count(home, "deleted"), 1); assert.equal(r.models.length, 0);
+  assert.match(r.reply, /^Deleted: Dentist, 2027-01-05 15:00$/m); assert.equal(count(home, "deleted"), 1); assert.equal(r.models.length, 0);
 });
 test("F3b approve of a wrong ID deletes nothing", async () => {
   const { home } = await asked(); const r = await send(home, "approve bus-20000101000000-0001");
@@ -61,7 +61,7 @@ test("F3b approve of a wrong ID deletes nothing", async () => {
 test("F4 the delete question is one line", async () => { const { q, id } = await asked({ extra: "I have asked to remove the dentist appointment. Should I delete it?" }); assert.equal(q.reply, QUESTION(id)); });
 for (const yes of ["yes", "Yes please", "yes, delete it"]) test(`F4a "${yes}" as the very next message deletes it`, async () => {
   const { home } = await asked(); const r = await send(home, yes, [500]);
-  assert.match(r.reply, /^Deleted from the calendar: .*Dentist/, r.reply); assert.equal(count(home, "deleted"), 1); assert.equal(r.models.length, 0);
+  assert.match(r.reply, /^Deleted: Dentist, 2027-01-05 15:00$/m, r.reply); assert.equal(count(home, "deleted"), 1); assert.equal(r.models.length, 0);
 });
 const nothing = async (home, r) => { assert.equal(count(home, "deleted"), 0, r.reply); assert.match(r.reply, /Nothing deleted/, r.reply); assert.match(r.reply, /Delete Dentist/); };
 test("F4b not the very next message: nothing is deleted and he is asked", async () => {

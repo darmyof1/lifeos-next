@@ -45,6 +45,7 @@ export function goBack({ home, since, to, dry = false, really = false }) {
     // what the old system cannot do with it
     if (e.type === "purchase.recorded") { cannot("purchases the old store does not know: the old agents read them in the files, but the old bus does not count them and cannot correct or return them"); const t = e.follows && !paid.has(e.follows) ? before.get(e.follows) : null; if (["corrected", "refunded"].includes(e.status)) { cannot("corrections and returns: the old store keeps its own first amount"); if (t && !t.fields.old_id && t.type.startsWith("imported.")) cannot("lines that follow an old purchase without an event ID: they name an ID of the new system"); } }
     if (e.type === "owner.changed") cannot("moves to another owner: the old bus still has the first owner"); if (e.type === "budget.set") cannot("budgets: the old bus finds them only in the file"); if (e.type === "calendar.requested") cannot("calendar lines: the calendar job of the old system will bring them to its calendar at its next run");
+    if (e.type === "record.takenback") cannot("records taken back or put back: the old system reads the new line, but still counts the old one");
     if (e.type === "topic.field_added") cannot("a field added to a topic: the old agents know only the columns of the index");
   }
   // the ledger says what was already added, so a line that stands twice for real is added twice, and a run that was stopped goes on where it was
