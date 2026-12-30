@@ -1,10 +1,9 @@
 # Next
-1. **First: finish handover 62.** The planning chat accepts it. With the CEO's typed yes: install the code of `main` on the test service, restart only that, turn on its daily backup, make one backup by hand and check that it arrived. The known difference (one old budget alert) may make its restore say "not the same"; report the counts, change nothing. Tell him "SERVICE UPDATED".
-2. **Then: `HANDOVER-63.md`** (stage 2 of the manifest: channels, voices, ideas started by code, missing topics). It needs his typed yes for stage 2.
+**Now: `HANDOVER-64.md`**: a short repair round that ends stage 2 of the manifest.
 
-- Branch: `work63`, from `main`
+- Branch: `work64`, from `main`
 - Model for Claude Code: Opus
 - Invented data only
-- When finished: push, and tell the CEO "63 READY". He tells the planning chat, which checks it.
+- When finished: install on the test service, push, and tell the CEO "64 READY".
 
-After that: stage 3 (restore with the CEO's key). Do not start it.
+After that the CEO makes the three Slack channels (steps in `STATUS.md`) and sends 20 messages. Stage 3 (restore with his key) starts only with his yes. Do not start it.
