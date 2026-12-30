@@ -111,3 +111,9 @@ test("65-3b what he lost is not what he weighs: '4 pounds lost' is no weight in 
   let w = await look(h, { view: "week" }), n = await look(h, { view: "numbers", item: "weight" }); assert.equal(w.body?.weight, undefined, JSON.stringify(w.body)); assert.ok(![n.lowest, n.last, n.latest].some((x) => (x?.value ?? x) === 4), JSON.stringify(n));
   await send(h, "weighed 80.2 this morning, lost 4 pounds", [body({ weight: "80.2", other: "lost 4 pounds" }), say("OK")]); w = await look(h, { view: "week" }); assert.equal(w.body.weight, 80.2);
 });
+
+test("65-2l the same with 'forget the tea purchase, it never happened' and 'the tea was a mistake'; when no record fits, the model's own answer stays", async () => {
+  for (const t of ["forget the tea purchase, it never happened", "the tea purchase was a mistake"]) { const h = home(); await send(h, "paid 500 for tea", [callsOf(buy("tea", 500)), say("ok")], { channel: "money" }); await send(h, "hello", [say("Hello.")], { channel: "money" });
+    const r = await send(h, t, [say("I couldn’t remove the tea purchase from the record."), say("OK")], { channel: "money" }); assert.match(r.reply, /^Taken back: tea, 500 DOP/m, t); assert.doesNotMatch(r.reply, /couldn/); assert.equal(taken(h).length, 1); }
+  const h = home(), r = await send(h, "the waiter made a mistake with my order", [say("I can't fix that, but I hope it still tasted good."), say("OK")], { channel: "life" }); assert.match(r.reply, /tasted good/); assert.doesNotMatch(r.reply, /Which appointment|Nothing was/);
+});

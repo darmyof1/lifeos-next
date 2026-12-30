@@ -19,6 +19,7 @@ import { askWords } from "../bus/src/hiswords.js";
 import { dayName, addDays } from "../bus/src/when.js";
 import { withVoice, roleText, allowed, onlyKnownNumbers, oneNewSentence, isQuestion } from "./voice.mjs";
 import { savedNote, requestIds } from "./back.mjs";
+import { ORDER, BACK } from "../bus/src/takeback.js";
 import { ideaFor } from "./ideas.mjs";
 import { beforeModel, cleanOwn, requestInstead, offerYes } from "./program.mjs";
 
@@ -167,10 +168,10 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
     out.calls += 1; const u = r.body.usage; out.cost += costOf(u); budget?.add(costOf(u)); out.tokens.input += u?.input_tokens ?? 0; out.tokens.output += u?.output_tokens ?? 0; out.tokens.cached += u?.input_tokens_details?.cached_tokens ?? 0;
     const items = r.body.output ?? [], calls = items.filter((x) => x.type === "function_call");
     if (!calls.length) {
-      const said_ = items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join("");
+      let said_ = items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join("");
       const c = cleanOwn(said_, out.says, ceoMessage);
       if (c.approval && ceoMessage !== null && !out.says.some((s) => s.del)) addSay(out.says, await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: said_, ceoWords }));
-      else if (ceoMessage !== null && !out.says.length && /^\W*(?:please\s+)?(?:remove|delete|erase|undo|take back|scratch)\b/i.test(ceoMessage) && /\b(?:could(?:n['’]t| not)|can(?:['’]t|not)|did(?:n['’]t| not)|unable|not able|removed|deleted|taken back)\b/i.test(said_)) addSay(out.says, await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: "", ceoWords }));   // he asked for it and nothing came of it: the program asks him itself
+      else if (ceoMessage !== null && !out.says.length && (ORDER.test(ceoMessage) || BACK.test(ceoMessage)) && /\b(?:could(?:n['’]t| not)|can(?:['’]t|not)|did(?:n['’]t| not)|unable|not able|removed|deleted|taken back|put back)\b/i.test(said_)) { const s = await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: "", ceoWords, back: !ORDER.test(ceoMessage) }); if (s && s.key !== "no-request") { addSay(out.says, s); said_ = ""; } }   // he asked for it and nothing came of it: the program asks him itself
       const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, ceoMessage).own, root, other });
       let own = y.ask?.kind === "deleteall" ? "" : cleanOwn(said_, out.says, ceoMessage, file).own;
       const nothing = ceoMessage !== null && !file && !pre && !out.says.length && !out.tools.some((t) => t === "bus_publish" || t === "bus_finish") && (!own || /^\W*(ok|okay|done|noted|got it|understood)\W*$/i.test(own));
