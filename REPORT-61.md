@@ -1,6 +1,6 @@
 # REPORT-61: the filter and the log (stage 1, first part)
 2026-12-29/30. About 1.5 hours of 5. About 0.45 USD of 1. Invented data only. Branch work61.
-A, B and C are done. D point 1 was run twice. **The test service was NOT updated**: the last round is not fully green by the letter (see D), so the CEO decides. The five live agents were not touched.
+A, B and C are done. D point 1 was run twice. The last round is not fully green by the letter (see D), so the CEO decided about the test service: it was updated on 2026-12-30 with his typed yes. The five live agents were not touched.
 
 ## Numbers
 | Part | Result |
@@ -47,6 +47,7 @@ For 5 and 6 I ran both messages 24 times on the old and on the new code. Idea gi
 
 ## The test service (D point 2)
 Dry run on a copy of its store and log: 31 events on both sides, order, states and written lines the same, no unreadable line, ONE difference in contents: a budget alert that the old code changed in the database without a log line. After the update this gives one phone alert and is not repaired.
+Installed with the CEO's yes: only `lifeos-next` was restarted. Before and after: the same row counts in every old table (one new table, `meta`), the log file and the topic files byte for byte the same. The new check at the start found what the dry run found: 31 and 31 events, one difference in contents, nothing changed. A full copy from before the update is kept on the server. Not yet tried: a real Slack message on the new code.
 
 ## What differs from the handover
 - The runs went side by side on separate scratch copies.
