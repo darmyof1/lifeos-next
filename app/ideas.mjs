@@ -44,32 +44,56 @@ export function overlapFacts({ root, event }) {
   return { kind: "calendar.overlap", follows: event.id, facts: { what: "an overlap in the calendar", new_entry: { ...mine, on_the_calendar: event.status !== "conflict" }, overlaps: { title: titleOf(hit.name), start: hit.start, end: hit.end }, overlap_minutes: Math.min(m[1], o[1]) - Math.max(m[0], o[0]), new_entry_could_start: show(free(m[1] - m[0], m[0], m), mine.start), other_entry_could_start: o[1] - o[0] > 600 ? null : show(free(o[1] - o[0], o[0], o), hit.start) }, detail: { with: hit.event } };
 }
 
+// part 4 of handover 64: what waits next in the same area, once a day for the same thing
+export function waitingFacts({ bus, event, now }) {
+  if (!["purchase.recorded", "record.logged"].includes(event.type) || ["planned", "corrected", "refunded"].includes(event.status)) return null; const w = bus.waitingNext(event); if (!w) return null; const today = ast(now).slice(0, 10);
+  if (bus.store.search({ type: "alert.raised", item: "next.waiting", includeTests: true, limit: 200 }).some((a) => a.fields.detail?.key === w.key && ast(a.ts).slice(0, 10) === today)) return null;
+  return { kind: "next.waiting", follows: event.id, title: w.title, facts: { what: "something is done; this waits next in the same area", ...w.facts }, detail: { key: w.key } };
+}
+// a death, a loss, pain: a kind sentence and no advice. Pain that comes back or lasts: code adds that a doctor should look at it, once in seven days for the same thing.
+const LOSS = /\b(died|dead|passed away|funeral|killed|put (?:him|her|it) down|muri[oó]|lost my|broke up)\b/i, THING = /\b(battery|phone|laptop|car|pc|computer|line|call|internet|wifi)\b[^.]{0,12}\b(died|dead|killed)\b|\blost my (?:keys?|mind|way|phone)\b|\bdead (?:battery|line)/i;
+const PAIN = /\b(pain\w*|hurt\w*|aches?|aching|sore|migraine\w*|duele)\b/i, PART = /\b(knee|back|head|migraine|shoulder|neck|hip|ankle|foot|feet|wrist|elbow|hand|arm|leg|chest|stomach|belly|tooth|teeth|throat|ear|eye|hamstring|calf|heel)/i, LASTS = /\b(again|still|keeps?|back again|comes? back|every (?:day|time|morning|night)|for (?:\w+ )?(?:days|weeks|months)|since|otra vez)\b/i;
+export function kindFacts({ bus, event, message, now }) {
+  const loss = LOSS.test(message) && !THING.test(message), said = `${event.item} ${event.fields.note ?? ""} ${message}`; if (loss && event.type !== "purchase.recorded") return { kind: "kind.word", follows: event.id, facts: { what: "he lost something or someone", his_words: message.slice(0, 300) }, thing: event.item, detail: { loss: true } };
+  if (event.type !== "record.logged" || event.fields.owner !== "cho" || !PAIN.test(said) || /\bno (?:pain|soreness)\b|\b(?:pain|ache) (?:is )?gone\b/i.test(message)) return null; const part = (PART.exec(said)?.[1] ?? "pain").toLowerCase();
+  const back = LASTS.test(message) || bus.painBefore(part, event.id) > 0, told = bus.store.search({ type: "alert.raised", item: "kind.word", includeTests: true, limit: 200 }).some((a) => a.follows !== event.id && a.fields.detail?.doctor && a.fields.detail.part === part && now - a.ts < 7 * 86400000);
+  return { kind: "kind.word", follows: event.id, facts: { what: "something hurts him", his_words: message.slice(0, 300) }, thing: event.item, detail: { part, doctor: back && !told } };
+}
+export const DOCTOR = "It keeps coming back: a doctor should look at it.";
+const ADVICE = /\b(should|try|rest|keep|avoid|make sure|consider|remember|ice|stretch\w*|take (?:it|a|care|some)|next time|you (?:can|could|need|must)|doctor|let'?s|go easy|listen to)\b/i;
+
 // ---- code's own sentence, when the model gives none that can be used
 export function plain({ kind, facts: f }) {
   if (kind === "calendar.overlap") { const way = f.new_entry_could_start ? `${f.new_entry.title} could start at ${f.new_entry_could_start}` : f.other_entry_could_start ? `${f.overlaps.title} could start at ${f.other_entry_could_start}` : "one of the two needs another day"; return `${f.new_entry.title} overlaps ${f.overlaps.title} (${f.overlaps.start.slice(11)} to ${f.overlaps.end.slice(11)}) by ${f.overlap_minutes} minutes. Way out: ${way}.`; }
+  if (kind === "kind.word") return /lost/.test(f.what) ? "I am sorry. That is a loss." : "I am sorry, that is no fun.";
+  if (kind === "next.waiting") { const t = f.title ?? f.show ?? f.plant ?? f.item ?? f.last_service; return f.plant ? `Next: ${t} has waited ${f.days_ago} days.` : f.last_service ? `The last ${t} was on ${f.day}.` : f.item ? `Still planned: ${t}, ${say(f.amount)} ${f.currency}.` : f.day ? `Next for the car: ${t}, ${f.day}.` : `Next on your list: ${t}.`; }
   if (kind === "budget.passed") return `The budget ${f.budget} is passed: ${say(f.spent)} of ${say(f.amount)} ${f.currency} per ${f.per}, ${say(f.over)} over.`;
   const t = f.third_short_night ? ` That is short night number ${f.third_short_night.short_nights} within 7 days, ${f.third_short_night.average_hours} hours on average.` : "", b = f.booked_today_and_tomorrow, one = b.find((x) => x.training) ?? b.filter((x) => !x.all_day).at(-1) ?? b[0];
   return `A lighter day: you slept ${f.hours_slept} hours.${t} ${one ? `${one.title} is booked ${one.day}${one.start ? " at " + one.start : ""}: make it shorter or move it, and keep the rest light.` : "Nothing is booked today or tomorrow: keep training light and go to bed early."}`;
 }
 const TASK = { "sleep.low": "Give him ONE idea for a lighter day. Something is booked: name one entry of the list by its title and say what to do with it (move, shorten or keep easy), a training first. Nothing is booked: say that nothing is booked and name one thing to keep light. If third_short_night is there, begin with it and its average.",
+  "kind.word": "Write ONE short kind sentence to him about what he said, as a person who cares. No advice, no plan, no silver lining, nothing about records.",
+  "next.waiting": "In ONE short sentence, name the thing that waits next, by its name, as a friendly pointer. No pushing.",
   "budget.passed": "Tell him that this budget is passed, with what is spent, the budget and how much it is over.", "calendar.overlap": "Say which two entries overlap and by how many minutes, and give ONE way out with a free time from the facts." };
 const RULES = "\n\n# Now\nYou add one idea to an answer. The program found these facts and saved everything already. Write one to three short sentences to him (you), no heading, no list, no question. Talk like the chief you are, plainly; start with the idea or the fact, not with a word like propose. Use only the facts: every number, time and name must stand in them; add no number of your own, not even a length of time or a bedtime. Nothing is changed by you: it is your advice, never say that something was moved, cancelled or changed. ";
 const DONE = /\b(?:I(?:['’]ve| have|['’]ll| will)?|(?:has|have|was|were|is|are) (?:now )?(?:been )?)\s*(?:moved|cancell?ed|changed|deleted|shortened|rescheduled|booked it|dropped)\b/i;
 export function fits(text, idea, now) {   // the words are used only when they say what the facts say
   const t = String(text ?? "").trim(), f = idea.facts, has = (s) => String(s).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2).some((w) => t.toLowerCase().includes(w)); if (!t || t.length > 480 || t.split(/(?<=[.!?])\s+/).length > 4 || DONE.test(t) || /\?/.test(t)) return false;
-  if (unknownNumbers(t, allowed([f], [], now)).length) return false; const num = (n) => new RegExp(`(?<![\\d.])${String(n).replace(".", "\\.")}(?![\\d]|\\.\\d)`).test(t.replace(/(?<=\d),(?=\d{3})/g, ""));
+  if (unknownNumbers(t, allowed([f], idea.kind === "kind.word" ? [f.his_words] : [], now)).length) return false; const num = (n) => new RegExp(`(?<![\\d.])${String(n).replace(".", "\\.")}(?![\\d]|\\.\\d)`).test(t.replace(/(?<=\d),(?=\d{3})/g, ""));
+  if (idea.kind === "kind.word") return t.length < 200 && /\w+\W+\w+/.test(t) && !/^\W*(ok|okay|noted|done|saved)\b/i.test(t) && t.split(/(?<=[.!])\s+/).length <= 2 && !ADVICE.test(t);
+  if (idea.kind === "next.waiting") return has(idea.title) && t.split(/(?<=[.!])\s+/).length <= 2;
   if (idea.kind === "budget.passed") return num(f.spent) && num(f.amount);
   if (idea.kind === "calendar.overlap") return has(f.new_entry.title) && has(f.overlaps.title);
   if (f.third_short_night && !num(f.third_short_night.average_hours)) return false;
   return f.nothing_booked ? /\b(nothing|no|not|free|empty|clear|open)\b/i.test(t) : f.booked_today_and_tomorrow.some((b) => has(b.title));
 }
 // ---- the one idea for this message, or null. word(system, input) calls the model and returns its text or null; it must not throw.
-export async function ideaFor({ bus, root, requestId, message, role, now, word }) {
+export async function ideaFor({ bus, root, requestId, message, role, now, word, partial = false }) {
   if (!requestId) return null; const store = bus.store, mine = store.db.prepare("select id from events where request_id = ? and state = 'done' and type not like 'imported.%' order by seq").all(requestId).map((r) => store.get(r.id)); if (!mine.length) return null;
   for (const e of mine) for (const a of store.search({ type: "alert.raised", includeTests: true, limit: 200 })) if (a.follows === e.id && a.result?.answer && a.fields.by === "code") return { text: a.result.answer, kind: a.fields.kind, again: true };   // this message is done again after a stop: the same idea, he has not seen it yet
-  let idea = null; for (const find of [overlapFacts, budgetFacts, sleepFacts]) { for (const event of mine) { try { idea = find({ bus, root, event, message, now }); } catch { idea = null; } if (idea) break; } if (idea) break; }
+  let idea = null; for (const find of [kindFacts, overlapFacts, budgetFacts, sleepFacts, ...(partial ? [] : [waitingFacts])]) { for (const event of mine) { try { idea = find({ bus, root, event, message, now }); } catch { idea = null; } if (idea) break; } if (idea) break; }
   if (!idea) return null;
-  const words = await word(`${role}${RULES}${TASK[idea.kind]}`.trim(), JSON.stringify(idea.facts)), text = fits(words, idea, now) ? words.trim().replace(/\s*\n+\s*/g, " ") : plain(idea);
-  store.tx(() => { const e = store.publish({ type: "alert.raised", from: "coo", to: null, request_id: requestId + "#idea", item: idea.kind, status: "raised", follows: idea.follows, fields: { kind: idea.kind, detail: idea.detail, summary: null, by: "code", worded_by: text === plain(idea) ? "code" : "model" }, new: false, test: 0, host_msg: false, woken: true }).event; store.setState(e.id, "done", { result: { answer: text } }); });
-  return { text, kind: idea.kind, by: text === plain(idea) ? "code" : "model", rejected: text === plain(idea) ? words : undefined };
+  const words = await word(`${role}${RULES}${TASK[idea.kind]}`.trim(), JSON.stringify(idea.facts)), ok = fits(words, idea, now), text = (ok ? words.trim().replace(/\s*\n+\s*/g, " ") : plain(idea)) + (idea.detail.doctor ? " " + DOCTOR : "");
+  store.tx(() => { const e = store.publish({ type: "alert.raised", from: "coo", to: null, request_id: requestId + "#idea", item: idea.kind, status: "raised", follows: idea.follows, fields: { kind: idea.kind, detail: idea.detail, summary: null, by: "code", worded_by: ok ? "model" : "code" }, new: false, test: 0, host_msg: false, woken: true }).event; store.setState(e.id, "done", { result: { answer: text } }); });
+  return { text, kind: idea.kind, by: ok ? "model" : "code", rejected: ok ? undefined : words };
 }

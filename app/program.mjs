@@ -1,7 +1,7 @@
 // What the PROGRAM does itself, with no model in between (handover 59, the fixes after the CEO's Slack test): the delete question and its answers,
 // "change 900 to 950", and the cleaning of the model's own text. Whether something gets deleted is decided here and in the bus, never by the model.
 import { readJournal, currentEntries } from "../bus/src/calendar.js";
-import { approvalIn, namedEntries, titleOf } from "../bus/src/ceo.js";
+import { ASKS_PAST, approvalIn, namedEntries, titleOf } from "../bus/src/ceo.js";
 
 export const waitingDeletes = (root) => { const rows = readJournal(root); return currentEntries(rows).filter((e) => rows.some((r) => r.event === e.event && r.status === "delete-pending-approval")); };
 const question = (e, yes) => `Delete ${titleOf(e.name)}, ${e.start}? Reply ${yes ? "yes, or " : ""}approve ${e.event}`;
@@ -15,12 +15,34 @@ const CHANGE = /^\s*(?:please\s+)?(?:change|correct|update|fix)\s+(?:the\s+)?(?:
 const RECENT_DAYS = 30;
 const day = (ts) => new Date(ts - 4 * 3600000).toISOString().slice(0, 10);
 
+// Deletes of many entries (handover 64, part 5): one list, the coming ones first, and "approve all" for exactly this list, only as his next message.
+const LIST_FROM = 4, APPROVE_ALL = /^\s*(?:(?:yes|ok|okay|sure|please|i)\b[\s,:!-]*)*approve\s+(?:them\s+)?all(?:\s+of\s+(?:them|these|this(?:\s+list)?))?(?:\s+please)?\s*[.!]*\s*$/i;
+const WHOLE = /^\s*(?:please\s+)?(?:can you\s+|could you\s+)?(?:delete|remove|cancel|clear|erase|drop)\s+(?:(?:all|everything|every)\s*(?:of\s+)?(?:(?:my|the)\s+)?(?:(?:old|past|coming|upcoming)\s+)?(?:calendar\s+)?(?:appointments?|entries|entry|events?|meetings?|dates?|calendar)?|(?:my|the)\s+(?:whole|entire|full)?\s*calendar)(?:\s+(?:on|from|in|of)\s+(?:my|the)\s+calendar)?\s*(?:,?\s*(?:please|now|no need to ask(?: me)?|don'?t ask(?: me)?|without asking|including (?:the )?(?:past|old)(?: ones)?))*\s*[.!?]*\s*$/i;
+const CAL = /\b(appointments?|entries|entry|events?|meetings?|calendar)\b/i;
+export const listText = (l) => `Delete all of these ${l.length}?\n${l.map((e) => `- ${titleOf(e.name)}, ${e.start}`).join("\n")}\nTo delete all of this list, reply "approve all" as your next message. For only some of them, write their names.`;
+const atNow = (ms) => new Date(ms - 4 * 3600000).toISOString().slice(0, 16).replace("T", " "), order = (now) => (a, b) => (a.end < now) - (b.end < now) || (a.start < b.start ? -1 : 1);
 // Returns null (the model takes the message), { reply, says, ask } (done, no model) or { says, note, ids } (partly done; the model does the rest).
-export async function beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending }) {
+export async function beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending, now = Date.now() }) {
   const says = [];
   const publish = async (params, extra = {}) => { const { say, ...r } = await bus.publish("coo", params, { sessionKey, ceoMessage: text, ceoWords: [text], ...extra }); if (say) says.push(say); return r; };
   const done = (more = []) => { const y = offerYes({ says, own: "", root, other: false }); return { reply: [...y.says.map((s) => s.text), ...more].join("\n"), says: y.says, ask: y.ask }; };
   const rows = readJournal(root), current = currentEntries(rows);
+
+  // "approve all": exactly the list he was just shown
+  if (APPROVE_ALL.test(text)) {
+    if (marker?.kind !== "deleteall" || marker.scope !== scope) return { reply: "Nothing is waiting for \"approve all\". Nothing was deleted.", says: [], ask: null };
+    for (const id of marker.ids) {
+      if (current.some((e) => e.event === id)) { await publish({ type: "calendar.requested", delete_of: id, ceo_words: text.slice(0, 300) }, { yes: id }); continue; }
+      const gone = rows.find((r) => r.event === id && r.status === "deleted"); says.push({ saved: !!gone && gone.run === "msg:" + messageId, del: true, key: "approve|" + id, text: gone ? `${gone.run === "msg:" + messageId ? "Deleted from the calendar" : "Already deleted"}: ${gone.name}` : "One entry was moved since the list, so it was not deleted" });
+    }
+    return done();
+  }
+  // "delete all my appointments": the program makes the list itself, so none is left out and none is picked by the model
+  if (WHOLE.test(text) && CAL.test(text)) {
+    const at = atNow(now), list = current.filter((e) => ASKS_PAST.test(text) || e.end >= at).sort(order(at)).filter((e) => !(ASKS_PAST.test(text) && !/includ/i.test(text) && e.end >= at)); if (!list.length) return { reply: ASKS_PAST.test(text) ? "There are no past entries on your calendar." : "There is no coming entry on your calendar, so there is nothing to delete.", says: [], ask: null };
+    for (const e of list) await publish({ type: "calendar.requested", delete_of: e.event, ceo_words: text.slice(0, 300) });
+    return done();
+  }
 
   // done again after a stop: this message already deleted something
   const before = messageId ? rows.filter((r) => r.status === "deleted" && r.run === "msg:" + messageId) : [];
@@ -44,6 +66,7 @@ export async function beforeModel({ bus, root, scope, sessionKey, messageId, tex
   // a yes: acts only as his very next message after the program's question, same conversation, one thing waiting, nothing else asked
   const yesDelete = PLAIN_YES.test(text), yesChange = CHANGE_YES.test(text);
   if (yesDelete || yesChange) {
+    if (yesDelete && marker?.kind === "deleteall" && marker.scope === scope) { const l = marker.ids.map((id) => current.find((e) => e.event === id)).filter(Boolean); if (l.length) return { reply: `Nothing deleted yet.\n${listText(l)}`, says: [], ask: { kind: "deleteall", ids: l.map((e) => e.event), alone: false } }; }
     const waiting = waitingDeletes(root), next = marker?.scope === scope && marker.alone;
     if (yesChange && next && marker.kind === "change" && pending) { await publish(pending.params, { confirmed: true }); return { ...done(), drop: true }; }
     if (yesDelete && next && marker.kind === "delete" && waiting.length === 1 && waiting[0].event === marker.id) {
@@ -117,6 +140,11 @@ export async function requestInstead({ bus, root, sessionKey, message, modelText
 export function offerYes({ says, own, root, other }) {
   const asks = says.filter((s) => s.ask || s.confirm);
   if (!asks.length) return { says, ask: null };
+  const many = [...new Set(asks.filter((s) => s.ask).map((s) => s.ask))];
+  if (many.length >= LIST_FROM) {
+    const cur = currentEntries(readJournal(root)), l = many.map((id) => cur.find((e) => e.event === id)).filter(Boolean).sort(order(atNow(Date.now())));
+    return { says: [...says.filter((s) => !s.ask), { saved: true, del: true, ask: many[0], key: "deleteall", text: listText(l) }], ask: { kind: "deleteall", ids: l.map((e) => e.event), alone: false } };
+  }
   const one = asks[0];
   const alone = asks.length === 1 && (!one.ask || waitingDeletes(root).length === 1) && !other && !says.some((s) => !s.saved && s !== one) && !/\?|\b(which|please|let me know|tell me|reply|proposal)\b/i.test(own);
   const shown = alone ? says : says.map((s) => (s.ask ? { ...s, text: s.text.replace("Reply yes, or approve", "Reply approve") } : s.confirm ? { ...s, text: s.text.replace(/ Reply yes$/, " Say it with its name to confirm") } : s));

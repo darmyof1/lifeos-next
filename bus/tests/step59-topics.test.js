@@ -26,7 +26,7 @@ test("59-3a Arrow s1e2 is complete: stored with typed values, and the line is ma
 });
 test("59-3b Watched Arrow: nothing is stored and the result names season and episode", async () => {
   const t = mk(); const r = await rec(t, "tv shows", { show: "Arrow" });
-  assert.equal(r.ok, false); assert.deepEqual(r.missing, ["season", "episode"]); assert.equal(tv(t).length, 0); assert.equal(r.say.text, "Not saved: tv shows: missing season, episode");
+  assert.equal(r.ok, false); assert.deepEqual(r.missing, ["season", "episode"]); assert.equal(tv(t).length, 0); assert.equal(r.say.text, "Not saved yet: tv shows. I still need the season and the episode");
 });
 test("59-3c I dropped Arrow is complete", async () => {
   const t = mk(); const r = await rec(t, "tv shows", { show: "Arrow", status: "Dropped" }); assert.equal(r.ok, true, JSON.stringify(r)); assert.match(tv(t)[0], /dropped/);

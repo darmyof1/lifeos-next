@@ -62,17 +62,17 @@ test("C-8 the same CEO message sent twice (same message ID) records one purchase
 // freeze reopened once (before any scored request): the model must see the date and time in AST on every turn, made by code
 import { nowLine } from "../agent.mjs";
 test("C-9 the date line is the weekday, date and time in AST, also at 21:00 AST when it is already the next day in UTC", () => {
-  assert.equal(nowLine(Date.parse("2026-12-29T01:00:00Z")), "Now: Monday 2026-12-28 21:00 AST (America/Santo_Domingo).");
-  assert.equal(nowLine(Date.parse("2026-12-29T03:59:00Z")), "Now: Monday 2026-12-28 23:59 AST (America/Santo_Domingo).");
-  assert.equal(nowLine(Date.parse("2026-12-29T04:00:00Z")), "Now: Tuesday 2026-12-29 00:00 AST (America/Santo_Domingo).");
-  assert.equal(nowLine(Date.parse("2027-01-01T15:30:00Z")), "Now: Friday 2027-01-01 11:30 AST (America/Santo_Domingo).");
+  assert.ok(nowLine(Date.parse("2026-12-29T01:00:00Z")).startsWith("Now: Monday 2026-12-28 21:00 AST (America/Santo_Domingo). Coming: "));
+  assert.ok(nowLine(Date.parse("2026-12-29T03:59:00Z")).startsWith("Now: Monday 2026-12-28 23:59 AST (America/Santo_Domingo). Coming: "));
+  assert.ok(nowLine(Date.parse("2026-12-29T04:00:00Z")).startsWith("Now: Tuesday 2026-12-29 00:00 AST (America/Santo_Domingo). Coming: "));
+  assert.ok(nowLine(Date.parse("2027-01-01T15:30:00Z")).startsWith("Now: Friday 2027-01-01 11:30 AST (America/Santo_Domingo). Coming: "));
 });
 test("C-10 every turn carries the date line: the model sees it in the CEO's message, with a fixed clock; the history keeps the plain message", async () => {
-  const home = mkHome(), m = await fakeModel([say("ok"), say("ok2")]);
+  const home = mkHome(), m = await fakeModel([say("Which Jorge?"), say("Which one?")]);
   const env = (p) => spawn(process.execPath, [AGENT, "--home", home, "--channel", "life", "--session", "d1", "--message-id", p], { env: { ...process.env, OPENAI_API_KEY: "k", OPENAI_BASE_URL: m.url, C_BACKOFF_MS: "0", C_NOW: "2026-12-29T01:00:00Z" } });
   for (const id of ["m1", "m2"]) await new Promise((r) => { const p = env(id); p.on("close", r); p.stdin.end("Add a call with Jorge tomorrow at 10:00"); });
   m.close();
-  const last = (c) => c.input[c.input.length - 1].content; assert.match(last(m.calls[0]), /^Now: Monday 2026-12-28 21:00 AST \(America\/Santo_Domingo\)\.\nChannel: life\nAdd a call/);
+  const last = (c) => c.input[c.input.length - 1].content; assert.match(last(m.calls[0]), /^Now: Monday 2026-12-28 21:00 AST \(America\/Santo_Domingo\)\. Coming: Tue 2026-12-29, .* Mon 2027-01-04\.\nChannel: life\nAdd a call/);
   const hist = m.calls[1].input.slice(0, -1).map((x) => x.content).join("|"); assert.doesNotMatch(hist, /Now: Monday/);   // history is the plain messages; the line is made fresh each turn
   assert.match(last(m.calls[1]), /^Now: Monday 2026-12-28 21:00/);
 });

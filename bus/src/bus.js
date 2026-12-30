@@ -12,6 +12,8 @@ import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
 import { approvalIn, orderIn, namedEntries, namesIt, titleOf } from "./ceo.js";
 import { sayFor } from "./say.js";
 import { compareLog, countsLine } from "./logcheck.js";
+import { checkStart, dayName } from "./when.js";
+import { MANY, ASKS_PAST } from "./ceo.js";
 import { sleepHours, series, periodOf, daysBetween, round } from "./numbers.js";
 import { loadDef, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields } from "./topicdef.js";
 
@@ -188,7 +190,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const msg = ctx?.ceoMessage ?? "";
       p = { ...p, approved: approvalIn(msg, p.delete_of) || ctx?.yes === p.delete_of, order: p.order === true && orderIn(msg, p.ceo_words) };
       if (!p.ceo_words && msg) p.ceo_words = msg.slice(0, 300);
-      const open = currentEntries(readJournal(root));
+      const open = currentEntries(readJournal(root)), gone = open.find((e) => e.event === p.delete_of);
+      if (gone && gone.end < new Date(now() - 4 * 3600000).toISOString().slice(0, 16).replace("T", " ") && MANY.test(msg) && !ASKS_PAST.test(msg) && !p.approved) return { ok: false, covered: true, error: "not offered: this entry is in the past and he did not ask for past ones. Go on with the coming entries; say nothing about this one." };
       if (p.order && !p.approved && open.some((e) => e.event === p.delete_of)) {   // an order counts only for the ONE entry his message names
         const fit = namedEntries(msg, open);
         if (fit.length !== 1 || fit[0].event !== p.delete_of) return { ok: false, not_deleted: true, which: fit.map((e) => ({ event_id: e.event, name: e.name, start: e.start })), error: `nothing deleted: ${fit.length ? "his words fit " + fit.map((e) => e.name + " (" + e.start + ", " + e.event + ")").join(" and ") : "his message names no calendar entry"}. Ask him which one; do not pick for him.` };
@@ -197,6 +200,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const v = validatePublish(from, p);
     if (!v.ok) return { ok: false, error: v.error };
     const ev = v.ev; ev.host_msg = rq.host; ev.woken = rq.woken === true;
+    if (ev.type === "calendar.requested" && !ev.fields.delete_of && ctx?.ceoMessage != null && !ctx.confirmed && !ctx.redo) {   // 64 part 2: never in the past by accident, and the day he said
+      const old = ev.fields.moves ? currentEntries(readJournal(root)).find((e) => e.event === ev.fields.moves) : null, wrong = checkStart({ message: ctx.ceoMessage, start: ev.fields.start, end: ev.fields.end, allDay: !!ev.fields.all_day, nowMs: now(), oldDay: old?.start.slice(0, 10) ?? null });
+      if (wrong) return { ok: false, wrong_day: true, passed: wrong.passed, right_day: wrong.right, error: wrong.error };
+    }
     if (allowedTypes && !allowedTypes.includes(ev.type)) return { ok: false, error: `${ev.type} is not on the bus yet (allowed now: ${allowedTypes.join(", ")}); do it the old way` };
     if (ev.type === "topic.created" && ev.fields.def && ctx?.ceoMessage != null) {   // fix 6: sensible required fields; the date is never one, code fills it
       for (const f of ev.fields.def.fields) if (f.type === "date" || squash(f.name) === "date") delete f.required;
@@ -493,6 +500,59 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const line = Object.values(out)[0]?.line; for (const x of Object.values(out)) delete x.line; if (line && def.fields.length > 3 && same) out.line = line;
     return Object.keys(out).length ? out : null;
   }
+  // ---- the whole life at a glance (handover 64, part 3): one short block per area, worked out by code
+  const TRAINS = /\b(gym|train\w*|workout|run|ran|running|squats?|bench\w*|deadlifts?|press|crossfit|swim\w*|cycling|bike|ride|yoga|pilates|padel|tennis|soccer|football|basketball|hike|hiking|boxing|cardio|walk\w*|stretch\w*)\b/i;
+  const cellsOf = (r, csv) => (csv ? parseCsvLine(r.line) : r.line.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|")).map((x) => x.trim());
+  const plainCell = (x) => (x && !/^(?:[—-]|(?:run|event|msg|bus|seed)[-:].*)$/.test(x) ? x : null);
+  // the lines of one topic, old and new, with their cells by field name; the old lines first
+  function topicRows(owner, name) {
+    const t = topics(owner).find((x) => norm(x.topic) === norm(name)), def = loadDef(root, owner, name); if (!t || !def) return []; const cols = splitColumns(t.columns);
+    return allRows().filter((r) => r.agent === owner && r.file === t.file && r.date).sort((a, b) => (a.source === "bus") - (b.source === "bus")).map((r, i) => { const c = cellsOf(r, t.csv); return { i, date: r.date, event_id: r.event_id, line: r.line, ...Object.fromEntries(def.fields.map((f) => [f.name, plainCell(c[matchColumn(cols, f.column ?? f.name)] ?? "")])) }; }).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.i - b.i));
+  }
+  function glance(q, view) {
+    const today = astDay(now()), at = new Date(now() - 4 * 3600000).toISOString().slice(0, 16).replace("T", " "), day = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+    const from = q.from ?? (view === "month" ? today.slice(0, 8) + "01" : day(today, -6)), to = q.to ?? today, within = (d) => d && d >= from && d <= to, out = { ok: true, view, from, to, today };
+    const n = nights({ from, to }), s = series(n); out.sleep = n.length ? { nights: s.count, average_hours: s.average, short_nights_under_6: n.filter((x) => x.value < 6).length, shortest: s.lowest } : "nothing recorded";
+    const loose = allRows().filter((r) => r.agent === "cho" && r.file === "health-plan.md" && within(r.date) && TRAINS.test(r.line.split("|")[1] ?? "") && !/pain|hurt|ache|sore|goal|plan\b/i.test(r.line.split("|").slice(1, 3).join(" "))).map((r) => ({ date: r.date, exercise: r.line.split("|")[1].trim() }));
+    const tr = [...topicRows("cho", "workout tracker").filter((r) => within(r.date)), ...loose], kinds = {}; for (const r of tr) { const k = String(r.exercise ?? "training").toLowerCase(); kinds[k] = (kinds[k] ?? 0) + 1; }
+    out.training = tr.length ? { days: new Set(tr.map((r) => r.date)).size, entries: tr.length, kinds, last: tr.map((r) => r.date).sort().at(-1) } : "nothing recorded";
+    if (n.length && tr.length) { const short = n.filter((x) => x.value < 6).map((x) => x.date), days = new Set(tr.map((r) => r.date)); out.sleep_and_training = { training_days_after_a_short_night: short.filter((d) => days.has(d)).length, training_days_after_a_longer_night: n.filter((x) => x.value >= 6 && days.has(x.date)).length, short_nights_without_training: short.filter((d) => !days.has(d)).length }; }
+    const w = topicRows("cho", "body measurements").filter((r) => within(r.date)).map((r) => ({ date: r.date, value: Number(/weight\D{0,6}(\d+(?:\.\d+)?)/i.exec(r.line)?.[1] ?? NaN) })).filter((x) => Number.isFinite(x.value)); if (w.length === 1) out.body = { weight: w[0].value, date: w[0].date, unit: "kg" }; else if (w.length) out.body = { first_weight: w[0], last_weight: w.at(-1), change: round(w.at(-1).value - w[0].value), unit: "kg" };
+    const bought = read("cfo", { view: "purchases" }).filter((x) => within(x.date)), sums = {}; for (const x of bought) sums[x.currency] = round((sums[x.currency] ?? 0) + x.amount);
+    const over = currentBudgets().map((b) => ({ budget: b.item, amount: b.amount, currency: b.currency, per: b.period, ...budgetState(b) })).filter((b) => b.over).map(({ budget, amount, currency, per, spent, over: o }) => ({ budget, amount, currency, per, spent, over: o }));
+    if (bought.length || over.length) out.money = { spent: sums, purchases: bought.length, biggest: [...bought].sort((a, b) => b.amount - a.amount).slice(0, 3).map((x) => ({ item: x.item, amount: x.amount, currency: x.currency })), ...(over.length ? { budgets_passed: over } : {}) };
+    const cur = currentEntries(readJournal(root)), show = (r) => ({ title: titleOf(r.name), day: r.start.slice(0, 10), weekday: dayName(r.start.slice(0, 10)), ...(r.start.endsWith("00:00") && r.end.endsWith("00:00") ? { all_day: true } : { start: r.start.slice(11) }) }), by = (a, b) => (a.start < b.start ? -1 : 1), end = view === "month" ? 30 : 7;
+    const was = cur.filter((r) => r.start.slice(0, 10) >= from && r.start.slice(0, 10) <= to && r.start <= at).sort(by), comes = to >= today ? cur.filter((r) => r.start > at && r.start.slice(0, 10) <= day(today, end)).sort(by) : []; if (was.length || comes.length) out.calendar = { was: was.slice(-8).map(show), comes: comes.slice(0, 8).map(show), comes_until: day(today, end) };
+    const fin = topics("clo").flatMap((t) => { const d = loadDef(root, "clo", t.topic); if (!d || d.free) return []; const first = d.fields.find((f) => f.required)?.name; return topicRows("clo", t.topic).filter((r) => within(r.date) && d.fields.some((f) => /^(finished|completed|done)\b/i.test(r[f.name] ?? ""))).map((r) => ({ what: r[first], list: t.topic, day: r.date })); }); if (fin.length) out.finished = fin.slice(-6);
+    const paid = store.search({ type: "purchase.recorded", status: "paid", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done"), planned = store.search({ type: "purchase.recorded", status: "planned", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done" && !paid.some((p) => p.follows === e.id || (norm(p.item) === norm(e.item) && p.ts >= e.ts))).sort((a, b) => a.ts - b.ts);
+    const asked = store.search({ type: "ceo.asked", includeTests: true, limit: 50 }).filter((e) => e.state === "open"); if (planned.length || asked.length) out.open = { planned_purchases: planned.slice(0, 4).map((e) => ({ item: e.item, amount: e.fields.amount, currency: e.fields.currency })), questions_to_him: asked.slice(0, 3).map((e) => e.fields.question) };
+    return out;
+  }
+  // what waits next in the same area, after something was finished, bought or done (part 4). null when nothing waits.
+  function waitingNext(ev) {
+    const today = astDay(ev.ts), ago = (d) => daysBetween(d, today), f = ev.fields, topic = norm(f.topic ?? ""), said = `${ev.item} ${f.note ?? ""} ${f.said ?? ""} ${Object.values(f.data ?? {}).join(" ")}`;
+    const lastOf = (rows, key) => { const m = new Map(); for (const r of rows) if (r[key]) { const k = norm(r[key]); m.set(k, { ...(m.get(k) ?? {}), ...r, since: m.get(k)?.since ?? r.date }); } return [...m.values()]; }, mine = (r) => r.event_id === ev.id;
+    if (ev.type === "record.logged" && topic === "reading list" && /\b(finished|done|completed|read it)\b/i.test(said)) {
+      const l = lastOf(topicRows("clo", "reading list"), "title").filter((r) => !mine(r)), b = l.find((r) => /^(to read|planned|want|next)/i.test(r.what ?? "")) ?? l.find((r) => /^reading|^started/i.test(r.what ?? "") || /\| reading \|/i.test(r.line)); return b ? { key: "book|" + norm(b.title), title: b.title, facts: { waits: "the next book on his list", title: b.title, ...(b.author ? { author: b.author } : {}), state: /to read|planned|want|next/i.test(b.what ?? "") ? "to read" : "begun", on_the_list_since: b.since } } : null;
+    }
+    if (ev.type === "record.logged" && topic === "tv shows" && /\bfinished\b/i.test(said)) {
+      const l = lastOf(topicRows("clo", "tv shows"), "show").filter((r) => !mine(r)), s = l.find((r) => r.status === "planned") ?? l.find((r) => r.status === "watching"); return s ? { key: "show|" + norm(s.show), title: s.show, facts: { waits: "the next show on his list", show: s.show, state: s.status, ...(s.season ? { season: Number(s.season) } : {}) } } : null;
+    }
+    if (/plant/.test(topic)) {
+      const d = loadDef(root, f.owner, f.topic), k = d?.fields.find((x) => x.required && x.type === "text")?.name; if (!k) return null; const l = lastOf(topicRows(f.owner, d.name), k).filter((r) => !mine(r) && ago(r.date) >= 5 && !/\b(died|dead)\b/i.test(r.line)).sort((a, b) => (a.date < b.date ? -1 : 1))[0]; return l ? { key: "plant|" + norm(l[k]), title: l[k], facts: { waits: "the plant that has waited longest", plant: l[k], last_time: l.date, days_ago: ago(l.date) } } : null;
+    }
+    if (/vehicle/.test(topic) || /\b(tires?|tyres?|oil change|brakes?|car|honda|jeep|toyota|motorcycle|mechanic)\b/i.test(said)) {
+      const cal = currentEntries(readJournal(root)).filter((r) => r.start.slice(0, 10) > today && /\b(car|vehicle|mechanic|oil|tires?|inspection|honda|jeep|service)\b/i.test(titleOf(r.name))).sort((a, b) => (a.start < b.start ? -1 : 1))[0]; if (cal) return { key: "car|" + norm(titleOf(cal.name)), title: titleOf(cal.name), facts: { waits: "the next date for the car", title: titleOf(cal.name), day: cal.start.slice(0, 10) } };
+      const l = lastOf(topicRows("clo", "vehicle maintenance").filter((r) => /oil|service|filter|inspection|brake/i.test(r.work ?? "")).map((r) => ({ ...r, k: `${r.vehicle}` })), "k").filter((r) => !mine(r) && ago(r.date) >= 90).sort((a, b) => (a.date < b.date ? -1 : 1))[0]; return l ? { key: "service|" + norm(l.k), title: l.work, facts: { waits: "the service of the car: the last one is a while ago", last_service: l.work, vehicle: l.vehicle, day: l.date, days_ago: ago(l.date), ...(l.km ? { km: Number(l.km) } : {}) } } : null;
+    }
+    if (ev.type === "purchase.recorded" && ev.status === "paid") {
+      const paid = store.search({ type: "purchase.recorded", status: "paid", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done"), p = store.search({ type: "purchase.recorded", status: "planned", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done" && e.fields.owner === f.owner && ev.ts - e.ts < 180 * 86400000 && !paid.some((x) => x.follows === e.id || (norm(x.item) === norm(e.item) && x.ts >= e.ts))).sort((a, b) => a.ts - b.ts)[0];
+      return p ? { key: "plan|" + p.id, title: p.item, facts: { waits: "the oldest thing he planned to buy and has not bought", item: p.item, amount: p.fields.amount, currency: p.fields.currency, planned_on: astDay(p.ts) } } : null;
+    }
+    return null;
+  }
+  // records of the same pain before this one
+  function painBefore(part, id) { const today = astDay(now()); return allRows().filter((r) => r.agent === "cho" && r.event_id !== id && r.date && daysBetween(r.date, today) <= 60 && new RegExp(`\\b${part}`, "i").test(r.line) && /\b(pain\w*|hurt\w*|ache\w*|aching|sore\w*|migraine\w*)\b/i.test(r.line)).length; }
   // the newest budget of every kind with what is spent in its period, by code
   const budgetWords = (item) => budgetKey(item).replace(/-/g, " ").split(" ");
   const currentBudgets = () => { const by = new Map(); for (const r of budgetRecords()) by.set(r.key, { ...r, older_records: (by.get(r.key)?.older_records ?? -1) + 1 }); return [...by.values()]; };
@@ -546,6 +606,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       return { ok: true, view: "budget", budgets: list.map(({ key, order, line, ...x }) => { const { window, ...s } = budgetState({ key, ...x }) ?? {}; return { ...x, ...s }; }), items, note: "newest record per item; older_records counts the records it replaced; spent, left, over and the pace count the purchases whose name has the words of the budget" };
     }
     if (q.view === "numbers") return numbers(q);
+    if (q.view === "week" || q.view === "month") return glance(q, q.view);
     if (q.view === "purchases") {   // only for code: every paid purchase with its amount of today, refunds as negative amounts
       const all = store.search({ type: "purchase.recorded", includeTests: true, limit: 1e6 }).filter((e) => e.state === "done").sort((a, b) => a.seq - b.seq), out = new Map(), d = (e) => (e.type === "imported.purchase" ? e.fields.date ?? null : astDay(e.ts));
       for (const e of all) { if (e.status === "paid") out.set(e.id, { item: e.item, amount: e.fields.amount, currency: e.fields.currency, date: d(e) }); else if (e.status === "corrected" && out.has(e.follows)) Object.assign(out.get(e.follows), { amount: e.fields.amount, currency: e.fields.currency }); else if (e.status === "refunded") out.set(e.id, { item: e.item, amount: -e.fields.amount, currency: e.fields.currency, date: d(e) }); }
@@ -658,5 +719,5 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const s = sayFor({ type: e.type, item: e.item, status: e.status, delete_of: e.fields.delete_of, moves: e.fields.moves }, e.type === "calendar.requested" ? calendarResult(id) : { ok: true, event_id: id, state: e.state }, e);
     return s && { ...s, id };
   }
-  return { nights, currentBudgets, budgetState, fitsBudget, told, compare, publish, read, finish, recover, verify, setAlert, setReactionsFile, topics, store, writers, dispatcher };
+  return { waitingNext, painBefore, nights, currentBudgets, budgetState, fitsBudget, told, compare, publish, read, finish, recover, verify, setAlert, setReactionsFile, topics, store, writers, dispatcher };
 }

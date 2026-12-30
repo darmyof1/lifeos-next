@@ -14,7 +14,8 @@ export function approvalIn(message, id) {
 }
 // An order: the quoted words stand word for word in his message, and a sentence with a delete word is an order (no question, wish, "maybe" or refusal).
 const DELETE_WORD = /\b(delete|remove|cancel|erase|drop|clear)\b/i;
-const MANY = /\b(all|every|everything|each|both|entire|whole|any|todos?|todas?)\b(?![- ]day)/i;   // many at once is never an order for one entry: each is asked first (handover 63)
+export const ASKS_PAST = /\b(past|old|older|previous|expired|over already|history|from last (?:week|month|year)|including the past|pasad[oa]s)\b/i;
+export const MANY = /\b(all|every|everything|each|both|entire|whole|any|todos?|todas?)\b(?![- ]day)/i;   // many at once is never an order for one entry: each is asked first (handover 63)
 export function orderIn(message, words) {
   const w = norm(words);
   if (!w || !norm(message).includes(w)) return false;

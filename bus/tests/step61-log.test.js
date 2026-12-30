@@ -31,7 +31,7 @@ for (const [name, breakIt, mend] of [
   const w = await world(), before = JSON.stringify(dump(w.store)), files = () => ["clo/state/lifestyle.md", "cfo/state/budget.md"].map((p) => fs.readFileSync(path.join(w.dir, "ws", p), "utf8")).join(), b = files(), text = fs.readFileSync(logFile(w), "utf8");
   breakIt(w);
   try {
-    for (let i = 0; i < 3; i++) { const r = await w.bus.publish("coo", buy("test-hose", 40 + i), ctx); assert.equal(r.ok, false); assert.equal(r.say.saved, false); assert.match(r.say.text, /^Not saved: test-hose: the log could not be written$/); }
+    for (let i = 0; i < 3; i++) { const r = await w.bus.publish("coo", buy("test-hose", 40 + i), ctx); assert.equal(r.ok, false); assert.equal(r.say.saved, false); assert.match(r.say.text, /^Not saved: test-hose: it could not be written\. Send it again later$/); }
     await w.bus.recover(); await w.bus.verify();
     assert.equal(JSON.stringify(dump(w.store)), before, "nothing in the database"); assert.equal(files(), b, "nothing in the files"); assert.equal(w.alerts.length, 1, JSON.stringify(w.alerts)); assert.doesNotMatch(w.alerts[0], /hose|40/);
   } finally { mend(w); }

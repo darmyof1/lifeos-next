@@ -18,7 +18,7 @@ test("59-4b the model's text stays above; lines it wrote itself are dropped", as
 });
 test("59-4c a refused event is a Not saved line with the reason", async () => {
   const { r } = await go([callsOf(["bus_publish", { type: "record.logged", owner: "clo", item: "plant", topic: "nothing here", values: { a: "1" } }]), say("Sorry.")]);
-  assert.match(r.reply, /\nNot saved: plant: unknown topic/);
+  assert.match(r.reply, /\nNot saved: plant: I made a mistake with it/);
 });
 test("59-4d a refusal that the agent then corrects leaves only the Saved line", async () => {
   const { r } = await go([callsOf(["bus_publish", { ...buy[1], status: "bought" }]), callsOf(buy), say("")]);
@@ -44,5 +44,5 @@ test("59-4h a calendar entry and a record in a note", async () => {
 test("59-4i two refusals of the same thing give one line, the last one", async () => {
   const rec = (o) => ["bus_publish", { type: "record.logged", owner: "clo", topic: "nothing here", values: { a: "1" }, ...o }];
   const { r } = await go([callsOf(rec({})), callsOf(rec({ item: "plant" })), say("Sorry.")]);
-  assert.equal(r.reply.split("\n").filter((l) => l.startsWith("Not saved")).length, 1, r.reply); assert.match(r.reply, /unknown topic/);
+  assert.equal(r.reply.split("\n").filter((l) => l.startsWith("Not saved")).length, 1, r.reply); assert.match(r.reply, /I made a mistake/);
 });
