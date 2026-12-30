@@ -1,13 +1,4 @@
-# Status of work66 (handover 66: pounds, and the restore on his Mac)
-- Done: the units, the Mac script, all checks. See REPORT-66.md. The new code runs on the test service with his units.
-- Done with the CEO's yes: the store of the test service is built again from its log and is the same as the log. A new backup is in the private repository (30 December, 18:12).
-- Next: his Mac test (below). Stage 4 is not started; it needs its own yes.
+# Status of work67 (handover 67: the rehearsal with a copy of the real data)
+- Done: part A. `ops/rehearsal.sh` with copy, import, compare, start, stop, delete; the check before every push (`ops/private_words.py`, called by git itself while a copy is there); all tested with invented data.
+- Now: part B with the CEO's typed yes of 30 December.
 - Blocks: nothing.
-
-## Your steps on the Mac
-In the Terminal, in your copy of the repo lifeos-next:
-1. `git fetch && git checkout work66`
-2. `npm ci --ignore-scripts --prefix bus`
-3. `bash ops/restore-test-mac.sh`
-
-It may ask for the address of your private backup repository. Then type your passphrase once. The end must say **RESTORE OK**. Send me the last lines, and delete the test folder with the command it shows.

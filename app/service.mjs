@@ -213,11 +213,16 @@ function tick() {
   });
 }
 
+// The rehearsal with a private copy (handover 67) says once in next-inbox what it is.
+async function banner() {
+  const c = [...channels].find(([, a]) => a === "inbox")?.[0]; if (process.env.LIFEOS_REHEARSAL !== "1" || !c || get("banner")) return;
+  try { await post(c, { text: "REHEARSAL with a copy of your real data. What you save here goes only into the copy, and the copy is deleted at the end." }); set("banner", 1); } catch { log("the line about the rehearsal could not be posted"); }
+}
 async function main() {
   await findChannels();
   const socket = new SocketModeClient({ appToken: APP, logger: quiet, clientOptions });
   socket.on("message", async ({ event, ack }) => { receive(event); await ack(); });   // stored first, confirmed after
-  socket.on("connected", async () => { connected = true; await catchUp(); kick(); log("ready"); });
+  socket.on("connected", async () => { connected = true; await catchUp(); await banner(); kick(); log("ready"); });
   for (const e of ["reconnecting", "disconnected", "close"]) socket.on(e, () => { connected = false; });
   beat();
   tick();   // the start check, before his first message
