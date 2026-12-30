@@ -117,3 +117,9 @@ test("65-2l the same with 'forget the tea purchase, it never happened' and 'the 
     const r = await send(h, t, [say("I couldn’t remove the tea purchase from the record."), say("OK")], { channel: "money" }); assert.match(r.reply, /^Taken back: tea, 500 DOP/m, t); assert.doesNotMatch(r.reply, /couldn/); assert.equal(taken(h).length, 1); }
   const h = home(), r = await send(h, "the waiter made a mistake with my order", [say("I can't fix that, but I hope it still tasted good."), say("OK")], { channel: "life" }); assert.match(r.reply, /tasted good/); assert.doesNotMatch(r.reply, /Which appointment|Nothing was/);
 });
+
+test("65-2m the model says 'understood' and does nothing: when his words name exactly one record the program takes it back; when they do not, nothing is touched and nothing is asked", async () => {
+  const h = home(); await send(h, "my left knee hurts", [callsOf(rec("left knee pain", "hurts")), say("ok")]); await send(h, "paid 500 for tea", [callsOf(buy("tea", 500)), say("ok")]);
+  for (const t of ["don't forget the tea", "I drank the wrong tea today", "was the tea purchase a mistake?", "delete my doubts about the knee"]) { const r = await send(h, t, [say("I hear you."), say("OK")]); assert.equal(taken(h).length, 0, t); assert.doesNotMatch(r.reply, /Reply yes|Taken back|Nothing was/, t); }
+  const r = await send(h, "the knee pain record was a mistake", [say("Understood—I’ll treat that knee-pain entry as a mistake."), say("OK")]); assert.match(r.reply, /^Taken back: .*left knee pain/m); assert.doesNotMatch(r.reply, /Understood/); assert.equal(taken(h).length, 1);
+});

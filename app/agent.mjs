@@ -171,7 +171,10 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
       let said_ = items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join("");
       const c = cleanOwn(said_, out.says, ceoMessage);
       if (c.approval && ceoMessage !== null && !out.says.some((s) => s.del)) addSay(out.says, await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: said_, ceoWords }));
-      else if (ceoMessage !== null && !out.says.length && (ORDER.test(ceoMessage) || BACK.test(ceoMessage)) && /\b(?:could(?:n['’]t| not)|can(?:['’]t|not)|did(?:n['’]t| not)|unable|not able|removed|deleted|taken back|put back)\b/i.test(said_)) { const s = await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: "", ceoWords, back: !ORDER.test(ceoMessage) }); if (s && s.key !== "no-request") { addSay(out.says, s); said_ = ""; } }   // he asked for it and nothing came of it: the program asks him itself
+      else if (ceoMessage !== null && !out.says.length && (ORDER.test(ceoMessage) || BACK.test(ceoMessage))) {   // he asked for it and nothing came of it: the program does it, or asks him, itself. When the model does not even say that it failed: only for words that name exactly one record
+        const failed = /\b(?:could(?:n['’]t| not)|can(?:['’]t|not)|did(?:n['’]t| not)|unable|not able|removed|deleted|taken back|put back)\b/i.test(said_), s = failed || !ceoMessage.trim().endsWith("?") ? await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: "", ceoWords, back: !ORDER.test(ceoMessage), sure: !failed }) : null;
+        if (s && s.key !== "no-request") { addSay(out.says, s); said_ = ""; }
+      }
       const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, ceoMessage).own, root, other });
       let own = y.ask?.kind === "deleteall" ? "" : cleanOwn(said_, out.says, ceoMessage, file).own;
       const nothing = ceoMessage !== null && !file && !pre && !out.says.length && !out.tools.some((t) => t === "bus_publish" || t === "bus_finish") && (!own || /^\W*(ok|okay|done|noted|got it|understood)\W*$/i.test(own));

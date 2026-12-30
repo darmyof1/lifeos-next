@@ -140,8 +140,8 @@ export function cleanOwn(text, says, message, file = false) {
   return { own, approval };
 }
 // The model wrote an approval text and nothing is stored: the program stores the request itself, or says that nothing was requested.
-export async function requestInstead({ bus, root, sessionKey, message, modelText, ceoWords, back = false }) {
-  if (!namedEntries(message, currentEntries(readJournal(root))).length) { const { say } = await bus.publish("coo", { type: "record.takenback", ...(back ? { status: "put back" } : {}) }, { sessionKey, ceoMessage: message, ceoWords }); if (say && !/^Nothing was/.test(say.text)) return say; }   // it is about a record, not about the calendar
+export async function requestInstead({ bus, root, sessionKey, message, modelText, ceoWords, back = false, sure = false }) {
+  if (!namedEntries(message, currentEntries(readJournal(root))).length) { const { say } = await bus.publish("coo", { type: "record.takenback", ...(back ? { status: "put back" } : {}) }, { sessionKey, ceoMessage: message, ceoWords }); if (say && !/^Nothing was/.test(say.text) && (!sure || say.saved)) return say; }   if (sure) return null;   // it is about a record, not about the calendar
   const current = currentEntries(readJournal(root)), byId = current.filter((e) => new RegExp(`(?<![\\w-])${e.event}(?![\\w-])`).test(modelText));
   const fit = byId.length === 1 && namedEntries(message, current).every((e) => e.event === byId[0].event) ? byId : namedEntries(message, current);
   const many_ = fit.length > 1 && fit.length < 6;
