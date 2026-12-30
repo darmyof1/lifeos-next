@@ -5,10 +5,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseDef, columnsFor } from "../bus/src/topicdef.js";
 
+const only = process.argv.includes("--missing");   // --missing: only definitions that are not there yet; nothing that stands there is touched
 const seed = path.resolve(process.argv[2]), from = path.join(path.dirname(fileURLToPath(import.meta.url)), "topics");
 for (const owner of fs.readdirSync(from)) {
   for (const file of fs.readdirSync(path.join(from, owner))) {
     const slug = file.replace(/\.yaml$/, ""), text = fs.readFileSync(path.join(from, owner, file), "utf8"), def = parseDef(text), dir = [path.join(seed, owner, "state"), path.join(seed, owner)].find((d) => fs.existsSync(path.join(d, "topics.md")));
+    if (!dir || (only && fs.existsSync(path.join(dir, slug + ".topic.yaml")))) continue;
     fs.writeFileSync(path.join(dir, slug + ".topic.yaml"), text);
     const index = path.join(dir, "topics.md"), have = fs.readFileSync(index, "utf8");
     if (have.split("\n").some((l) => l.split("|")[0].replace(/^-\s*/, "").trim().toLowerCase() === def.name.toLowerCase())) continue;

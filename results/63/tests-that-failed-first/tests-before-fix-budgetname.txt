@@ -1,0 +1,45 @@
+✖ 63-X3 a budget is found by any form of its name, and when none fits all are shown (353.215613ms)
+✖ 63-X4 the last time shows its line, so a run of another distance is not called faster (346.804816ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 861.557571
+
+✖ failing tests:
+
+test at app/tests/ideas.test.js:125:1
+✖ 63-X3 a budget is found by any form of its name, and when none fits all are shown (353.215613ms)
+  AssertionError [ERR_ASSERTION]: groceries
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ideas.test.js:127:334)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:129:1
+✖ 63-X4 the last time shows its line, so a run of another distance is not called faster (346.804816ms)
+  AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type undefined (undefined)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ideas.test.js:131:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /25 min \| 4 km/,
+    operator: 'match',
+    diff: 'simple'
+  }

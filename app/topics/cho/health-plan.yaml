@@ -1,0 +1,5 @@
+name: health plan
+owner: cho
+free: true
+fields:
+  - {name: note, type: text}

@@ -1,0 +1,29 @@
+✖ 63-X5 '3 hours' fills the one open length in minutes, also when the agent leaves it out (375.110174ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 551.82276
+
+✖ failing tests:
+
+test at app/tests/ideas.test.js:133:1
+✖ 63-X5 '3 hours' fills the one open length in minutes, also when the agent leaves it out (375.110174ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Saved: migraines: 2 pm, how long 180 minutes, pain 6/. Input:
+  
+  'How many minutes?\nNot saved: migraines: missing how long'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:135:247)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'How many minutes?\nNot saved: migraines: missing how long',
+    expected: /Saved: migraines: 2 pm, how long 180 minutes, pain 6/,
+    operator: 'match',
+    diff: 'simple'
+  }

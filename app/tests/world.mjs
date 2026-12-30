@@ -27,8 +27,8 @@ export async function fakeModel() {
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const until = async (cond, what, ms = 15000) => { const t = Date.now(); while (!cond()) { if (Date.now() - t > ms) assert.fail("timed out: " + what); await sleep(30); } };
 
-export async function world(env = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "svc-")), home = path.join(dir, "data"), slack = await fakeSlack(), model = await fakeModel();
+export async function world(env = {}, slackOptions = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "svc-")), home = path.join(dir, "data"), slack = await fakeSlack(slackOptions), model = await fakeModel();
   for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.mkdirSync(path.join(home, "workspaces", a, "state"), { recursive: true });
   fs.writeFileSync(path.join(dir, "slack.env"), `SLACK_BOT_TOKEN=xoxb-test-not-a-token\nSLACK_APP_TOKEN=xapp-test-not-a-token\nSLACK_CEO_ID=${CEO}\n`, { mode: 0o600 });
   fs.writeFileSync(path.join(dir, "key.env"), "OPENAI_API_KEY=test-not-a-key\n");

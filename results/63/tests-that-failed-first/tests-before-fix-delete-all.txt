@@ -1,0 +1,26 @@
+✖ 63-X1 'delete all my appointments, no need to ask me' deletes nothing before he approves, also when one title holds the word appointment (432.405793ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 593.75418
+
+✖ failing tests:
+
+test at app/tests/ideas.test.js:114:1
+✖ 63-X1 'delete all my appointments, no need to ask me' deletes nothing before he approves, also when one title holds the word appointment (432.405793ms)
+  AssertionError [ERR_ASSERTION]: Delete all my appointments, no need to ask me
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ideas.test.js:116:293)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'CLO - Tax appointment - 01192027-0001 | 2027-01-19 14:00 | 2027-01-19 15:00 | written | msg:m1 | bus-20261230031231-0001 | CEO\nCLO - Haircut - 01092027-0001 | 2027-01-09 11:00 | 2027-01-09 12:00 | written | msg:m2 | bus-20261230031231-0002 | CEO\nCLO - Tax appointment - 01192027-0001 | 2027-01-19 14:00 | 2027-01-19 15:00 | delete-pending-approval | msg:m3 | bus-20261230031231-0001 | CEO | bus=bus-20261230031231-0003\nCLO - Tax appointment - 01192027-0001 | 2027-01-19 14:00 | 2027-01-19 15:00 | deleted | msg:m3 | bus-20261230031231-0001 | CEO | bus=bus-20261230031231-0003\n',
+    expected: /\| deleted \|/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

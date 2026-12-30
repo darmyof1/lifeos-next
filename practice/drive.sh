@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-# drive.sh : the one check round of handover 62 (part E): the 40 requests of handover 58, 15 purchases, the hard cases 6 x 5, the cases of handover 59 5 times each, and the fixes after
-# the CEO's Slack test. The parts go side by side, each on its own scratch copy (~/scratch62-N). Logs in ~/handover/h62/runs.
-H="$(cd "$(dirname "$0")" && pwd)"; R=~/handover/h62/runs${ROUND:-}; mkdir -p $R
+# drive.sh : the one check round of handover 63 (part E): the 40 requests of handover 58, 15 purchases, the hard cases 6 x 5, the cases of handover 59 5 times each, and the fixes after
+# the CEO's Slack test. The parts go side by side, each on its own scratch copy (~/scratch63-N). Logs in ~/handover/h63/runs.
+H="$(cd "$(dirname "$0")" && pwd)"; R=~/handover/h63/runs${ROUND:-}; mkdir -p $R
 [ -e $R/drive.log ] && { echo "a round was already run: keep it, do not write over it"; exit 1; }
 python3 ~/handover/h58/requests-58.py > $R/spec-40.json || exit 1
-for n in 1 2 3 4 5 6 7; do SCRATCH_N=$n python3 $H/mk.py > /dev/null || exit 1; done
+for n in 1 2 3 4 5 6 7 8 9; do SCRATCH_N=$n python3 $H/mk.py > /dev/null || exit 1; done
 log() { echo "$(date -u +%H:%M) $*" >> $R/drive.log; }
 hard() { for c in $2; do for r in 1 2 3 4 5; do RUN_TAG=${ROUND:-} SCRATCH_N=$1 python3 $H/hard.py $c $r; done; done > $R/hard-$1.log 2>&1; log "hard $2 done"; }
 cases() { n=$1; shift; for c in "$@"; do RUN_TAG="$c-" SCRATCH_N=$n python3 $H/cases.py $c; done > $R/cases-$n.log 2>&1; log "cases $n done"; }
 log start
 (RUN_TAG=${ROUND:-} SCRATCH_N=1 SPEC=$R/spec-40.json python3 $H/runner.py scored 1 > $R/scored.log 2>&1; log "scored exit $?") &
+(ALL_INBOX=1 RUN_TAG=inbox$ROUND- SCRATCH_N=8 SPEC=$R/spec-40.json python3 $H/runner.py scored 1 > $R/scored-inbox.log 2>&1; log "scored in inbox exit $?") &
+[ -n "$NOVOICE" ] && (C_NO_VOICE=1 RUN_TAG=novoice$ROUND- SCRATCH_N=9 SPEC=$R/spec-40.json python3 $H/runner.py scored 1 > $R/scored-novoice.log 2>&1; log "scored without voices exit $?") &
 (RUN_TAG=${ROUND:-} SCRATCH_N=2 python3 $H/runner.py purchases 1 > $R/purchases.log 2>&1; log "purchases exit $?"; hard 2 "1 2") &
 hard 3 "3 5" & hard 4 "4" & hard 5 "6" &
 cases 6 delete-question approve-with-id false-approval order-dentist order-tent order-two-dentists &

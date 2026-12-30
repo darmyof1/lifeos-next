@@ -9,12 +9,13 @@ import { DatabaseSync } from "node:sqlite";
 import { SocketModeClient, LogLevel } from "@slack/socket-mode";
 import { WebClient } from "@slack/web-api";
 import { handle, check, openHistory, closeQuestions } from "./agent.mjs";
+import { CHIEFS } from "./voice.mjs";
 import { check as filter, stoppedAnswer } from "./filter.mjs";
 
 const H = os.homedir(), HOME = process.env.LIFEOS_HOME || path.join(H, "lifeos-next-service", "data");
 const SECRETS = process.env.LIFEOS_SECRETS || path.join(H, ".config", "lifeos-next", "slack.env"), KEY_FILE = process.env.LIFEOS_KEY_FILE || path.join(H, "loop1", "openai.env");
 const ALERT = process.env.LIFEOS_ALERT || path.join(H, "bin", "notify-ceo.sh"), CHECK_MS = Number(process.env.LIFEOS_CHECK_MS || 15000), DAY_CAP = Number(process.env.LIFEOS_DAY_CAP || 1);
-const NAMES = { "next-inbox": "inbox", "next-life": "life" }, FIRST_SIGN = "Working on it…", THREAD_DAYS = 7, MARGIN = 120;
+const NAMES = { "next-inbox": "inbox", "next-health": "health", "next-life": "life", "next-money": "money", "next-calendar": "calendar" }, LOOK_MS = Number(process.env.LIFEOS_LOOK_MS || 60000), FIRST_SIGN = "Working on it…", THREAD_DAYS = 7, MARGIN = 120;
 const log = (...x) => console.log(...x);
 // a crash is one line with the name of the error: never its text, which can hold a part of a message
 for (const e of ["uncaughtException", "unhandledRejection"]) process.on(e, (x) => { console.error("the program stopped: " + (/^[A-Z][A-Za-z0-9_]+$/.test(x?.code ?? x?.name ?? "") ? x?.code ?? x.name : "error")); process.exit(1); });
@@ -55,11 +56,36 @@ const quiet = { debug() {}, info() {}, warn() {}, error: () => log("slack librar
 const web = new WebClient(BOT, { ...clientOptions, logger: quiet });
 const unescape = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"), escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const channels = new Map();   // id -> area
+// The name and the picture of the chief of the channel. They need chat:write.customize; without it everything goes out under the app's own name, and it is tried again after an hour.
+let plainUntil = 0;
+async function post(channel, args) {
+  const c = CHIEFS[channels.get(channel)];
+  if (c && Date.now() > plainUntil) {
+    try { return await web.chat.postMessage({ channel, ...args, username: c.name, icon_emoji: c.icon }); }
+    catch (e) { if (!["missing_scope", "not_allowed_token_type", "invalid_arguments", "no_permission", "access_denied"].includes(e?.data?.error)) throw e; plainUntil = Date.now() + 3600000; log("the names of the chiefs need the right chat:write.customize; posting under the app's name"); }
+  }
+  return web.chat.postMessage({ channel, ...args });
+}
+// The channels by their names. One that is not there yet is no error: it is looked for again every minute, and what he wrote there meanwhile is fetched.
+let missing = null, looking = false;
+async function findChannels() {
+  const list = []; let cursor; do { const r = await web.conversations.list({ types: "private_channel", limit: 200, exclude_archived: true, ...(cursor ? { cursor } : {}) }); list.push(...(r.channels ?? [])); cursor = r.response_metadata?.next_cursor; } while (cursor);
+  const fresh = [], gone = [];
+  for (const [name, area] of Object.entries(NAMES)) { const c = list.find((x) => x.name === name); if (!c) { if (![...channels.values()].includes(area)) gone.push(name); } else if (!channels.has(c.id)) { for (const [id, a] of channels) if (a === area) channels.delete(id); channels.set(c.id, area); fresh.push(name); } }
+  if (gone.join() !== missing && (gone.length || missing)) log(gone.length ? `channels not there yet: ${gone.join(", ")} (make them private and invite the app; I find them without a restart)` : "all channels are there");
+  missing = gone.join(); return fresh;
+}
+async function lookAgain() {
+  if (looking || !connected) return; looking = true;
+  try { const fresh = await findChannels(); if (fresh.length) { log(`channel found: ${fresh.join(", ")}`); await catchUp(); kick(); } } catch { log("looking for the channels failed"); } finally { looking = false; }
+}
 
 // ---- his message comes in: store it (at once, synchronously), then show that it arrived
 const signs = new Map();      // row id -> the promise of the first sign
 let signChain = Promise.resolve();
+let lastLook = 0;
 function receive(m) {
+  if (m.type === "message" && m.user === CEO && !m.bot_id && !channels.has(m.channel) && missing && Date.now() - lastLook > Math.min(5000, LOOK_MS)) { lastLook = Date.now(); lookAgain(); }   // perhaps a channel that was just made
   if (m.type !== "message" || !channels.has(m.channel) || m.user !== CEO || m.bot_id) return;
   if (m.subtype && !["thread_broadcast", "file_share"].includes(m.subtype)) return;   // edits, deletions, joins
   const text = unescape(String(m.text ?? "")).trim();
@@ -78,7 +104,7 @@ function receive(m) {
 const CANNOT = "Not saved: I cannot write to my disk. Send it again when this is repaired.", refused = new Map();
 function cannotStore(channel, ts, thread_ts, answer) {
   const k = channel + "|" + ts; if (refused.has(k)) return; refused.set(k, { channel, ts, thread_ts, answer });
-  diskAlert(); web.chat.postMessage({ channel, text: answer, ...(thread_ts ? { thread_ts } : {}), metadata: { event_type: "lifeos_answer", event_payload: { for: ts } } }).catch(() => log("could not answer"));
+  diskAlert(); post(channel, { text: answer, ...(thread_ts ? { thread_ts } : {}), metadata: { event_type: "lifeos_answer", event_payload: { for: ts } } }).catch(() => log("could not answer"));
 }
 let diskAlerted = false;
 function diskAlert() { if (diskAlerted) return; diskAlerted = true; if (!fs.existsSync(path.join(HOME, "bus", "alerted-log"))) alert("LifeOS", "LifeOS: records cannot be written to disk. Nothing is saved until this is repaired."); }
@@ -89,7 +115,7 @@ function closeRefused() {
 const row = (id) => db.prepare("select * from msgs where id = ?").get(id);
 async function firstSign(id) {
   const m = row(id); if (m.ack_ts) return;
-  const r = await web.chat.postMessage({ channel: m.channel, text: FIRST_SIGN, ...(m.thread_ts ? { thread_ts: m.thread_ts } : {}), metadata: { event_type: "lifeos_answer", event_payload: { for: m.ts } } });
+  const r = await post(m.channel, { text: FIRST_SIGN, ...(m.thread_ts ? { thread_ts: m.thread_ts } : {}), metadata: { event_type: "lifeos_answer", event_payload: { for: m.ts } } });
   update(id, { ack_ts: r.ts });
 }
 // after a stop between posting and remembering: find our own message for this one, so there is never a second
@@ -188,11 +214,7 @@ function tick() {
 }
 
 async function main() {
-  const list = (await web.conversations.list({ types: "private_channel", limit: 200, exclude_archived: true })).channels ?? [];
-  for (const [name, area] of Object.entries(NAMES)) {
-    const c = list.find((x) => x.name === name); if (!c) die(`channel ${name} not found: make it private and invite the app`);
-    channels.set(c.id, area);
-  }
+  await findChannels();
   const socket = new SocketModeClient({ appToken: APP, logger: quiet, clientOptions });
   socket.on("message", async ({ event, ack }) => { receive(event); await ack(); });   // stored first, confirmed after
   socket.on("connected", async () => { connected = true; await catchUp(); kick(); log("ready"); });
@@ -200,7 +222,7 @@ async function main() {
   beat();
   tick();   // the start check, before his first message
   await socket.start();
-  setInterval(tick, CHECK_MS);
+  setInterval(tick, CHECK_MS); setInterval(() => { if (missing) lookAgain(); }, LOOK_MS);
   kick();
 }
 for (const s of ["SIGTERM", "SIGINT"]) process.on(s, () => process.exit(0));   // every step is on disk: stopping at any moment is safe

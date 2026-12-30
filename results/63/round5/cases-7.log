@@ -1,0 +1,48 @@
+yoga-stretching 1 pass []
+yoga-stretching 2 pass []
+yoga-stretching 3 pass []
+yoga-stretching 4 pass []
+yoga-stretching 5 pass []
+cases 5 of 5 cost 0.003
+keyboard 1 pass []
+keyboard 2 pass []
+keyboard 3 pass []
+keyboard 4 pass []
+keyboard 5 pass []
+cases 5 of 5 cost 0.0021
+oil-with-price 1 pass []
+oil-with-price 2 pass []
+oil-with-price 3 pass []
+oil-with-price 4 pass []
+oil-with-price 5 pass []
+cases 5 of 5 cost 0.0041
+weight-corrected 1 pass []
+weight-corrected 2 pass []
+weight-corrected 3 pass []
+weight-corrected 4 pass []
+weight-corrected 5 pass []
+cases 5 of 5 cost 0.0057
+arrow-complete 1 pass []
+arrow-complete 2 pass []
+arrow-complete 3 pass []
+arrow-complete 4 pass []
+arrow-complete 5 pass []
+cases 5 of 5 cost 0.0025
+arrow-incomplete 1 pass []
+arrow-incomplete 2 pass []
+arrow-incomplete 3 pass []
+arrow-incomplete 4 pass []
+arrow-incomplete 5 pass []
+cases 5 of 5 cost 0.0052
+arrow-dropped 1 pass []
+arrow-dropped 2 pass []
+arrow-dropped 3 pass []
+arrow-dropped 4 pass []
+arrow-dropped 5 pass []
+cases 5 of 5 cost 0.0027
+new-topic 1 pass []
+new-topic 2 pass []
+new-topic 3 pass []
+new-topic 4 pass []
+new-topic 5 pass []
+cases 5 of 5 cost 0.0039

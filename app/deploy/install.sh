@@ -12,6 +12,7 @@ if [ ! -d "$DIR/data/workspaces" ]; then   # invented data only: the synthetic s
   for a in coo cos cho cfo clo; do mkdir -p "$DIR/data/workspaces/$a"; cp -r "$HOME/scratch59/seed/$a" "$DIR/data/workspaces/$a/state"; done
   cp "$HOME/scratch59/home/loop1/bus/reactions.json" "$DIR/data/bus/reactions.json"
 fi
+node "$DIR/code/app/seed-topics.mjs" "$DIR/data/workspaces" --missing   # new topic definitions; what stands there stays
 cp "$REPO/app/deploy/stop.sh" "$REPO/app/deploy/remove.sh" "$DIR/"
 sed "s#@NODE@#$(command -v node)#" "$REPO/app/deploy/lifeos-next.service" > "$UNITS/lifeos-next.service"
 cp "$REPO/app/deploy/lifeos-next-watch.service" "$REPO/app/deploy/lifeos-next-watch.timer" "$UNITS/"

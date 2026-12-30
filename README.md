@@ -26,6 +26,9 @@ On the same bus and the same requests, which is best: five agents, one agent on 
 - ops/: backup, restore, kill switch and alert scripts, for reference
 - app/: the one program (agent.mjs), its instruction file (INSTRUCTIONS.md), the topic definitions (topics/) and its tests
 - app/backup.mjs: the daily encrypted backup (branch `lifeos-next` of the private backup repo; `app/deploy/backup-on.sh` turns it on). ops/next-restore.sh brings one back; bus/compare-log.mjs proves it
+- app/roles/: the voices of the five chiefs. The Slack channel decides which one answers (app/voice.mjs, which also checks every number in an answer)
+- app/ideas.mjs: ideas started by code after a short night, a budget that is passed, an overlap in the calendar
+- bus/src/numbers.js: counts, averages and budget periods, worked out by code
 - app/import.mjs: old folder into the new system. Stop the service first. `node app/import.mjs --from <old folder> --home <home> [--dry-run]`; run again after a stop; a second run adds nothing
 - app/goback.mjs: new records back into a COPY of the old folder. `node app/goback.mjs --home <home> --since "YYYY-MM-DD HH:MM" --to <copy> [--dry-run]`
 - practice/oldfolder.mjs: an invented old folder with the right answers known

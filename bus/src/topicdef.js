@@ -118,6 +118,7 @@ export function checkValues(def, values, note, message = null, words = null, tod
     if (nf && data[nf.name] === undefined) data[nf.name] = String(note).trim().slice(0, 300);
   }
   // A choice that the definition ties to his own words (said) and that his message does not support was made up by the agent: it counts as not given.
+  const given = () => Object.fromEntries(Object.entries(data).filter(([k]) => Object.keys(values ?? {}).some((x) => find(x)?.name === k)));
   if (message !== null) for (const f of def.fields.filter((x) => x.type === "choice")) {
     const words = def.said?.[data[f.name]];
     if (words && !words.some((w) => new RegExp(`\\b${w}`, "i").test(message))) delete data[f.name];
@@ -135,9 +136,15 @@ export function checkValues(def, values, note, message = null, words = null, tod
   }
   const status = def.fields.find((f) => f.type === "choice" && def.required_when?.[data[f.name]]);
   const required = status ? def.required_when[data[status.name]] : def.fields.filter((f) => f.required).map((f) => f.name);
+  if (message !== null) {   // "3 hours" in a field in minutes is 180, not 3; and when he said one length and the one required length was left out, he is not asked again
+    const unitOf = (f) => f.unit ?? /\b(mins?|minutes|hrs?|hours)\)?\s*$/i.exec(f.name)?.[1] ?? "", isTime = (f) => f && /^(?:number|integer)$/.test(f.type) && /^(?:m|mins?|minutes?|h|hrs?|hours?)$/i.test(unitOf(f)), said = [...minutesIn([message])], inUnit = (f) => (/^h/i.test(unitOf(f)) ? said[0] / 60 : said[0]);
+    if (said.length === 1 && said[0] >= 60) for (const f of def.fields) if (isTime(f) && !/^h/i.test(unitOf(f)) && data[f.name] === said[0] / 60) data[f.name] = said[0];
+    const open = required.map(find).filter((f) => isTime(f) && data[f.name] === undefined && !Object.entries(values ?? {}).some(([k, v]) => find(k)?.name === f.name && String(v).trim()));
+    if (open.length === 1 && said.length === 1) data[open[0].name] = inUnit(open[0]);
+  }
   const missing = required.filter((n) => data[n] === undefined);
   if (def.at_least_one && !def.at_least_one.some((n) => data[n] !== undefined)) missing.push(`at least one of ${def.at_least_one.join(", ")}`);
-  return missing.length || errors.length ? { ok: false, missing, errors } : { ok: true, data };
+  return missing.length || errors.length ? { ok: false, missing, errors, given: given() } : { ok: true, data, given: given() };
 }
 const withUnit = (f, v) => (f.unit ? `${v}${f.unit === "%" ? "" : " "}${f.unit}` : String(v));
 const worded = (f, v) => (f.type === "integer" || f.type === "number" ? `${f.name} ${withUnit(f, v)}` : String(v));

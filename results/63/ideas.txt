@@ -1,0 +1,13 @@
+sleep 24/24 worded by model 24
+budget 5/6 worded by model 5
+overlap 6/6 worded by model 6
+[["no numbers","not saved"],"coffee 900","Was the 900 DOP for coffee paid or planned?","REJECTED",null]
+- Keep the Gym session easy tomorrow after the 4.5-hour night. / Saved: health: sleep, Slept 4.5 hours.
+- Nothing is booked; after 4.5 hours of sleep, keep training easy today. / Saved: health: sleep, only slept 4.5 hours, feel terrible
+- After 4.5 hours of sleep, keep the Gym session easy tomorrow and make it a lighter training day. / Saved: health: sleep, Only slept 4.5 hours; feel terrible.
+- Nothing is booked; keep Wednesday light after the short night. / Saved: health: sleep, Slept only 4.5 hours; feel terrible.
+- After 4.5 hours of sleep, keep the Gym session easy; make today a lighter day and avoid hard training. / Saved: health: sleep, Slept 4.5 hours; feel terrible.
+- The coffee budget is passed: 3,400 DOP spent against a monthly budget of 3,000 DOP, 400 DOP over. Hold further coffee purchases until the period ends. / Saved: coffee, 900 DOP, paid (health and budget)
+- Dentist and Call with Ana overlap by 30 minutes. Dentist could start at 16:00, avoiding the overlap. / Saved: calendar: Dentist, 2027-01-02 15:30 to 16:30
+- The dentist overlaps Call with Ana by 30 minutes. Start the dentist at 16:00, after the call ends. / Saved: calendar: dentist, 2027-01-02 15:30 to 16:30
+cost 0.0207

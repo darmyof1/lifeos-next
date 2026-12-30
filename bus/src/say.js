@@ -33,6 +33,7 @@ function lineFor(params, r, ev) {
   if (r.confirm) return { saved: false, key, confirm: r.confirm, text: `${r.confirm.text} Reply yes` };
   if (r.ask_which) return { saved: false, key, which: true, text: r.ask_which };
   const later = `Not saved yet: ${what}: it could not be written completely. I finish it by myself: do not send it again`;
+  if (r.covered) return null;   // told in the chief's own words, or held by another line
   if (!r.ok) {
     if (r.unfinished) return { saved: false, key, text: later };
     if (r.which && !r.not_deleted) return { saved: false, key, which: true, text: `Which ${what}? ${r.which.map((e) => `${e.amount} ${e.currency ?? "DOP"}${e.date ? " (" + e.date + ")" : ""}${e.owner ? ", " + e.owner.toUpperCase() : ""}`).join(" or ")}. Nothing was changed.` };
@@ -40,7 +41,7 @@ function lineFor(params, r, ev) {
     if (r.missing) return { saved: false, key, text: `Not saved: ${params.topic || what}: missing ${r.missing.join(", ")}` };
     return { saved: false, key, text: `Not saved: ${what}: ${short(r.error)}` };
   }
-  if (r.covered) return null;
+  if (r.same_amount) return { saved: false, key, same: true, text: `${r.same_amount.item} is already ${r.same_amount.amount} ${r.same_amount.currency}. Nothing was changed.` };
   if (r.stored === false) return { saved: false, key, text: `Not saved again: ${what}: same numbers as ${ev.item} in this message` };
   if (!ev) return null;
   if (ev.type === "calendar.requested") {

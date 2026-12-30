@@ -1,0 +1,95 @@
+✖ 63-A1 all five channels answer in place, each under the name and picture of its chief; a thread too; another user is ignored (15040.722294ms)
+✖ 63-A2 the role file of the channel is the only one the model gets, after the same rules (15009.440883ms)
+✖ 63-A3 a channel that is not there is no error; it is found later without a restart, and what he wrote there is answered once (15012.713189ms)
+✖ 63-B1 without the right chat:write.customize: under the app's name, one line in the log, no error, one answer each (15030.725659ms)
+✖ 63-B2 stopped between the first sign and the answer: the message under the chief's name is found again and changed, never a second one (15028.044853ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75219.660551
+
+✖ failing tests:
+
+test at app/tests/channels.test.js:7:1
+✖ 63-A1 all five channels answer in place, each under the name and picture of its chief; a thread too; another user is ignored (15040.722294ms)
+  AssertionError [ERR_ASSERTION]: timed out: ready: 
+      at until (file:///home/ubuntu/handover/h63/old/app/tests/world.mjs:28:130)
+      at async Object.start (file:///home/ubuntu/handover/h63/old/app/tests/world.mjs:38:176)
+      at async TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/channels.test.js:8:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at app/tests/channels.test.js:14:1
+✖ 63-A2 the role file of the channel is the only one the model gets, after the same rules (15009.440883ms)
+  AssertionError [ERR_ASSERTION]: timed out: ready: 
+      at until (file:///home/ubuntu/handover/h63/old/app/tests/world.mjs:28:130)
+      at async Object.start (file:///home/ubuntu/handover/h63/old/app/tests/world.mjs:38:176)
+      at async TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/channels.test.js:15:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at app/tests/channels.test.js:18:1
+✖ 63-A3 a channel that is not there is no error; it is found later without a restart, and what he wrote there is answered once (15012.713189ms)
+  AssertionError [ERR_ASSERTION]: timed out: ready: 
+      at until (file:///home/ubuntu/handover/h63/old/app/tests/world.mjs:28:130)
+      at async Object.start (file:///home/ubuntu/handover/h63/old/app/tests/world.mjs:38:176)
+      at async TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/channels.test.js:19:130)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at app/tests/channels.test.js:23:1
+✖ 63-B1 without the right chat:write.customize: under the app's name, one line in the log, no error, one answer each (15030.725659ms)
+  AssertionError [ERR_ASSERTION]: timed out: ready: 
+      at until (file:///home/ubuntu/handover/h63/old/app/tests/world.mjs:28:130)
+      at async Object.start (file:///home/ubuntu/handover/h63/old/app/tests/world.mjs:38:176)
+      at async TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/channels.test.js:24:46)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at app/tests/channels.test.js:27:1
+✖ 63-B2 stopped between the first sign and the answer: the message under the chief's name is found again and changed, never a second one (15028.044853ms)
+  AssertionError [ERR_ASSERTION]: timed out: ready: 
+      at until (file:///home/ubuntu/handover/h63/old/app/tests/world.mjs:28:130)
+      at async Object.start (file:///home/ubuntu/handover/h63/old/app/tests/world.mjs:38:176)
+      at async TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/channels.test.js:28:44)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }

@@ -45,7 +45,7 @@ export function validatePublish(from, p) {
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       if (!/^[A-Za-z0-9][A-Za-z0-9 -]{0,58}$/.test(name) || !slug) return bad("the topic name may hold letters, digits, spaces and hyphens only");
       let def = null;
-      if (Array.isArray(p.fields) && p.fields.length) { const c = cleanFields(p.fields); if (!c.ok) return bad(c.error); def = { name, owner: p.owner, fields: c.fields }; }
+      if (Array.isArray(p.fields) && p.fields.length) { const c = cleanFields(p.fields); if (!c.ok) return bad(c.error); c.fields.sort((x, y) => (squash(y.name) === "date") - (squash(x.name) === "date")); /* the date is the first column of every file */ def = { name, owner: p.owner, fields: c.fields }; }
       const cols = (def ? columnsFor(def).filter((c) => !/^(run id|event id)$/i.test(c)) : Array.isArray(p.columns) ? p.columns : []).map((c) => String(c).trim().replace(/\s+/g, " ")).filter(Boolean);
       if (cols.length < 2 || cols.length > 30 || cols.some((c) => c.length > 60 || /[|\n]/.test(c))) return bad("give 2 to 30 column names (no | in a name); run ID and event ID are added by code");
       const all = [...cols.filter((c) => !/^(run id|event id)$/i.test(c)), "run ID", "event ID"];

@@ -1,0 +1,9 @@
+name: investments
+owner: cfo
+fields:
+  - {name: what, type: text, required: true}
+  - {name: action, type: choice, choices: [bought, sold, value, dividend], required: true}
+  - {name: units, type: number}
+  - {name: amount, type: number, required: true}
+  - {name: currency, type: text, default: DOP}
+  - {name: note, type: text}

@@ -1,0 +1,75 @@
+// ideas.mjs : ideas started by CODE (handover 63, C). After a message is done, code looks at what that message saved. A short night, a budget that is passed, an overlap in the calendar:
+// code finds the facts, the model only words them in the voice of the chief, and code checks the words. When the model fails or says something else, code's own sentence goes out.
+// At most one idea in an answer: overlap, then budget, then the short night (a third short night within seven days is told in that same idea). An idea changes nothing.
+import { readJournal, currentEntries, inRange } from "../bus/src/calendar.js";
+import { titleOf } from "../bus/src/ceo.js";
+import { sleepHours, series, periodOf } from "../bus/src/numbers.js";
+import { allowed, unknownNumbers } from "./voice.mjs";
+
+const SHORT = 6, ast = (ms) => new Date(ms - 4 * 3600000).toISOString(), addDays = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+const TRAIN = /\b(gym|train\w*|workout|run|running|squats?|lift\w*|bench|deadlifts?|crossfit|swim\w*|cycling|bike|ride|yoga|pilates|padel|tennis|soccer|football|basketball|hike|boxing|leg day|cardio)\b/i;
+const min = (s) => Date.parse(s.replace(" ", "T") + ":00Z") / 60000, back = (m) => new Date(m * 60000).toISOString().slice(0, 16).replace("T", " ");
+const wholeDay = (r) => r.start.endsWith("00:00") && min(r.end) - min(r.start) >= 1440;
+const say = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))(?<!\.\d*)/g, ",");
+
+// ---- the facts
+export function sleepFacts({ bus, root, event, message, now }) {
+  if (event.type !== "record.logged" || event.fields.owner !== "cho") return null; const f = event.fields, said = `${event.item} ${f.note ?? ""} ${f.said ?? ""}`;
+  if (!/\b(sle(?:pt|ep\w*)|night)\b/i.test(said) || /\bnap(?:ped|s)?\b/i.test(said)) return null; const hours = sleepHours(`slept ${f.note ?? ""} ${f.said ?? ""}`) ?? sleepHours(said) ?? sleepHours(message); if (hours === null || hours >= SHORT) return null;
+  const today = ast(now).slice(0, 10), at = ast(now).slice(0, 16).replace("T", " "), next = addDays(today, 1);
+  const booked = inRange(currentEntries(readJournal(root)), today, next).filter((r) => r.end > at).sort((a, b) => (a.start < b.start ? -1 : 1)).map((r) => ({ day: r.start.slice(0, 10) <= today ? "today" : "tomorrow", title: titleOf(r.name), ...(wholeDay(r) ? { all_day: true } : { start: r.start.slice(11), end: r.end.slice(11) }), ...(TRAIN.test(titleOf(r.name)) ? { training: true } : {}) }));
+  const week = bus.nights({ from: addDays(today, -6), to: today }).filter((x) => x.value < SHORT), told = bus.store.search({ type: "alert.raised", item: "sleep.low", includeTests: true, limit: 200 }).some((a) => a.fields.detail?.three && a.follows !== event.id && now - a.ts < 7 * 86400000);
+  const three = week.length >= 3 && !told ? { short_nights: week.length, within_days: 7, average_hours: series(week).average } : null;
+  return { kind: "sleep.low", follows: event.id, facts: { what: "a short night", hours_slept: hours, weekday: new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "UTC" }).format(new Date(today + "T12:00:00Z")), booked_today_and_tomorrow: booked, nothing_booked: booked.length === 0, ...(three ? { third_short_night: three } : {}) }, detail: { hours, three: !!three } };
+}
+export function budgetFacts({ bus, event, now }) {
+  if (event.type !== "purchase.recorded" || !["paid", "corrected"].includes(event.status)) return null;
+  for (const b of bus.currentBudgets()) {
+    if (!b.period || b.currency !== event.fields.currency || !bus.fitsBudget(b, event.item)) continue; const s = bus.budgetState(b); if (!s?.over) continue;
+    const window = periodOf(b.period, ast(now).slice(0, 10)).window;   // a week is the last seven days: not said again within seven days
+    if (bus.store.search({ type: "alert.raised", item: "budget.passed", includeTests: true, limit: 1000 }).some((a) => a.follows !== event.id && a.fields.detail?.key === b.key && a.fields.detail?.amount === b.amount && (window ? a.fields.detail.window === window : now - a.ts < 7 * 86400000))) continue;
+    return { kind: "budget.passed", follows: event.id, facts: { what: "a budget is passed", budget: b.item, amount: b.amount, currency: b.currency, per: b.period, spent: s.spent, over: s.over, ...(window ? { days_left_in_period: s.days_left } : {}), last_purchase: event.item }, detail: { key: b.key, amount: b.amount, window, spent: s.spent } };
+  }
+  return null;
+}
+export function overlapFacts({ root, event }) {
+  if (event.type !== "calendar.requested" || event.fields.delete_of || !["written", "moved", "conflict"].includes(event.status)) return null;
+  const rows = currentEntries(readJournal(root)), f = event.fields; if (f.all_day) return null; const mine = { title: f.title, start: f.start, end: f.end }, others = rows.filter((r) => r.event !== event.id && r.event !== f.moves), timed = others.filter((r) => !wholeDay(r) || /block=busy/.test(r.detail));
+  const hit = timed.filter((r) => mine.start < r.end && r.start < mine.end).sort((a, b) => (a.start < b.start ? -1 : 1))[0]; if (!hit) return null;
+  const busy = timed.map((r) => [min(r.start), min(r.end)]), free = (len, from, skip) => {   // the nearest free time of the same length, 07:00 to 21:00, the same day first
+    const taken = [...busy, [min(mine.start), min(mine.end)]].filter(([a, b]) => !(a === skip[0] && b === skip[1])), out = [];
+    for (let d = 0; d <= 1 && !out.length; d++) { const day = back(from).slice(0, 10), lo = min(addDays(day, d) + " 07:00"), hi = min(addDays(day, d) + " 21:00"); for (let t = lo; t + len <= hi; t += 15) if (!taken.some(([a, b]) => t < b && a < t + len)) out.push(t); }
+    const best = out.sort((a, b) => Math.abs(a - from) - Math.abs(b - from))[0]; return best === undefined ? null : back(best); };
+  const m = [min(mine.start), min(mine.end)], o = [min(hit.start), min(hit.end)], show = (t, base) => (t === null ? null : t.slice(0, 10) === base.slice(0, 10) ? t.slice(11) : t);
+  return { kind: "calendar.overlap", follows: event.id, facts: { what: "an overlap in the calendar", new_entry: { ...mine, on_the_calendar: event.status !== "conflict" }, overlaps: { title: titleOf(hit.name), start: hit.start, end: hit.end }, overlap_minutes: Math.min(m[1], o[1]) - Math.max(m[0], o[0]), new_entry_could_start: show(free(m[1] - m[0], m[0], m), mine.start), other_entry_could_start: o[1] - o[0] > 600 ? null : show(free(o[1] - o[0], o[0], o), hit.start) }, detail: { with: hit.event } };
+}
+
+// ---- code's own sentence, when the model gives none that can be used
+export function plain({ kind, facts: f }) {
+  if (kind === "calendar.overlap") { const way = f.new_entry_could_start ? `${f.new_entry.title} could start at ${f.new_entry_could_start}` : f.other_entry_could_start ? `${f.overlaps.title} could start at ${f.other_entry_could_start}` : "one of the two needs another day"; return `${f.new_entry.title} overlaps ${f.overlaps.title} (${f.overlaps.start.slice(11)} to ${f.overlaps.end.slice(11)}) by ${f.overlap_minutes} minutes. Way out: ${way}.`; }
+  if (kind === "budget.passed") return `The budget ${f.budget} is passed: ${say(f.spent)} of ${say(f.amount)} ${f.currency} per ${f.per}, ${say(f.over)} over.`;
+  const t = f.third_short_night ? ` That is short night number ${f.third_short_night.short_nights} within 7 days, ${f.third_short_night.average_hours} hours on average.` : "", b = f.booked_today_and_tomorrow, one = b.find((x) => x.training) ?? b.filter((x) => !x.all_day).at(-1) ?? b[0];
+  return `A lighter day: you slept ${f.hours_slept} hours.${t} ${one ? `${one.title} is booked ${one.day}${one.start ? " at " + one.start : ""}: make it shorter or move it, and keep the rest light.` : "Nothing is booked today or tomorrow: keep training light and go to bed early."}`;
+}
+const TASK = { "sleep.low": "Give him ONE idea for a lighter day. Something is booked: name one entry of the list by its title and say what to do with it (move, shorten or keep easy), a training first. Nothing is booked: say that nothing is booked and name one thing to keep light. If third_short_night is there, begin with it and its average.",
+  "budget.passed": "Tell him that this budget is passed, with what is spent, the budget and how much it is over.", "calendar.overlap": "Say which two entries overlap and by how many minutes, and give ONE way out with a free time from the facts." };
+const RULES = "\n\n# Now\nYou add one idea to an answer. The program found these facts and saved everything already. Write one to three short sentences to him (you), no heading, no list, no question. Talk like the chief you are, plainly; start with the idea or the fact, not with a word like propose. Use only the facts: every number, time and name must stand in them; add no number of your own, not even a length of time or a bedtime. Nothing is changed by you: it is your advice, never say that something was moved, cancelled or changed. ";
+const DONE = /\b(?:I(?:['’]ve| have|['’]ll| will)?|(?:has|have|was|were|is|are) (?:now )?(?:been )?)\s*(?:moved|cancell?ed|changed|deleted|shortened|rescheduled|booked it|dropped)\b/i;
+export function fits(text, idea, now) {   // the words are used only when they say what the facts say
+  const t = String(text ?? "").trim(), f = idea.facts, has = (s) => String(s).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2).some((w) => t.toLowerCase().includes(w)); if (!t || t.length > 480 || t.split(/(?<=[.!?])\s+/).length > 4 || DONE.test(t) || /\?/.test(t)) return false;
+  if (unknownNumbers(t, allowed([f], [], now)).length) return false; const num = (n) => new RegExp(`(?<![\\d.])${String(n).replace(".", "\\.")}(?![\\d]|\\.\\d)`).test(t.replace(/(?<=\d),(?=\d{3})/g, ""));
+  if (idea.kind === "budget.passed") return num(f.spent) && num(f.amount);
+  if (idea.kind === "calendar.overlap") return has(f.new_entry.title) && has(f.overlaps.title);
+  if (f.third_short_night && !num(f.third_short_night.average_hours)) return false;
+  return f.nothing_booked ? /\b(nothing|no|not|free|empty|clear|open)\b/i.test(t) : f.booked_today_and_tomorrow.some((b) => has(b.title));
+}
+// ---- the one idea for this message, or null. word(system, input) calls the model and returns its text or null; it must not throw.
+export async function ideaFor({ bus, root, requestId, message, role, now, word }) {
+  if (!requestId) return null; const store = bus.store, mine = store.db.prepare("select id from events where request_id = ? and state = 'done' and type not like 'imported.%' order by seq").all(requestId).map((r) => store.get(r.id)); if (!mine.length) return null;
+  for (const e of mine) for (const a of store.search({ type: "alert.raised", includeTests: true, limit: 200 })) if (a.follows === e.id && a.result?.answer && a.fields.by === "code") return { text: a.result.answer, kind: a.fields.kind, again: true };   // this message is done again after a stop: the same idea, he has not seen it yet
+  let idea = null; for (const find of [overlapFacts, budgetFacts, sleepFacts]) { for (const event of mine) { try { idea = find({ bus, root, event, message, now }); } catch { idea = null; } if (idea) break; } if (idea) break; }
+  if (!idea) return null;
+  const words = await word(`${role}${RULES}${TASK[idea.kind]}`.trim(), JSON.stringify(idea.facts)), text = fits(words, idea, now) ? words.trim().replace(/\s*\n+\s*/g, " ") : plain(idea);
+  store.tx(() => { const e = store.publish({ type: "alert.raised", from: "coo", to: null, request_id: requestId + "#idea", item: idea.kind, status: "raised", follows: idea.follows, fields: { kind: idea.kind, detail: idea.detail, summary: null, by: "code", worded_by: text === plain(idea) ? "code" : "model" }, new: false, test: 0, host_msg: false, woken: true }).event; store.setState(e.id, "done", { result: { answer: text } }); });
+  return { text, kind: idea.kind, by: text === plain(idea) ? "code" : "model", rejected: text === plain(idea) ? words : undefined };
+}

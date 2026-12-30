@@ -1,6 +1,6 @@
 // compare.mjs <folder of the code> <name> <part> <of> <runs> : the same messages many times on one version of the code (real model, invented data), to tell a fault of a change from the model's normal spread. Prints counts.
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { pathToFileURL } from "node:url";
-const [dir, name, part, of, runs] = process.argv.slice(2), H = os.homedir(), OUT = path.join(H, "handover/h62/compare"); fs.mkdirSync(OUT, { recursive: true });
+const [dir, name, part, of, runs] = process.argv.slice(2), H = os.homedir(), OUT = path.join(H, "handover/h63/compare"); fs.mkdirSync(OUT, { recursive: true });
 process.env.OPENAI_API_KEY = fs.readFileSync(path.join(H, "loop1", "openai.env"), "utf8").split("\n").map((l) => l.trim().replace(/^export\s+/, "")).find((l) => l.startsWith("OPENAI_API_KEY=")).slice(15).replace(/^["']|["']$/g, "");
 const { handle } = await import(pathToFileURL(path.join(dir, "app/agent.mjs"))); let seq = 0;
 const C = {
@@ -14,8 +14,8 @@ const C = {
 const lines = (home) => ["coo", "cos", "cho", "cfo", "clo"].flatMap((a) => { const d = path.join(home, "workspaces", a, "state"); return fs.readdirSync(d).filter((f) => /\.(md|csv)$/.test(f)).flatMap((f) => fs.readFileSync(path.join(d, f), "utf8").split("\n").filter(Boolean).map((l) => `${a}/${f}: ${l}`)); });
 const only = process.env.ONLY?.split(",") ?? Object.keys(C), jobs = only.flatMap((k) => Array.from({ length: +runs }, (_, i) => [k, i])).filter((_, i) => i % +of === +part), out = [];
 for (const [k, i] of jobs) {
-  const home = fs.mkdtempSync(path.join(H, "scratch62-cmp-")); for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.cpSync(path.join(H, "scratch62-1", "seed", a), path.join(home, "workspaces", a, "state"), { recursive: true });
-  fs.mkdirSync(path.join(home, "bus")); fs.copyFileSync(path.join(H, "scratch62-1/home/loop1/bus/reactions.json"), path.join(home, "bus/reactions.json"));
+  const home = fs.mkdtempSync(path.join(H, "scratch63-cmp-")); for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.cpSync(path.join(H, "scratch63-1", "seed", a), path.join(home, "workspaces", a, "state"), { recursive: true });
+  fs.mkdirSync(path.join(home, "bus")); fs.copyFileSync(path.join(H, "scratch63-1/home/loop1/bus/reactions.json"), path.join(home, "bus/reactions.json"));
   const was = lines(home), replies = []; let cost = 0, error = null; for (const t of C[k][0]) { const r = await handle({ home, channel: "inbox", messageId: `${k}${i}-${++seq}`, text: t }); replies.push(r.reply); cost += r.cost ?? 0; error ??= r.error ?? null; }
   const now = lines(home); for (const l of was) { const j = now.indexOf(l); if (j >= 0) now.splice(j, 1); } out.push({ k, i, ok: !error && C[k][1](now, replies), error, replies, now, cost }); fs.rmSync(home, { recursive: true, force: true });
 }

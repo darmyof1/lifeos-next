@@ -1,13 +1,13 @@
-"""common.py: what every scratch test script shares: the scratch copy (~/scratch62, or ~/scratch62-N with
-SCRATCH_N=N so that independent runs can go side by side), one request to the program, the cost ledger (~/handover/h62/progress.json; cap 0.9 USD in all; one request over
+"""common.py: what every scratch test script shares: the scratch copy (~/scratch63, or ~/scratch63-N with
+SCRATCH_N=N so that independent runs can go side by side), one request to the program, the cost ledger (~/handover/h63/progress.json; cap 1.4 USD in all; one request over
 0.05 USD stops the script), the one-script-per-scratch-copy lock, and keeping the files of a failed run."""
 from pathlib import Path   # files are read and written with Path (closed at once)
 import atexit, fcntl, json, os, shutil, subprocess, sys, time
-H = os.path.expanduser("~"); OUT = H + "/handover/h62"; os.makedirs(OUT + "/runs", exist_ok=True); os.makedirs(OUT + "/evidence", exist_ok=True)
-DAY_CAP, TOTAL_CAP, REQ_CAP = 0.9, 0.9, 0.05
+H = os.path.expanduser("~"); OUT = H + "/handover/h63"; os.makedirs(OUT + "/runs", exist_ok=True); os.makedirs(OUT + "/evidence", exist_ok=True)
+DAY_CAP, TOTAL_CAP, REQ_CAP = 1.4, 1.4, 0.05
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 N = os.environ.get("SCRATCH_N", ""); assert N == "" or N.isdigit()
-SCRATCH = H + "/scratch62" + ("-" + N if N else "")
+SCRATCH = H + "/scratch63" + ("-" + N if N else "")
 def today(): return time.strftime("%Y-%m-%d", time.gmtime(time.time() - 4 * 3600))   # AST day
 def lock():
     f = open(OUT + "/run%s.lock" % N, "w"); atexit.register(f.close)   # held for the whole run, closed at exit
@@ -57,10 +57,10 @@ class Scratch:
     def ask(self, agent, sid, msg, mid):
         ok, why = allowed()
         if not ok: return {"reply": "", "cost": 0.0, "secs": 0, "tools": [], "calls": 0, "tokens": 0, "error": "COST-STOP: " + why}
-        t0 = time.time(); ch = CHANNEL.get(agent, "inbox")
+        t0 = time.time(); ch = "inbox" if os.environ.get("ALL_INBOX") else CHANNEL.get(agent, "inbox")   # ALL_INBOX: he writes everything in one channel
         try: r = subprocess.run(["node", REPO + "/app/agent.mjs", "--home", self.L, "--channel", ch, "--session", sid, "--message-id", mid], input=msg, env=self.env(), capture_output=True, text=True, timeout=270)
         except subprocess.TimeoutExpired: return {"reply": "", "cost": 0.0, "secs": round(time.time() - t0, 1), "tools": [], "calls": 0, "tokens": 0, "error": "timeout"}
         try: d = json.loads(r.stdout.strip().splitlines()[-1])
         except Exception: return {"reply": "", "cost": 0.0, "secs": round(time.time() - t0, 1), "tools": [], "calls": 0, "tokens": 0, "error": "unparsed rc=%s" % r.returncode}
         spend(d.get("cost", 0)); tk = d.get("tokens") or {}
-        return {"reply": d.get("reply", ""), "cost": d.get("cost", 0), "secs": round(time.time() - t0, 1), "tools": d.get("tools", []), "calls": d.get("calls", 0), "tokens": tk.get("input", 0) + tk.get("output", 0), "error": d.get("error")}
+        return {"reply": d.get("reply", ""), "idea": d.get("idea"), "idea_by": d.get("idea_by"), "idea_rejected": d.get("idea_rejected"), "cost": d.get("cost", 0), "secs": round(time.time() - t0, 1), "tools": d.get("tools", []), "calls": d.get("calls", 0), "tokens": tk.get("input", 0) + tk.get("output", 0), "error": d.get("error")}

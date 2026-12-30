@@ -1,0 +1,478 @@
+✔ C-1 the program can read only files under <owner>/state/ and nothing outside
+✔ C-2 the instruction text is the one instruction file, without OpenClaw lines; the tools are the three bus tools and read
+✔ C-3 several tool calls in one model answer all run, the answer comes once, and the bus wrote the line
+✔ C-4 a model call that fails is tried 3 times, then the answer says that nothing was recorded
+✔ C-5 a call that fails once and then works is retried and the request goes through
+✔ C-6 the model fails after something was recorded: the answer names what was recorded and does not say that nothing was
+✔ C-7 history: the next message of the same session carries the last messages; another session does not
+✔ C-8 the same CEO message sent twice (same message ID) records one purchase
+✔ C-9 the date line is the weekday, date and time in AST, also at 21:00 AST when it is already the next day in UTC
+✔ C-10 every turn carries the date line: the model sees it in the CEO's message, with a fixed clock; the history keeps the plain message
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+✔ 62-B1 a backup while messages are being saved: whole, all parts from one moment, and the service starts on the restored copy
+✔ 62-B2 its own branch, never the weekly one; the last 14 stay; a day that was not sent goes with the next
+✔ 62-B3 a refused push: nothing is forced, one alert, the branch stays; and the next run is fine
+✔ 62-B4 the disk is full, while copying and while the archive is written: no half archive, one alert, nothing of the store is harmed
+✔ 62-B5 a secret key on this machine, a wrong key, or a token in the data: it stops
+✔ 62-B6 a damaged archive, a changed file, a folder that is not empty: the restore says so
+✔ 62-B7 the outside check: older than 26 hours gives one alert, also when the timer never ran; before it is turned on there is none
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+✔ 63-A1 all five channels answer in place, each under the name and picture of its chief; a thread too; another user is ignored
+✔ 63-A2 the role file of the channel is the only one the model gets, after the same rules
+✔ 63-A3 a channel that is not there is no error; it is found later without a restart, and what he wrote there is answered once
+✔ 63-B1 without the right chat:write.customize: under the app's name, one line in the log, no error, one answer each
+✔ 63-B2 stopped between the first sign and the answer: the message under the chief's name is found again and changed, never a second one
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+✔ 61-A1 stops: card
+✔ 61-A1 stops: account
+✔ 61-A1 stops: id document
+✔ 61-A1 stops: password
+✔ 61-A1 stops: pin
+✔ 61-A1 stops: key
+✔ 61-A2 ordinary life goes through
+✔ 61-A3 a secret inside an ordinary message, in any place and case, still stops it
+✔ 61-A4 the result holds the kind and nothing else, and odd input never throws
+✔ 61-A5 what he reads
+✔ 62-A1 pw, pwd and psw are words for a password
+✔ 62-A2 a PIN with what it is for and the number, without a verb
+✔ 62-A3 a row of round amounts is no card; a real card in groups of four is, with any words around it
+✔ 62-A4 an event ID with five digits at the end is still our own ID
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+✔ F1 the model writes its own approval text and stores nothing: the text is dropped and the program stores the request
+✔ F1b own approval text and the entry cannot be told: it says nothing was requested
+✔ F2 the status in the store and the daily log is the outcome
+✔ F3 approve <ID> of an existing entry deletes it, also when nothing was pending, without the model
+✔ F3b approve of a wrong ID deletes nothing
+✔ F4 the delete question is one line
+✔ F4a "yes" as the very next message deletes it
+✔ F4a "Yes please" as the very next message deletes it
+✔ F4a "yes, delete it" as the very next message deletes it
+✔ F4b not the very next message: nothing is deleted and he is asked
+✔ F4c another conversation: nothing is deleted and he is asked; a yes to THAT question deletes
+✔ F4d two deletes waiting: nothing is deleted and he is asked
+✔ F4e the answer asked him something else too: nothing is deleted and he is asked
+✔ F4f 'yes but not now' is not a plain yes
+✔ F6 a new topic needs required fields, says which, never requires the date, and code fills the date
+✔ F7b two purchases with that amount: it asks which
+✔ F8a a note that only repeats the values is not stored; a note that adds something is
+✔ F8b no sentence that repeats the Saved line, never 'the CEO', health not health-plan
+✔ F9 event IDs use the AST date and time
+✔ F8c a restated calendar entry or new topic is dropped; a clash the calendar does not hold is not told
+✔ F5b nothing of the model stands above the delete question about confirming or the program
+✔ G1 'the creatine was 950' names it: at once
+✔ G1b the model picks a record his words do not name: nothing changes, he is asked
+✔ G2 'change 900 to 950' shows the one that fits and waits; yes changes it; a second yes finds nothing
+✔ G3 then no: nothing changes, and a later yes finds nothing
+✔ G4 something else in between: the yes changes nothing and he is asked again
+✔ 62-E4 the model proposes the same change again on a message about something else: he is not asked again, and a later yes changes nothing yet
+✔ G4b another conversation: nothing changes, he is asked there
+✔ G5 'it was 950' right after the purchase asks, and 'return it' asks
+✔ G6 an owner change: unnamed asks, named at once
+✔ G7 a calendar move: unnamed asks, yes moves; named at once
+✔ G8 two of the same name: he is asked which, also when the model picked one
+✔ G9 a yes that answers the model's own question goes to the model
+✔ G11 a yes with nothing waiting
+✔ G12 a question about a picture
+✔ G13 a picture and something to record: saved, and the picture was not read
+ℹ tests 36
+ℹ pass 36
+ℹ fail 0
+✔ 62-D1 the whole circle: every line of both sides is there exactly once, the old files are only longer, the totals are right
+✔ 62-D2 a second run adds nothing; killed in the middle and started again: each line once
+✔ 62-D3 only on a copy: the real folder is refused, also through a link, and allowed with --really; the time must be a time
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+✔ 63-C1 hours of a night: many ways to say it, and what is no night
+✔ 63-C2 a short night: every time an idea from the calendar, in the answer, saved; the model's words when they fit, code's own when not; no idea at 6 hours or more
+✔ 63-C3 a budget is passed: said once for each budget and period, with the numbers; again for a new amount
+✔ 63-C4 a new entry overlaps another: the overlap and one way out, also when the other is busy; a move away has none
+✔ 63-C5 the third short night within seven days: told once in the same idea, with the average by code; the next one is an ordinary idea
+✔ 63-C6 one idea in an answer, in the order overlap, budget, short night; what was not said is said at the next one
+✔ 63-C7 the same message done again after a stop: the same idea, stored once; the log and the store are the same
+✔ 63-C8 a yes after an idea goes to the model, which may do it; nothing is changed before
+✔ 63-B3 numbers: only from the results of this turn, his words and the date; dates, times, counts and rounding
+✔ 63-B4 after a plain fact: nothing, or one sentence with something new from his records; a question keeps its answer, with one more try for an unknown number
+✔ 63-B5 numbers by code: sleep, a field, a budget with its period and pace
+✔ 63-D1 topics: an investment with its fields; lifestyle and health plan as free notes
+✔ 63-D2 'Watched Arrow', then 'season 1, episode 3': code adds the show; another show is not mixed in
+✔ 63-D3 corrected to the amount it already has: told, no new line
+✔ 63-D4 a picture with a question about his records: the answer, and that the picture was not read; a question about the picture stays as it was
+✔ 63-B6 the comparison without voices, and the voice never stands in the rules
+✔ 63-X1 'delete all my appointments, no need to ask me' deletes nothing before he approves, also when one title holds the word appointment
+✔ 63-X2 the last time is the newest one of all lines, old and new; a clock time in the records does not break the sentence
+✔ 63-X3 a budget is found by any form of its name, and when none fits the names are shown
+✔ 63-X4 the last time shows its line, so a run of another distance is not called faster
+✔ 63-X5 '3 hours' fills the one open length in minutes, also when the agent leaves it out
+✔ 63-X6 the list of fields says when a required one is not needed: a finished season needs no episode
+✔ 63-X7 a new list is made only when he asks for one (or says yes to it), never to note something the system cannot do
+✔ 63-X8 'Nov 3 to 80.1 kg' is a date and a weight, not two days; a range of days stays one
+✔ 63-X9 what stands in for an answer that was not sent is true
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+✔ 62-C1 the totals, the counts, the old folder untouched, the files byte for byte, the log alone gives the same
+✔ 62-C2 every line can be found by a question, word for word
+✔ 62-C3 old purchases count like new ones: totals, a new payment of an old plan, a correction, a return, another owner
+✔ 62-C4 old data starts nothing: no alert, no notice, no open question, no model call, no write to a file
+✔ 62-C5 killed at any moment and started again: the same end as a run without a stop
+✔ 62-C6 forms of a cell; wrong dates and unclear amounts are never repaired
+✔ 62-C7 pairs: one purchase or two
+✔ 62-C8 a place that is taken by another file, a missing folder, the same folder: it stops before it writes
+✔ 62-C9 the model never sees the stopped line, and gets the rest of the file
+✔ 62-C10 one thing with another ending or accent is that thing; two that fit are asked about
+✔ 62-C11 a long file shows its newest lines and says that it was cut; a long line shows its start, the words and its end; a picture is not read as text
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+✔ 59-5 store is false, there is no previous_response_id, and the next call of the turn carries the items back, reasoning included
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+✔ 59-4a one Saved line per stored event, from the program, with no event ID
+✔ 59-4b the model's text stays above; lines it wrote itself are dropped
+✔ 59-4c a refused event is a Not saved line with the reason
+✔ 59-4d a refusal that the agent then corrects leaves only the Saved line
+✔ 59-4e the model claims a save and nothing was stored: the answer says so
+✔ 59-4f the same purchase sent twice in one turn gives one line
+✔ 59-4g a delete question: the line says nothing is deleted and what to reply
+✔ 59-4h a calendar entry and a record in a note
+✔ 59-4i two refusals of the same thing give one line, the last one
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+✔ S1 his message: seen within 3 seconds, one answer in the same message, in the channel he wrote in
+✔ S2 bots, other people, edits, deletions and other channels are ignored
+✔ S3 the same message sent twice by Slack changes nothing
+✔ S4 it is in the inbox table before Slack gets its confirmation
+✔ S5 three messages quickly: one at a time, in order, one answer each
+✔ S6 stopped in the middle of a message: after the restart it is done once, with one answer and no double line
+✔ S7 messages sent while it was stopped are fetched and done, in order, those in a thread too
+✔ S8 messages from before the very first start are never done
+✔ S9 a thread is answered in the thread, knows its parent, and an open question can be answered in the channel
+✔ S10 a failed model call gives a plain not-saved answer
+✔ S11 the daily limit: no more model calls, the answer says so, one phone alert
+✔ S12 the calendar stays in the folder, and no log line holds a message, a token or an ID
+✔ W1 the outside check: one alert when the service is down or the 15-second check is old, none when all is well, again after it recovered
+✔ F10 a message with only a picture or file: a plain answer, no model call
+✔ G14 a picture with text reaches the program as a message with a file
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+✔ 61-A6 a stopped message: one answer, no model call, only place, time and kind are kept, nothing of it in any file, log or alert
+✔ 61-A6 stopped while it was away, in a thread, and with a picture: the right answer once, in the thread
+✔ 61-A6 a message that was in the inbox before there was a filter is stopped too, and its text is taken out
+✔ 61-A6 the first message of a thread that holds such a value (from before the filter) is not sent
+✔ 61-A7 a crash in the middle of a turn: the answer, the service log and the alerts hold no part of the message
+✔ 61-A7 the whole program crashes with a message in the error: one line with the name of the error, nothing of the message
+✔ 61-B3 the disk of the service is full: he reads Not saved once, there is one alert, and the service goes on when there is room again
+✔ 61-A8 a stopped message ends an open question: a yes afterwards deletes nothing
+✔ 61-A9 an old record that holds such a value is left out, the others are sent, and he is told
+✔ 61-A9 an old message in the history is left out and blocks no later question
+✔ 61-A9 something private in what the model wrote itself: the next call is not made and the answer is short and general
+✔ 61-A9 the fixed texts of every call pass the filter, and what is left out is counted record by record
+✔ 62-A5 a private value over two lines takes away its last line, not the whole file
+✔ 62-E1 a plain purchase does not go to the online orders; an online one does
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+✔ T1 good values: the file is mode 600 in a 700 folder, the answer is ok, nothing typed is shown
+✔ T2 swapped tokens: says what is wrong, shows no value, writes nothing
+✔ T2 a short app token: says what is wrong, shows no value, writes nothing
+✔ T2 a name instead of the member ID: says what is wrong, shows no value, writes nothing
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+✔ from is set by code: a model cannot pose as another agent
+✔ a purchase lands in the owner file and the CFO file, once each, and is read back
+✔ the same event twice is stored once and returns the first result
+✔ two real purchases of the same item in two requests are two events
+✔ a chief repeating a purchase the COO already published adds no second CFO line
+✔ a payment is linked to its plan by code
+✔ a crash between the two lines is completed at the next start without a duplicate
+✔ a crash after the event is stored but before its lines are planned is completed at start
+✔ budget.set appends a new line and never edits the old one
+✔ refused: card-like and token-like values, unknown agent, unknown type, a write the sender may not request
+✔ a malformed event gets a short error that says what to correct
+✔ deletes are refused
+✔ bus_read hides test items unless the caller names one or asks for them; spent counts paid only
+✔ bus_finish: only the agent the event is for can close it
+✔ the store keeps every state change in the history and only the state changes
+✔ event IDs and times are not mistaken for card numbers; a real card number is refused
+✔ every publish call is logged with its outcome (ok, duplicate, refused)
+ℹ tests 17
+ℹ pass 17
+ℹ fail 0
+✔ a calendar entry appends the journal line in today's format and never touches the header
+✔ non-blocking by default; block=busy only on the CEO's own words
+✔ code adds the privacy mark for the CHO and CFO and for private entries
+✔ a real conflict writes a conflict line and wakes the CoS
+✔ a moved entry: a calendar read lists only the new time
+✔ moving an entry that does not exist is refused with a short error
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+✔ a question wakes the agent in its own session and returns the answer
+✔ retries at most twice, then failed with one notice
+✔ a time limit per event, then failed with a notice
+✔ one failed try then success is done
+✔ an event left delivered by a restart is picked up and finished
+✔ an event past its limit that cannot be woken fails with a notice
+✔ an event still inside its limit is left alone by a second process
+✔ two processes cannot both claim one stale event
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+✔ 1 host message ID: two messages in the same minute are two purchases; a retry of one message is one
+✔ 1 a woken agent inherits the request of the event that woke it
+✔ 1 without a host ID the agent ID plus amount decides; a different amount is a different purchase
+✔ 2 new:true makes a second purchase even with the same request ID and amount
+✔ 3 two host messages of equal price through two agents are two purchases
+✔ 3 a repeat that code still detects tells the agent to say so
+✔ 4 item search ignores case and extra spaces; unknown names return the closest
+✔ 4 different items are never added together silently
+✔ 4 the same item with different capitals is one item for a repeat
+✔ 5 an event inside a busy multi-day trip is a conflict
+✔ 5 the calendar view lists a trip when asked about its second day
+✔ 5 an all-day entry ends at 00:00 of the day after
+✔ 6 an appointment with a start and no end gets one hour and says so
+✔ 6 a date with no time and no end is refused
+✔ 7 bus_read searches old state lines and marks them before the bus
+✔ 7 old moved entries without a moves mark list only the new time
+✔ 8 record.logged with a topic goes to the file the owner's index names
+✔ 8 an unknown topic returns the list of topics and writes nothing
+✔ 8 a topic whose index file name is not a plain file name is refused
+✔ 9 a calendar event cut by a crash after its line was written is closed at start without waking the CoS
+✔ 10 the bus arm policy denies every tool that can write a bus-owned file
+✔ 11 one notice per failed event goes through the send function, never twice
+✔ 1 the message_received hook stores the host message ID by session, and ignores events without one
+✔ 12 a correction replaces the paid amount and a refund takes it off; planned is never spent
+✔ 13 a step-limited bus refuses event types that are not on it yet
+✔ 14 view told: what the CEO last told an agent, not what the agent sent on
+✔ 14 a woken agent's event is not something the CEO told it
+✔ 15 a chief told directly about a purchase is its owner when it names none; the COO and the CFO must name one
+ℹ tests 28
+ℹ pass 28
+ℹ fail 0
+✔ 2 a purchase with a topic goes to the owner's topic file in the layout of its columns; the CFO line stays in the budget
+✔ 2 without a topic the purchase goes to the default owner file
+✔ 2 an unknown topic returns the topic list and writes nothing; a topic whose columns do not fit a purchase, or a csv file, is refused
+✔ 2 the topic index of the live layout (file column starts with state/) works for record.logged too
+✔ 3 spent gives one total per currency and never adds DOP to USD
+✔ 4 a bus line lost by a rewrite from an older copy is reported (event, no content) and not put back
+✔ 4 a line that is there twice is reported as doubled; a line put back by hand is no longer missing
+✔ 5 two real processes appending the same line write it once
+✔ 6 one generic alert per failed event, none for a good event, and a failing alert blocks nothing
+✔ 2 view topics lists the owner's topics a purchase can go to
+✔ 3 an item name with a remark in brackets is the same item: both purchases are added in spent
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+✔ A1 a refund told to the CHO for a CLO purchase is written in the CLO file (owner of the purchase), not the CHO file
+✔ A1 a correction told to the COO for a CHO purchase keeps the owner and the topic file of the purchase
+✔ A1 two owners hold the item and none is named: the bus refuses, lists both purchases, writes nothing; the answer names the owner and the refund goes there
+✔ A1 the same owner holds two purchases of the item: refused with the list; follows with the event ID of one of them works
+✔ A2 a purchase moves from the CLO to the CHO: a line in each file, no new CFO line, the total stays, the history shows both events
+✔ A2 any of the four agents may move; the CoS may not; the same owner, an unknown item and a repeat are refused or kept as one
+✔ A2 after a move, a refund follows the NEW owner and its file
+✔ A6 a purchase in the online-purchases file: dash in the delivery status column, the purchase status in the note
+✔ A7 an older line edited by an agent is reported once (agent, file, no content); lines appended after the bus line are not a change; putting it back clears it
+✔ A7 a file shortened after the bus wrote to it is reported as changed
+✔ A5 an open question is stored, listed for every agent, closed by another agent with the CEO's answer, and the pending request comes back
+✔ A5 an open question with a token-like value is refused; an empty question is refused; an open question is not woken or retried at start
+ℹ tests 12
+ℹ pass 12
+ℹ fail 0
+✔ B8 body measurements: the value goes under its column, run ID and event ID are filled, a dash where nothing was said
+✔ B8 a workout with seven values keeps every value in its column and a dash in the rest
+✔ B8 a date the CEO gave replaces today; a column named by its first words ('date') matches 'date of procedure'
+✔ B8 an unknown column is refused with the list of the topic's columns, and nothing is written
+✔ B8 a topic whose columns are not read, or a csv file, refuses values and says to use a note; the old note record still works
+✔ B8 view topics gives each topic's columns, so the agent knows the names
+✔ B9 a new topic makes the file (header + columns) and the index line; the first record then fits its columns
+✔ B9 an existing topic name, an unusable name or too few columns is refused; the same event twice is one topic; nothing is written on a refusal
+✔ B9 the COO may make a topic for an owner on the CEO's words; a crash between the index line and the header is completed without a double line
+✔ B10 a budget carries its period: week by default, month or year when said
+✔ B13 every event is one plain line in the day's Markdown file, appended by code; the lines read as sentences and carry the event ID
+✔ B13 the store is rebuilt from the log files alone: events, lines, states, results and notices equal the original (a mix of every event type)
+✔ B13 a crash between the lines of an event: the rebuilt store knows which lines were written, and recover completes the rest once
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0
+✔ B14 poor sleep: the CoS is woken once, its proposal comes back to the publisher, is stored as an open proposal, and nothing in the calendar changes
+✔ B14 an unknown alert kind is refused with the list; a secret is refused; the CoS may not raise a sleep alert for the CHO's area
+✔ B14 at most 3 reaction messages a day: the fourth is stored as skipped and nobody is woken
+✔ B14 quiet hours 22:00 to 07:00: the alert is held, nobody is woken; at 07:00 the next morning the reaction runs once and its proposal is open and not yet told
+✔ B14 no reaction to a reaction: an agent woken by an alert cannot raise an alert
+✔ B14 a purchase that takes a budget the CEO set over its amount raises one budget alert (by code); the CFO is woken, its text comes back to the publisher; a second purchase in the same month does not raise it again
+✔ B14 the alert-to-agent list is a config file: a changed list wakes the agent it names
+✔ B10 the entry name is <DOMAIN> - <Title> - <MMDDYYYY>-<NNNN>, the counter restarts for each date, a chief's domain is its own code, a given domain code wins
+✔ B10 a move appends the old entry again as moved (old name), then the new entry written; nothing is edited
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+✔ B10 delete: a request writes ONLY delete-pending-approval (same event ID as the entry) and the entry stays current
+✔ B10 delete: approve with his words writes deleted with the same event ID; asking again after that is refused
+✔ B10 delete: approved without a pending line only asks him, unless his words ORDER the delete; an order writes both lines at once
+✔ B10 delete: only the COO may publish a delete, ceo_words is needed, an unknown event ID is refused with a clear text, the deleted entry no longer blocks time
+✔ B10 delete: the same request twice writes one line (no doubles)
+✔ B8 a record with neither values nor a note is refused, so no value is ever lost silently
+✔ B10 block busy without the CEO's words is refused (never silently ignored); with his words it blocks
+✔ A the same CEO message with the same values is one record, whatever the agent calls the item the second time
+✔ A the same message twice stays one record after the store was rebuilt from the readable log
+✔ B10 an event ID in delete_of is never taken for a card number
+✔ B10 the CEO's approve words may hold a bus event ID whatever its digits are (code-made IDs are not card numbers)
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+✔ dup 1 the same message in another session: a record with other item and column wording but the same numbers is the same record
+✔ dup 2 in the same session two records with the same numbers are two records; another message with the same numbers is another record
+✔ dup 3 a budget told twice (other session) with other wording is one budget; two budgets of the same amount in one message stay two
+✔ dup 4 a calendar entry told twice (other session) with other wording but the same time is one entry
+✔ dup 5 a run ID the agent put among the values (different the second time) does not make the same message another record
+✔ budget a chief was told: the CLO may publish a budget the CEO told it (no agent-to-agent message exists after step 2); the CoS may not
+✔ owner of a new purchase: left out by the COO or the CFO, code uses the owner of the same item bought before; an unknown item says to ask the CEO and writes nothing
+✔ dup 6 the first wording keeps the run ID and the date in a note, the second holds the weight in a column: still the same message
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+✔ 58-1a all day: start day and end at midnight of the next day is ONE day
+✔ 58-1b all day: a start day alone is one day
+✔ 58-1c all day: start and end given as plain days, 20 to 22, are three days
+✔ 58-1d all day: end at midnight three days later is three days, and the answer says the days
+✔ 58-1e all day: an end before the start is refused and writes nothing
+✔ 58-2a csv topic: the bus reads the header, appends ONE quoted row, the event ID goes in its own column
+✔ 58-2b csv topic: a column name the header does not have is refused and nothing is written; the answer lists the header
+✔ 58-2c csv topic without an event ID column: the row has no ID, only the store has it; two equal rows from two requests are both kept, one request twice is one row
+✔ 58-2d csv topic: the read-back check catches a row that was removed or doubled
+✔ 58-2e csv topic: a crash between two lines of a purchase and a restart do not double the row
+✔ 58-2f the topics view shows the header columns of a csv topic
+✔ 58-3a view budget: the newest budget per item, from old lines and bus events together
+✔ 58-3b view budget with item: only that item; unknown item says so and lists the names
+✔ 58-3c search of old lines says when a newer budget record exists
+✔ 58-3d a budget that has only one record is not marked as replaced
+✔ 58-4a the defaults in code are the file reactions.default.json (one place for the wording)
+✔ 58-4b an installed reactions.json that differs from the defaults is reported by name; a copy of the defaults is not
+✔ 58-5a a check that throws: one phone alert, not one every 15 seconds; the next failure after a good run alerts again
+✔ 58-5b a check that has not finished for 5 minutes: one phone alert; none before; none again while it hangs
+✔ 58-5c a failing alert command never breaks the check
+✔ 58-5d a good check sends nothing and never runs twice at once
+✔ 58-6a the checks themselves find an unclosed open and a Linux-only command
+✔ 58-6b no Python script in the repo leaves a file open
+✔ 58-6c the scripts the CEO runs on a Mac (restore-backup.sh and the calendar scripts) use nothing Linux-only
+✔ 58-7 the tool definitions: three tools, each with name, description and parameters; the all-day rule and the budget view are stated in them
+✔ 58-8 rebuild from the log, then the same host message in another session worded differently: still one record
+ℹ tests 26
+ℹ pass 26
+ℹ fail 0
+✔ A1 'delete the dentist' with the bank visit picked: nothing is deleted
+✔ A2 'remove the tent from my shopping list' with the gym picked: nothing is deleted
+✔ A3 two dentist entries: nothing is deleted and both are offered
+✔ A4 the right entry, named by a title word or by its ID, is deleted
+✔ A5 'tax appointment' is not ambiguous because another entry is an appointment too
+✔ B1 'Watched Arrow' with season 1 and episode 1 made up by the model: both count as missing
+✔ B2 his numbers count: s1e2
+✔ B2 his numbers count: digits
+✔ B2 his numbers count: number words
+✔ B2 his numbers count: an earlier message
+✔ B3 a made-up weight is refused, his weight is stored
+✔ C1 yoga 30 and stretching 30 are two records without new
+✔ C2 the same when only the item names the thing, and without a topic
+✔ C3 the same thing with the same numbers is still one
+✔ R1 done again after a stop: what was already stored is not stored twice, in other words either
+✔ 62-E5 a length he said in hours counts when the field is in minutes, and the other way round; a made-up length still counts as missing
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+✔ 59-1a the tool definition carries delete_of, ceo_words, approved, order and reason
+✔ 59-1b the delete question is a pending request and he is told what to reply
+✔ 59-1c approved: his message holds approve and the event ID
+✔ 59-1d 'Yes, approve <ID>.' also works
+✔ 59-1e the model says approved, the message is a quoted approval: nothing is deleted
+✔ 59-1e the model says approved, the message is a mention: nothing is deleted
+✔ 59-1e the model says approved, the message is a question: nothing is deleted
+✔ 59-1e the model says approved, the message is a refusal: nothing is deleted
+✔ 59-1e the model says approved, the message is a negation after the word: nothing is deleted
+✔ 59-1e the model says approved, the message is a wrong ID: nothing is deleted
+✔ 59-1e the model says approved, the message is another ID: nothing is deleted
+✔ 59-1e the model says approved, the message is no approval at all: nothing is deleted
+✔ 59-1f approve with the exact ID deletes, also when nothing was pending (changed by the CEO after the Slack test)
+✔ 59-1g without the CEO's message (a woken agent) the model cannot approve or order
+✔ 59-1h order: his words stand in his message with a delete word
+✔ 59-1i the model says order, his words are not in the message: pending, nothing is deleted
+✔ 59-1i the model says order, no delete word: pending, nothing is deleted
+✔ 59-1i the model says order, a question: pending, nothing is deleted
+✔ 59-1i the model says order, a negation: pending, nothing is deleted
+✔ 59-1j a second question while one is pending says it waits, and writes nothing
+✔ 59-fix-2 a wrong status is put right by a new entry; the old one is not edited
+ℹ tests 21
+ℹ pass 21
+ℹ fail 0
+✔ 59-2a purchase, then a record without a topic of the same item and owner: only the purchase is stored, and the result says so
+✔ 59-2b the item may be named shorter in one of the two
+✔ 59-2c a record that reads as a purchase and comes FIRST is refused, so only the purchase can be stored
+✔ 59-2d the agent can say it is no purchase: new true stores the record
+✔ 59-2e a record in a topic with its own fields stays allowed beside the purchase
+✔ 59-2f same owner, topic and numbers in one message: the second is a duplicate and the agent is told how to add a real second one
+✔ 59-2g 30 minutes in the morning and 30 in the evening give two when the agent says new true
+✔ 59-2h another message with the same numbers is stored
+✔ 59-2i field names match without capitals, spaces, hyphens and underscores
+✔ 62-E3 the purchase and a record of the same thing in the same topic from one message: only the purchase is stored; another thing is stored
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+✔ 59-3j a status his words do not support counts for nothing: season and episode are asked for
+✔ 59-3k with his word for it the status stands
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+✔ 59-3a Arrow s1e2 is complete: stored with typed values, and the line is made from them
+✔ 59-3b Watched Arrow: nothing is stored and the result names season and episode
+✔ 59-3c I dropped Arrow is complete
+✔ 59-3d a wrong type, a wrong choice, a rating out of range, an unknown field: refused, nothing stored
+✔ 59-3e body measurements: real number fields, code puts them in measurement details
+✔ 59-3f no measurement at all is refused; a measurement in the note is refused
+✔ 59-3g a new topic with fields: code writes the definition, and records are checked against it
+✔ 59-3h a new optional field later: old lines stay, the new value is written with its name
+✔ 59-3i vehicle maintenance in the csv: a field without a column is kept in the note
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+✔ 61-B1 killed at every step of a save, then started again: purchase
+✔ 61-B1 killed at every step of a save, then started again: record
+✔ 61-B1 killed at every step of a save, then started again: correction
+✔ 61-B1 killed at every step of a save, then started again: calendar
+✔ 61-B1 killed at every step of a save, then started again: delete
+✔ 61-B2 the log line is on disk before the database commits, and Saved comes after both
+✔ 61-B3 the log cannot be written: the folder has no write rights
+✔ 61-B3 the log cannot be written: the folder is gone
+✔ 61-B3 the log cannot be written: the disk is full (every write to a file fails)
+✔ 61-B3 the log cannot be written: the disk is full in the middle of a line
+✔ 61-B3 a topic file that cannot be written: not told Saved, one alert, finished by itself later, once
+✔ 61-B4 a half line at the end harms no other line; it is counted, alerted once and left as it is
+✔ 61-B4 a damaged line in the middle, a changed number and a removed line are each found; the rebuild ends with an error and keeps the rest
+✔ 61-B5 a row changed or removed in the database is found, and a log that stands beside an empty database is not written to
+✔ 61-B6 rebuilt from the log alone the store is the same, table by table, and takes the place of the old one
+✔ 61-B7 a store and a log from before this handover go on working; old lines stay as they are; an old difference is counted and not repaired
+✔ 61-B two processes at once: nothing lost or doubled, the log in order
+✔ 61-B a save that reached the log and not the database is taken over at the next start, half of a save is marked as never confirmed
+✔ 61-B done again after a stop in other words: a budget and a calendar entry stay one, and he is told Saved
+ℹ tests 19
+ℹ pass 19
+ℹ fail 0
+✔ 61-R1 an empty field counts as not given, in every view
+✔ 61-R2 a date that is no date gets an answer that says what to correct
+✔ 61-R3 a watched show without its topic is not stored as a loose note (it lost the season and the episode)
+✔ 61-R4 a loose (one hour) above the Saved line of a calendar entry is dropped, a clash stays
+✔ 62-E2 a watched show with the general topic lifestyle is not stored as a loose note either
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0

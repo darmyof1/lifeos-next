@@ -14,11 +14,13 @@ import { createBus } from "../bus/src/bus.js";
 import { TOOL_SPECS } from "../bus/src/toolspec.js";
 import { makeChecker } from "../bus/src/checker.js";
 import { check as filter, stoppedAnswer, KIND_WORDS, flat } from "./filter.mjs";
+import { withVoice, roleText, allowed, onlyKnownNumbers, oneNewSentence, isQuestion } from "./voice.mjs";
+import { ideaFor } from "./ideas.mjs";
 import { beforeModel, cleanOwn, requestInstead, offerYes } from "./program.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const AGENT = "coo";                       // the bus knows the one agent as the COO: it may publish for every owner
-const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked", "owner.changed", "ceo.asked", "topic.created", "topic.field_added", "alert.raised"];
+const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked", "owner.changed", "ceo.asked", "topic.created", "topic.field_added"];   // an alert is raised by code only (ideas.mjs)
 const PRICE = { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 };   // USD per million tokens, from the model catalog of the host
 const HISTORY = 12, ROUNDS = 12, TRIES = 3, BACKOFF = (process.env.C_BACKOFF_MS ?? "0,2000,5000").split(",").map(Number);   // C_BACKOFF_MS is for the tests
 
@@ -63,7 +65,10 @@ export function openHistory(home) {
   const pending = () => { const r = db.prepare("select v from asked where k = 2").get(), v = r ? JSON.parse(r.v) : null; return v && Date.now() - v.ts < 86400000 ? v : null; };   // a change he was asked about and has not answered
   const setPending = (v) => (v ? db.prepare("insert into asked (k, v) values (2,?) on conflict(k) do update set v = excluded.v").run(JSON.stringify({ ...v, ts: Date.now() })) : db.prepare("delete from asked where k = 2").run());
   const asked = (messageId) => { const r = db.prepare("select v from asked where k = 1").get(); if (!r) return null; const v = JSON.parse(r.v); if (v.seen && v.seen !== messageId) { setAsked(null); return null; } setAsked({ ...v, seen: messageId ?? "-" }); return v; };
-  return { asked, setAsked, pending, setPending, last: (scope) => db.prepare("select role, content from (select id, role, content from msgs where scope = ? order by id desc limit ?) order by id").all(scope, HISTORY),
+  // a record he began and that still lacks something ("Watched Arrow"): what he said of it, for one hour, in the same conversation
+  const draft = (scope) => { const r = db.prepare("select v from asked where k = 3").get(), v = r ? JSON.parse(r.v) : null; return v && v.scope === scope && Date.now() - v.ts < 3600000 ? v : null; };
+  const setDraft = (v) => (v ? db.prepare("insert into asked (k, v) values (3,?) on conflict(k) do update set v = excluded.v").run(JSON.stringify({ ...v, ts: Date.now() })) : db.prepare("delete from asked where k = 3").run());
+  return { draft, setDraft, asked, setAsked, pending, setPending, last: (scope) => db.prepare("select role, content from (select id, role, content from msgs where scope = ? order by id desc limit ?) order by id").all(scope, HISTORY),
            add: (scope, role, content) => filter(content).ok && db.prepare("insert into msgs (scope, role, content, ts) values (?,?,?,?)").run(scope, role, content, Date.now()), close: () => db.close() };
 }
 
@@ -117,8 +122,9 @@ export function compose(text, says, message, file = false) {
 const FILE_NOTE = "A picture or file came with this message. You cannot see it. Record only what his words say. Never ask him to send or upload it.";
 const NO_PICTURES = "I can't see pictures yet.";
 // ---- one turn: messages in, tool calls run, ONE answer out
-export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null, pre = null, file = false, waiting = null }) {
-  const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [...(pre?.says ?? [])], error: null, ask: null };
+export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null, pre = null, file = false, waiting = null, draft = null }) {
+  const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [...(pre?.says ?? [])], error: null, ask: null, own: "", draft };
+  const results = [], news = []; let looked = false, again_ = false;   // what the tools gave in this turn: the numbers he may be told, and what is news to him
   let other = false;   // something in this answer besides a delete question asks him
   const earlier = hist.last(scope), clean = earlier.filter((m) => filter(m.content).ok); let left = earlier.length - clean.length;
   const finish = (reply) => (left ? `${reply}\n${leftLine(left)}`.trim() : reply);
@@ -147,7 +153,17 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       const c = cleanOwn(said_, out.says, ceoMessage);
       if (c.approval && ceoMessage !== null && !out.says.some((s) => s.del)) addSay(out.says, await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: said_, ceoWords }));
       const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, ceoMessage).own, root, other });
-      out.says = y.says; out.ask = y.ask; out.other = other; out.reply = finish(compose(said_, out.says, ceoMessage, file)); return out;
+      let own = cleanOwn(said_, out.says, ceoMessage, file).own;
+      try { if (ceoMessage !== null && own && !/^(ok|okay|done|noted)[.!]?$/i.test(own)) {
+        const plainFact = out.says.some((s) => s.saved && !s.ask) && out.says.every((s) => s.saved) && !other && !isQuestion(ceoMessage) && !own.includes("?");
+        const seen = onlyKnownNumbers(own, allowed(results, [...ceoWords, ...out.says.map((s) => s.text)], clock()));   // a number that stands in no result of this turn and not in his words is not sent
+        if (seen.bad.length && !plainFact && !again_ && round < ROUNDS - 1) {
+          again_ = true; input.push(...items, { role: "user", content: `(The program, not him: ${seen.bad.join(", ")} stands in no result of this turn and not in his message, so your answer was not sent. Look it up with bus_read (numbers, spent, budget, calendar, search), or answer again without it. Never count, add or convert yourself.)` }); continue;
+        }
+        own = plainFact ? oneNewSentence(seen.text, ceoMessage, news) : seen.text;
+        if (!plainFact && seen.bad.length && isQuestion(ceoMessage)) own = own ? `${own} (I left out a number that I could not check.)` : out.says.length ? "" : looked ? "I found records, but I could not check the numbers of my answer, so I do not send it. Ask me again, or in other words." : "I have no number for that in your records, so I give you none.";
+      } } catch (e) { log("a voice failed"); own = out.says.length ? "" : "I could not check my answer against your records, so I do not send it."; }   // a fault here never hides what was saved
+      out.own = own; out.found = looked; out.says = y.says; out.ask = y.ask; out.other = other; out.reply = finish(compose(own || (out.says.length ? "" : said_ && !own ? "OK" : ""), out.says, ceoMessage, file)); return out;
     }
     input.push(...items);   // the model's own items (reasoning comes encrypted when store is false), then the results
     // among the publishes of one answer the purchases run first, so a record of the same thing is seen as that purchase; the other calls keep their place
@@ -159,15 +175,18 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       if (!result) {
         try {
           if (name === "bus_publish" && pre?.ids?.has(args.delete_of)) result = { ok: true, note: "the program already handled this" };
-          else if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo }); const again = say?.confirm && waiting && say.confirm.text === waiting.text && !/\d|\b(chang|correct|fix|wrong|instead|refund|return|mov|yes|yep|ok|okay|sure|please|that|do it|s[ií]\b)/i.test(ceoMessage ?? "");
+          else if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo, draft });
+            if (args.type === "record.logged") { if (rest.missing && rest.given && Object.keys(rest.given).length) out.draft = { owner: args.owner, topic: args.topic, values: { ...(out.draft && out.draft.topic === args.topic ? out.draft.values : {}), ...rest.given } }; else if (rest.ok && out.draft && out.draft.topic === args.topic) out.draft = null; if (rest.given) delete rest.given; }
+            if (rest.last_time) news.push(rest.last_time); const again = say?.confirm && waiting && say.confirm.text === waiting.text && !/\d|\b(chang|correct|fix|wrong|instead|refund|return|mov|yes|yep|ok|okay|sure|please|that|do it|s[ií]\b)/i.test(ceoMessage ?? "");
             if (again) { result = { ok: false, error: "nothing was changed: this message is about something else, and he was already asked about that change. Answer this message only." }; } else { addSay(out.says, say); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; } }
-          else if (name === "bus_read") result = bus.read(AGENT, args);
+          else if (name === "bus_read") { result = args.view === "purchases" ? { ok: false, error: "unknown view" } : bus.read(AGENT, args); if (!["open", "topics"].includes(args.view)) { news.push(result); if (result.ok && (result.count || result.found || result.entries?.length || result.budgets?.length)) looked = true; } }
           else if (name === "bus_finish") result = bus.finish(AGENT, args);
-          else if (name === "read") result = readState(root, args.path);
+          else if (name === "read") { result = readState(root, args.path); if (result.ok) { news.push(result.text); looked = true; } }
           else result = { ok: false, error: "unknown tool" };
         } catch { result = { ok: false, error: "the tool failed" }; }
       }
       const seen = leaveOut(result); if (seen.left) { left += seen.left; result = { ...seen.value, left_out: `${seen.left} left out: they hold something private. He is told so automatically.` }; }
+      results.push(result);
       input.push({ type: "function_call_output", call_id: tc.call_id, output: JSON.stringify(result).slice(0, 30000) });
     }
   }
@@ -200,26 +219,33 @@ export async function handle({ home, channel = "inbox", session = null, messageI
   const soft = async (fn) => { try { return await fn(); } catch (e) { if (!storage(e)) throw e; } };   // a full disk here must not hide what was saved or not
   try {
     const sessionKey = `agent:${AGENT}:explicit:${session ?? channel}`; if (messageId) await soft(() => store.recordInbound(sessionKey, String(messageId)));
-    const system = instructions();
+    const base = instructions(), system = withVoice(base, channel);
     const notifyFile = process.env.BUS_NOTIFY_RECORD || path.join(busDir, "notices.jsonl");
     const alert = alerter(alertCommand);
     let bus;
     const total = { cost: 0, calls: 0 };
     // a reaction wakes the SAME agent: one model turn on the event's message; its answer is the proposal
-    const wake = async ({ sessionKey: sk, message }) => { const r = await runTurn({ bus, hist, root, scope: sk, sessionKey: sk, text: message, system, budget }); total.cost += r.cost; total.calls += r.calls; return r.error ? { ok: false, error: r.error } : { ok: true, text: r.reply }; };
-    bus = createBus({ store, root, wake, notify: async (n) => { fs.appendFileSync(notifyFile, JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; }, alert, allowedTypes: TYPES, limits: { retries: 2, wakeMs: 120000 }, reactionsFile: path.join(busDir, "reactions.json") });
+    const wake = async ({ sessionKey: sk, message }) => { const r = await runTurn({ bus, hist, root, scope: sk, sessionKey: sk, text: message, system: base, budget }); total.cost += r.cost; total.calls += r.calls; return r.error ? { ok: false, error: r.error } : { ok: true, text: r.reply }; };
+    bus = createBus({ store, root, wake, notify: async (n) => { fs.appendFileSync(notifyFile, JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; }, alert, allowedTypes: TYPES, limits: { retries: 2, wakeMs: 120000 }, reactionsFile: path.join(busDir, "reactions.json"), ideas: true });
     await soft(() => bus.recover()); await soft(() => compareDaily(home, bus, log));
     if (redo) redo = { used: new Set(), ...redo, before: redo.before ?? store.db.prepare("select coalesce(max(seq), 0) n from events").get().n };   // done again: everything the first try stored is in the store by now
     const t0 = Date.now(), scope = session ?? channel, marker = await soft(() => hist.asked(messageId)) ?? null, lastAnswer = hist.last(scope).filter((m) => m.role === "assistant").pop()?.content ?? null;
     const pre = await beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending: hist.pending() });
     const r = pre && pre.reply !== undefined ? { reply: pre.reply, cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: pre.says, ask: pre.ask, error: null }
-      : await runTurn({ bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre, file, waiting: hist.pending() });
+      : await runTurn({ log, bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre, file, waiting: hist.pending(), draft: hist.draft(scope) });
     if (redo && messageId) for (const e of store.db.prepare("select id from events where request_id = ? and seq <= ? and state = 'done' order by seq").all("msg:" + messageId, redo.before)) {   // the first try saved it: he is told, also when the model does not name it again
       if (r.says.some((s) => s.id === e.id)) continue; const s = bus.told(e.id);
       if (s?.saved && !s.ask && !r.reply.includes(s.text)) { r.says.push(s); r.reply = [/^(ok|okay|done|noted)[.!]?$/i.test(r.reply) ? "" : r.reply.replace(/\n?Nothing new was saved from this message\.$/, "").replace(/Nothing was recorded\.$/, "Only what is listed below was saved."), s.text].filter(Boolean).join("\n"); }
     }
-    if (file && !r.error) r.reply = r.says.length || r.other ? `${r.reply}\nThe picture was not read: ${NO_PICTURES}` : `${NO_PICTURES} Nothing was saved.`;
+    // code looks at what was saved and starts the one idea; it never stands in the way of the answer
+    const idea = r.error ? null : await soft(async () => { try { return await ideaFor({ bus, root, requestId: messageId ? "msg:" + messageId : store.db.prepare("select request_id r from events where ts >= ? order by seq desc limit 1").get(t0)?.r, message: text, role: roleText(channel), now: clock(), word: async (sys, facts) => {
+      if (budget && !budget.ok()) return null; const c = await callModel({ instructions: sys, input: [{ role: "user", content: facts }], store: false }); if (!c.ok) return null; const u = c.body.usage; total.cost += costOf(u); total.calls += 1; budget?.add(costOf(u));
+      return (c.body.output ?? []).filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((x) => x.text ?? "").join(""); } }); } catch (e) { if (storage(e)) throw e; log("an idea failed"); return null; } });
+    r.idea = idea ?? null;
+    if (idea) { const keep = isQuestion(text) || r.other || r.says.some((s) => !s.saved && !/^Not on the calendar/.test(s.text)) ? r.own ?? "" : ""; r.idea = idea; r.reply = [keep, idea.text, ...r.says.map((s) => s.text)].filter(Boolean).join("\n"); r.other = true; }
+    if (file && !r.error) r.reply = r.says.length || r.other || (isQuestion(text) && r.found && r.own) ? `${r.reply}\nThe picture was not read: ${NO_PICTURES}` : `${NO_PICTURES} Nothing was saved.`;
     await soft(() => { hist.setAsked(r.ask ? { scope, ...r.ask } : r.other || /\?/.test(r.reply) ? { scope, kind: "other" } : null);
+    if (r.draft === null) hist.setDraft(null); else if (r.draft && r.draft !== undefined && !r.draft.ts) hist.setDraft({ ...r.draft, scope });
     if (r.ask?.kind === "change") hist.setPending({ params: r.ask.params, text: r.ask.text });
     else if (pre?.drop || r.says.some((s) => s.changed)) hist.setPending(null);
     hist.add(scope, "user", `Channel: ${channel}\n${text}`); hist.add(scope, "assistant", r.reply); });
@@ -232,6 +258,6 @@ export function closeQuestions(home, scope, answer = null) { try { const h = ope
 async function main() {
   if (process.argv.includes("--check")) { const log = await check(path.resolve(arg("home"))); if (log) delete log.damaged_marks; return console.log(JSON.stringify({ checked: true, log })); }
   const r = await handle({ home: path.resolve(arg("home")), channel: arg("channel", "inbox"), session: arg("session"), messageId: arg("message-id"), file: process.argv.includes("--file"), text: fs.readFileSync(0, "utf8").trim() });
-  console.log(JSON.stringify({ reply: r.reply, cost: r.cost, calls: r.calls, tokens: r.tokens, tools: r.tools, error: r.error, secs: r.secs }));
+  console.log(JSON.stringify({ reply: r.reply, cost: r.cost, calls: r.calls, tokens: r.tokens, tools: r.tools, error: r.error, secs: r.secs, idea: r.idea?.kind, idea_by: r.idea?.by, idea_rejected: r.idea?.rejected }));
 }
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch((e) => { console.log(JSON.stringify({ reply: "I could not finish. Nothing was recorded.", cost: 0, calls: 0, tools: [], error: "program error: " + (e?.code ?? e?.name ?? "error") })); process.exit(0); });
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch((e) => { console.log(JSON.stringify({ reply: "I could not finish.", cost: 0, calls: 0, tools: [], error: "program error: " + (e?.code ?? e?.name ?? "error") })); process.exit(0); });

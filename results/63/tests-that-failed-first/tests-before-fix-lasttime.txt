@@ -1,0 +1,32 @@
+✖ 63-X2 the last time is the newest one of all lines, old and new; a clock time in the records does not break the sentence (351.311967ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 539.889903
+
+✖ failing tests:
+
+test at app/tests/ideas.test.js:119:1
+✖ 63-X2 the last time is the newest one of all lines, old and new; a clock time in the records does not break the sentence (351.311967ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Saved: body measurements: weight 80.2 kg'
+  - 'Down 1.5 kg since the last one, 9 days ago.\n' +
+  -   'Saved: body measurements: weight 80.2 kg'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ideas.test.js:122:113)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: body measurements: weight 80.2 kg',
+    expected: 'Down 1.5 kg since the last one, 9 days ago.\nSaved: body measurements: weight 80.2 kg',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -14,10 +14,11 @@ export function approvalIn(message, id) {
 }
 // An order: the quoted words stand word for word in his message, and a sentence with a delete word is an order (no question, wish, "maybe" or refusal).
 const DELETE_WORD = /\b(delete|remove|cancel|erase|drop|clear)\b/i;
+const MANY = /\b(all|every|everything|each|both|entire|whole|any|todos?|todas?)\b(?![- ]day)/i;   // many at once is never an order for one entry: each is asked first (handover 63)
 export function orderIn(message, words) {
   const w = norm(words);
   if (!w || !norm(message).includes(w)) return false;
-  return sentences(unquoted(message)).some((s) => DELETE_WORD.test(s) && !s.endsWith("?") && !NEGATION.test(s) && !/\b(can|could|would|should|shall|may|might|maybe|if|wish|thinking|wonder)\b/i.test(s));
+  return sentences(unquoted(message)).some((s) => DELETE_WORD.test(s) && !MANY.test(s) && !s.endsWith("?") && !NEGATION.test(s) && !/\b(can|could|would|should|shall|may|might|maybe|if|wish|thinking|wonder)\b/i.test(s));
 }
 
 // Which calendar entry does his order name? (correction A) Its event ID, or words of its title in a sentence that orders a delete. Most title words wins;

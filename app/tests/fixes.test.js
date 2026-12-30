@@ -109,7 +109,7 @@ test("F8a a note that only repeats the values is not stored; a note that adds so
 });
 test("F8b no sentence that repeats the Saved line, never 'the CEO', health not health-plan", async () => {
   const home = mkHome(); const r = await send(home, "Slept 7 hours", [callsOf(pub({ type: "record.logged", owner: "cho", item: "sleep", note: "Slept 7 hours" })), say("I recorded your sleep. The CEO must be rested. Sleep well tonight.")]);
-  assert.equal(r.reply, "Sleep well tonight.\nSaved: health: sleep, Slept 7 hours");
+  assert.equal(r.reply, "Saved: health: sleep, Slept 7 hours");
   const d = await send(mkHome(), "dentist on Jan 5 at 3pm", [callsOf(pub({ type: "calendar.requested", title: "Dentist", start: "2027-01-05 15:00" })), say("Your dentist appointment is scheduled for Tuesday, January 5.")]);
   assert.equal(d.reply, "Saved: calendar: Dentist, 2027-01-05 15:00 to 16:00");
 });
@@ -119,7 +119,7 @@ test("F9 event IDs use the AST date and time", async () => {
   assert.equal(e.id.slice(4, 18), new Date(e.ts - 4 * 3600000).toISOString().replace(/[-:T]/g, "").slice(0, 14));
 });
 // the sentences the real model wrote in the check: they only restate the Saved line
-test("F8c a restated calendar entry or new topic is dropped; a warning about a clash stays", async () => {
+test("F8c a restated calendar entry or new topic is dropped; a clash the calendar does not hold is not told", async () => {
   for (const s of ["OK. The dentist appointment is set for 3:00–4:00 p.m. tomorrow.", "It’s set for tomorrow, 3:00–4:00 PM."]) {
     const r = await send(mkHome(), "dentist on Jan 5 at 3pm", [callsOf(pub({ type: "calendar.requested", title: "Dentist", start: "2027-01-05 15:00" })), say(s)]);
     assert.equal(r.reply, "Saved: calendar: Dentist, 2027-01-05 15:00 to 16:00", s);
@@ -129,7 +129,7 @@ test("F8c a restated calendar entry or new topic is dropped; a warning about a c
     assert.match(r.reply, /^Saved: new topic plants .*\(required: plant, what I did\)$/, s);
   }
   const w = await send(mkHome(), "dentist on Jan 5 at 3pm", [callsOf(pub({ type: "calendar.requested", title: "Dentist", start: "2027-01-05 15:00" })), say("Heads up: this overlaps your 3:30 PM call.")]);
-  assert.match(w.reply, /^Heads up/);
+  assert.equal(w.reply, "Saved: calendar: Dentist, 2027-01-05 15:00 to 16:00");   // since handover 63 code finds the overlaps; there is no 3:30 call
 });
 test("F5b nothing of the model stands above the delete question about confirming or the program", async () => {
   const { q, id } = await asked({ extra: "The program asks you to confirm." }); assert.equal(q.reply, QUESTION(id));

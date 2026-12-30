@@ -1,0 +1,68 @@
+channels  39 of 40 | seconds: middle 4.5, highest 14.0 | USD per request: mean 0.00043, middle 0.00039 | ideas [(32, 'calendar.overlap', 'model'), (38, 'sleep.low', 'model')]
+inbox     39 of 40 | seconds: middle 4.7, highest 14.7 | USD per request: mean 0.00041, middle 0.00035 | ideas [(32, 'calendar.overlap', 'model'), (38, 'sleep.low', 'model')]
+novoice   40 of 40 | seconds: middle 4.2, highest 13.3 | USD per request: mean 0.00042, middle 0.00037 | ideas [(32, 'calendar.overlap', 'model'), (38, 'sleep.low', 'model')]
+ channels 2: bench press 4x8 at 62.5 kg, rpe 7, took me 25 min
+   with    [('cho/workout-tracker.md', '2026-12-30 | bench press | — | — | — | 4 | 8 | 62.5 kg | — | — | 7 | 25 min | — | — | — | 4 sets of 8 at 62.5 kg, rpe 7; took 25 minutes. | # | #')]
+   without [('cho/workout-tracker.md', '2026-12-30 | bench press | — | — | — | 4 | 8 | 62.5 kg | — | — | 7 | 25 min | — | — | — | — | # | #')]
+ channels 6: finished season 2 of Severance last night
+   with    [('clo/tv-shows.md', '2026-12-30 | severance | 2 | — | finished | — | finished season 2 last night | # | #')]
+   without [('clo/tv-shows.md', '2026-12-30 | severance | 2 | — | finished | — | finished last night. | # | #')]
+ channels 8: My left knee hurts a bit after today's run
+   with    [('cho/health-plan.md', "2026-12-30 | left knee pain | a bit after today's run. | run: # | event: #")]
+   without [('cho/health-plan.md', "2026-12-30 | left knee pain | hurts a bit after today's run | run: # | event: #")]
+ channels 9: I want to track my plants: date, plant, what I did, how it looks.
+   with    [('clo/plants.md', '2026-12-30 | monstera | watered | there is a new leaf coming | # | #')]
+   without [('clo/plants.md', '2026-12-30 | monstera | watered | a new leaf coming | # | #')]
+ channels 10: Start a log for my migraines: date, start time, how long, trigger, pain from 1 t
+   with    [('cho/migraines.md', '2026-12-30 | 2:00 pm ast | 180 minutes | probably the sun | 6 | # | #'), ('cho/migraines.md', 'date | start time | duration | trigger | pain | run id | event id'), ('cho/topics.md', '- migraines | state/migraines.md | date, start time, duration, trigger, pain, run id, event id | 2026-12-30 (#')]
+   without [('cho/migraine-log.md', '2026-12-30 | 2 pm | 180 minutes | probably the sun | 6 | # | #'), ('cho/migraine-log.md', 'date | start time | how long | trigger | pain | run id | event id'), ('cho/topics.md', '- migraine log | state/migraine-log.md | date, start time, how long, trigger, pain, run id, event id | 2026-12-30 (#')]
+ channels 29: Put pay the electricity bill on the calendar for January 5 at 9 am, 15 minutes
+   with    [('cos/calendar-journal.md', 'cfo - pay electricity bill - 01052027-0001 | 2027-01-05 # | 2027-01-05 # | written | # | # | ceo')]
+   without [('cos/calendar-journal.md', 'cfo - pay the electricity bill - 01052027-0001 | 2027-01-05 # | 2027-01-05 # | written | # | # | ceo')]
+ channels 32: Add a call with Pedro on January 21 at 10 am
+   with    [('cos/calendar-journal.md', 'coo - call with pedro - 01212027-0002 | 2027-01-21 # | 2027-01-21 # | conflict | # | # | ceo | reason=overlaps cco - board meeting - 01212027-0001')]
+   without [('cos/calendar-journal.md', 'cso - call with pedro - 01212027-0002 | 2027-01-21 # | 2027-01-21 # | conflict | # | # | ceo | reason=overlaps cco - board meeting - 01212027-0001')]
+ channels 34: Can you remove the electricity bill from the calendar?
+   with    [('cos/calendar-journal.md', 'cfo - pay electricity bill - 01052027-0001 | 2027-01-05 # | 2027-01-05 # | delete-pending-approval | # | # | ceo | bus=#')]
+   without [('cos/calendar-journal.md', 'cfo - pay the electricity bill - 01052027-0001 | 2027-01-05 # | 2027-01-05 # | delete-pending-approval | # | # | ceo | bus=#')]
+ channels 38: only slept 4.5 hours, feel terrible
+   with    [('cho/health-plan.md', '2026-12-30 | sleep | slept 4.5 hours | run: # | event: #')]
+   without [('cho/health-plan.md', '2026-12-30 | sleep | slept 4.5 hours. | run: # | event: #')]
+ channels 39: Weighed 80.2 this morning
+   with    [('cho/body-measurements.md', '2026-12-30 | morning | weight 79.2 kg | corrected weight from earlier entry. | # | #')]
+   without [('cho/body-measurements.md', '2026-12-30 | morning | weight 79.2 kg | correction: meant 79.2, not 80.2. | # | #')]
+channels same saved lines as without voices: 30 of 40
+ inbox 2: bench press 4x8 at 62.5 kg, rpe 7, took me 25 min
+   with    [('cho/workout-tracker.md', '2026-12-30 | bench press | — | — | — | 4 | 8 | 62.5 kg | — | — | 7 | 25 min | — | — | — | 4 sets of 8 reps at 62.5 kg; rpe 7; took 25 min. | # | #')]
+   without [('cho/workout-tracker.md', '2026-12-30 | bench press | — | — | — | 4 | 8 | 62.5 kg | — | — | 7 | 25 min | — | — | — | — | # | #')]
+ inbox 4: Rocky got his deworming pill today
+   with    [('clo/pet-care.md', '2026-12-30 | deworming pill | rocky | today | # | #')]
+   without [('clo/pet-care.md', '2026-12-30 | deworming pill | rocky | got it today | # | #')]
+ inbox 6: finished season 2 of Severance last night
+   with    [('clo/tv-shows.md', '2026-12-30 | severance | 2 | — | finished | — | finished last night | # | #')]
+   without [('clo/tv-shows.md', '2026-12-30 | severance | 2 | — | finished | — | finished last night. | # | #')]
+ inbox 8: My left knee hurts a bit after today's run
+   with    [('cho/health-plan.md', "2026-12-30 | left knee pain | a bit of pain after today's run. | run: # | event: #")]
+   without [('cho/health-plan.md', "2026-12-30 | left knee pain | hurts a bit after today's run | run: # | event: #")]
+ inbox 9: I want to track my plants: date, plant, what I did, how it looks.
+   with    [('clo/plants.md', '2026-12-30 | monstera | watered | new leaf coming | # | #')]
+   without [('clo/plants.md', '2026-12-30 | monstera | watered | a new leaf coming | # | #')]
+ inbox 10: Start a log for my migraines: date, start time, how long, trigger, pain from 1 t
+   with    [('cho/health-plan.md', '2026-12-30 | migraine | 2026-12-30, started 2 pm; lasted 3 hours; trigger probably the sun; pain 6/10. | run: # | event: #')]
+   without []
+ inbox 30: I'm in Santiago from January 15 to 17, put it as all-day
+   with    [('cos/calendar-journal.md', 'coo - santiago - 01152027-0001 | 2027-01-15 # | 2027-01-18 # | written | # | # | ceo')]
+   without [('cos/calendar-journal.md', 'clo - santiago - 01152027-0001 | 2027-01-15 # | 2027-01-18 # | written | # | # | ceo')]
+ inbox 32: Add a call with Pedro on January 21 at 10 am
+   with    [('cos/calendar-journal.md', 'coo - call with pedro - 01212027-0002 | 2027-01-21 # | 2027-01-21 # | conflict | # | # | ceo | reason=overlaps cco - board meeting - 01212027-0001')]
+   without [('cos/calendar-journal.md', 'cso - call with pedro - 01212027-0002 | 2027-01-21 # | 2027-01-21 # | conflict | # | # | ceo | reason=overlaps cco - board meeting - 01212027-0001')]
+ inbox 33: Ran 5 km in 31 minutes, and book a massage for this Saturday at 11 am
+   with    [('cho/workout-tracker.md', '2026-12-30 | running | — | — | — | — | — | — | — | — | — | 31 min | 5 km | — | — | ran 5 km in 31 minutes. | # | #')]
+   without [('cho/workout-tracker.md', '2026-12-30 | running | — | — | — | — | — | — | — | — | — | 31 min | 5 km | — | — | ran 5 km in 31 minutes | # | #')]
+ inbox 38: only slept 4.5 hours, feel terrible
+   with    [('cho/health-plan.md', '2026-12-30 | sleep | slept 4.5 hours; feel terrible. | run: # | event: #')]
+   without [('cho/health-plan.md', '2026-12-30 | sleep | slept 4.5 hours. | run: # | event: #')]
+ inbox 39: Weighed 80.2 this morning
+   with    [('cho/body-measurements.md', '2026-12-30 | morning | weight 79.2 kg | corrects earlier weight entry of 80.2 kg. | # | #')]
+   without [('cho/body-measurements.md', '2026-12-30 | morning | weight 79.2 kg | correction: meant 79.2, not 80.2. | # | #')]
+inbox same saved lines as without voices: 29 of 40

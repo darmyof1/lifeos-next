@@ -1,0 +1,5 @@
+name: lifestyle
+owner: clo
+free: true
+fields:
+  - {name: note, type: text}

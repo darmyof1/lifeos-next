@@ -1,0 +1,267 @@
+✔ 63-C1 hours of a night: many ways to say it, and what is no night (3.918422ms)
+✖ 63-C2 a short night: every time an idea from the calendar, in the answer, saved; the model's words when they fit, code's own when not; no idea at 6 hours or more (469.767883ms)
+✖ 63-C3 a budget is passed: said once for each budget and period, with the numbers; again for a new amount (273.377979ms)
+✖ 63-C4 a new entry overlaps another: the overlap and one way out, also when the other is busy; a move away has none (258.137692ms)
+✖ 63-C5 the third short night within seven days: told once in the same idea, with the average by code; the next one is an ordinary idea (323.257459ms)
+✖ 63-C6 one idea in an answer, in the order overlap, budget, short night; what was not said is said at the next one (412.604442ms)
+✖ 63-C7 the same message done again after a stop: the same idea, stored once; the log and the store are the same (251.560015ms)
+✖ 63-C8 a yes after an idea goes to the model, which may do it; nothing is changed before (275.811072ms)
+✔ 63-B3 numbers: only from the results of this turn, his words and the date; dates, times, counts and rounding (7.512602ms)
+✖ 63-B4 after a plain fact: nothing, or one sentence with something new from his records; a question keeps its answer, with one more try for an unknown number (254.997675ms)
+✖ 63-B5 numbers by code: sleep, a field, a budget with its period and pace (312.627199ms)
+✖ 63-D1 topics: an investment with its fields; lifestyle and health plan as free notes (301.643817ms)
+✖ 63-D2 'Watched Arrow', then 'season 1, episode 3': code adds the show; another show is not mixed in (232.390548ms)
+✖ 63-D3 corrected to the amount it already has: told, no new line (327.179401ms)
+✖ 63-D4 a picture with a question about his records: the answer, and that the picture was not read; a question about the picture stays as it was (231.879305ms)
+✔ 63-B6 the comparison without voices, and the voice never stands in the rules (0.681884ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 3
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4121.633715
+
+✖ failing tests:
+
+test at app/tests/ideas.test.js:31:1
+✖ 63-C2 a short night: every time an idea from the calendar, in the answer, saved; the model's words when they fit, code's own when not; no idea at 6 hours or more (469.767883ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Saved: health: sleep, Slept 4.5 hours'
+  - "You slept 4.5 hours. Make tomorrow's gym session easy.\n" +
+  -   'Saved: health: sleep, Slept 4.5 hours'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:33:164)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: health: sleep, Slept 4.5 hours',
+    expected: "You slept 4.5 hours. Make tomorrow's gym session easy.\nSaved: health: sleep, Slept 4.5 hours",
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:39:1
+✖ 63-C3 a budget is passed: said once for each budget and period, with the numbers; again for a new amount (273.377979ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:42:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:46:1
+✖ 63-C4 a new entry overlaps another: the overlap and one way out, also when the other is busy; a move away has none (258.137692ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Heads up: overlap.\nSaved: calendar: Dentist, 2027-01-02 15:30 to 16:30'
+  - 'The dentist and the call with Ana overlap by 30 minutes. The dentist fits at 16:00.\n' +
+  -   'Saved: calendar: Dentist, 2027-01-02 15:30 to 16:30'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:49:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Heads up: overlap.\nSaved: calendar: Dentist, 2027-01-02 15:30 to 16:30',
+    expected: 'The dentist and the call with Ana overlap by 30 minutes. The dentist fits at 16:00.\nSaved: calendar: Dentist, 2027-01-02 15:30 to 16:30',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:54:1
+✖ 63-C5 the third short night within seven days: told once in the same idea, with the average by code; the next one is an ordinary idea (323.257459ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /short night number 3 within 7 days, 4\.8 hours on average/. Input:
+  
+  'Saved: health: sleep, Slept 5.5 hours'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:56:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: health: sleep, Slept 5.5 hours',
+    expected: /short night number 3 within 7 days, 4\.8 hours on average/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:59:1
+✖ 63-C6 one idea in an answer, in the order overlap, budget, short night; what was not said is said at the next one (412.604442ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Tennis overlaps Call/. Input:
+  
+  'Saved: tea, 50 DOP, paid (lifestyle and budget)\n' +
+    'Saved: health: sleep, Slept 4 hours\n' +
+    'Saved: calendar: Tennis, 2027-01-01 15:30 to 16:30'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:62:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: tea, 50 DOP, paid (lifestyle and budget)\nSaved: health: sleep, Slept 4 hours\nSaved: calendar: Tennis, 2027-01-01 15:30 to 16:30',
+    expected: /^Tennis overlaps Call/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:65:1
+✖ 63-C7 the same message done again after a stop: the same idea, stored once; the log and the store are the same (251.560015ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(b.reply.startsWith("You slept 4 hours and nothing is booked. Keep it light."))
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:67:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:69:1
+✖ 63-C8 a yes after an idea goes to the model, which may do it; nothing is changed before (275.811072ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:70:281)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:78:1
+✖ 63-B4 after a plain fact: nothing, or one sentence with something new from his records; a question keeps its answer, with one more try for an unknown number (254.997675ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Down 0.7 kg since the last one. Keep going! You rock.\n' +
+  +   'Saved: body measurements: weight 79.5 kg'
+  - 'Down 0.7 kg since the last one.\nSaved: body measurements: weight 79.5 kg'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:80:123)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Down 0.7 kg since the last one. Keep going! You rock.\nSaved: body measurements: weight 79.5 kg',
+    expected: 'Down 0.7 kg since the last one.\nSaved: body measurements: weight 79.5 kg',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:85:1
+✖ 63-B5 numbers by code: sleep, a field, a budget with its period and pace (312.627199ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'date')
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:90:142)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at app/tests/ideas.test.js:92:1
+✖ 63-D1 topics: an investment with its fields; lifestyle and health plan as free notes (301.643817ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Saved: lifestyle: garden gate, squeaks$/. Input:
+  
+  'Saved: lifestyle: squeaks'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:96:181)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: lifestyle: squeaks',
+    expected: /^Saved: lifestyle: garden gate, squeaks$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:98:1
+✖ 63-D2 'Watched Arrow', then 'season 1, episode 3': code adds the show; another show is not mixed in (232.390548ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Not saved: tv shows: missing show'
+  - 'Saved: tv shows: Arrow, season 1, episode 3, watching'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:100:263)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Not saved: tv shows: missing show',
+    expected: 'Saved: tv shows: Arrow, season 1, episode 3, watching',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:105:1
+✖ 63-D3 corrected to the amount it already has: told, no new line (327.179401ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Saved: creatine, 950 DOP, corrected (health and budget)'
+  - 'creatine is already 950 DOP. Nothing was changed.'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:107:113)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: creatine, 950 DOP, corrected (health and budget)',
+    expected: 'creatine is already 950 DOP. Nothing was changed.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ideas.test.js:109:1
+✖ 63-D4 a picture with a question about his records: the answer, and that the picture was not read; a question about the picture stays as it was (231.879305ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^350 DOP\.\nThe picture was not read: /. Input:
+  
+  "I can't see pictures yet. Nothing was saved."
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/handover/h63/old/app/tests/ideas.test.js:111:152)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "I can't see pictures yet. Nothing was saved.",
+    expected: /^350 DOP\.\nThe picture was not read: /,
+    operator: 'match',
+    diff: 'simple'
+  }

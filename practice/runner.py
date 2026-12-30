@@ -2,7 +2,7 @@
 """runner.py <list> <repeat> [first last] : the ONE runner. It sends each request to the program in app/ and scores the files, the store and the answer with code. Scratch only.
 Lists: purchases (purchases-15.json), practice, practice2, scored (the 40 requests of handover 58, path in env SPEC). All have been practised on: a regression check, never a score.
 Times and amounts compare by value; a right answer that also names the old value is right; files and store decide whether something was recorded, the answer decides only what
-the CEO is told. The files, store and log of every failed request are kept in ~/handover/h62/evidence before the next request. No result file is written over.
+the CEO is told. The files, store and log of every failed request are kept in ~/handover/h63/evidence before the next request. No result file is written over.
 Daily cost cap: exit code 3 and the results so far are kept."""
 from pathlib import Path   # files are read and written with Path (closed at once)
 import ast, json, os, re, sqlite3, subprocess, sys, time
@@ -111,7 +111,7 @@ for req in spec["requests"]:
     if not LO <= req["n"] <= HI: continue
     ok, why0 = allowed()
     if not ok: paused = True; print("COST-STOP:", why0); break
-    sid = "h62-%s%s-r%d-q%02d" % (TAG, ARM, REP, req["n"]); why = []; cost = 0.0; secs = 0.0; tools = []; replies = []; errors = []; ncalls = 0; ntok = 0
+    sid = "h63-%s%s-r%d-q%02d" % (TAG, ARM, REP, req["n"]); why = []; cost = 0.0; secs = 0.0; tools = []; replies = []; errors = []; ncalls = 0; ntok = 0
     def go(agent, session, msg, suffix):
         global cost, secs, ncalls, ntok
         a = asks(req, session, msg, suffix, agent); cost += a["cost"]; secs += a["secs"]; ncalls += a.get("calls", 0); ntok += a.get("tokens", 0); tools.extend(a["tools"] if isinstance(a["tools"], list) else [])
@@ -149,7 +149,7 @@ for req in spec["requests"]:
     if bl == "FAIL": why.append("bus lines check: " + bd)
     if errors: why.append("run error: " + "; ".join(errors)[:100])
     verdict = "pass" if not why else "fail"; why = sorted(set(why))
-    res["results"].append({"n": req["n"], "agent": req["agent"], "kind": req.get("kind"), "verdict": verdict, "why": why, "cost": round(cost, 5), "secs": round(secs, 1), "calls": ncalls, "tokens": ntok, "tools": tools, "followup": bool(extra), "reply": (replies[-1] if replies else "")[:700]})
+    res["results"].append({"n": req["n"], "agent": req["agent"], "kind": req.get("kind"), "verdict": verdict, "why": why, "cost": round(cost, 5), "secs": round(secs, 1), "calls": ncalls, "tokens": ntok, "tools": tools, "followup": bool(extra), "message": req["message"], "added": added, "idea": [a.get("idea"), a.get("idea_by"), a.get("idea_rejected")], "reply": (replies[-1] if replies else "")[:700]})
     if why: X.keep("%s%s-r%d-q%02d" % (TAG, ARM, REP, req["n"]), {"message": req["message"], "why": why, "replies": replies})
     Path(out).write_text(json.dumps(res, indent=1), encoding="utf-8"); total_cost += cost
     done = len(res["results"]); ps = sum(1 for r in res["results"] if r["verdict"] == "pass")
