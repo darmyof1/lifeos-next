@@ -82,3 +82,14 @@ test("62-A5 a private value over two lines takes away its last line, not the who
   const { leaveOut } = await import("../agent.mjs"), lines = Array.from({ length: 40 }, (_, i) => `2026-11-02 | walked ${i} km`), text = [...lines.slice(0, 20), "4111 1111", "1111 1111", ...lines.slice(20)].join("\n"), r = leaveOut(text);
   assert.equal(r.left, 1); assert.equal(r.value.split("\n").length, 41); assert.ok(r.value.includes("walked 39 km"));
 });
+
+test("62-E1 a plain purchase does not go to the online orders; an online one does", async () => {
+  const fs = await import("node:fs"), path = await import("node:path"), os = await import("node:os"), { openStore } = await import("../../bus/src/store.js"), { createBus } = await import("../../bus/src/bus.js");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "shop-")); for (const a of ["clo", "cfo", "cho"]) fs.mkdirSync(path.join(root, a, "state"), { recursive: true });
+  fs.writeFileSync(path.join(root, "clo/state/topics.md"), "ecommerce purchases | state/ecommerce-purchases.md | date, site, item, amount, order no, status, note, run ID, event ID | 2026-11-01\n");
+  const store = openStore(path.join(root, "b.sqlite")), bus = createBus({ store, root, wake: async () => ({ ok: true, text: "ok" }) }); let n = 0;
+  const file = async (msg, words) => { const r = await bus.publish("coo", { type: "purchase.recorded", item: "blue mug " + ++n, status: "paid", amount: 270 + n, owner: "clo", topic: "ecommerce purchases", request_id: "m" + n }, { ceoMessage: msg, ...(words ? { ceoWords: words } : {}) }); assert.equal(r.ok, true, r.error); return store.get(r.event_id).fields.file ?? "lifestyle.md"; };
+  for (const m of ["I paid 271 for a blue mug 1.", "bought a blue mug 2 for 272", "paid 273 for a blue mug 3, my second one"]) assert.equal(await file(m), "lifestyle.md", m);
+  for (const m of ["I ordered a blue mug 4 online and paid 274.", "blue mug 5 on Amazon, 275, paid", "paid 276 for a blue mug 6 from Zappos", "paid 277 for blue mug 7, tracking 5512", "pedí un blue mug 8 por internet, 278"]) assert.equal(await file(m), "ecommerce-purchases.md", m);
+  assert.equal(await file("yes, 279 for blue mug 9", "I got something on ebay\nyes, 279 for blue mug 9"), "ecommerce-purchases.md"); store.close();
+});

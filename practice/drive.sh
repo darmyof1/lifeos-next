@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # drive.sh : the one check round of handover 62 (part E): the 40 requests of handover 58, 15 purchases, the hard cases 6 x 5, the cases of handover 59 5 times each, and the fixes after
 # the CEO's Slack test. The parts go side by side, each on its own scratch copy (~/scratch62-N). Logs in ~/handover/h62/runs.
-H="$(cd "$(dirname "$0")" && pwd)"; R=~/handover/h62/runs; mkdir -p $R
+H="$(cd "$(dirname "$0")" && pwd)"; R=~/handover/h62/runs${ROUND:-}; mkdir -p $R
 [ -e $R/drive.log ] && { echo "a round was already run: keep it, do not write over it"; exit 1; }
 python3 ~/handover/h58/requests-58.py > $R/spec-40.json || exit 1
 for n in 1 2 3 4 5 6 7; do SCRATCH_N=$n python3 $H/mk.py > /dev/null || exit 1; done

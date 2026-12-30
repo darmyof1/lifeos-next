@@ -236,6 +236,11 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const paid = found.paid, now_ = effOwner(paid) ?? ev.fields.owner ?? "clo"; ev.follows = paid.id; ev.fields.owner = now_; ev.fields.topic = now_ === paid.fields.owner && (paid.fields.file || !paid.fields.imported) ? (paid.fields.topic ?? null) : null;
       if (now_ === paid.fields.owner) { if (paid.fields.file) ev.fields.file = paid.fields.file; if (paid.fields.columns) ev.fields.columns = paid.fields.columns; }
     }
+    // the topic of the online orders needs a sign of an online order in his words (this message or the one before), a shop's name, or a plan of the same thing there. Without one the purchase goes to the ordinary file.
+    if (ev.type === "purchase.recorded" && ["planned", "paid"].includes(ev.status) && ctx?.ceoMessage != null && /\b(?:e-?commerce|online)\b/i.test(ev.fields.topic ?? "") && !ev.fields.file) {
+      const said = [].concat(ctx.ceoWords ?? []).slice(-2).concat(ctx.ceoMessage).join("\n"), sign = /\b(?:online|on-line|order(?:ed|s)?|web(?:site)?|site|app|internet|e-?commerce|e-?bay|amazon|shein|temu|ali\s?express|etsy|walmart|link|deliver\w*|ship\w*|courier|tracking|parcel|package|arriv\w*|ped[ií]\w*|env[ií]\w*|paquete)\b|en l[ií]nea|\.\s?(?:com|net|do)\b/i.test(said) || /\b(?:from|at|on|en|de)\s+[A-Z]\w+/.test(said);
+      if (!sign && !store.search({ item: ev.item, status: "planned", type: "purchase.recorded", named: true, limit: 20 }).some((e) => e.fields.topic === ev.fields.topic)) ev.fields.topic = null;
+    }
     if ((ev.type === "record.logged" || ev.type === "purchase.recorded") && ev.fields.topic && !ev.fields.file) {
       const t = topicFile(ev.fields.owner, ev.fields.topic, ev.type === "purchase.recorded" ? "purchase" : "record");
       if (t.error) return { ok: false, error: t.error, topics: t.topics };
