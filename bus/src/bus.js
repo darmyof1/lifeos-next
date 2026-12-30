@@ -56,6 +56,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const p = path.join(root, owner, "state", file); if (!fs.existsSync(p)) return "";
     const first = fs.readFileSync(p, "utf8").split("\n").find((l) => l.trim() !== ""); return first ? parseCsvLine(first).filter(Boolean).join(", ") : "";
   }
+  const plainName = (s) => norm(s).replace(/[-_\s]+/g, " "), sameName = (a, b) => plainName(a) === plainName(b);   // workout-tracker and workout tracker are one list (handover 67)
   function topics(owner) {
     const p = path.join(root, owner, "state", "topics.md");
     if (!fs.existsSync(p)) return [];
@@ -65,7 +66,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   function topicFile(owner, topic, kind = "record") {
     const list = topics(owner);
     const names = kind === "purchase" ? list.filter((t) => WRITABLE(t.file) && columnsFit(parseColumns(t.columns), t.csv)).map((t) => t.topic) : list.map((t) => t.topic);
-    const hit = list.find((t) => norm(t.topic) === norm(topic));
+    const hit = list.find((t) => sameName(t.topic, topic));
     if (!hit) return { error: `unknown topic "${String(topic).slice(0, 40)}" for ${owner}`, topics: names };
     if (!WRITABLE(hit.file)) return { error: `the index of ${owner} names a file the bus cannot write (only plain .md and .csv files); leave the topic out`, topics: names };
     if (hit.csv && !hit.columns) return { error: `the csv file of topic "${hit.topic}" has no header line; the bus needs the column names in its first line. Nothing was written.`, topics: names };
@@ -240,7 +241,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const same = store.search({ item: ev.item, type: "topic.created", named: true, limit: 20 }).find((e) => e.request_id && e.request_id === ev.request_id);
       if (same) return { ok: true, duplicate: true, event_id: same.id, state: same.state, file: same.fields.file, tell_ceo: "This topic was already made from this message; the first result stands.", note: "the same event was already stored" };
       const have = topics(ev.fields.owner);
-      if (have.some((x) => norm(x.topic) === norm(ev.item) || x.file === ev.fields.file) || fs.existsSync(path.join(root, ev.fields.owner, "state", ev.fields.file))) return { ok: false, error: `a topic or file with that name already exists for ${ev.fields.owner}; use it (bus_read view topics, agent ${ev.fields.owner})`, topics: have.map((x) => x.topic) };
+      if (have.some((x) => sameName(x.topic, ev.item) || x.file === ev.fields.file) || fs.existsSync(path.join(root, ev.fields.owner, "state", ev.fields.file))) return { ok: false, error: `a topic or file with that name already exists for ${ev.fields.owner}; use it (bus_read view topics, agent ${ev.fields.owner})`, topics: have.map((x) => x.topic) };
     }
     if (ev.type === "topic.field_added") {   // 59 point 3: a definition can get a new OPTIONAL field later; old lines stay as they are
       const def = loadDef(root, ev.fields.owner, ev.item);
@@ -497,9 +498,17 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     }
     return rows;
   }
+  // The number that Google gives a calendar entry is of no use to the AI and looks like a key: it is never sent. The rest of the line goes through the filter as before (handover 67).
+  const noGoogle = (r) => (r.agent === "cos" && /\bgoogle=/.test(r.all) ? { ...r, line: cutGoogle(r.line), all: cutGoogle(r.all) } : r), cutGoogle = (s) => s.replace(/;\s*google=[\w-]+|\bgoogle=[\w-]+(?:;\s*)?/g, "").replace(/[ |]+$/, "");
+  // A line of a table with tabs says little alone: the names of its columns are put before the values, from the header above it in its file (handover 67).
+  function named() {
+    const heads = new Map(); return (r) => { const c = (r.line ?? "").split("\t"); if (c.length < 3) return r; const k = `${r.agent}/${r.file}#${c.length}`;
+      if (!heads.has(k)) { const p = path.join(root, r.agent, "state", r.file), h = fs.existsSync(p) ? fs.readFileSync(p, "utf8").split("\n").map((l) => l.replace(/\r$/, "")).find((l) => l.split("\t").length === c.length) : null; heads.set(k, h ?? null); }
+      const h = heads.get(k); if (!h || h === r.line) return r; const line = h.split("\t").map((n, i) => (c[i].trim() ? `${n.trim() || "column " + (i + 1)}: ${c[i].trim()}` : "")).filter(Boolean).join("; "); return { ...r, line, all: line }; };
+  }
   function searchAll(q, { agent, from, to } = {}) {
     const words = fold(q).split(/[\s,;]+/).filter(Boolean); if (!words.length) return { matches: [], count: 0 };
-    const rows = allRows(), budgets = budgetRecords();
+    const rows = allRows().map(noGoogle).map(named()), budgets = budgetRecords();
     const fit = rows.filter((r) => (!agent || r.agent === agent || fold(r.all).includes("owner: " + agent)) && (!from || (r.date && r.date >= from)) && (!to || (r.date && r.date <= to))).map((r) => { const t = fold(r.all); return { ...r, hits: words.filter((w) => t.includes(w)).length }; });
     let hit = fit.filter((r) => r.hits === words.length), some = false;
     if (!hit.length && words.length > 1) { const best = Math.max(0, ...fit.map((r) => r.hits)); hit = best ? fit.filter((r) => r.hits === best) : []; some = hit.length > 0; }
@@ -522,7 +531,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   }
   // one number field of a topic, line by line from its file, so old and new lines count alike
   function fieldValues(owner, def, f, { from, to, q, but } = {}) {
-    const t = topics(owner).find((x) => norm(x.topic) === norm(def.name)); if (!t) return [];
+    const t = topics(owner).find((x) => sameName(x.topic, def.name)); if (!t) return [];
     const cols = splitColumns(t.columns), i = matchColumn(cols, f.column ?? f.name), shared = i < 0 || def.fields.filter((x) => squash(x.column ?? x.name) === squash(f.column ?? f.name)).length > 1, words = fold(q ?? "").split(/\s+/).filter(Boolean), out = [], own = fieldUnit(f), dim = own && dimOf(own); out.without = 0;
     for (const r of allRows().sort((a, b) => (a.source === "bus") - (b.source === "bus"))) {   // the old lines first, then those of the bus in their order
       if (but && r.event_id === but) continue;
@@ -539,7 +548,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const want = String(q.item ?? q.q ?? "").trim(); if (!want) return { ok: false, error: "give item: sleep, or the name of a number field such as weight" };
     if (/^(hours of )?(sleep|slept|nights?)( hours)?$/i.test(want)) return { ok: true, view: "numbers", item: "sleep", unit: "hours", under_6_hours: nights(q).filter((x) => x.value < 6).length, ...series(nights(q)) };
     const all = []; for (const o of ["cho", "clo", "cfo"]) if (!q.agent || q.agent === o) for (const t of topics(o)) { const d = loadDef(root, o, t.topic); for (const f of d?.fields.filter(isNumber) ?? []) all.push({ o, d, f }); }
-    const hit = all.filter((x) => squash(x.f.name) === squash(want) && (!q.topic || norm(q.topic) === norm(x.d.name)));
+    const hit = all.filter((x) => squash(x.f.name) === squash(want) && (!q.topic || sameName(q.topic, x.d.name)));
     if (!hit.length) return { ok: false, error: `no number field "${want.slice(0, 40)}"`, fields: all.map((x) => `${x.f.name} (${x.d.name})`) };
     const many = hit.map((x) => { const l = fieldValues(x.o, x.d, x.f, q); return { topic: x.d.name, field: x.f.name, unit: x.f.unit, ...series(l), ...(l.without ? { lines_without_a_unit: l.without, note_unit: "these old lines have a number without a unit: they are not used" } : {}) }; }).filter((x, i, a) => x.count || a.every((y) => !y.count) && i === 0);
     return { ok: true, view: "numbers", ...(many.length === 1 ? many[0] : { series: many }) };
@@ -562,7 +571,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   const plainCell = (x) => (x && !/^(?:[—-]|(?:run|event|msg|bus|seed)[-:].*)$/.test(x) ? x : null);
   // the lines of one topic, old and new, with their cells by field name; the old lines first
   function topicRows(owner, name) {
-    const t = topics(owner).find((x) => norm(x.topic) === norm(name)), def = loadDef(root, owner, name); if (!t || !def) return []; const cols = splitColumns(t.columns);
+    const t = topics(owner).find((x) => sameName(x.topic, name)), def = loadDef(root, owner, name); if (!t || !def) return []; const cols = splitColumns(t.columns);
     return allRows().filter((r) => r.agent === owner && r.file === t.file && r.date).sort((a, b) => (a.source === "bus") - (b.source === "bus")).map((r, i) => { const c = cellsOf(r, t.csv); return { i, date: r.date, event_id: r.event_id, line: r.line, ...Object.fromEntries(def.fields.map((f) => [f.name, plainCell(c[matchColumn(cols, f.column ?? f.name)] ?? "")])) }; }).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.i - b.i));
   }
   function glance(q, view) {

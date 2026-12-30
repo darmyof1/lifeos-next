@@ -1,4 +1,6 @@
 # Status of work67 (handover 67: the rehearsal with a copy of the real data)
-- Done: part A. `ops/rehearsal.sh` with copy, import, compare, start, stop, delete; the check before every push (`ops/private_words.py`, called by git itself while a copy is there); all tested with invented data.
-- Now: part B with the CEO's typed yes of 30 December.
-- Blocks: nothing.
+- Done: parts A, B and C. Everything is equal: yes. See REPORT-67.md.
+- Now: the rehearsal runs in the five channels. The CEO asks at least ten questions, first the old agents, then the new channels.
+- The test service and its daily backup are off until the rehearsal ends.
+- Next: when he says "delete the rehearsal": stop, delete, check. At the latest on 6 January 2027 he is reminded.
+- Stage 5 is not started.

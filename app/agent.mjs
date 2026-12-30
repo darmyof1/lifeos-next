@@ -93,7 +93,10 @@ export function leaveOut(v) {
   if (typeof v === "string") { const ls = v.split("\n"), keep = ls.filter((l) => filter(l).ok), text = keep.join("\n"); if (ls.length > 1 && filter(text).ok) return { value: text, left: ls.length - keep.length };
     const good = []; for (const l of keep) if (filter([...good.slice(-6), l].join("\n")).ok) good.push(l);   // a value that goes over two lines: only the line that completes it is taken away, not the whole file
     return good.length > 1 && filter(good.join("\n")).ok ? { value: good.join("\n"), left: ls.length - good.length } : { value: "", left: Math.max(1, ls.length - keep.length) }; }
-  if (Array.isArray(v)) { const keep = v.filter((x) => filter(x).ok); return filter(keep).ok ? { value: keep, left: v.length - keep.length } : { value: [], left: v.length }; }
+  if (Array.isArray(v)) { const keep = v.filter((x) => filter(x).ok); if (filter(keep).ok) return { value: keep, left: v.length - keep.length };
+    // only all together they look like something private: the longest start that passes, without the entry that breaks it, and so on (handover 67). When that needs more than 20 steps, nothing goes out.
+    let good = keep; for (let n = 0; n < 20 && !filter(good).ok; n++) { let lo = 0, hi = good.length; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (filter(good.slice(0, m)).ok) lo = m; else hi = m; } good = good.filter((_, i) => i !== hi - 1); }
+    return filter(good).ok ? { value: good, left: v.length - good.length } : { value: [], left: v.length }; }
   let left = 0; const out = {};
   for (const [k, x] of Object.entries(v)) { if (x && typeof x === "object" || (typeof x === "string" && x.includes("\n"))) { const r = leaveOut(x); out[k] = r.value; left += r.left; } else out[k] = x; }
   return filter(out).ok ? { value: out, left } : { value: { ok: true }, left: left + 1 };

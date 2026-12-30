@@ -140,7 +140,8 @@ for a, name, p, beside in files:
         ispay = len(cells) > 1 and not head and not budget and not moved and a != "cos" and item and w and m and m[0] > 0
         if ispay:
             cc = CURS.get((col(h, cells, r"^currency$") or "").lower()) if h else None; f = LINK.search(text); purchases.append(dict(place="cfo" if a == "cfo" else "owner", id=clean(if_id), st=w, date=dm[0][:10] if good else None, item=norm(item), n=m[0], cur=m[1] or cc or "DOP", link=f and f[1]))
-        want += bool(not head and (ispay or moved and item or good and len(cells) > 1 and plain or good and len(cells) == 1 and len(text.strip()) > 11 or (a == "cos" and "calendar-journal" in name and len(cells) >= 6 and DATE.match(cells[1]))))
+        hand = a == "cfo" and "budget" in name and len(cells) == 1 and re.search(r"\b(week|month|year|annual)", text, re.I) and re.search(r"^[-*\s]*(?:(?:week|month|year|annual)(?:ly)?\b|[^:]*\bbudget\b)[^:]*:\s*(?:(?:DOP|USD|EUR)\s*\d[\d,.]*|\d[\d,.]*\s*(?:DOP|USD|EUR))\b", text, re.I)   # a budget written by hand
+        want += bool(not head and (hand or ispay or moved and item or good and len(cells) > 1 and plain or good and len(cells) == 1 and len(text.strip()) > 11 or (a == "cos" and "calendar-journal" in name and len(cells) >= 6 and DATE.match(cells[1]))))
     tab.append((name + (" (beside state)" if beside else ""), n, arrived, astext - heads, heads, st, tst, want, got))
     target = os.path.join(HOME, "workspaces", a, "topics.md") if beside else os.path.join(HOME, "workspaces", a, "state", os.path.relpath(p, os.path.join(OLD, a, "state")))
     if not os.path.exists(target) or not read(target).startswith(read(p)): yes("the file itself stands in the new place (%s)" % name, False)

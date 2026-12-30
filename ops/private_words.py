@@ -30,6 +30,8 @@ def strings(x):
         for v in x: yield from strings(v)
 MONEY = re.compile(r"\d[\d,.]*\d|\d")
 
+# columns that hold only words of the program itself (a type, a state, the name of a setting), never a word of his
+OWN = {("events", "type"), ("events", "state"), ("events", "from_agent"), ("events", "to_agent"), ("history", "state"), ("calls", "tool"), ("calls", "outcome"), ("calls", "from_agent"), ("kv", "k"), ("meta", "k"), ("missing", "kind"), ("msgs", "state"), ("msgs", "role")}
 class Private:
     def __init__(self, folder):
         self.needles, self.pairs, self.lines = set(), {}, 0; old = os.path.join(folder, "old")
@@ -54,9 +56,10 @@ class Private:
         db = sqlite3.connect("file:%s?mode=ro" % p, uri=True)
         try:
             for (t,) in db.execute("select name from sqlite_master where type='table' and name not like 'sqlite_%'").fetchall():
-                for r in db.execute('select * from "%s"' % t):
-                    for x in r:
-                        if isinstance(x, str):
+                q = db.execute('select * from "%s"' % t); names = [c[0] for c in q.description]
+                for r in q:
+                    for k, x in zip(names, r):
+                        if isinstance(x, str) and (t, k) not in OWN:
                             for s in strings(x):
                                 for l in s.splitlines(): self.line(l)
             cols = [c[1] for c in db.execute("pragma table_info(events)")]

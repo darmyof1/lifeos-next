@@ -13,9 +13,10 @@ for (const owner of fs.readdirSync(from)) {
     if (!dir || (only && fs.existsSync(path.join(dir, slug + ".topic.yaml")))) continue;
     fs.writeFileSync(path.join(dir, slug + ".topic.yaml"), text);
     const index = path.join(dir, "topics.md"), have = fs.readFileSync(index, "utf8");
-    if (have.split("\n").some((l) => l.split("|")[0].replace(/^-\s*/, "").trim().toLowerCase() === def.name.toLowerCase())) continue;
+    const same = (s) => s.toLowerCase().replace(/[-_\s]+/g, " ").trim();   // an old index may say workout-tracker for workout tracker, or name the same file (handover 67)
+    if (have.split("\n").map((l) => l.split("|")).some((c) => same(c[0].replace(/^-\s*/, "")) === same(def.name) || (c[1] ?? "").trim().replace(/^state\//, "") === slug + ".md")) continue;
     const cols = columnsFor(def);
     fs.appendFileSync(index, `${have.endsWith("\n") ? "" : "\n"}${def.name} | state/${slug}.md | ${cols.join(", ")} | 2026-11-01\n`);
-    fs.writeFileSync(path.join(dir, slug + ".md"), cols.join(" | ") + "\n");
+    if (!fs.existsSync(path.join(dir, slug + ".md"))) fs.writeFileSync(path.join(dir, slug + ".md"), cols.join(" | ") + "\n", { flag: "wx" });   // a list that is there is never written over
   }
 }

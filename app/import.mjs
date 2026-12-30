@@ -112,6 +112,8 @@ function understand(l, f, cols, topic) {
   const item0 = (known ? at(C.item) : null) || content.find(({ c }) => !statusOf(c) && !moneyOf(c) && !dateOf(c))?.c || null, item = item0 ? item0.replace(/^purchase\s*:\s*/i, "").replace(/\s+/g, " ").trim() : null;
   if (isTestIn([item, ...cells.map((c) => c.replace(/^purchase\s*:\s*/i, ""))])) return { ...base, kind: "test" };
   const ids = { old_id, run, follows }, when = d ? { date: d.date, ts: d.ts, ...(d.wrong ? { wrong_date: true } : {}) } : { date: null, ts: null }, owner = (mark(/^owner\s*:\s*(clo|cho|cfo)$/i) ?? at(C.owner) ?? cells.find((c) => /^(CLO|CHO)$/.test(c)) ?? (["clo", "cho"].includes(f.agent) ? f.agent : "")).toLowerCase() || null;
+  // a budget written by hand in the CFO's budget file, without a date: "- weekly groceries: 500 DOP" (handover 67)
+  if (cells.length < 2 && f.agent === "cfo" && /budget/i.test(f.rel)) { const h = /^((?:(week|month|year|annual)(?:ly)?\b[^:]*|[^:]*\bbudget\b[^:]*)):\s*(.+)$/i.exec(t), m = h && moneyOf(h[3].replace(/\s*(?:per|a|\/)\s*(?:week|month|year)$/i, "")), per = h && /\b(week|month|year|annual)/i.exec(t); if (m?.currency && m.amount > 0 && per) return { ...base, kind: "budget", item: h[1].trim(), date: null, ts: null, ...ids, ...m, period: per[1].toLowerCase().replace("annual", "year") }; }
   if (cells.length < 2) return dated && d.date && t.length > 11 ? { ...base, kind: "record", item: null, ...when, ...ids } : base;
   const moved = cells.map((c) => /^moved (to|here from) (clo|cho)$/i.exec(c)).find(Boolean);
   if (moved && item) return { ...base, kind: "move", item, ...when, ...ids, to_owner: moved[1].toLowerCase() === "to" ? moved[2].toLowerCase() : f.agent };
