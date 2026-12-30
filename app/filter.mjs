@@ -6,7 +6,7 @@
 // ---- the text as it is looked at: one kind of digit, dash and quote, no invisible characters, no Slack marks; our own IDs, dates and times are not numbers of his
 const clean = (s) => String(s).normalize("NFKC").replace(/[\u200B-\u200F\u2060\uFEFF\u00AD]/g, "").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D\u00AB\u00BB]/g, '"').replace(/[*`~]/g, "");
 const MASK = [
-  /\bbus-\d{14}-\d{4}\b/g, /(?<!\d)1[6-9]\d{8}\.\d{6}(?!\d)/g,                                                       // event IDs, Slack times
+  /\bbus-\d{14}-\d{4,7}\b/g, /(?<!\d)1[6-9]\d{8}\.\d{6}(?!\d)/g,                                                       // event IDs, Slack times
   /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, /(?<!\d)\d{3}-\d{7}-\d{7}(?!\d)/g,          // UUIDs, shop order numbers
   /(?<![\d-])(?:19|20)\d\d-(?:0[1-9]|1[0-2])-(?:[0-2]\d|3[01])(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z?)?(?![\d-])/g,  // dates and times
   /(?<![\d/.-])\d{1,2}\/\d{1,2}\/(?:19|20)\d\d(?![\d/])/g, /(?<![\d:])\d{1,2}:\d\d(?::\d\d)?(?![\d:])/g,
@@ -43,6 +43,7 @@ function cardIn(t, runs) {
         if (NETWORK(d) || word || !PAPER_WORD.test(t.slice(Math.max(0, run[i].at - 50), run[i].at))) return true;
         continue;
       }
+      if (run.slice(i, j + 1).every((g) => /^[1-9]\d{3}$/.test(g.d) && g.d % 50 === 0)) continue;   // a row of round amounts: 1000 2000 3000 4000
       const fours = sizes.every((x, k) => x === 4 || (k === n - 1 && x < 4)), usual = fours || ["4,6,5", "4,6,4"].includes(sizes.join());
       if (usual) return true;
       if (/[,/_]/.test(seps)) continue;
@@ -107,7 +108,7 @@ const secretWord = (raw) => { const v = bare(raw); return v.length >= 4 && !v.in
 const mixed = (raw) => { const v = bare(raw); return v.length >= 6 && !UNIT.test(v) && /\d/.test(v) && /\p{L}/u.test(v); };
 const ABOUT = "(?:\\s+(?:nuev[ao]|viej[ao]|actual|temporal|anterior))?(?:\\s+(?:for|of|to|on|at|in|de|del|para|en)\\b[^.,;:=!?\\n]{0,50}?)?";
 const IS = "(?:\\s*[,?]?\\s*(?:it\\s*)?(?:'s|\\b(?:is|was|are|will be|should be|es|era|ser[aá]|son)\\b(?:\\s+(?:now|ahora|still|set to))?)\\s*:?|\\s*(?:\\([^)\\n]{0,20}\\)\\s*)?(?:[:=]|->|→))";
-const PASSWORD = /(?<![\p{L}\d])(?:pass\s?words?|pass\s?codes?|pass\s?phrases?|passwd|pwd|contrase[nñ]as?|pass(?=\s*[:=]))(?![\p{L}\d])/giu, CLAVE = /(?<![\p{L}\d])(?:claves?)(?![\p{L}\d])/giu;
+const PASSWORD = /(?<![\p{L}\d])(?:pass\s?words?|pass\s?codes?|pass\s?phrases?|passwd|pwd|psw|pw|contrase[nñ]as?|pass(?=\s*[:=]))(?![\p{L}\d])/giu, CLAVE = /(?<![\p{L}\d])(?:claves?)(?![\p{L}\d])/giu;
 const CHANGED = /\b(chang\w*|set|reset|updated?|made|cambi\w*|puse|pon|actualic\w*)\b[^.\n]{0,30}$/i;
 const LOGIN_THING = /\b(wi-?\s?fi|internet|banco|correo|e-?mail|gmail|netflix|tarjeta|cajero|cuenta|puerta|port[oó]n|alarma|tel[eé]fono|celular|computadora|laptop|router|m[oó]dem|app|aplicaci[oó]n|instagram|facebook|usuario|acceso|caja fuerte|garaje)\b/i;
 const valueAt = (s) => /^\s*["'(]?\s*(\S+)/.exec(s)?.[1] ?? "";
@@ -137,6 +138,7 @@ function passwordIn(t) {
 const PIN = /(?<![\p{L}\d])(?:pin|nip)(?![\p{L}\d])/giu, NOT_THAT_PIN = /\b(rolling|bowling|hair|lapel|clothes|safety|enamel|tie|push|drawing|a|an|another|this|that)\s+$/i;
 const PLACE = "doors?|gate|alarm|access|security|unlock|entry|safe|lock|locker|verification|login|phone|screen|garage|puerta|port[oó]n|alarma|acceso|seguridad|verificaci[oó]n|desbloqueo|caja fuerte|garaje|entrada|bloqueo";
 const CODE = new RegExp(`(?<![\\p{L}\\d])(?:(?:${PLACE})\\s+codes?|codes?\\s+(?:for|of|to)\\s+(?:the\\s+|my\\s+)?(?:\\w+\\s+)?(?:${PLACE})|c[oó]digos?\\s+(?:de|del|para)\\s+(?:la\\s+|el\\s+|mi\\s+)?(?:${PLACE})|cvv2?|cvc)(?![\\p{L}\\d])`, "giu");
+const PIN_OF = /\b(cards?|visa|master\s?card|amex|debit|credit|d[eé]bito|cr[eé]dito|atm|bank|accounts?|phones?|gates?|doors?|alarms?|safe|locks?|locker|garage|app|sim|laptop|tablet|ipad|iphone|cell|m[oó]vil|banco|popular|banreservas|bhd|ascensor|elevator|parqueo|entrada|casillero|candado)\b/i;
 const WORD_DIGIT = "(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)";
 function pinIn(t) {
   for (const re of [PIN, CODE]) for (const m of t.matchAll(re)) {
@@ -149,6 +151,8 @@ function pinIn(t) {
       if (n >= (v[1] ? 3 : 4) && n <= 12 && !MONEY_AFTER.test(after) && !/^[.,]?\d|^\s*(photos?|fotos?|items?|messages?)/i.test(after) && !year) return true;
       if (n >= 3 && n <= 12 && re === CODE) return !MONEY_AFTER.test(after);
     }
+    const at = re === PIN && new RegExp(`^["']?${label}(${ABOUT})\\s+["'(]?(${DIGITS})`, "iu").exec(tail);   // "pin del cajero 7788": what it opens, then the number
+    if (at && (PIN_OF.test(at[1]) || LOGIN_THING.test(at[1]))) { const n = at[2].replace(/\D/g, "").length, after = tail.slice(at[0].length); if (n >= 4 && n <= 12 && !MONEY_AFTER.test(after) && !/^[.,]?\d/.test(after)) return true; }
     if (new RegExp(`^["']?${label}(?:${ABOUT}${IS})?\\s*${WORD_DIGIT}(?:[\\s,-]+${WORD_DIGIT}){2,}`, "iu").test(tail)) return true;
     const head = new RegExp(`(${DIGITS})["')]?\\s+(?:is|was|es|era|=|as|como|for|de)\\s+(?:(?:my|the|our|mi|la|el|su|a|new|nuevo)\\s+){0,2}(?:[\\p{L}-]+\\s+){0,2}$`, "iu").exec(before);
     const n = head?.[1].replace(/\D/g, "").length ?? 0;

@@ -29,3 +29,20 @@ test("61-A4 the result holds the kind and nothing else, and odd input never thro
   assert.equal(check({ values: { PIN: "4821" } }).kind, "pin"); assert.equal(check({ note: "4111 1111 1111 1111" }).kind, "card"); assert.equal(check({ item: "pin", amount: 4821 }).ok, true);
 });
 test("61-A5 what he reads", () => { assert.equal(stoppedAnswer("card"), "This looks like a card number. I did not send it to the AI or save it. Please delete your message in Slack."); assert.match(stoppedAnswer("id document"), /^This looks like an identity document number\./); });
+
+// ---- handover 62, part A: three gaps found by the planning chat
+test("62-A1 pw, pwd and psw are words for a password", () => {
+  for (const t of ["netflix pw is sunflower", "netflix pwd is sunflower", "netflix psw is sunflower", "wifi pw: casa2024", "the pw for the router is perro azul", "pw hunter2", "PSW = Mango77", "changed the netflix pw to sunflower"]) assert.deepEqual(check(t), { ok: false, kind: "password" }, t);
+  for (const t of ["the pw is too long", "pwd is expired", "PW steelers game at 8", "paid 900 for a PW jacket"]) assert.equal(check(t).ok, true, t);
+});
+test("62-A2 a PIN with what it is for and the number, without a verb", () => {
+  for (const t of ["pin del cajero 7788", "pin de la tarjeta 5599", "PIN de mi tarjeta visa 5599", "pin of the card 5599", "pin for the gate 4821", "nip del banco 0042", "el pin de la alarma 9087"]) assert.equal(check(t).ok, false, t);
+  for (const t of ["pin for the jacket 900 DOP", "pin de solapa 450 pesos", "bought a pin for the hat 350", "pin del equipo 1200 DOP"]) assert.equal(check(t).ok, true, t);
+});
+test("62-A3 a row of round amounts is no card; a real card in groups of four is, with any words around it", () => {
+  for (const t of ["budget 2026: 1000 2000 3000 4000", "1000 2000 3000 4000", "plan 1500 2500 3500 4500", "budgets 1000, 2000, 3000, 4000", "steps 9000 8000 7000 6000"]) assert.equal(check(t).ok, true, t);
+  for (const n of ["4111 1111 1111 1111", "5500 0000 0000 0004", "5555 5555 5555 4444", "4000 0566 5566 5556", "6011 0009 9013 9424", "4242-4242-4242-4242", "4000 0000 0000 0002", "3530 1113 3330 0000"]) for (const w of [n, "budget 2026: " + n, n + " groceries 1000", "amounts " + n + " DOP", "order " + n, "1000 2000 " + n]) assert.deepEqual(check(w), { ok: false, kind: "card" }, w);
+});
+test("62-A4 an event ID with five digits at the end is still our own ID", () => {
+  for (let i = 0; i < 300; i++) assert.equal(check(`event: bus-20270105${String(100000 + i * 37).slice(-6)}-${10000 + i * 7}`).ok, true);
+});
