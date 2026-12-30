@@ -1,13 +1,12 @@
-# Status of work65 (handover 65: what the CEO found in Slack)
-- Done: parts 1 to 5 and the check. See REPORT-65.md; the answers to his 15 messages are in results/65/his-messages.md.
-- The new code runs on the test service since 2026-12-30, 07:00.
-- Next: the CEO tries it in Slack (below). Stage 3 (restore with his key on another machine) is not started; it needs his yes.
-- Blocks: nothing.
+# Status of work66 (handover 66: pounds, and the restore on his Mac)
+- Done: the units, the Mac script, all checks. See REPORT-66.md. The new code runs on the test service with his units.
+- **Blocks: one yes of the CEO.** The store of the test service differs from its log in more than the one known place (small things, no record). The rebuild is tried on a copy. Without it the Mac test ends with STOP.
+- Next, after his yes: rebuild, start, one new backup. Then his Mac test (below). Stage 4 is not started.
 
-## Try this in Slack (about 5 minutes)
-1. next-money: "paid 500 for tea", then "sorry, I meant 550". It says "Changed: tea, 500 to 550 DOP".
-2. Then "undo that". Then "put it back".
-3. next-health: "slept 3 hours, should I skip the gym today?". The answer comes first.
-4. next-health: "remove the sleep entry of today".
-5. next-calendar: "dentist tomorrow at 10 am", then "delete the dentist". No codes.
-6. Any channel: "did you save that?" and "will the other channel know it?".
+## Your steps on the Mac (only after I say that the new backup is there)
+In the Terminal, in your copy of the repo lifeos-next:
+1. `git fetch && git checkout work66`
+2. `npm ci --ignore-scripts --prefix bus`
+3. `bash ops/restore-test-mac.sh`
+
+It may ask for the address of your private backup repository. Then type your passphrase once. The end must say **RESTORE OK**. Send me the last lines, and delete the test folder with the command it shows.

@@ -1,0 +1,2 @@
+✔ 66-B1 one command, the passphrase once: RESTORE OK, a working system, the same from the log alone; counts and yes or no only (15410.9742ms)
+✔ 66-B2 every fault is one clear sentence, and nothing opened is left without the command to delete it (10325.905342ms)

@@ -1,0 +1,9 @@
+ℹ fail 6
+ℹ pass 0
+✖ 66-A1a the unit he says is saved with his number, whatever the model writes (also when the model converts) (354.970758ms)
+✖ 66-A1b also in a free note, and 'in' of 'in the morning' or 'mpg' is no unit (231.246156ms)
+✖ 66-A2 one unit for comparisons, averages and the week, his; a line without a unit is not used and is counted (225.202923ms)
+✖ 66-A3 no unit said: his standard; the model cannot change it; not chosen yet: he is asked once, and it is remembered (211.311406ms)
+✖ 66-A5 no unit said and his standard gives a jump of more than 20 percent: asked; with a unit it is saved as he said it (222.223226ms)
+✖ 66-A6 a correction in the next message keeps the unit, or takes the one he says (298.936209ms)
+✖ failing tests:

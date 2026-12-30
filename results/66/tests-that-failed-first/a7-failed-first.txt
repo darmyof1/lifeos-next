@@ -1,0 +1,3 @@
+✖ 66-A7 a weight that the model puts in the text field is moved to the number; what he lost stays text (343.774865ms)
+✖ failing tests:
+✖ 66-A7 a weight that the model puts in the text field is moved to the number; what he lost stays text (343.774865ms)

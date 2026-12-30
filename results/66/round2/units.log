@@ -1,0 +1,43 @@
+answers with a comparison: 16
+units 40/40
+ok   1  | weight 176 pounds => OK—your weight is down 2 lb since December 25. / Saved: body measurements: weight 176 lb 
+ok   1  | 176 lbs this morning => You’re down 2 lb from your last entry five days ago. / Saved: body measurements: weight 176 lb, morning, 176 lbs this morning 
+ok   1  | I weigh 176 => Your weight is down 2 lb from your last entry five days ago. / Saved: body measurements: weight 176 lb 
+ok   1  | pesé 176 libras hoy => OK — down 2 lb since your last recorded weigh-in five days ago. / Saved: body measurements: weight 176 lb, pesé hoy 
+ok   1  | 80 kilos this morning => Saved: body measurements: weight 80 kg, morning, 80 kilos this morning 
+ok   1  | weight 79.8 kg => Five days since your last weigh-in; this one is in kg, so I won’t compare it directly with the prior lb reading. / Saved: body measurements: weight 79.8 kg 
+ok   1  | peso 80,5 kg => Your last recorded weight was 178 lb five days ago. / Saved: body measurements: weight 80.5 kg 
+ok   1  | I am at one hundred seventy six pounds => Your weight is down 2 lb since your last recorded measurement. / Saved: body measurements: weight 176 lb 
+ok   1  | waist 34 inches => OK—down 1 in from 5 days ago. / Saved: body measurements: waist 34 in 
+ok   1  | my waist is 34 => Your waist is down 1 in from five days ago. / Saved: body measurements: waist 34 in 
+ok   1  | cintura 86 cm => Saved: body measurements: waist 86 cm 
+ok   1  | ran 3 miles in 30 minutes => Saved: workout tracker: ran, duration 30 min, distance 3 mi 
+ok   1  | ran 6 km in 35 minutes => Saved: workout tracker: running, duration 35 min, distance 6 km, Ran 6 km in 35 minutes 
+ok   1  | ran 6 in 35 min => Saved: workout tracker: running, duration 35 min, distance 6 km 
+ok   1  | corrí 4 millas => Saved: workout tracker: running, distance 4 mi 
+ok   1  | bench press 4x8 at 135 lb => You matched the same 4×8 from three days ago and added 5 lb. / Saved: workout tracker: bench press, sets 4, reps 8, weight 135 lb, 4x8 at 135 lb 
+ok   1  | bench press 4 sets of 8 with 135 => You matched your last bench session’s sets and reps, with the weight up 5 lb. / Saved: workout tracker: bench press, sets 4, reps 8, weight 135 lb 
+ok   1  | bench press 4x8 with 60 kilos => Saved: workout tracker: bench press, sets 4, reps 8, weight 60 kg 
+ok   1  | did yoga for 1 hour => Saved: workout tracker: yoga, duration 1 h, did yoga for 1 hour 
+ok   1  | weight 80 => 80 pounds or kg? 
+ok   2  | weight 176 pounds => Your weight is down 2 lb from the last measurement, five days ago. / Saved: body measurements: weight 176 lb 
+ok   2  | 176 lbs this morning => Down 2 lb from your last entry five days ago. / Saved: body measurements: weight 176 lb, morning, 176 lbs this morning 
+ok   2  | I weigh 176 => OK—down 2 lb since your last recorded weigh-in five days ago. / Saved: body measurements: weight 176 lb 
+ok   2  | pesé 176 libras hoy => Saved: body measurements: weight 176 lb, pesé hoy 
+ok   2  | 80 kilos this morning => OK—your last logged weight was 178 lb, five days ago, down 1.6 lb from this morning’s entry. / Saved: body measurements: weight 80 kg, morning, 80 kilos this morning 
+ok   2  | weight 79.8 kg => Your previous reading was 178 lb five days ago; this one is in kilograms, so I won’t compare them directly. / Saved: body measurements: weight 79.8 kg 
+ok   2  | peso 80,5 kg => Your previous weight entry was five days ago at 178 lb. / Saved: body measurements: weight 80.5 kg 
+ok   2  | I am at one hundred seventy six pounds => You’re down 2 lb from five days ago—keep weighing under consistent conditions. / Saved: body measurements: weight 176 lb 
+ok   2  | waist 34 inches => That’s down 1 in from your last waist measurement 5 days ago. / Saved: body measurements: waist 34 in 
+ok   2  | my waist is 34 => Your waist is down 1 inch from the previous measurement five days ago. / Saved: body measurements: waist 34 in 
+ok   2  | cintura 86 cm => Your last waist entry was five days ago at 35 in. / Saved: body measurements: waist 86 cm, cintura 86 cm 
+ok   2  | ran 3 miles in 30 minutes => Saved: workout tracker: running, duration 30 min, distance 3 mi 
+ok   2  | ran 6 km in 35 minutes => Saved: workout tracker: running, run, duration 35 min, distance 6 km 
+ok   2  | ran 6 in 35 min => Your previous run was 30 min and 5 km, four days ago. / Saved: workout tracker: run, duration 35 min, distance 6 km 
+ok   2  | corrí 4 millas => Saved: workout tracker: running, distance 4 mi 
+ok   2  | bench press 4x8 at 135 lb => Saved: workout tracker: bench press, sets 4, reps 8, weight 135 lb 
+ok   2  | bench press 4 sets of 8 with 135 => 135 lb is up 5 lb from your last bench press, 3 days ago. / Saved: workout tracker: bench press, sets 4, reps 8, weight 135 lb 
+ok   2  | bench press 4x8 with 60 kilos => Saved: workout tracker: bench press, sets 4, reps 8, weight 60 kg 
+ok   2  | did yoga for 1 hour => Saved: workout tracker: yoga, duration 1 h 
+ok   2  | weight 80 => 80 pounds or kg? 
+cost 0.0185
