@@ -134,7 +134,7 @@ export async function requestInstead({ bus, root, sessionKey, message, modelText
   const current = currentEntries(readJournal(root)), byId = current.filter((e) => new RegExp(`(?<![\\w-])${e.event}(?![\\w-])`).test(modelText));
   const fit = byId.length === 1 && namedEntries(message, current).every((e) => e.event === byId[0].event) ? byId : namedEntries(message, current);
   if (fit.length === 1) { const { say } = await bus.publish("coo", { type: "calendar.requested", delete_of: fit[0].event, ceo_words: message.slice(0, 300) }, { sessionKey, ceoMessage: message, ceoWords }); if (say) return say; }
-  return { saved: false, del: true, key: "no-request", text: "Nothing was requested: name the calendar entry to delete." };
+  return { saved: false, del: true, key: "no-request", text: fit.length > 1 && fit.length < 6 ? `Which one should I delete: ${fit.map((e) => `${titleOf(e.name)}, ${e.start}`).join(" or ")}?` : "Nothing was deleted. Which appointment do you mean?" };
 }
 // "Reply yes" is offered only when a yes can work: one question, one thing waiting, and the answer asks him nothing else.
 export function offerYes({ says, own, root, other }) {

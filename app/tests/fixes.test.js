@@ -36,7 +36,7 @@ test("F1 the model writes its own approval text and stores nothing: the text is 
 });
 test("F1b own approval text and the entry cannot be told: it says nothing was requested", async () => {
   const home = mkHome(); const r = await send(home, "get rid of that thing", [say("Do you want me to delete it? Reply yes to confirm.")]);
-  assert.match(r.reply, /^Nothing was requested/); assert.doesNotMatch(r.reply, /Reply yes/);
+  assert.match(r.reply, /^Nothing was deleted\. Which appointment do you mean\?/); assert.doesNotMatch(r.reply, /Reply yes/);
 });
 // 2
 test("F2 the status in the store and the daily log is the outcome", async () => {

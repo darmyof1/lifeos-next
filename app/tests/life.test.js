@@ -106,3 +106,10 @@ test("64-X1 the week is for 'how was my week', not for one number; one weight al
   const one = out(await send(h, "How much did I sleep this week?", [view, say("You slept.")], { channel: "money" })); assert.equal(one.ok, false); assert.match(one.error, /numbers/); assert.equal(out(await send(h, "how was my week?", [view, say("Fine.")])).ok, true);
   const k = home(); line(k, "cho", "body-measurements.md", `${ast(-1)} | weight 80.1 kg | | seed-w-1`); const b = out(await send(k, "how was my week?", [view, say("Fine.")])).body; assert.deepEqual(b, { weight: 80.1, date: ast(-1), unit: "kg" });
 });
+test("64-X2 two entries fit his delete and the model only writes an approval text: he is asked which one, with the days", async () => {
+  const h = home(); entry(h, 1, "Dentist", ast(4)); entry(h, 2, "Dentist", ast(30)); const r = await send(h, "delete the dentist", [say("Please confirm the delete. Reply yes to delete it.")], { channel: "calendar" });
+  assert.equal(r.reply, `Which one should I delete: Dentist, ${ast(4)} 10:00 or Dentist, ${ast(30)} 10:00?`); assert.equal((await left(h)).length, 2);
+});
+test("64-X3 a message done again after a stop is checked for the day too", async () => {
+  const h = home(); script = [callsOf(cal("Haircut", ast(-300) + " 11:00")), say("OK")]; got = []; const r = await handle({ home: h, channel: "calendar", messageId: "again1", text: "Haircut at 11 am", redo: {} }); assert.match(r.reply, /Not saved: Haircut: which day/); assert.equal(fs.existsSync(path.join(h, "workspaces/cos/state/calendar-journal.md")), false);
+});

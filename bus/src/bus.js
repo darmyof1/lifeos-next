@@ -200,8 +200,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const v = validatePublish(from, p);
     if (!v.ok) return { ok: false, error: v.error };
     const ev = v.ev; ev.host_msg = rq.host; ev.woken = rq.woken === true;
-    if (ev.type === "calendar.requested" && !ev.fields.delete_of && ctx?.ceoMessage != null && !ctx.confirmed && !ctx.redo) {   // 64 part 2: never in the past by accident, and the day he said
-      const old = ev.fields.moves ? currentEntries(readJournal(root)).find((e) => e.event === ev.fields.moves) : null, wrong = checkStart({ message: ctx.ceoMessage, start: ev.fields.start, end: ev.fields.end, allDay: !!ev.fields.all_day, nowMs: now(), oldDay: old?.start.slice(0, 10) ?? null });
+    if (ev.type === "calendar.requested" && !ev.fields.delete_of && ctx?.ceoMessage != null && !ctx.confirmed) {   // 64 part 2: never in the past by accident, and the day he said
+      const old = ev.fields.moves ? currentEntries(readJournal(root)).find((e) => e.event === ev.fields.moves) : null, look = (ms) => checkStart({ message: ctx.ceoMessage, start: ev.fields.start, end: ev.fields.end, allDay: !!ev.fields.all_day, nowMs: ms, oldDay: old?.start.slice(0, 10) ?? null }), wrong = look(now()) && (ctx.redo ? look(now() - 2 * 3600000) : look(now()));   // done again after a stop: the time he wrote it counts too
       if (wrong) return { ok: false, wrong_day: true, passed: wrong.passed, right_day: wrong.right, error: wrong.error };
     }
     if (allowedTypes && !allowedTypes.includes(ev.type)) return { ok: false, error: `${ev.type} is not on the bus yet (allowed now: ${allowedTypes.join(", ")}); do it the old way` };
