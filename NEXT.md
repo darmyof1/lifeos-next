@@ -1,9 +1,10 @@
 # Next
-**Now: `HANDOVER-65.md`**: what the CEO's own Slack messages of 2026-12-30 showed. It ends stage 2.
+**Now: `HANDOVER-66.md`**: units (pounds), and the preparation of stage 3 (restore with the CEO's key on his Mac).
 
-- Branch: `work65`, from `main`
+- Branch: `work66`, from `main`
 - Model for Claude Code: Opus
 - Invented data only
-- When finished: install on the test service, push, and tell the CEO "65 READY".
+- It needs the CEO's typed yes for stage 3, and his choice of units.
+- When finished: install on the test service, make one backup, push, and tell the CEO "66 READY".
 
-Stage 3 (restore with his key on another machine) starts only with his yes. Do not start it.
+Stage 4 (rehearsal with a copy of his real data) needs its own yes. Do not start it, and do not read real files.
