@@ -20,6 +20,7 @@ export const SAVES = {
   correction: { params: () => buy({ status: "corrected", amount: 957 }), mark: "957", files: [["cho", "health-plan.md", 1], ["cfo", "budget.md", 1]] },
   calendar: { params: () => ({ type: "calendar.requested", title: "Dentist", start: "2027-01-05 15:00" }), mark: "Dentist", files: [["cos", "calendar-journal.md", 1]] },
   takenback: { params: (st) => ({ type: "record.takenback", item: "creatine", follows: st.search({ type: "purchase.recorded", limit: 1, withTakenBack: true })[0].id }), ctx: () => ({ ceoMessage: "remove the creatine purchase" }), mark: "taken back", files: [["cho", "health-plan.md", 1], ["cfo", "budget.md", 1]] },
+  setting: { params: () => ({ type: "setting.changed", item: "body weight", unit: "lb" }), ctx: () => ({ ceoMessage: "pounds", confirmed: true }), mark: "body weight", files: [["coo", "settings.md", 1]] },
   delete: { params: (st) => ({ type: "calendar.requested", delete_of: entryOf(st), ceo_words: "delete the haircut", order: true }), ctx: () => ({ ceoMessage: "delete the haircut" }), mark: "| deleted |", files: [["cos", "calendar-journal.md", 1]] },
 };
 export async function prepare() {

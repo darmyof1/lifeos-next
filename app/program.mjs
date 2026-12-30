@@ -2,6 +2,7 @@
 // "change 900 to 950", and the cleaning of the model's own text. Whether something gets deleted is decided here and in the bus, never by the model.
 import { readJournal, currentEntries } from "../bus/src/calendar.js";
 import { whenOf } from "../bus/src/say.js";
+import { unitsNamed, dimOf } from "../bus/src/units.js";
 import { undoOrPutBack, correction, pickOf, onlyKinds, KINDS_ANSWER } from "./back.mjs";
 import { ASKS_PAST, approvalIn, namedEntries, titleOf } from "../bus/src/ceo.js";
 
@@ -33,6 +34,10 @@ export async function beforeModel({ bus, root, scope, sessionKey, messageId, tex
   if (onlyKinds(text)) return { reply: KINDS_ANSWER, says: [], ask: null };
   const un = await undoOrPutBack({ bus, root, text, recent, marker, send: sendOne }); if (un) return finished(un);
   const fix = await correction({ bus, root, text, recent, now, send: sendOne, messageId }); if (fix) return { ...finished(fix), fixed: true };
+  if (marker?.kind === "unit" && marker.scope === scope && text.trim().split(/\s+/).length <= 9) {   // "176 pounds or kg?": his answer, as his very next message (handover 66)
+    const units = {}; for (const a of marker.asks) { const n = unitsNamed(text, dimOf(a.options[0])).filter((u) => a.options.includes(u)); if (n.length === 1) units[a.field] = n[0]; }
+    if (marker.asks.every((a) => units[a.field])) { const l = [], s = await sendOne(marker.params, { ceoMessage: marker.words, ceoWords: [marker.words, text], units }); if (s) l.push(s); if (s?.saved) for (const a of marker.asks) if (a.remember) { const k = await sendOne({ type: "setting.changed", item: a.kind, unit: units[a.field] }, { confirmed: true }); if (k) l.push(k); } return finished({ says: l }); }
+  }
   if (marker?.kind === "pick" && marker.scope === scope) {   // one of the few he was just shown
     const hit = pickOf(text, marker.ids, { bus, root }, new Date(now - 4 * 3600000).toISOString().slice(0, 10)); if (hit) { const l = []; for (const o of hit) { const s = await sendOne(marker.act === "delete" ? { type: "calendar.requested", delete_of: o.id, ceo_words: text.slice(0, 300) } : { type: "record.takenback", status: marker.act, follows: o.id }, marker.act === "delete" ? { yes: o.id } : { confirmed: true }); if (s) l.push(s); } return finished({ says: l }); }
   }
@@ -149,8 +154,9 @@ export async function requestInstead({ bus, root, sessionKey, message, modelText
   return { saved: false, del: true, key: "no-request", ...(many_ ? { which: true, pick: { ids: fit.map((e) => e.event), act: "delete" } } : {}), text: many_ ? `Which one should I delete: ${fit.map((e) => `${titleOf(e.name)}, ${whenOf(e)}`).join(" or ")}?` : "Nothing was deleted. Which appointment do you mean?" };
 }
 // "Reply yes" is offered only when a yes can work: one question, one thing waiting, and the answer asks him nothing else.
-export function offerYes({ says, own, root, other }) {
+export function offerYes({ says, own, root, other, message = "" }) {
   const asks = says.filter((s) => s.ask || s.confirm);
+  const u_ = says.find((s) => s.unit); if (u_ && !asks.length) return { says, ask: { kind: "unit", asks: u_.unit, params: u_.params, words: message } };
   const shown_ = says.find((s) => s.pick || s.takeall); if (shown_ && !asks.length) return { says, ask: shown_.pick ? { kind: "pick", ...shown_.pick } : { kind: "takeall", ...shown_.takeall } };
   if (!asks.length) return { says, ask: null };
   const many = [...new Set(asks.filter((s) => s.ask).map((s) => s.ask))];

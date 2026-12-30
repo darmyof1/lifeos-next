@@ -1,11 +1,11 @@
 // ideas.mjs [ideas|voices|dates] : handovers 63 and 64 with the REAL model, invented data only. ideas: 24 short nights (12 with a test calendar, 12 with nothing booked), 6 budgets, 6 overlaps.
 // dates: 20 wordings of a day, before (C_NOW) and after a new year, 2 runs each. voices: 8 invented messages for each of the five chiefs, and ten more of handover 64; the answers go to a file as they are, for reading.
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { execFileSync } from "node:child_process";
-const H = os.homedir(), OUT = path.join(H, "handover/h65"), HERE = path.dirname(new URL(import.meta.url).pathname), TAG = process.env.ROUND ?? "";
+const H = os.homedir(), OUT = path.join(H, "handover/h66"), HERE = path.dirname(new URL(import.meta.url).pathname), TAG = process.env.ROUND ?? "";
 process.env.OPENAI_API_KEY = fs.readFileSync(path.join(H, "loop1", "openai.env"), "utf8").split("\n").map((l) => l.trim().replace(/^export\s+/, "")).find((l) => l.startsWith("OPENAI_API_KEY=")).slice(15).replace(/^["']|["']$/g, "");
 const { handle } = await import("../app/agent.mjs"); let seq = 0, cost = 0;
 const day = (n) => new Date(Date.now() - 4 * 3600000 + n * 86400000).toISOString().slice(0, 10);
-function fresh() { const h = fs.mkdtempSync(path.join(H, "scratch65-id-")); for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.cpSync(path.join(H, "scratch65-1/seed", a), path.join(h, "workspaces", a, "state"), { recursive: true }); return h; }
+function fresh() { const h = fs.mkdtempSync(path.join(H, "scratch66-id-")); for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.cpSync(path.join(H, "scratch66-1/seed", a), path.join(h, "workspaces", a, "state"), { recursive: true }); return h; }
 const line = (h, o, f, l) => fs.appendFileSync(path.join(h, "workspaces", o, "state", f), l + "\n");
 const entry = (h, n, title, d, a, b) => line(h, "cos", "calendar-journal.md", `${title} | ${d} ${a} | ${d} ${b} | written | seed-run | seed-x-${n} | CEO`);
 const read = (h, o, f) => fs.readFileSync(path.join(h, "workspaces", o, "state", f), "utf8");

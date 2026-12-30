@@ -1,3 +1,4 @@
+import { PLAIN as PLAIN_UNIT } from "./units.js";
 import { titleOf } from "./ceo.js";
 import { hisWords, needWords } from "./hiswords.js";
 
@@ -44,6 +45,8 @@ function lineFor(params, r, ev) {
     if (r.covered) return null; if (!r.ok) return { saved: false, key: "take", del: true, text: r.unfinished ? `Not taken back yet: it could not be written completely. I finish it by myself` : `Nothing was ${params.status === "put back" ? "put" : "taken"} back: ${hisWords(r.error, params, r)}` };
     return ev ? { saved: true, key: "take|" + ev.follows, del: true, text: `${ev.status === "put back" ? "Put back" : "Taken back"}: ${ev.fields.what}` } : null;
   }
+  if (r.ask_unit) return { saved: false, key, which: true, unit: r.ask_unit, text: r.ask_unit.map((a) => `${a.value} ${PLAIN_UNIT[a.options[0]]} or ${PLAIN_UNIT[a.options[1]]}?`).join(" And ") };   // handover 66
+  if (params.type === "setting.changed") return r.ok && ev ? { saved: true, key, text: `Remembered: ${ev.item} in ${PLAIN_UNIT[ev.fields.unit]} when you name no unit` } : null;
   if (r.ask_which) return { saved: false, key, which: true, text: r.ask_which };
   const later = `Not saved yet: ${what}: it could not be written completely. I finish it by myself: do not send it again`;
   if (r.covered) return null;   // told in the chief's own words, or held by another line

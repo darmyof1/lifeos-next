@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # drive.sh : the one check round of handover 63 (part E): the 40 requests of handover 58, 15 purchases, the hard cases 6 x 5, the cases of handover 59 5 times each, and the fixes after
-# the CEO's Slack test. The parts go side by side, each on its own scratch copy (~/scratch65-N). Logs in ~/handover/h65/runs.
-H="$(cd "$(dirname "$0")" && pwd)"; R=~/handover/h65/runs${ROUND:-}; mkdir -p $R
+# the CEO's Slack test. The parts go side by side, each on its own scratch copy (~/scratch66-N). Logs in ~/handover/h66/runs.
+H="$(cd "$(dirname "$0")" && pwd)"; R=~/handover/h66/runs${ROUND:-}; mkdir -p $R
 [ -e $R/drive.log ] && { echo "a round was already run: keep it, do not write over it"; exit 1; }
 python3 ~/handover/h58/requests-58.py > $R/spec-40.json || exit 1
 # handover 65: a delete question ends with "Reply yes" (no codes), and a correction adds a line "taken back" below the old one

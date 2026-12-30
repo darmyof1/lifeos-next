@@ -25,7 +25,7 @@ import { beforeModel, cleanOwn, requestInstead, offerYes } from "./program.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const AGENT = "coo";                       // the bus knows the one agent as the COO: it may publish for every owner
-const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked", "owner.changed", "ceo.asked", "topic.created", "topic.field_added", "record.takenback"];   // an alert is raised by code only (ideas.mjs)
+const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked", "owner.changed", "ceo.asked", "topic.created", "topic.field_added", "record.takenback", "setting.changed"];   // an alert is raised by code only (ideas.mjs)
 const PRICE = { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 };   // USD per million tokens, from the model catalog of the host
 const HISTORY = 12, ROUNDS = 12, TRIES = 3, BACKOFF = (process.env.C_BACKOFF_MS ?? "0,2000,5000").split(",").map(Number);   // C_BACKOFF_MS is for the tests
 
@@ -176,7 +176,7 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
         if (s && s.key !== "no-request") { addSay(out.says, s); said_ = ""; }
         else if (failed && /^\W*(?:please\s+)?(?:remove|delete|erase|undo|forget|take back|scratch)\b/i.test(ceoMessage) && !ceoMessage.trim().endsWith("?")) said_ = "I do not find that record. Which one do you mean? Say its name or its day.";
       }
-      const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, ceoMessage).own, root, other });
+      const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, ceoMessage).own, root, other, message: ceoMessage });
       let own = y.ask?.kind === "deleteall" ? "" : cleanOwn(said_, out.says, ceoMessage, file).own;
       const nothing = ceoMessage !== null && !file && !pre && !out.says.length && !out.tools.some((t) => t === "bus_publish" || t === "bus_finish") && (!own || /^\W*(ok|okay|done|noted|got it|understood)\W*$/i.test(own));
       if (nothing && !human_ && round < ROUNDS - 1) { human_ = true; input.push(...items, { role: "user", content: "(The program, not him: he only made a remark, nothing is to be saved. Answer him with ONE short human sentence in your voice. Not OK, no advice he did not ask for.)" }); continue; }
@@ -205,7 +205,7 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
           else if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo, draft });
             if (args.type === "record.logged") { if (rest.missing && rest.given && Object.keys(rest.given).length) out.draft = { owner: args.owner, topic: args.topic, values: { ...(out.draft && out.draft.topic === args.topic ? out.draft.values : {}), ...rest.given } }; else if (rest.ok && out.draft && out.draft.topic === args.topic) out.draft = null; if (rest.given) delete rest.given; }
             if (rest.last_time) news.push(rest.last_time); const again = say?.confirm && waiting && say.confirm.text === waiting.text && !/\d|\b(chang|correct|fix|wrong|instead|refund|return|mov|yes|yep|ok|okay|sure|please|that|do it|s[ií]\b)/i.test(ceoMessage ?? "");
-            if (again) { result = { ok: false, error: "nothing was changed: this message is about something else, and he was already asked about that change. Answer this message only." }; } else { addSay(out.says, say, log); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; } }
+            if (again) { result = { ok: false, error: "nothing was changed: this message is about something else, and he was already asked about that change. Answer this message only." }; } else { addSay(out.says, say?.unit ? { ...say, params: args } : say, log); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; } }
           else if (name === "bus_read") { result = args.view === "purchases" ? { ok: false, error: "unknown view" } : ["week", "month"].includes(args.view) && /\bhow (?:much|many|long|often)\b/i.test(ceoMessage ?? "") ? { ok: false, error: "he asks for one thing, not for his whole week: use numbers (sleep, weight), spent, budget, calendar or search, with from and to, and answer only that" } : bus.read(AGENT, args); if (!["open", "topics"].includes(args.view)) { news.push(result); if (result.ok && (result.count || result.found || ["week", "month"].includes(args.view) || result.entries?.length || result.budgets?.length)) looked = true; } }
           else if (name === "bus_finish") result = bus.finish(AGENT, args);
           else if (name === "read") { result = readState(root, args.path); if (result.ok) { const [a, , f] = path.normalize(String(args.path)).replace(/^\.?\/+/, "").split("/"); result.text = bus.visibleText(a, f, result.text); news.push(result.text); looked = true; } }

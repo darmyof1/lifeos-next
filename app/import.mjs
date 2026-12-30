@@ -12,6 +12,7 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { check as filter, flat } from "./filter.mjs";
 import { openStore } from "../bus/src/store.js";
+import { createBus } from "../bus/src/bus.js";
 import { compareLog } from "../bus/src/logcheck.js";
 import { splitColumns } from "../bus/src/writers.js";
 import { isTest } from "../bus/src/validate.js";
@@ -269,8 +270,10 @@ export function store_(home, plan) {
 export function runImport({ from, home, dry = false }) {
   const real = (p) => { try { return fs.realpathSync(p); } catch { return path.resolve(p); } }, a = real(from), b = real(home); if (a === b || (b + path.sep).startsWith(a + path.sep) || (a + path.sep).startsWith(b + path.sep)) throw new Stop("the old folder and the new home must be two separate folders");
   const { src, plan, report } = makePlan(from); if (dry) return { dry_run: true, ...report };
-  report.files_copied = copyFiles(src, home); report.result = store_(home, plan); return report;
+  report.files_copied = copyFiles(src, home); report.result = store_(home, plan); { const n = noUnits(home); if (n.total) { report.numbers_without_a_unit = n.total; report.numbers_without_a_unit_per_list = n.by; } } return report;
 }
+// old numbers without a unit (a weight of 81: pounds or kg?): kept word for word, not guessed, not used in an average; only counted (handover 66)
+function noUnits(home) { const store = openStore(path.join(home, "bus", "bus.sqlite"), { logDir: path.join(home, "bus", "log") }); try { const by = createBus({ store, root: path.join(home, "workspaces"), wake: async () => ({ ok: false }) }).withoutUnit(); return { by, total: Object.values(by).reduce((a, b) => a + b, 0) }; } finally { store.close(); } }
 export function readable(r) {
   const o = [], L = (s) => o.push(s), pad = (s, n) => String(s).padStart(n);
   L(r.dry_run ? "DRY RUN: nothing was written" : "IMPORT"); L(`lines: ${r.lines.all}; understood ${r.lines.understood}, kept as text ${r.lines.text} (headings ${r.lines.of_these_headings}), stopped by the filter ${r.lines.stopped}, test lines not imported ${r.lines.tests}, send-log lines not imported ${r.send_log_lines}`);
@@ -279,7 +282,7 @@ export function readable(r) {
   L("\nrecords: " + Object.entries(r.records).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(", ")); L("records per topic:"); for (const [k, v] of Object.entries(r.topics).sort()) L(`${pad(v, 5)}  ${k}`);
   L("\ntotals per currency (spent = paid, with corrections, minus returns; planned is never spent):"); for (const [c, t] of Object.entries(r.totals)) L(`  ${c}: ${Object.entries(t).map(([k, v]) => `${k} ${v}`).join(", ")}`);
   if (r.old_store) L(`\nold store: ${r.old_store.events} events, ${r.old_store.purchases} purchases${r.tests_in_store ? `, ${r.tests_in_store} tests not imported` : ""}`);
-  L("\nto look at:"); for (const k of ["dates_that_do_not_exist", "amounts_without_currency_taken_as_DOP", "lines_with_money_that_are_no_purchase", "places_with_another_amount", "same_event_twice_in_one_place", "corrections_or_returns_without_their_purchase", "links", "other_files_of_agents"]) if (r[k]) L(`  ${k.replace(/_/g, " ")}: ${r[k]}`);
+  L("\nto look at:"); for (const k of ["dates_that_do_not_exist", "amounts_without_currency_taken_as_DOP", "lines_with_money_that_are_no_purchase", "places_with_another_amount", "same_event_twice_in_one_place", "corrections_or_returns_without_their_purchase", "numbers_without_a_unit", "links", "other_files_of_agents"]) if (r[k]) L(`  ${k.replace(/_/g, " ")}: ${r[k]}`);
   if (r.stopped_lines.length) { L(`  lines with a private value (never given to the AI; you decide later):`); for (const s of r.stopped_lines) L(`    ${s}`); }
   if (r.result) L(`\nfiles copied: ${r.files_copied}; records added ${r.result.added}, already there ${r.result.already_there}; not found when reading back ${r.result.missing_after_reading_back}; log and store ${r.result.log_and_store_the_same ? "the same" : "DIFFERENT"}`);
   return o.join("\n");

@@ -82,6 +82,7 @@ function linesOf(ev, extra) {
       { tag: ".new", agent: to, file: OWNER_FILE[to], line: `${d} | ${ev.item} | moved here from ${from.toUpperCase()} | ${amt} | follows: ${refOf(ev)} | ${run} | ${m}.new` },
     ];
   }
+  if (ev.type === "setting.changed") return [{ tag: "", agent: "coo", file: "settings.md", line: `${d} | unit | ${ev.item} | ${f.unit} | ${run} | ${m}` }];
   if (ev.type === "budget.set") return [{ tag: "", agent: "cfo", file: OWNER_FILE.cfo, line: `${d} | ${ev.item} | budget set | ${f.currency} ${f.amount} per ${f.period ?? "week"} | reason: ${f.reason || "-"} | ${run} | ${m}` }];
   if (ev.type === "record.logged" && f.values && f.columns) return [{ tag: "", agent: f.owner, file: f.file, line: recordRow(splitColumns(f.columns), ev, d, f.values, !!f.csv) }];
   if (ev.type === "record.logged") return [{ tag: "", agent: f.owner, file: f.file ?? RECORD_FILE[f.owner], line: `${d} | ${ev.item} | ${f.note || "logged"}${f.amount ? " | " + f.amount + " " + (f.currency || "DOP") : ""} | ${run} | ${m}` }];

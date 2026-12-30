@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
+import { unitOf, dimOf, fieldUnit, quantities, convert, DIMS } from "./units.js";
 
 export const TYPES_OF_FIELD = ["text", "integer", "number", "choice", "date"];
 // Field names match without looking at capitals, spaces, hyphens and underscores.
@@ -53,6 +54,8 @@ function typed(f, raw) {
   const s = String(raw).replace(/\s+/g, " ").trim();
   if (!s) return { skip: true };
   if (f.type === "integer" || f.type === "number") {
+    const own = fieldUnit(f), dim = own && dimOf(own); if (dim) {   // "176 lb" in a field that has kg: the number and its unit (handover 66)
+      const q = quantities(s, dim); if (q.length === 1 && q[0].start === 0 && q[0].end === s.length && (f.type !== "integer" || Number.isInteger(q[0].value))) return { value: q[0].value, unit: q[0].unit }; }
     const n = Number(s.replace(new RegExp(`\\s*${unitWords(f.unit)}$`, "i"), "").replace(/(?<=\d),(?=\d{3}\b)/g, ""));
     if (!Number.isFinite(n) || (f.type === "integer" && !Number.isInteger(n))) return { error: `${f.name} must be ${f.type === "integer" ? "a whole number" : "a number" + (f.unit ? " in " + f.unit : "")}, not "${s.slice(0, 20)}"` };
     if ((f.min !== undefined && n < f.min) || (f.max !== undefined && n > f.max)) return { error: `${f.name} must be from ${f.min ?? "any"} to ${f.max ?? "any"}` };
@@ -102,13 +105,13 @@ export function numbersIn(texts) {
 }
 // values: what the agent sent by name; note: its free text. Returns { ok, data } (typed values by field name) or { ok:false, missing, errors }.
 export function checkValues(def, values, note, message = null, words = null, today = null) {
-  const data = {}, errors = [];
+  const data = {}, errors = [], units = {};
   const find = (key) => def.fields.find((f) => [f.name, f.column, f.unit ? f.name + f.unit : null, f.unit === "%" ? f.name + "percent" : null].some((n) => n && squash(n) === squash(key)));
   for (const [key, raw] of Object.entries(values ?? {})) {
     const f = find(key);
     if (!f) { errors.push(`unknown field "${key}" (fields: ${def.fields.map((x) => x.name).join(", ")})`); continue; }
     const t = typed(f, raw);
-    if (t.error) errors.push(t.error); else if (!t.skip) data[f.name] = t.value;
+    if (t.error) errors.push(t.error); else if (!t.skip) { data[f.name] = t.value; if (t.unit) units[f.name] = t.unit; }
   }
   if (String(note ?? "").trim()) {
     const nf = def.fields.find((f) => NOTE_FIELD.test(f.name));
@@ -116,6 +119,10 @@ export function checkValues(def, values, note, message = null, words = null, tod
       if (new RegExp(`\\b${f.name.replace(/[^a-z ]/gi, "")}\\b\\D{0,12}\\d`, "i").test(note)) errors.push(`"${f.name}" is in the note: give it as the field ${f.name} instead`);
     }
     if (nf && data[nf.name] === undefined) data[nf.name] = String(note).trim().slice(0, 300);
+  }
+  // "peso 80,5 kg" in the text field other is his weight: a number that counts (handover 66)
+  if (typeof data.other === "string" && data.weight === undefined && def.fields.some((f) => f.name === "weight" && f.type === "number")) {
+    const m = /^\s*(?:(?:i|my)\s+)?(?:weigh(?:s|ed|t)?|peso|pes[eé])(?:\s+(?:is|was|es|era))?\s*:?\s*(\d+(?:[.,]\d+)?)\s*([a-z]+)?\s*\.?\s*$/i.exec(data.other), u = m?.[2] ? unitOf(m[2], "mass") : null; if (m && (!m[2] || u)) { data.weight = Number(m[1].replace(",", ".")); if (u) units.weight = u; delete data.other; }
   }
   // A choice that the definition ties to his own words (said) and that his message does not support was made up by the agent: it counts as not given.
   const given = () => Object.fromEntries(Object.entries(data).filter(([k]) => Object.keys(values ?? {}).some((x) => find(x)?.name === k)));
@@ -131,7 +138,7 @@ export function checkValues(def, values, note, message = null, words = null, tod
   if (words !== null) {   // a number in a required field must be one he said; otherwise the agent made it up and it counts as missing
     const his = numbersIn(words), must = new Set([...def.fields.filter((f) => f.required).map((f) => f.name), ...Object.values(def.required_when ?? {}).flat(), ...(def.at_least_one ?? [])]);
     for (const f of def.fields) if (must.has(f.name) && typeof data[f.name] === "number" && !his.has(data[f.name])) {
-      const unit = /^(?:m|mins?|minutes?)$/i.test(f.unit ?? "") ? 1 : /^(?:h|hrs?|hours?)$/i.test(f.unit ?? "") ? 60 : 0; if (!unit || !minutesIn(words).has(Math.round(data[f.name] * unit))) delete data[f.name];
+      const unit = /^(?:m|mins?|minutes?)$/i.test(f.unit ?? "") ? 1 : /^(?:h|hrs?|hours?)$/i.test(f.unit ?? "") ? 60 : 0, own = fieldUnit(f), dim = own && dimOf(own); if (dim && words.some((w) => quantities(w, dim).some((q) => q.value === data[f.name] || Object.keys(DIMS[dim]).some((u) => Math.abs(convert(q.value, q.unit, u) - data[f.name]) <= Math.max(0.06, data[f.name] * 0.015))))) continue; if (!unit || !minutesIn(words).has(Math.round(data[f.name] * unit))) delete data[f.name];
     }
   }
   const status = def.fields.find((f) => f.type === "choice" && def.required_when?.[data[f.name]]);
@@ -144,20 +151,21 @@ export function checkValues(def, values, note, message = null, words = null, tod
   }
   const missing = required.filter((n) => data[n] === undefined);
   if (def.at_least_one && !def.at_least_one.some((n) => data[n] !== undefined)) missing.push(`at least one of ${def.at_least_one.join(", ")}`);
-  return missing.length || errors.length ? { ok: false, missing, errors, given: given() } : { ok: true, data, given: given() };
+  return missing.length || errors.length ? { ok: false, missing, errors, given: given() } : { ok: true, data, units, given: given() };
 }
-const withUnit = (f, v) => (f.unit ? `${v}${f.unit === "%" ? "" : " "}${f.unit}` : String(v));
-const worded = (f, v) => (f.type === "integer" || f.type === "number" ? `${f.name} ${withUnit(f, v)}` : String(v));
+// u: the unit he said, when it is another one than that of the field
+const withUnit = (f, v, u) => { const unit = u && (f.unit || u !== fieldUnit(f)) ? u : f.unit; return unit ? `${v}${unit === "%" ? "" : " "}${unit}` : String(v); };
+const worded = (f, v, u) => (f.type === "integer" || f.type === "number" ? `${f.name} ${withUnit(f, v, u)}` : String(v));
 // The cells by column name, made from the typed values. A field without a column of its own (several fields in one column, or a field added later) is written with its name.
-export function toColumns(def, cols, data) {
+export function toColumns(def, cols, data, units = {}) {
   const parts = new Map(), spare = cols.find((c) => /notes?\b|details|comments/i.test(c)) ?? cols.filter((c) => !/^(date\b.*|run id|event id)$/i.test(c)).pop();
   for (const f of def.fields) {
     if (data[f.name] === undefined) continue;
     const want = squash(f.column ?? f.name), col = cols.find((c) => squash(c) === want);
     const to = col ?? spare, shared = !col || def.fields.filter((x) => squash(x.column ?? x.name) === want).length > 1;
-    const text = shared && f.name !== "other" && !(col && NOTE_FIELD.test(f.name)) ? (f.type === "integer" || f.type === "number" ? worded(f, data[f.name]) : `${f.name} ${data[f.name]}`) : f.type === "number" || f.type === "integer" ? withUnit(f, data[f.name]) : String(data[f.name]);
+    const text = shared && f.name !== "other" && !(col && NOTE_FIELD.test(f.name)) ? (f.type === "integer" || f.type === "number" ? worded(f, data[f.name], units[f.name]) : `${f.name} ${data[f.name]}`) : f.type === "number" || f.type === "integer" ? withUnit(f, data[f.name], units[f.name]) : String(data[f.name]);
     parts.set(to, [...(parts.get(to) ?? []), text]);
   }
   return Object.fromEntries([...parts].map(([c, t]) => [c, t.join(", ")]));
 }
-export const said = (def, data) => def.fields.filter((f) => data[f.name] !== undefined).map((f) => worded(f, data[f.name])).join(", ");
+export const said = (def, data, units = {}) => def.fields.filter((f) => data[f.name] !== undefined).map((f) => worded(f, data[f.name], units[f.name])).join(", ");

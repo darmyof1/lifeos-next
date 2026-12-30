@@ -1,4 +1,5 @@
 // Field checks. Every error is short and says what to correct. Refuses card-like and token-like values.
+import { KINDS } from "./units.js";
 import { AGENTS, TYPES, ITEM_STATUS, OWNER_FILE, mayRequest } from "./config.js";
 import { check } from "../../app/filter.mjs";
 import { cleanFields, columnsFor, squash } from "./topicdef.js";
@@ -69,6 +70,11 @@ export function validatePublish(from, p) {
     case "record.takenback": {
       const o = mayRequest(from, p.type); if (o) return bad(o); if (!p.follows) return bad("missing follows (record.takenback needs the record he means)");
       ev.status = p.status === "put back" ? "put back" : "taken back"; ev.fields = {};
+      break;
+    }
+    case "setting.changed": {   // his standard unit for one kind of number (handover 66): only the program publishes it
+      const o = mayRequest(from, p.type); if (o) return bad(o); if (!KINDS[p.item]?.includes(p.unit)) return bad("a setting needs a kind of number and one of its units");
+      ev.item = p.item; ev.status = p.unit; ev.fields = { unit: p.unit };
       break;
     }
     case "alert.raised": {

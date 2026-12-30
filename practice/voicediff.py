@@ -2,7 +2,7 @@
 """voicediff.py <round tag> : the 40 requests with the voices (each in its channel), all in inbox, and without voices: score, speed, cost, ideas, and which saved lines differ (IDs and clock times cut)."""
 import json, os, re, statistics as st, sys
 from pathlib import Path
-O = os.path.expanduser("~/handover/h65/runs/"); t = sys.argv[1]
+O = os.path.expanduser("~/handover/h66/runs/"); t = sys.argv[1]
 def norm(l): return re.sub(r"\s+", " ", re.sub(r"\b(bus|run|seed)[-:]\S+|\bmsg:\S+|\b\d\d:\d\d\b|-\d{8}-\d{4}", "#", l)).lower().strip()
 def loose(l): return re.sub(r"[^a-z0-9|]+", "", l)
 R = {}

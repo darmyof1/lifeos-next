@@ -2,6 +2,7 @@
 import { readJournal, currentEntries } from "../bus/src/calendar.js";
 import { titleOf } from "../bus/src/ceo.js";
 import { whenOf } from "../bus/src/say.js";
+import { unitOf as unitWord, dimOf } from "../bus/src/units.js";
 import { KEEPS, match, pick } from "../bus/src/takeback.js";
 
 const POLITE = "(?:(?:no|oops|sorry|wait|ok|okay|please|hey|oh)[\\s,.!]*)*", END = "(?:\\s+again)?(?:\\s*,?\\s*(?:please|sorry|thanks))*\\s*[.!]*\\s*$";
@@ -47,13 +48,20 @@ export function options(ids, { bus, root }) {
 export const pickOf = (text, ids, ctx, today) => pick(text, options(ids, ctx), today);
 
 // ---- the correction (part 5, with the CEO's yes of 2026-12-30): his very next message, same conversation, within 10 minutes, one record saved, one value that can be meant
-const NUM = "(?:us|rd)?\\$?\\s*(\\d[\\d,]*(?:\\.\\d+)?)(?!\\s*:|\\d)\\s*(dop|usd|eur|pesos?|dollars?|bucks|hours?|hrs?|h|kg|kilos?|lbs?|pounds?|km|cm|min(?:ute)?s?|%)?", TIME = "(?:at\\s+)?(\\d{1,2})(?::(\\d\\d))?\\s*([ap])\\.?m\\.?|(?:at\\s+)?(\\d{1,2}):(\\d\\d)";
+const NUM = "(?:us|rd)?\\$?\\s*(\\d[\\d,]*(?:\\.\\d+)?)(?!\\s*:|\\d)\\s*(dop|usd|eur|pesos?|dollars?|bucks|hours?|hrs?|h|kgs?|kilos?|lbs?|pounds?|libras?|kms?|mi|miles?|millas?|cm|in|inch(?:es)?|pulgadas?|ft|feet|min(?:ute)?s?|%)?", TIME = "(?:at\\s+)?(\\d{1,2})(?::(\\d\\d))?\\s*([ap])\\.?m\\.?|(?:at\\s+)?(\\d{1,2}):(\\d\\d)";
 const LEAD = "(?:(?:oh|oops|ups|ah|wait|no|nope|sorry|my bad|my mistake|actually|correction|typo|perd[oó]n)\\b[\\s,.:;!-]*)", MEANT = "(?:i\\s+(?:meant|mean)(?:\\s+to\\s+(?:say|write|type|put))?|it(?:'s|\\s+is|\\s+was)|that(?:'s|\\s+is|\\s+was)|make\\s+(?:it|that)|(?:it\\s+)?should\\s+(?:be|have been))";
 const FRONT = `^\\s*(?:${LEAD}+(?:${MEANT}\\b[\\s,:]*)?|i\\s+meant(?:\\s+to\\s+(?:say|write|type|put))?\\b[\\s,:]*)`, TAIL = "(?:\\s*,?\\s*(?:sorry|please|thanks|instead))*\\s*[.!]*\\s*$";
 const reNum = new RegExp(`${FRONT}(?:not\\s+[\\d.,]+\\s*,?\\s*(?:but\\s+)?)?${NUM}(?:\\s*,?\\s*not\\s+\\$?[\\d.,]*\\d)?${TAIL}`, "i"), reTime = new RegExp(`${FRONT}(?:${TIME})${TAIL}`, "i"), CUR = { dop: "DOP", peso: "DOP", pesos: "DOP", usd: "USD", dollar: "USD", dollars: "USD", bucks: "USD", eur: "EUR" };
+const reUnit = new RegExp(`${FRONT}(?:in\\s+)?(kgs?|kilos?|lbs?|pounds?|libras?|km|kms|kil[oó]metros?|kilomet(?:er|re)s?|miles?|millas?|mi|cm|cent[ií]metros?|inch(?:es)?|pulgadas?|minutes?|minutos?|min|hours?|horas?)${TAIL}`, "i");
+const withUnits = (f, more) => Object.fromEntries(Object.entries(f.data).map(([k, v]) => [k, more[k] ?? (f.units?.[k] ? `${v} ${f.units[k]}` : String(v))]));   // the values of a record as text, each number with its unit
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], unitOf = (u) => String(u ?? "").toLowerCase().replace(/^(?:hours?|hrs?)$/, "h").replace(/^kilos?$/, "kg").replace(/^(?:lbs?|pounds?)$/, "lb").replace(/^min.*$/, "min");
 export async function correction({ bus, root, text, recent, now, send, messageId }) {
-  const last = recent[0]; if (!last || now - last.ts > 600000) return null; const evs = last.ids.map((i) => bus.store.get(i)).filter((e) => e && e.type !== "record.takenback"); if (evs.length !== 1) return null; let e = evs[0]; const s = String(text).replace(/[’]/g, "'"), t = reTime.exec(s), m = t ? null : reNum.exec(s); if (!t && !m) return null;
+  const last = recent[0]; if (!last || now - last.ts > 600000) return null; const evs = last.ids.map((i) => bus.store.get(i)).filter((e) => e && e.type !== "record.takenback"); if (evs.length !== 1) return null; let e = evs[0]; const s = String(text).replace(/[’]/g, "'"), t = reTime.exec(s), m = t ? null : reNum.exec(s);
+  const uo = !t && !m ? reUnit.exec(s) : null; if (uo && e.type === "record.logged" && e.fields.data && e.fields.units) {   // "no, pounds": the same number with the unit he names
+    const u = unitWord(uo[1]), hit = Object.entries(e.fields.units).filter(([, x]) => u && dimOf(x) === dimOf(u)); if (hit.length !== 1) return null; const [n, was] = hit[0], d = e.fields.data; if (was === u) return { reply: `It is already ${d[n]} ${u}. Nothing was changed.` };
+    const r = await send({ type: e.type, owner: e.fields.owner, topic: e.fields.topic, item: e.item, values: withUnits(e.fields, { [n]: `${d[n]} ${u}` }) }, { confirmed: true, ceoMessage: `${d[n]} ${u}`, ceoWords: [`${d[n]} ${u}`] }); if (!r?.saved) return r ? { says: [r] } : null; await send({ type: "record.takenback", follows: e.id }, { confirmed: true }); return { says: [{ ...r, changed: true, text: `Changed: ${n}, ${d[n]} ${was} to ${d[n]} ${u}` }] };
+  }
+  if (!t && !m) return null;
   const changed = (r, line) => (r?.saved ? { ...r, changed: true, text: line } : r);
   if (e.type === "calendar.requested") {
     if (!t || !["written", "moved"].includes(e.status) || e.fields.all_day) return null; const f = e.fields, h = t[1] !== undefined ? (Number(t[1]) % 12) + (t[3].toLowerCase() === "p" ? 12 : 0) : Number(t[4]), mi = Number(t[2] ?? t[5] ?? 0); if (h > 23 || mi > 59) return null;
@@ -69,9 +77,9 @@ export async function correction({ bus, root, text, recent, now, send, messageId
     const r = await send({ type: "purchase.recorded", item, status: "planned", amount: v, currency: e.fields.currency, owner: e.fields.owner }, { confirmed: true }); if (r?.saved) await send({ type: "record.takenback", follows: e.id }, { confirmed: true }); return { says: [changed(r, line)] };
   }
   if (e.type !== "record.logged" || cur) return null;
-  const f = e.fields, data = f.data ?? null; let old, params, name, after = "";
+  const f = e.fields, data = f.data ?? null, newUnit = (n) => (unit && unitWord(unit)) || f.units?.[n]; let old, params, name, after = "";
   if (data) {   // exactly one number among everything he gave
-    const hit = Object.entries(data).filter(([, x]) => /\d/.test(String(x))); if (hit.length !== 1 || !/^\s*-?[\d.,]+\s*$/.test(String(hit[0][1]))) return null; [name, old] = [hit[0][0], Number(String(hit[0][1]).replace(/,/g, ""))]; params = { type: e.type, owner: f.owner, topic: f.topic, item: e.item, values: { ...data, [name]: String(v) } }; if (f.note && !/\d/.test(f.note)) params.note = f.note;
+    const hit = Object.entries(data).filter(([, x]) => /\d/.test(String(x))); if (!m && hit.length > 1) return null; if (hit.length !== 1 || !/^\s*-?[\d.,]+\s*$/.test(String(hit[0][1]))) return null; [name, old] = [hit[0][0], Number(String(hit[0][1]).replace(/,/g, ""))]; params = { type: e.type, owner: f.owner, topic: f.topic, item: e.item, values: withUnits(f, { [name]: `${v}${newUnit(name) ? " " + newUnit(name) : ""}` }) }; if (unit && f.units?.[name] && dimOf(unitWord(unit) ?? "") !== dimOf(f.units[name])) return null; after = newUnit(name) ?? ""; if (f.note && !/\d/.test(f.note)) params.note = f.note;
   } else {
     const all = `${e.item} ${f.note ?? ""}`, digits = [...new Set(all.match(/\d+(?:\.\d+)?/g) ?? [])], words = [...new Set((all.toLowerCase().match(/[a-z]+/g) ?? []).filter((w) => WORDS.includes(w)))]; if (digits.length + words.length !== 1 || f.values || f.columns) return null; const word = digits[0] ?? words[0]; old = digits.length ? Number(word) : WORDS.indexOf(word);
     const put = (x) => String(x ?? "").replace(new RegExp(`(?<![\\w.])${word.replace(".", "\\.")}(?![\\d]|\\.\\d)`, "gi"), String(v)); after = new RegExp(`(?<![\\w.])${word.replace(".", "\\.")}\\s*([a-z%]+)`, "i").exec(all)?.[1] ?? ""; if (unit && after && unitOf(unit) !== unitOf(after)) return null; if (!/^(?:hours?|hrs?|h|kg|kilos?|lbs?|pounds?|km|cm|min(?:ute)?s?|%)$/i.test(after)) after = ""; name = put(e.item); params = { type: e.type, owner: f.owner, ...(f.topic ? { topic: f.topic } : {}), item: put(e.item), note: put(f.note) };

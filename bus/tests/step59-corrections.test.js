@@ -32,7 +32,7 @@ test("A5 'tax appointment' is not ambiguous because another entry is an appointm
   const t = mk(cal("Tax appointment", "ev-t"), cal("Vet appointment", "ev-v", "2027-05-08")); await order(t, "ev-t", "delete the tax appointment", "delete the tax appointment"); assert.equal(lines(journal(t), "| deleted |").length, 1);
 });
 
-const tvSetup = () => { const t = setup(); fs.writeFileSync(path.join(t.root, "clo", "state", "topics.md"), "# t\n"); fs.writeFileSync(path.join(t.root, "cho", "state", "topics.md"), "# t\n"); fs.mkdirSync(path.join(t.root, "cfo", "state"), { recursive: true }); fs.writeFileSync(path.join(t.root, "cfo", "state", "topics.md"), "# t\n");
+const tvSetup = () => { const t = setup(); fs.mkdirSync(path.join(t.root, "coo", "state"), { recursive: true }); fs.writeFileSync(path.join(t.root, "coo", "state", "settings.md"), "2026-12-01 | unit | body weight | kg | seed\n"); fs.writeFileSync(path.join(t.root, "clo", "state", "topics.md"), "# t\n"); fs.writeFileSync(path.join(t.root, "cho", "state", "topics.md"), "# t\n"); fs.mkdirSync(path.join(t.root, "cfo", "state"), { recursive: true }); fs.writeFileSync(path.join(t.root, "cfo", "state", "topics.md"), "# t\n");
   execFileSync("node", [new URL("../../app/seed-topics.mjs", import.meta.url).pathname, t.root], { stdio: "pipe" }); return t; };
 const tv = (t, values, ceoWords, rq = "a") => t.bus.publish("coo", { type: "record.logged", owner: "clo", topic: "tv shows", item: values.show, values, request_id: rq }, { ceoWords, ceoMessage: ceoWords.at(-1) });
 
