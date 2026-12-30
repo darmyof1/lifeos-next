@@ -1,8 +1,6 @@
 # REPORT-66: pounds, and the restore on his Mac
 2026-12-30. About 40 minutes of 2 hours. 0.08 USD of 0.50. Invented data only. Branch work66. The five live agents, their data and the real calendar were not touched.
 
-**Not done, it needs the CEO's word:** the store of the test service is not built again and the new backup is not made. See "Stopped".
-
 ## Numbers
 | Part | Result |
 |---|---|
@@ -26,14 +24,13 @@
 
 **Could not be tested here:** a real Mac (its own awk, sed, tar and grep), the passphrase window of the Mac, the sign-in to GitHub from there.
 
-## Stopped: the old difference of the test service
-The handover allows the rebuild only when the one known difference shows. On a copy I compared every table and found more:
-- the known one: one old alert (it is a sleep alert, not a budget alert as I wrote in REPORT-61);
+## The old difference of the test service: gone
+On a copy I compared every table and found more than the one known difference, so I changed nothing and asked:
+- the known one: one old alert (a sleep alert, not a budget alert as I wrote in REPORT-61);
 - seven time stamps of 29 December, 1 or 2 milliseconds apart;
 - four line counters of files, which the log does not hold.
 
-No record, no order, no state and no written line is different. They come from the first evening of the service, before the log rule of handover 61 (my reading, from the dates; not proven for the counters). My daily check looks only at records and lines, so it never showed the last two kinds.
-On the copy I tried the rebuild (`ops/next-rebuild-store.mjs`): afterwards everything is the same, and the whole restore proof says yes. The service itself is unchanged. Until this is done, the Mac test ends with STOP.
+No record, order, state or written line was different. The CEO accepted these differences. Then, on 2026-12-30 at 18:11: service stopped, fresh safety copy (compared, the same), the differences counted again (exactly these), store built again from the log with `ops/next-rebuild-store.mjs`, every table compared: the same (55 events, 65 written lines). Service started: "log check: the same", "ready". New backup made by hand: log and store the same, and it arrived in the private repository.
 
 ## What differs from the handover
 - For gym weight and distance it asks only when the jump is over 20 percent AND the other unit fits better. Else it would ask at every longer run.
@@ -42,4 +39,4 @@ On the copy I tried the rebuild (`ops/next-rebuild-store.mjs`): afterwards every
 - The 40 requests ran with kg as his standard, because their invented data is in kg. The 20 wordings ran with pounds.
 
 ## Test service
-Installed; only `lifeos-next` and its watch timer restarted. It says "ready". Four new events: his four units. All else is as before. The daily backup is on, next run 02:40. Safety copy: `~/lifeos-next-service-backup-66-before`.
+Installed; only `lifeos-next` and its watch timer restarted. It says "ready". Four new events: his four units. All else is as before. The daily backup is on, next run 02:40. Safety copies: `~/lifeos-next-service-backup-66-before` (before the install) and `-66-rebuild` (before the rebuild).
