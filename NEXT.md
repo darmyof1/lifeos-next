@@ -1,9 +1,6 @@
 # Next
-**Now: `HANDOVER-64.md`**: a short repair round that ends stage 2 of the manifest.
+**Now: nothing for Claude Code.** The CEO tests stage 2 in Slack: the steps in `STATUS.md`, then 20 messages with invented data. He is the judge.
 
-- Branch: `work64`, from `main`
-- Model for Claude Code: Opus
-- Invented data only
-- When finished: install on the test service, push, and tell the CEO "64 READY".
+If he reports a fault in Slack directly to you: keep the evidence, find the cause, and write it in `STATUS.md` on `work64`. Repair only when he or `NEXT.md` says so.
 
-After that the CEO makes the three Slack channels (steps in `STATUS.md`) and sends 20 messages. Stage 3 (restore with his key) starts only with his yes. Do not start it.
+After his test: stage 3 (restore with his key on another machine). It needs his yes.
