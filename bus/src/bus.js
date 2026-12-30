@@ -14,7 +14,7 @@ import { sayFor } from "./say.js";
 import { compareLog, countsLine } from "./logcheck.js";
 import { loadDef, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields } from "./topicdef.js";
 
-const brief = (ev) => ({ event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
+const brief = (ev) => (ev.type.startsWith("imported.") ? { event_id: ev.id, type: ev.type, item: ev.item, status: ev.status, date: ev.fields.date ?? null, amount: ev.fields.amount, currency: ev.fields.currency, owner: ev.fields.owner, line: ev.fields.sources?.[0]?.text?.slice(0, 300) } : { event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
 const CSV_FILE = /^[a-z0-9][a-z0-9-]*\.csv$/;   // 58 step 1: a topic kept in a .csv file: the header line of the FILE gives the columns
 const WRITABLE = (f) => PLAIN_FILE.test(f) || CSV_FILE.test(f);
@@ -104,7 +104,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (!st || !(norm(ev.item) === st || norm(ev.item).split(" ").includes(st) || (st.split(" ").every((w) => norm(ev.item).includes(w))))) continue;
       if (b.fields.currency !== ev.fields.currency) continue;
       const inWindow = (e) => b.fields.period === "year" ? astDay(e.ts).startsWith(year) : b.fields.period === "month" ? astDay(e.ts).startsWith(month) : e.ts >= now() - 7 * 86400000;
-      const rows = store.search({ type: "purchase.recorded", includeTests: true, limit: 500 }).filter((e) => e.state === "done" && e.fields.currency === b.fields.currency && inWindow(e) && (stem(e.item) === st || norm(e.item) === st || st.split(" ").every((w) => norm(e.item).includes(w))));
+      const rows = store.search({ type: "purchase.recorded", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done" && e.fields.currency === b.fields.currency && inWindow(e) && (stem(e.item) === st || norm(e.item) === st || st.split(" ").every((w) => norm(e.item).includes(w))));
       const paid = new Map(); let refunds = 0; for (const e of [...rows].sort((a, c) => a.seq - c.seq)) { if (e.status === "paid") paid.set(e.id, e.fields.amount); else if (e.status === "corrected" && paid.has(e.follows)) paid.set(e.follows, e.fields.amount); else if (e.status === "refunded") refunds += e.fields.amount; }
       const spent = [...paid.values()].reduce((a, c) => a + c, 0) - refunds;
       const windowKey = b.fields.period === "year" ? year : b.fields.period === "month" ? month : astDay(ev.ts);
@@ -114,6 +114,11 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   };
   // The owner of a purchase today: the owner it was recorded with, or the last owner.changed for it.
   const effOwner = (e) => { const mv = store.search({ item: e.item, type: "owner.changed", named: true, limit: 50 }).filter((m) => m.state === "done" && m.follows === e.id).sort((a, b) => a.seq - b.seq).pop(); return mv ? mv.fields.to_owner : e.fields.owner; };
+  let movesCache = { n: -1, map: new Map() };
+  function effOwnerOf(e) {   // the same for many purchases at once
+    const n = store.counts().events; if (movesCache.n !== n) movesCache = { n, map: new Map(store.search({ type: "owner.changed", includeTests: true, limit: 1e6 }).filter((m) => m.state === "done").reverse().map((m) => [m.follows, m.fields.to_owner])) };
+    return movesCache.map.get(e.id) ?? e.fields.owner;
+  }
   // The paid purchase a correction or refund follows. follows (an event ID) names it; else the owner named; else the item alone. More than one fit: refused with the list.
   function findPurchase(ev) {
     const word = ev.status === "corrected" ? "correct" : "refund";
@@ -164,7 +169,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       return twins.length > 1 && !(at(old) && twins.filter(at).length === 1) ? which(`Which ${title}? ${twins.map((e) => e.start).join(" or ")}. Nothing was changed.`) : null;
     }
     const target = store.get(ev.follows); if (!target) return null;
-    const bought = store.search({ type: "purchase.recorded", status: "paid", includeTests: true, limit: 500 }).filter((e) => e.state === "done");
+    const bought = store.search({ type: "purchase.recorded", status: "paid", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done");
     const amountOf = (e) => store.search({ item: e.item, type: "purchase.recorded", status: "corrected", named: true, limit: 100 }).filter((x) => x.state === "done" && x.follows === e.id).sort((a, b) => a.seq - b.seq).pop()?.fields.amount ?? e.fields.amount;
     const what = `${target.item}, ${amountOf(target)} ${target.fields.currency} (${when(target.ts)})`;
     const text = owner ? `Move ${what} from ${String(ev.fields.from_owner).toUpperCase()} to ${String(ev.fields.to_owner).toUpperCase()}?`
@@ -228,7 +233,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (ev.type === "purchase.recorded" && ["corrected", "refunded"].includes(ev.status)) {
       // A1: a correction or a refund belongs to the owner of the purchase it follows, in the same file, whoever reports it. Code finds that purchase.
       const found = findPurchase(ev); if (!found.ok) return found;
-      const paid = found.paid, now_ = effOwner(paid); ev.follows = paid.id; ev.fields.owner = now_; ev.fields.topic = now_ === paid.fields.owner ? (paid.fields.topic ?? null) : null;
+      const paid = found.paid, now_ = effOwner(paid) ?? ev.fields.owner ?? "clo"; ev.follows = paid.id; ev.fields.owner = now_; ev.fields.topic = now_ === paid.fields.owner && (paid.fields.file || !paid.fields.imported) ? (paid.fields.topic ?? null) : null;
       if (now_ === paid.fields.owner) { if (paid.fields.file) ev.fields.file = paid.fields.file; if (paid.fields.columns) ev.fields.columns = paid.fields.columns; }
     }
     if ((ev.type === "record.logged" || ev.type === "purchase.recorded") && ev.fields.topic && !ev.fields.file) {
@@ -277,6 +282,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const m = /^agent:[a-z]+:bus:(bus-\d+-\d+):/.exec(ctx?.sessionKey ?? ""); const src = m ? store.get(m[1]) : null;
       if (src && (src.type === "alert.raised" || (src.type === "ceo.asked" && src.fields.pending?.alert))) return { ok: false, error: "no reaction to a reaction: an agent woken by an alert does not raise another" };
     }
+    if (ev.follows && store.get(ev.follows)?.fields.old_id) ev.fields.follows_old = store.get(ev.follows).fields.old_id;
     if (from === "coo" && ctx?.ceoMessage != null && !ctx.confirmed) { const ask = namedOrConfirmed(ev, params, ctx.ceoMessage); if (ask) return ask; }
     if (ctx?.redo) { const had = alreadyStored(ev, ctx.redo); if (had) return { ...(had.type === "calendar.requested" && had.state === "done" ? calendarResult(had.id) : { ok: true, event_id: had.id, state: had.state }), restored: true }; }
     if (ev.host_msg && ctx?.sessionKey) ev.fields = { ...ev.fields, _sess: createHash("sha1").update(ctx.sessionKey).digest("hex").slice(0, 10) };   // which session made it: the same CEO message in ANOTHER session is a redelivery
@@ -364,32 +370,57 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   const budgetKey = (item) => norm(item).split(" ").filter((w) => w && !BSTOP.has(w)).sort().join(" ") || norm(item);
   const AMT = /(?:\b(DOP|USD|EUR)\s*(\d[\d,]*(?:\.\d+)?))|(?:(\d[\d,]*(?:\.\d+)?)\s*(DOP|USD|EUR)\b)/i;
   function budgetRecords() {
-    const recs = []; const p = path.join(root, "cfo", "state", "budget.md");
+    const recs = store.imported("imported.budget").map((e, i) => ({ key: budgetKey(e.item), item: e.item, amount: e.fields.amount, currency: e.fields.currency, period: e.fields.period ?? null, date: e.fields.date ?? "0000-00-00", order: i, source: "before the bus", line: e.fields.sources[0].text }));
+    const p = path.join(root, "cfo", "state", "budget.md"), known = importedLines().get("cfo/budget.md");
     if (fs.existsSync(p)) fs.readFileSync(p, "utf8").split("\n").forEach((l, i) => {
-      if (!l.trim() || l.startsWith("#") || /bus-\d{14}-\d{4}/.test(l)) return;
+      if (!l.trim() || l.startsWith("#") || /bus-\d{14}-\d{4}/.test(l) || known?.has(l.replace(/\r$/, ""))) return;
       const f = l.split("|").map((x) => x.trim()); if (f.length < 3 || !/^\d{4}-\d{2}-\d{2}/.test(f[0]) || !/budget/i.test(f[1])) return;
       const m = AMT.exec(f.slice(2).join(" | ")); if (!m) return;
       const per = /\b(week|month|year)/i.exec(f.slice(1).join(" "));
-      recs.push({ key: budgetKey(f[1]), item: f[1], amount: Number((m[2] ?? m[3]).replace(/,/g, "")), currency: (m[1] ?? m[4]).toUpperCase(), period: per ? per[1].toLowerCase() : null, date: f[0].slice(0, 10), order: i, source: "before the bus", line: l });
+      recs.push({ key: budgetKey(f[1]), item: f[1], amount: Number((m[2] ?? m[3]).replace(/,/g, "")), currency: (m[1] ?? m[4]).toUpperCase(), period: per ? per[1].toLowerCase() : null, date: f[0].slice(0, 10), order: 1e5 + i, source: "before the bus", line: l });
     });
     for (const e of store.search({ type: "budget.set", limit: 500 }).filter((x) => x.state === "done")) recs.push({ key: budgetKey(e.item), item: e.item, amount: e.fields.amount, currency: e.fields.currency, period: e.fields.period ?? null, date: new Date(e.ts - 4 * 3600 * 1000).toISOString().slice(0, 10), order: 1e6 + e.seq, source: "bus", event_id: e.id });
     return recs.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.order - b.order));
   }
   const newerThan = (recs, r) => recs.some((x) => x.key === r.key && (x.date > r.date || (x.date === r.date && x.order > r.order)));
-  function searchOld(q, agent) {
-    const words = norm(q).split(" ").filter(Boolean); if (!words.length) return [];
-    const out = [];
-    for (const a of AGENTS.filter((x) => !agent || x === agent)) {
+  // What came from the old system: file -> the lines that are records here (so the same line in its file is not found twice).
+  let importedCache = { n: -1, map: new Map() };
+  function importedLines() {
+    const n = store.db.prepare("select count(*) c from events where type like 'imported.%'").get().c;
+    if (importedCache.n !== n) { const map = new Map(); for (const e of store.imported()) for (const s of e.fields.sources ?? []) { if (!map.has(s.file)) map.set(s.file, new Set()); for (const l of (s.text ?? "").split(/\r?\n/)) map.get(s.file).add(l); } importedCache = { n, map }; }
+    return importedCache.map;
+  }
+  const fold = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const clip = (text, words) => {   // a very long line: its start, the part with the words, its end
+    if (text.length <= 600) return text; const at = Math.min(...words.map((w) => fold(text).indexOf(w)).filter((x) => x >= 0), text.length), end = text.length - 160; if (at < 160 || at > end - 100) return text.slice(0, 300) + " ... " + text.slice(-260);
+    const from = Math.max(160, at - 60); return text.slice(0, 160) + (from > 160 ? " ... " : "") + text.slice(from, Math.min(end, from + 220)) + " ... " + text.slice(end); };
+  // Every line, old and new: the imported records, the lines the bus wrote, and what stands in a file without being either. A purchase is one match, not one per file.
+  function searchAll(q, { agent, from, to } = {}) {
+    const words = fold(q).split(/[\s,;]+/).filter(Boolean); if (!words.length) return { matches: [], count: 0 };
+    const rows = [], budgets = budgetRecords(), known = importedLines(), mine = new Map(), day = (ts) => astDay(ts);
+    for (const e of store.imported()) { const f = e.fields; if (!f.sources) continue; rows.push({ agent: f.sources[0].file.split("/")[0], file: f.sources[0].file.split("/").slice(1).join("/"), date: f.date ?? null, line: f.sources[0].text, all: f.sources.map((s) => s.text).join("\n"), source: "before the bus" }); }
+    for (const w of store.db.prepare("select w.*, e.type, e.ts from writes w join events e on e.id = w.event_id where w.done = 1 order by w.rowid").all()) {
+      const k = `${w.agent}/${w.file}`; if (!mine.has(k)) mine.set(k, new Set()); mine.get(k).add(w.line);
+      if ([".cfo", ".h", ".new"].includes(w.tag) || w.type === "topic.created" || w.agent === "cos") continue;
+      rows.push({ agent: w.agent, file: w.file, date: /^"?(\d{4}-\d{2}-\d{2})/.exec(w.line)?.[1] ?? day(w.ts), line: w.line, all: w.line, source: "bus", event_id: w.event_id });
+    }
+    for (const a of AGENTS) {
       const dir = path.join(root, a, "state"); if (!fs.existsSync(dir)) continue;
-      for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md") && !x.startsWith("send-log"))) {
-        for (const l of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) {
-          if (!l.trim() || l.startsWith("#") || /bus-\d{14}-\d{4}/.test(l)) continue;
-          if (words.every((w) => l.toLowerCase().includes(w))) { const m = { agent: a, file: f, line: l.slice(0, 240), source: "before the bus" }; const br = a === "cfo" && f === "budget.md" ? budgetRecords().find((x) => x.line === l) : null; if (br && newerThan(budgetRecords(), br)) { m.newer_exists = true; m.note = "a newer record of this budget exists: this line is OUT OF DATE; use view budget"; } out.push(m); }
-          if (out.length >= 20) return out;
-        }
+      for (const f of fs.readdirSync(dir).filter((x) => /\.(md|csv|txt)$/.test(x) && !x.startsWith("send-log"))) {
+        const had = known.get(`${a}/${f}`), wrote = mine.get(`${a}/${f}`);
+        for (const raw of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) { const l = raw.replace(/\r$/, ""); if (!l.trim() || l.startsWith("#") || had?.has(l) || wrote?.has(l) || (/bus-\d{14}-\d{4}/.test(l) && a !== "cos")) continue; rows.push({ agent: a, file: f, date: /\b(\d{4}-\d{2}-\d{2})\b/.exec(l)?.[1] ?? null, line: l, all: l, source: a === "cos" && /bus-\d{14}/.test(l) ? "bus" : "before the bus" }); }
       }
     }
-    return out;
+    const fit = rows.filter((r) => (!agent || r.agent === agent || fold(r.all).includes("owner: " + agent)) && (!from || (r.date && r.date >= from)) && (!to || (r.date && r.date <= to))).map((r) => { const t = fold(r.all); return { ...r, hits: words.filter((w) => t.includes(w)).length }; });
+    let hit = fit.filter((r) => r.hits === words.length), some = false;
+    if (!hit.length && words.length > 1) { const best = Math.max(0, ...fit.map((r) => r.hits)); hit = best ? fit.filter((r) => r.hits === best) : []; some = hit.length > 0; }
+    hit = hit.map((r, i) => ({ ...r, i })).sort((x, y) => (x.date === y.date ? y.i - x.i : (y.date ?? "") > (x.date ?? "") ? 1 : -1));   // newest first, lines without a date last
+    const dates = hit.map((r) => r.date).filter(Boolean);
+    return { count: hit.length, some, newest: dates[0], oldest: dates.at(-1), matches: hit.slice(0, 20).map(({ all, hits, i, ...r }) => {
+      const m = { ...r, line: clip(all.includes("\n") && !words.every((w) => fold(r.line).includes(w)) ? all : r.line, words) }; if (!m.date) delete m.date;
+      const br = r.agent === "cfo" && r.file === "budget.md" ? budgets.find((x) => x.line === r.line) : null;
+      if (br && newerThan(budgets, br)) { m.newer_exists = true; m.note = "a newer record of this budget exists: this line is OUT OF DATE; use view budget"; } return m;
+    }) };
   }
 
   // a status corrected later (a new entry, the old one stays as it was) is shown as corrected
@@ -413,12 +444,13 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     }
     if (q.view === "search") {
       if (!q.q) return { ok: false, error: "give q, the words to look for" };
-      const matches = searchOld(q.q, q.agent), stale = matches.some((m) => m.newer_exists);
-      return { ok: true, view: "search", matches, ...(stale ? { note: "at least one match is an old budget line that a newer record replaced: use view budget for the current budget" } : {}) };
+      const r = searchAll(q.q, { agent: q.agent, from: q.from, to: q.to }), stale = r.matches.some((m) => m.newer_exists);
+      const notes = [stale ? "at least one match is an old budget line that a newer record replaced: use view budget for the current budget" : "", r.some ? "no line holds all the words: these hold some of them" : "", r.count > r.matches.length ? `${r.count} lines match, the newest ${r.matches.length} are shown: narrow it with more words, from and to` : ""].filter(Boolean).join("; ");
+      return { ok: true, view: "search", count: r.count, newest: r.newest, oldest: r.oldest, matches: r.matches, ...(notes ? { note: notes } : {}) };
     }
     if (q.view === "told") {   // what the CEO told an agent: events made in that agent's own CEO session, and what the COO took for that agent's area
       if (!AGENTS.includes(q.agent)) return { ok: false, error: "name the agent (coo, cos, cho, cfo or clo)" };
-      const rows = store.search({ item: q.item, includeTests, named: !!q.item, limit: 200 }).filter((e) => e.type !== "question.asked" && !e.woken && (e.from_agent === q.agent || (e.from_agent === "coo" && (e.fields.owner === q.agent || e.to_agent === q.agent))));
+      const rows = store.search({ item: q.item, includeTests, named: !!q.item, limit: 200 }).filter((e) => e.type !== "question.asked" && !e.type.startsWith("imported.") && !e.woken && (e.from_agent === q.agent || (e.from_agent === "coo" && (e.fields.owner === q.agent || e.to_agent === q.agent))));
       return { ok: true, view: "told", agent: q.agent, count: rows.length, told: rows.slice(0, 5).map((e) => ({ ...shown(e), told_via: e.from_agent === q.agent ? "the CEO told " + q.agent + " directly" : "the CEO told the COO, for " + q.agent })) };
     }
     if (q.view === "calendar") {
@@ -435,21 +467,20 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       return { ok: true, view: "budget", budgets: list.map(({ key, order, line, ...x }) => x), items, note: "newest record per item; older_records counts the records it replaced" };
     }
     if (q.view === "spent") {
-      if (!q.item) return { ok: false, error: "name the item" };
-      const ev = store.search({ item: q.item, type: "purchase.recorded", named: true, limit: 200 }).filter((e) => e.state === "done");
-      if (!ev.length) return { ok: true, view: "spent", item: q.item, found: false, closest: closest(q.item, store.itemNames()), note: "no purchase of that name; ask the CEO which one, never add different items together" };
       // paid adds; a correction replaces the amount of the paid event it follows; a refund takes its amount off. Planned is never spent.
-      // One total per currency: DOP and USD are never added together.
-      const inOrder = [...ev].sort((a, b) => a.seq - b.seq), paidNow = new Map(), totals = {};
-      for (const e of inOrder) {
-        if (e.status === "paid") paidNow.set(e.id, { amount: e.fields.amount, currency: e.fields.currency });
-        else if (e.status === "corrected" && paidNow.has(e.follows)) paidNow.set(e.follows, { amount: e.fields.amount, currency: e.fields.currency });
+      // One total per currency: DOP and USD are never added together. Old and new purchases together; from and to look at the date of the purchase.
+      if (q.item && !store.search({ item: q.item, type: "purchase.recorded", named: true, limit: 1 }).length) {   // "café mugs" is the "café mug", when only one thing fits
+        const plain = (s) => fold(norm(s)).split(" ").map((w) => w.replace(/(?<=\w{3})(?:es|s)$/, "").replace(/e$/, "")).join(" "), fit = [...new Set(store.itemNames().filter((n) => plain(n) === plain(q.item)).map(norm))]; if (fit.length === 1) q.item = fit[0];
       }
-      for (const v of paidNow.values()) totals[v.currency] = (totals[v.currency] ?? 0) + v.amount;
-      for (const e of inOrder) if (e.status === "refunded") totals[e.fields.currency] = (totals[e.fields.currency] ?? 0) - e.fields.amount;
-      const planned = ev.filter((e) => e.status === "planned"), paid = ev.filter((e) => e.status === "paid");
-      const cur = Object.keys(totals);
-      return { ok: true, view: "spent", item: ev[0].item, found: true, totals, spent: cur.length === 1 ? totals[cur[0]] : null, currency: cur.length === 1 ? cur[0] : null, note: cur.length > 1 ? "more than one currency: give one total per currency, never add them" : undefined, paid_events: paid.length, planned_not_counted: planned.map((e) => e.fields.amount) };
+      const all = store.search({ item: q.item, type: "purchase.recorded", named: !!q.item, includeTests, limit: 1e6 }).filter((e) => e.state === "done" && (!q.agent || !["clo", "cho"].includes(q.agent) || effOwnerOf(e) === q.agent)).sort((a, b) => a.seq - b.seq);
+      if (q.item && !all.length) return { ok: true, view: "spent", item: q.item, found: false, closest: closest(q.item, store.itemNames()), note: "no purchase of that name; ask the CEO which one, never add different items together" };
+      const dateOf = (e) => (e.type === "imported.purchase" ? e.fields.date ?? null : astDay(e.ts)), inside = (d) => (!q.from && !q.to) || (d !== null && (!q.from || d >= q.from) && (!q.to || d <= q.to));
+      const paidNow = new Map(), totals = {};
+      for (const e of all) { if (e.status === "paid") paidNow.set(e.id, { date: dateOf(e), item: e.item, amount: e.fields.amount, currency: e.fields.currency }); else if (e.status === "corrected" && paidNow.has(e.follows)) Object.assign(paidNow.get(e.follows), { amount: e.fields.amount, currency: e.fields.currency, corrected: true }); }
+      const round = (n) => Math.round(n * 100) / 100, add = (c, n) => { totals[c] = round((totals[c] ?? 0) + n); }, paid = [...paidNow.values()].filter((v) => inside(v.date)), back = all.filter((e) => e.status === "refunded" && inside(dateOf(e))), planned = all.filter((e) => e.status === "planned" && inside(dateOf(e)));
+      for (const v of paid) add(v.currency, v.amount); for (const e of back) add(e.fields.currency, -e.fields.amount);
+      const cur = Object.keys(totals), undated = [...paidNow.values()].filter((v) => v.date === null).length, newest = [...paid].sort((a, b) => ((b.date ?? "") > (a.date ?? "") ? 1 : -1)).slice(0, 15);
+      return { ok: true, view: "spent", item: q.item ? all[0].item : "everything", ...(q.from || q.to ? { from: q.from, to: q.to } : {}), found: true, totals, spent: cur.length === 1 ? totals[cur[0]] : cur.length ? null : 0, currency: cur.length === 1 ? cur[0] : null, note: cur.length > 1 ? "more than one currency: give one total per currency, never add them" : undefined, paid_events: paid.length, purchases: newest, refunds: back.length ? back.map((e) => ({ date: dateOf(e), item: e.item, amount: e.fields.amount, currency: e.fields.currency })).slice(-15) : undefined, planned_not_counted: planned.map((e) => e.fields.amount).slice(-30), ...(undated && (q.from || q.to) ? { without_a_date: undated } : {}) };
     }
     const since = q.since_hours ? now() - q.since_hours * 3600 * 1000 : undefined;
     const rows = store.search({ agent: q.agent, item: q.item, status: q.status, type: q.type, since, includeTests, named: !!q.item, limit: Math.min(q.limit ?? 20, 100) });

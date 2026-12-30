@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """restart50.py <first> <last> <round> : the restart case of handover 61, part C: a weight, a crash and a restart, then the question. Real model, invented data, a different weight each time.
 Right: the weight is in cho/state/body-measurements.md exactly once and in no other file, in the log exactly once, and the answer after the restart holds it.
-Of EVERY run the files, the store, the log and the answers are kept in ~/handover/h61/restart/round-N/run-NN."""
+Of EVERY run the files, the store, the log and the answers are kept in ~/handover/h62/restart/round-N/run-NN."""
 import glob, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *

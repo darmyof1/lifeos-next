@@ -2,7 +2,7 @@
 """runner.py <list> <repeat> [first last] : the ONE runner. It sends each request to the program in app/ and scores the files, the store and the answer with code. Scratch only.
 Lists: purchases (purchases-15.json), practice, practice2, scored (the 40 requests of handover 58, path in env SPEC). All have been practised on: a regression check, never a score.
 Times and amounts compare by value; a right answer that also names the old value is right; files and store decide whether something was recorded, the answer decides only what
-the CEO is told. The files, store and log of every failed request are kept in ~/handover/h61/evidence before the next request. No result file is written over.
+the CEO is told. The files, store and log of every failed request are kept in ~/handover/h62/evidence before the next request. No result file is written over.
 Daily cost cap: exit code 3 and the results so far are kept."""
 from pathlib import Path   # files are read and written with Path (closed at once)
 import ast, json, os, re, sqlite3, subprocess, sys, time
@@ -111,7 +111,7 @@ for req in spec["requests"]:
     if not LO <= req["n"] <= HI: continue
     ok, why0 = allowed()
     if not ok: paused = True; print("COST-STOP:", why0); break
-    sid = "h61-%s%s-r%d-q%02d" % (TAG, ARM, REP, req["n"]); why = []; cost = 0.0; secs = 0.0; tools = []; replies = []; errors = []; ncalls = 0; ntok = 0
+    sid = "h62-%s%s-r%d-q%02d" % (TAG, ARM, REP, req["n"]); why = []; cost = 0.0; secs = 0.0; tools = []; replies = []; errors = []; ncalls = 0; ntok = 0
     def go(agent, session, msg, suffix):
         global cost, secs, ncalls, ntok
         a = asks(req, session, msg, suffix, agent); cost += a["cost"]; secs += a["secs"]; ncalls += a.get("calls", 0); ntok += a.get("tokens", 0); tools.extend(a["tools"] if isinstance(a["tools"], list) else [])

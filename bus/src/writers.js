@@ -39,11 +39,13 @@ export function recordRow(cols, ev, d, values, csv = false) {
   for (const [k, v] of Object.entries(values ?? {})) { const i = matchColumn(cols, k); if (i >= 0 && !COL.run.test(cols[i].toLowerCase()) && !COL.event.test(cols[i].toLowerCase())) cells[i] = String(v).replace(/\s*\|\s*/g, "/").replace(/\s+/g, " ").trim() || "—"; }
   return csv ? csvLine(cells) : cells.join(" | ");
 }
+// what a line names as the one before it: a purchase of the old system is named by its old event ID, the one that stands in the old lines
+const refOf = (ev) => ev.fields.follows_old ?? ev.follows;
 export const columnsFit = (cols, csv = false) => cols.some((c) => COL.item.test(c)) && cols.some((c) => COL.amount.test(c)) && (csv || cols.some((c) => COL.event.test(c)));
 export function topicLine(cols, ev, d, csv = false) {
   const f = ev.fields, amount = `${f.amount}${f.currency && f.currency !== "DOP" ? " " + f.currency : ""}`;
   const delivery = cols.some((c) => /^(courier|shipper|tracking)$/.test(c));   // A6: in a file with delivery columns the status column means delivery: a dash there, the purchase status in the note
-  const note = delivery ? ev.status + (ev.follows ? "; follows " + ev.follows : "") : ev.follows ? "follows " + ev.follows : "—";
+  const ref = refOf(ev), note = delivery ? ev.status + (ref ? "; follows " + ref : "") : ref ? "follows " + ref : "—";
   const cells = cols.map((c) => (COL.date.test(c) ? d : COL.item.test(c) ? ev.item : COL.amount.test(c) ? amount : COL.status.test(c) ? (delivery ? "—" : ev.status) : COL.note.test(c) ? note : COL.run.test(c) ? ev.request_id : COL.event.test(c) ? ev.id : "—"));
   return csv ? csvLine(cells) : cells.join(" | ");
 }
@@ -55,10 +57,10 @@ function linesOf(ev, extra) {
   const f = ev.fields, d = day(ev.ts), m = marker(ev.id), run = `run: ${ev.request_id}`;
   if (ev.type === "purchase.recorded") {
     const owner = f.owner;
-    const follows = ev.follows ? ` | follows: ${ev.follows}` : "";
+    const follows = ev.follows ? ` | follows: ${refOf(ev)}` : "";
     return [
       { tag: "", agent: owner, file: f.file ?? OWNER_FILE[owner], line: f.file && f.columns ? topicLine(parseColumns(f.columns), ev, d, !!f.csv) : `${d} | ${ev.item} | ${ev.status} purchase | ${f.amount} ${f.currency}${follows} | ${run} | ${m}` },
-      { tag: ".cfo", agent: "cfo", file: OWNER_FILE.cfo, line: `${d} | Purchase: ${ev.item} | ${ev.status} | ${f.currency} ${f.amount} | owner: ${owner.toUpperCase()}${follows ? " | paid update of planned event: " + ev.follows : ""} | ${run} | ${m}` },
+      { tag: ".cfo", agent: "cfo", file: OWNER_FILE.cfo, line: `${d} | Purchase: ${ev.item} | ${ev.status} | ${f.currency} ${f.amount} | owner: ${owner.toUpperCase()}${follows ? " | paid update of planned event: " + refOf(ev) : ""} | ${run} | ${m}` },
     ];
   }
   if (ev.type === "topic.created") {   // the index line (live style: "- name | state/file | columns | date") and the header row of the new file
@@ -70,8 +72,8 @@ function linesOf(ev, extra) {
   if (ev.type === "owner.changed") {   // one line per owner; the CFO has no line: the total does not change
     const from = f.from_owner, to = f.to_owner, amt = `${f.amount} ${f.currency}`;
     return [
-      { tag: "", agent: from, file: OWNER_FILE[from], line: `${d} | ${ev.item} | moved to ${to.toUpperCase()} | follows: ${ev.follows} | ${run} | ${m}` },
-      { tag: ".new", agent: to, file: OWNER_FILE[to], line: `${d} | ${ev.item} | moved here from ${from.toUpperCase()} | ${amt} | follows: ${ev.follows} | ${run} | ${m}.new` },
+      { tag: "", agent: from, file: OWNER_FILE[from], line: `${d} | ${ev.item} | moved to ${to.toUpperCase()} | follows: ${refOf(ev)} | ${run} | ${m}` },
+      { tag: ".new", agent: to, file: OWNER_FILE[to], line: `${d} | ${ev.item} | moved here from ${from.toUpperCase()} | ${amt} | follows: ${refOf(ev)} | ${run} | ${m}.new` },
     ];
   }
   if (ev.type === "budget.set") return [{ tag: "", agent: "cfo", file: OWNER_FILE.cfo, line: `${d} | ${ev.item} | budget set | ${f.currency} ${f.amount} per ${f.period ?? "week"} | reason: ${f.reason || "-"} | ${run} | ${m}` }];

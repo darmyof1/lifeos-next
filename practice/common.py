@@ -1,13 +1,13 @@
-"""common.py: what every scratch test script shares: the scratch copy (~/scratch61, or ~/scratch61-N with
-SCRATCH_N=N so that independent runs can go side by side), one request to the program, the cost ledger (~/handover/h61/progress.json; cap 0.9 USD in all; one request over
+"""common.py: what every scratch test script shares: the scratch copy (~/scratch62, or ~/scratch62-N with
+SCRATCH_N=N so that independent runs can go side by side), one request to the program, the cost ledger (~/handover/h62/progress.json; cap 0.9 USD in all; one request over
 0.05 USD stops the script), the one-script-per-scratch-copy lock, and keeping the files of a failed run."""
 from pathlib import Path   # files are read and written with Path (closed at once)
 import atexit, fcntl, json, os, shutil, subprocess, sys, time
-H = os.path.expanduser("~"); OUT = H + "/handover/h61"; os.makedirs(OUT + "/runs", exist_ok=True); os.makedirs(OUT + "/evidence", exist_ok=True)
+H = os.path.expanduser("~"); OUT = H + "/handover/h62"; os.makedirs(OUT + "/runs", exist_ok=True); os.makedirs(OUT + "/evidence", exist_ok=True)
 DAY_CAP, TOTAL_CAP, REQ_CAP = 0.9, 0.9, 0.05
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 N = os.environ.get("SCRATCH_N", ""); assert N == "" or N.isdigit()
-SCRATCH = H + "/scratch61" + ("-" + N if N else "")
+SCRATCH = H + "/scratch62" + ("-" + N if N else "")
 def today(): return time.strftime("%Y-%m-%d", time.gmtime(time.time() - 4 * 3600))   # AST day
 def lock():
     f = open(OUT + "/run%s.lock" % N, "w"); atexit.register(f.close)   # held for the whole run, closed at exit

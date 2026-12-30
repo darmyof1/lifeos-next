@@ -30,7 +30,7 @@ export const entry = {
   notice: (event_id, text, ts) => ({ kind: "notice", words: `${event_id}`, obj: { event_id, text, ts } }),
   void: (from, to) => ({ kind: "void", words: `${from} to ${to}: a save that was cut off and never confirmed`, obj: { from, to } }),
 };
-const textOf = (e, t, log) => { const body = `- ${timeOf(t)} ${e.kind} ${e.words} :: ${JSON.stringify({ ...e.obj, log })}`; return `${body.slice(0, -1)},"sum":"${sha(body)}"}`; };
+const textOf = (e, t, log) => { const body = `- ${timeOf(t)} ${e.kind} ${e.words} :: ${JSON.stringify({ ...e.obj, log }).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")}`; return `${body.slice(0, -1)},"sum":"${sha(body)}"}`; };
 function parse(l) {   // one line -> { kind, t, obj, log } or null when it cannot be read or was changed
   const m = /^- (\d\d:\d\d:\d\d) ([a-z]+) .*? :: (\{.*\})$/.exec(l);
   if (!m || !KINDS.has(m[2])) return null;

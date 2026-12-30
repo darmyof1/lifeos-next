@@ -29,13 +29,19 @@ const model = arg("model", "gpt-6-luna"), baseUrl = process.env.OPENAI_BASE_URL 
 export const instructions = () => fs.readFileSync(path.join(HERE, "INSTRUCTIONS.md"), "utf8");
 
 // ---- the tools: the three bus tools (one shared definition) and a read tool limited to the state folders
-const READ_SPEC = { name: "read", description: "Read one file under the state folder, for example clo/state/lifestyle.md. Nothing else can be read or written.", parameters: { type: "object", properties: { path: { type: "string", description: "owner/state/file" } }, required: ["path"], additionalProperties: false } };
+const READ_SPEC = { name: "read", description: "Read one file under the state folder, for example clo/state/lifestyle.md. Of a long file it shows only the first and the newest lines; use bus_read search for the rest. Nothing else can be read or written.", parameters: { type: "object", properties: { path: { type: "string", description: "owner/state/file" } }, required: ["path"], additionalProperties: false } };
 export const toolDefs = () => [TOOL_SPECS.bus_publish, TOOL_SPECS.bus_read, TOOL_SPECS.bus_finish, READ_SPEC].map((t) => ({ type: "function", name: t.name, description: t.description, parameters: t.parameters }));
+// A long file: its first lines and its newest ones, whole lines only, and it is said that the middle is not there.
+function shown(buf, max = 20000, head = 1500) {
+  if (buf.includes(0)) return { ok: false, error: "this file is no text" }; const s = buf.toString("utf8"); if (s.length <= max) return { ok: true, text: s };
+  const a = s.slice(0, s.lastIndexOf("\n", head) + 1), from = s.length - (max - head), b = s.slice(from), nl = b.indexOf("\n"), tail = nl >= 0 && nl < b.length - 1 ? b.slice(nl + 1) : b, gone = s.slice(a.length, s.length - tail.length).split("\n").length - 1;
+  return { ok: true, cut: `long file: only the first and the newest lines are shown, ${gone} lines between them are not; find those with bus_read search`, text: `${a}[... ${gone} lines not shown ...]\n${tail}` };
+}
 export function readState(rootDir, p) {
   const rel = path.normalize(String(p ?? "")).replace(/^\.?\/+/, "");
   if (!/^(coo|cos|cho|cfo|clo)\/state\/[A-Za-z0-9._-]+$/.test(rel)) return { ok: false, error: "only files under <owner>/state/ can be read" };
   const full = path.join(rootDir, rel);
-  try { const real = fs.realpathSync(full); if (!real.startsWith(fs.realpathSync(rootDir) + path.sep)) return { ok: false, error: "outside the state folder" }; return { ok: true, text: fs.readFileSync(real, "utf8").slice(0, 20000) }; }
+  try { const real = fs.realpathSync(full); if (!real.startsWith(fs.realpathSync(rootDir) + path.sep)) return { ok: false, error: "outside the state folder" }; return shown(fs.readFileSync(real)); }
   catch { return { ok: false, error: "no such file" }; }
 }
 
@@ -69,7 +75,9 @@ const textsOf = (body) => [body.instructions ?? "", flat(body.tools ?? []), ...(
 // an old record that holds such a value is left out of what the model sees, the others stay. Returns { value, left }.
 export function leaveOut(v) {
   if (filter(typeof v === "string" ? asText(v) : v).ok) return { value: v, left: 0 };
-  if (typeof v === "string") { const ls = v.split("\n"), keep = ls.filter((l) => filter(l).ok), text = keep.join("\n"); return ls.length > 1 && filter(text).ok ? { value: text, left: ls.length - keep.length } : { value: "", left: Math.max(1, ls.length - keep.length) }; }
+  if (typeof v === "string") { const ls = v.split("\n"), keep = ls.filter((l) => filter(l).ok), text = keep.join("\n"); if (ls.length > 1 && filter(text).ok) return { value: text, left: ls.length - keep.length };
+    const good = []; for (const l of keep) if (filter([...good.slice(-6), l].join("\n")).ok) good.push(l);   // a value that goes over two lines: only the line that completes it is taken away, not the whole file
+    return good.length > 1 && filter(good.join("\n")).ok ? { value: good.join("\n"), left: ls.length - good.length } : { value: "", left: Math.max(1, ls.length - keep.length) }; }
   if (Array.isArray(v)) { const keep = v.filter((x) => filter(x).ok); return filter(keep).ok ? { value: keep, left: v.length - keep.length } : { value: [], left: v.length }; }
   let left = 0; const out = {};
   for (const [k, x] of Object.entries(v)) { if (x && typeof x === "object" || (typeof x === "string" && x.includes("\n"))) { const r = leaveOut(x); out[k] = r.value; left += r.left; } else out[k] = x; }

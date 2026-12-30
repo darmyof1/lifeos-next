@@ -5,9 +5,9 @@ import os from "node:os";
 import { spawn, execFileSync } from "node:child_process";
 import { fakeSlack, CEO } from "../app/tests/fakeslack.mjs";
 
-const H = os.homedir(), OUT = path.join(H, "handover", "h61", "runs"), dir = fs.mkdtempSync(path.join(H, "scratch61-slack-")), home = path.join(dir, "data"), slack = await fakeSlack();
+const H = os.homedir(), OUT = path.join(H, "handover", "h62", "runs"), dir = fs.mkdtempSync(path.join(H, "scratch62-slack-")), home = path.join(dir, "data"), slack = await fakeSlack();
 execFileSync("python3", [new URL("mk.py", import.meta.url).pathname], { stdio: "ignore" });
-for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.cpSync(path.join(H, "scratch61", "seed", a), path.join(home, "workspaces", a, "state"), { recursive: true });
+for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.cpSync(path.join(H, "scratch62", "seed", a), path.join(home, "workspaces", a, "state"), { recursive: true });
 fs.writeFileSync(path.join(dir, "slack.env"), `SLACK_BOT_TOKEN=xoxb-fake\nSLACK_APP_TOKEN=xapp-fake\nSLACK_CEO_ID=${CEO}\n`, { mode: 0o600 });
 fs.writeFileSync(path.join(dir, "alert.sh"), `#!/bin/sh\necho "$2" >> ${dir}/alerts.txt\n`, { mode: 0o700 });
 const env = { ...process.env, LIFEOS_HOME: home, LIFEOS_SECRETS: path.join(dir, "slack.env"), LIFEOS_ALERT: path.join(dir, "alert.sh"), SLACK_API_URL: slack.url };

@@ -77,3 +77,8 @@ test("61-A9 the fixed texts of every call pass the filter, and what is left out 
   assert.equal(check(instructions()).ok, true); assert.equal(check(flat(toolDefs())).ok, true);
   const r = leaveOut({ ok: true, events: [{ item: "a", fields: { note: "x" } }, { item: "b", fields: { note: CARD } }] }); assert.deepEqual(r, { value: { ok: true, events: [{ item: "a", fields: { note: "x" } }] }, left: 1 }); assert.equal(leaveOut({ ok: true, x: CARD }).left, 1);
 });
+
+test("62-A5 a private value over two lines takes away its last line, not the whole file", async () => {
+  const { leaveOut } = await import("../agent.mjs"), lines = Array.from({ length: 40 }, (_, i) => `2026-11-02 | walked ${i} km`), text = [...lines.slice(0, 20), "4111 1111", "1111 1111", ...lines.slice(20)].join("\n"), r = leaveOut(text);
+  assert.equal(r.left, 1); assert.equal(r.value.split("\n").length, 41); assert.ok(r.value.includes("walked 39 km"));
+});

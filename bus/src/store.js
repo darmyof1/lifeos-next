@@ -87,6 +87,7 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
       return f.start === ev.fields.start && f.end === ev.fields.end && share(f.title ?? o.item, ev.fields.title ?? ev.item);
     }) ?? null;
   }
+  const SAME_AS = { "purchase.recorded": "imported.purchase", "owner.changed": "imported.move" };   // an old purchase counts, can be corrected and returned like a new one
   const hist = (id, state, note, ts) => db.prepare("insert into history (event_id, ts, state, note) values (?,?,?,?)").run(id, ts, state, note ?? null);
   const troubleSpots = (kind) => [path.join(path.dirname(path.resolve(file)), `alerted-${kind}`), path.join(os.tmpdir(), `lifeos-${createHash("sha256").update(path.resolve(file)).digest("hex").slice(0, 16)}-${kind}`)];
   const api = {
@@ -123,6 +124,20 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
         return { event: row(made), duplicate: false };
       });
     },
+    // A record from the old system (handover 62): stored finished, at once, with its old date as its time. key makes a second import of the same line do nothing.
+    addImported({ key, type, item = null, status = null, follows = null, ts = null, fields }) {
+      return tx(() => {
+        const dedupe = "import:" + key, old = db.prepare("select * from events where dedupe_key = ?").get(dedupe); if (old) return { event: row(old), duplicate: true };
+        const t = now(), n = db.prepare("select coalesce(max(seq),0) + 1 as n from events").get().n, id = `bus-${ymd(t)}-${String(n).padStart(4, "0")}`;
+        db.prepare("insert into events (id, request_id, ts, from_agent, to_agent, type, item, status, follows, fields_json, state, test, dedupe_key, base_key, item_norm) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+          .run(id, "import", ts ?? t, "coo", null, type, item, status, follows, JSON.stringify(fields), "done", 0, dedupe, dedupe, norm(item));
+        const made = db.prepare("select * from events where id = ?").get(id); hist(id, "done", null, made.ts);
+        L(entry.event({ ...made, fields: JSON.parse(made.fields_json), fields_json: undefined }));
+        return { event: row(made), duplicate: false };
+      });
+    },
+    byImportKey: (key) => row(db.prepare("select * from events where dedupe_key = ?").get("import:" + key)),
+    imported: (type = null) => db.prepare(`select * from events where type ${type ? "= ?" : "like 'imported.%'"} order by seq`).all(...(type ? [type] : [])).map(row),
     get: (id) => row(db.prepare("select * from events where id = ?").get(id)),
     // The only edit an event ever gets: its state (and reason/result with it). Every change is also written to history.
     setState(id, state, { reason = null, result = null, attempts = null, deadline = null } = {}) {
@@ -157,7 +172,7 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
       if (agent) { q += " and (from_agent = ? or to_agent = ?)"; a.push(agent, agent); }
       if (item) { q += " and item_norm = ?"; a.push(norm(item)); }
       if (status) { q += " and status = ?"; a.push(status); }
-      if (type) { q += " and type = ?"; a.push(type); }
+      if (type) { const as = SAME_AS[type]; q += as ? " and type in (?, ?)" : " and type = ?"; a.push(type, ...(as ? [as] : [])); } else if (!item) q += " and type not like 'imported.%'";
       if (since) { q += " and ts >= ?"; a.push(since); }
       if (!includeTests && !named) q += " and test = 0";
       q += " order by seq desc limit ?"; a.push(limit);
@@ -187,7 +202,7 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
       const f = JSON.stringify(o.fields);
       db.prepare("insert or ignore into events (seq, id, request_id, ts, from_agent, to_agent, type, item, status, follows, fields_json, state, reason, result_json, test, dedupe_key, base_key, item_norm, host_msg, woken, attempts, deadline) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
         .run(o.seq, o.id, o.request_id, o.ts, o.from_agent, o.to_agent, o.type, o.item, o.status, o.follows, f, o.state, o.reason, o.result_json, o.test, o.dedupe_key, o.base_key, o.item_norm, o.host_msg, o.woken, o.attempts, o.deadline);
-      db.prepare("insert into history (event_id, ts, state, note) values (?,?,?,?)").run(o.id, o.ts, "accepted", null);
+      db.prepare("insert into history (event_id, ts, state, note) values (?,?,?,?)").run(o.id, o.ts, o.state, null);
     },
     restoreState(o) {
       db.prepare("update events set state = ?, reason = ?, result_json = ?, attempts = ?, deadline = ? where id = ?").run(o.state, o.reason ?? null, o.result === null || o.result === undefined ? null : JSON.stringify(o.result), o.attempts ?? 0, o.deadline ?? null, o.id);
@@ -199,7 +214,7 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
     recordInbound: (session_key, message_id) => db.prepare("insert into inbound (session_key, message_id, ts) values (?,?,?) on conflict(session_key) do update set message_id = excluded.message_id, ts = excluded.ts").run(session_key, String(message_id), now()),
     latestInbound: (session_key) => db.prepare("select message_id from inbound where session_key = ?").get(session_key)?.message_id ?? null,
     norm,
-    itemNames: () => db.prepare("select item, max(seq) s from events where item is not null and type in ('purchase.recorded','record.logged','budget.set') group by item_norm order by s desc").all().map((r) => r.item),
+    itemNames: () => db.prepare("select item, max(seq) s from events where item is not null and type in ('purchase.recorded','record.logged','budget.set','imported.purchase') group by item_norm order by s desc").all().map((r) => r.item),
     notices: (onlyUnshown = false) => db.prepare(`select * from notices ${onlyUnshown ? "where shown = 0" : ""} order by nid`).all(),
     counts: () => ({ events: db.prepare("select count(*) c from events").get().c, unfinished: db.prepare("select count(*) c from events where state in ('accepted','delivered')").get().c, failed: db.prepare("select count(*) c from events where state = 'failed'").get().c, notices: db.prepare("select count(*) c from notices").get().c }),
     close: () => db.close(),
