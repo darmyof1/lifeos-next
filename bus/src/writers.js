@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { OWNER_FILE, RECORD_FILE } from "./config.js";
+import { appendDurable } from "./dailylog.js";
 
 const day = (ts) => new Date(ts - 4 * 3600 * 1000).toISOString().slice(0, 10); // AST, same as the agents' dates
 const marker = (id, tag = "") => `event: ${id}${tag}`;
@@ -47,7 +48,9 @@ export function topicLine(cols, ev, d, csv = false) {
   return csv ? csvLine(cells) : cells.join(" | ");
 }
 
-export function buildLines(ev, extra = null) {
+// One line per record: a line break inside a text would make the line impossible to find again.
+export const buildLines = (ev, extra = null) => linesOf(ev, extra).map((l) => ({ ...l, line: l.line.replace(/\s*[\r\n]+\s*/g, " ") }));
+function linesOf(ev, extra) {
   if (ev.type === "calendar.requested") return extra ?? [];
   const f = ev.fields, d = day(ev.ts), m = marker(ev.id), run = `run: ${ev.request_id}`;
   if (ev.type === "purchase.recorded") {
@@ -89,7 +92,14 @@ export function createWriters({ store, root }) {
   // agents may add lines below, but any change in the part the bus knew is reported (the old lines are never compared by content, only by hash).
   const fileLines = (txt) => { const a = txt.split("\n"); if (a[a.length - 1] === "") a.pop(); return a; };
   const hashOf = (arr) => crypto.createHash("sha256").update(arr.join("\n")).digest("hex");
-  const snapshot = (agent, file) => { const p = filePath(agent, file); const arr = fs.existsSync(p) ? fileLines(fs.readFileSync(p, "utf8")) : []; store.setFileState(agent, file, arr.length, hashOf(arr)); };
+  const snapshot = (agent, file) => { const p = filePath(agent, file); const arr = fs.existsSync(p) ? fileLines(fs.readFileSync(p, "utf8")) : []; return { agent, file, lines: arr.length, hash: hashOf(arr) }; };
+  // Stopped in the middle of this very line: the piece at the end of the file is the start of the line that is written now. A topic file is a copy of the log, so the
+  // piece is taken away (in the log itself nothing ever is). Anything else at the end of the file stays and keeps its own line.
+  function dropOwnFragment(p, line) {
+    if (!fs.existsSync(p)) return;
+    const b = fs.readFileSync(p), start = b.lastIndexOf(10) + 1, piece = b.subarray(start), full = Buffer.from(line);
+    if (piece.length && piece.length < full.length && full.subarray(0, piece.length).equals(piece)) fs.truncateSync(p, start);
+  }
   // The check and the append are ONE step under the store's write lock, so the gateway and a CLI run (two processes) cannot both append the same line.
   const applyOne = (w) => store.tx(() => {
     if (store.writesOf(w.event_id).find((x) => x.tag === w.tag)?.done) return;   // another process finished this line while this one waited for the lock
@@ -98,24 +108,21 @@ export function createWriters({ store, root }) {
     // The line must be in the file exactly as often as the bus has written it (done writes of the same line) plus this one. Lines with an event ID are unique, so that is once;
     // a csv row without an event ID can be the same as an older row of another request: both are kept, and a crash after the append does not append it again.
     const want = store.doneWrites().filter((x) => x.agent === w.agent && x.file === w.file && x.line === w.line).length + 1;
-    if (countOf(w.agent, w.file, w.line) < want) {
-      const cur = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
-      fs.appendFileSync(p, (cur && !cur.endsWith("\n") ? "\n" : "") + w.line + "\n");
-    }
+    dropOwnFragment(p, w.line);
+    if (countOf(w.agent, w.file, w.line) < want) appendDurable(p, w.line + "\n");   // flushed to disk; a half line in the file keeps its own line
     if (countOf(w.agent, w.file, w.line) !== want) throw new Error(`read-back failed for ${w.agent}/${w.file}`); // never report done on a line that is not there as often as written
-    store.markWrite(w.event_id, w.tag);
-    snapshot(w.agent, w.file);
+    store.markWrite(w.event_id, w.tag, { snap: snapshot(w.agent, w.file) });
   });
   return {
     // Register all lines of an event in the store first (one transaction), then write them. Both land or the event stays unfinished.
-    plan(ev) { store.tx(() => { for (const l of buildLines(ev)) store.addWrite(ev.id, l.tag, l.agent, l.file, l.line); }); },
+    plan(ev) { store.tx(() => { if (store.writesOf(ev.id).length) return; for (const l of buildLines(ev)) store.addWrite(ev.id, l.tag, l.agent, l.file, l.line); }); },
     run(ev, { crashAfter = null } = {}) {
       const ws = store.writesOf(ev.id);
       let n = 0;
       for (const w of ws) { if (!w.done) applyOne(w); n += 1; if (crashAfter !== null && n >= crashAfter) throw new Error("simulated crash"); }
       return store.writesOf(ev.id).every((w) => w.done);
     },
-    recover() { let fixed = 0; for (const w of store.pendingWrites()) { applyOne(w); fixed += 1; } return fixed; },
+    recover() { let fixed = 0, failed = 0; for (const w of store.pendingWrites()) { try { applyOne(w); fixed += 1; } catch { failed += 1; } } return { fixed, failed }; },   // one line that cannot be written stops no other
     countOf,
     // Compares every line the bus wrote with its file. Returns where a line is missing or doubled (event, agent, file: never the line). Never writes.
     verify() {

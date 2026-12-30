@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mk.py : builds the scratch copy ~/scratch59. SCRATCH ONLY; reads nothing from the live system.
+"""mk.py : builds the scratch copy ~/scratch61 (or ~/scratch61-N). SCRATCH ONLY; reads nothing from the live system.
 The state files are the synthetic seed of handover 57 (~/scratch57-m1/seed, only copied from), plus richer csv headers, plus the topic definitions of app/topics
 (each gets its file and its line in the owner's topic index when the seed does not have it). Reactions: quiet hours off, the one agent writes every proposal."""
 import json, os, shutil, sys
@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 BASE = H + "/scratch57-m1/seed"; S = SCRATCH; L = S + "/home/loop1"
-assert os.path.isdir(BASE) and S == H + "/scratch59"
+assert os.path.isdir(BASE) and S.startswith(H + "/scratch61")
 if os.path.exists(S): shutil.rmtree(S)
 os.makedirs(L + "/bus"); os.makedirs(S + "/home/bin")
 shutil.copytree(BASE, S + "/seed")

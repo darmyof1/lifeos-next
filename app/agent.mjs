@@ -13,6 +13,7 @@ import { openStore } from "../bus/src/store.js";
 import { createBus } from "../bus/src/bus.js";
 import { TOOL_SPECS } from "../bus/src/toolspec.js";
 import { makeChecker } from "../bus/src/checker.js";
+import { check as filter, stoppedAnswer, KIND_WORDS, flat } from "./filter.mjs";
 import { beforeModel, cleanOwn, requestInstead, offerYes } from "./program.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -56,13 +57,27 @@ export function openHistory(home) {
   const setPending = (v) => (v ? db.prepare("insert into asked (k, v) values (2,?) on conflict(k) do update set v = excluded.v").run(JSON.stringify({ ...v, ts: Date.now() })) : db.prepare("delete from asked where k = 2").run());
   const asked = (messageId) => { const r = db.prepare("select v from asked where k = 1").get(); if (!r) return null; const v = JSON.parse(r.v); if (v.seen && v.seen !== messageId) { setAsked(null); return null; } setAsked({ ...v, seen: messageId ?? "-" }); return v; };
   return { asked, setAsked, pending, setPending, last: (scope) => db.prepare("select role, content from (select id, role, content from msgs where scope = ? order by id desc limit ?) order by id").all(scope, HISTORY),
-           add: (scope, role, content) => db.prepare("insert into msgs (scope, role, content, ts) values (?,?,?,?)").run(scope, role, content, Date.now()), close: () => db.close() };
+           add: (scope, role, content) => filter(content).ok && db.prepare("insert into msgs (scope, role, content, ts) values (?,?,?,?)").run(scope, role, content, Date.now()), close: () => db.close() };
 }
 
 // ---- the model call: retried; after the last try the caller says that nothing (more) was recorded
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// the last gate (handover 61): every text of the call goes through the filter; one hit and the call is not made. Not looked at: the model's own encrypted reasoning.
+const asText = (s) => { try { const v = JSON.parse(s); return v && typeof v === "object" ? flat(v) : String(s); } catch { return String(s ?? ""); } };
+const textsOf = (body) => [body.instructions ?? "", flat(body.tools ?? []), ...(body.input ?? []).flatMap((x) => [x.arguments, x.output, ...(Array.isArray(x.content) ? x.content.map((c) => c.text) : [x.content]), ...(x.summary ?? []).map((c) => c.text)]).filter((t) => t !== undefined && t !== null).map(asText)];
+// an old record that holds such a value is left out of what the model sees, the others stay. Returns { value, left }.
+export function leaveOut(v) {
+  if (filter(typeof v === "string" ? asText(v) : v).ok) return { value: v, left: 0 };
+  if (typeof v === "string") { const ls = v.split("\n"), keep = ls.filter((l) => filter(l).ok), text = keep.join("\n"); return ls.length > 1 && filter(text).ok ? { value: text, left: ls.length - keep.length } : { value: "", left: Math.max(1, ls.length - keep.length) }; }
+  if (Array.isArray(v)) { const keep = v.filter((x) => filter(x).ok); return filter(keep).ok ? { value: keep, left: v.length - keep.length } : { value: [], left: v.length }; }
+  let left = 0; const out = {};
+  for (const [k, x] of Object.entries(v)) { if (x && typeof x === "object" || (typeof x === "string" && x.includes("\n"))) { const r = leaveOut(x); out[k] = r.value; left += r.left; } else out[k] = x; }
+  return filter(out).ok ? { value: out, left } : { value: { ok: true }, left: left + 1 };
+}
+const leftLine = (n) => (n === 1 ? "One record was left out: it looks like it holds a private number, password or key." : `${n} records were left out: they look like they hold a private number, password or key.`);
 async function callModel(body) {
   let last = "";
+  if (textsOf(body).some((t) => !filter(t).ok)) return { ok: false, error: "filter", stopped: true };
   for (let i = 0; i < TRIES; i++) {
     if (BACKOFF[i]) await sleep(BACKOFF[i]);
     try {
@@ -96,15 +111,21 @@ const NO_PICTURES = "I can't see pictures yet.";
 export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null, pre = null, file = false }) {
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [...(pre?.says ?? [])], error: null, ask: null };
   let other = false;   // something in this answer besides a delete question asks him
-  let input = [...hist.last(scope).map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}${pre?.note ? "\n(" + pre.note + ")" : ""}${file ? "\n(" + FILE_NOTE + ")" : ""}` }];
+  const earlier = hist.last(scope), clean = earlier.filter((m) => filter(m.content).ok); let left = earlier.length - clean.length;
+  const finish = (reply) => (left ? `${reply}\n${leftLine(left)}`.trim() : reply);
+  let input = [...clean.map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}${pre?.note ? "\n(" + pre.note + ")" : ""}${file ? "\n(" + FILE_NOTE + ")" : ""}` }];
   const tools = toolDefs();
   // his own words in this conversation, for the checks on what the agent claims he said; a woken agent (no message) has none
-  const ceoWords = ceoMessage === null ? [] : [...hist.last(scope).filter((m) => m.role === "user").map((m) => m.content.replace(/^Channel: \w+\n/, "")), ceoMessage];
+  const ceoWords = ceoMessage === null ? [] : [...clean.filter((m) => m.role === "user").map((m) => m.content.replace(/^Channel: \w+\n/, "")), ceoMessage];
   for (let round = 0; round < ROUNDS; round++) {
     if (budget && !budget.ok()) {   // the service's daily limit (Part 2)
       out.error = "daily limit"; out.reply = compose(out.says.some((s) => s.saved) ? "Daily limit reached. Only what is listed below was saved." : "Daily limit reached, not saved.", out.says, ceoMessage); return out;
     }
     const r = await callModel({ instructions: system, input, tools, store: false });   // 59 point 5: nothing is kept as a stored response; the turn's items are sent again by us
+    if (r.stopped) {
+      out.error = "filter"; const saved = out.says.some((s) => s.saved);
+      out.reply = compose(`I could not answer: something that belongs to this looks private, so nothing was sent to the AI.${saved ? "" : " Nothing was saved."}`, out.says, ceoMessage); return out;
+    }
     if (!r.ok) {
       out.error = "model call failed after " + TRIES + " tries (" + r.error + ")";
       out.reply = out.says.some((s) => s.saved) ? compose("I could not finish: the model did not answer. Only what is listed below was saved.", out.says, ceoMessage) : compose("I could not finish: the model did not answer. Nothing was recorded.", out.says, ceoMessage);
@@ -117,7 +138,7 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       const c = cleanOwn(said_, out.says, ceoMessage);
       if (c.approval && ceoMessage !== null && !out.says.some((s) => s.del)) addSay(out.says, await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: said_, ceoWords }));
       const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, ceoMessage).own, root, other });
-      out.says = y.says; out.ask = y.ask; out.other = other; out.reply = compose(said_, out.says, ceoMessage, file); return out;
+      out.says = y.says; out.ask = y.ask; out.other = other; out.reply = finish(compose(said_, out.says, ceoMessage, file)); return out;
     }
     input.push(...items);   // the model's own items (reasoning comes encrypted when store is false), then the results
     // among the publishes of one answer the purchases run first, so a record of the same thing is seen as that purchase; the other calls keep their place
@@ -134,8 +155,9 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
           else if (name === "bus_finish") result = bus.finish(AGENT, args);
           else if (name === "read") result = readState(root, args.path);
           else result = { ok: false, error: "unknown tool" };
-        } catch (e) { result = { ok: false, error: "the tool failed: " + String(e.message).slice(0, 120) }; }
+        } catch { result = { ok: false, error: "the tool failed" }; }
       }
+      const seen = leaveOut(result); if (seen.left) { left += seen.left; result = { ...seen.value, left_out: `${seen.left} left out: they hold something private. He is told so automatically.` }; }
       input.push({ type: "function_call_output", call_id: tc.call_id, output: JSON.stringify(result).slice(0, 30000) });
     }
   }
@@ -143,44 +165,63 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
 }
 
 // ---- main
-export async function check(home, alertCommand = process.env.BUS_ALERT_COMMAND) {   // the service's own 15-second check (a timer or cron runs it): complete half-written events, then look for lost, doubled or changed lines
+const alerter = (command) => (command ? async (t) => { try { execFile(command, ["LifeOS", t], { timeout: 15000 }, () => {}).unref?.(); } catch { /* an alert never blocks */ } } : null);
+const compared = new Map();   // folder -> the day (AST) of the last comparison of the log with the database: at every start of the program, then once a day
+async function compareDaily(home, bus, log) {
+  const today = new Date(clock() - 4 * 3600000).toISOString().slice(0, 10); if (compared.get(home) === today) return null;
+  const c = await bus.compare(log); compared.set(home, today); return c;
+}
+const storage = (e) => e?.code === "ELOG" || String(e?.code ?? "").startsWith("ERR_SQLITE");   // the disk, not the program: the bus has given its one alert
+export async function check(home, alertCommand = process.env.BUS_ALERT_COMMAND, log = () => {}) {   // the service's own 15-second check (a timer or cron runs it): complete half-written events, then look for lost, doubled or changed lines
   const busDir = path.join(home, "bus"), store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log") });
-  const alert = alertCommand ? async (t) => { try { execFile(alertCommand, ["LifeOS", t], { timeout: 15000 }, () => {}).unref?.(); } catch { /* an alert never blocks */ } } : null;
-  const checker = makeChecker({ run: async () => { await bus.recover(); await bus.verify(); }, alert });
+  const alert = alerter(alertCommand); let counts = null;
+  const checker = makeChecker({ run: async () => { try { await bus.recover(); await bus.verify(); counts = await compareDaily(home, bus, log); } catch (e) { if (!storage(e)) throw e; } }, alert, log });
   const bus = createBus({ store, root: path.join(home, "workspaces"), wake: async () => ({ ok: false }), alert, allowedTypes: TYPES, notify: async (n) => { fs.appendFileSync(process.env.BUS_NOTIFY_RECORD || path.join(busDir, "notices.jsonl"), JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; } });
-  await checker.tick(); store.close();
+  await checker.tick(); store.close(); return counts;
 }
 // ---- one message of the CEO from start to end: used by the command line below and by the service
-export async function handle({ home, channel = "inbox", session = null, messageId = null, text, budget = null, redo = null, file = false, alertCommand = process.env.BUS_ALERT_COMMAND }) {
+export async function handle({ home, channel = "inbox", session = null, messageId = null, text, budget = null, redo = null, file = false, alertCommand = process.env.BUS_ALERT_COMMAND, log = () => {} }) {
   const root = path.join(home, "workspaces"), busDir = path.join(home, "bus"); fs.mkdirSync(busDir, { recursive: true });
-  const store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log") }), hist = openHistory(home);
+  // the filter comes first: a stopped message is written nowhere and sent nowhere; it also ends an open question, so a later yes is not about an old delete
+  const seen = filter(text); if (!seen.ok) { const reply = stoppedAnswer(seen.kind); closeQuestions(home, session ?? channel, reply); return { reply, stopped: seen.kind, cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [], ask: null, error: null, secs: 0 }; }
+  let store, hist;
+  try { store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log") }); hist = openHistory(home); }
+  catch { store?.close(); return { reply: "Not saved: my records cannot be opened right now. Send it again later.", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [], ask: null, error: "records cannot be opened", secs: 0 }; }
+  const soft = async (fn) => { try { return await fn(); } catch (e) { if (!storage(e)) throw e; } };   // a full disk here must not hide what was saved or not
   try {
-    const sessionKey = `agent:${AGENT}:explicit:${session ?? channel}`; if (messageId) store.recordInbound(sessionKey, String(messageId));
+    const sessionKey = `agent:${AGENT}:explicit:${session ?? channel}`; if (messageId) await soft(() => store.recordInbound(sessionKey, String(messageId)));
     const system = instructions();
     const notifyFile = process.env.BUS_NOTIFY_RECORD || path.join(busDir, "notices.jsonl");
-    const alert = alertCommand ? async (t) => { try { execFile(alertCommand, ["LifeOS", t], { timeout: 15000 }, () => {}).unref?.(); } catch { /* an alert never blocks */ } } : null;
+    const alert = alerter(alertCommand);
     let bus;
     const total = { cost: 0, calls: 0 };
     // a reaction wakes the SAME agent: one model turn on the event's message; its answer is the proposal
     const wake = async ({ sessionKey: sk, message }) => { const r = await runTurn({ bus, hist, root, scope: sk, sessionKey: sk, text: message, system, budget }); total.cost += r.cost; total.calls += r.calls; return r.error ? { ok: false, error: r.error } : { ok: true, text: r.reply }; };
     bus = createBus({ store, root, wake, notify: async (n) => { fs.appendFileSync(notifyFile, JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; }, alert, allowedTypes: TYPES, limits: { retries: 2, wakeMs: 120000 }, reactionsFile: path.join(busDir, "reactions.json") });
-    await bus.recover();
-    const t0 = Date.now(), scope = session ?? channel, marker = hist.asked(messageId), lastAnswer = hist.last(scope).filter((m) => m.role === "assistant").pop()?.content ?? null;
+    await soft(() => bus.recover()); await soft(() => compareDaily(home, bus, log));
+    if (redo) redo = { used: new Set(), ...redo, before: redo.before ?? store.db.prepare("select coalesce(max(seq), 0) n from events").get().n };   // done again: everything the first try stored is in the store by now
+    const t0 = Date.now(), scope = session ?? channel, marker = await soft(() => hist.asked(messageId)) ?? null, lastAnswer = hist.last(scope).filter((m) => m.role === "assistant").pop()?.content ?? null;
     const pre = await beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending: hist.pending() });
     const r = pre && pre.reply !== undefined ? { reply: pre.reply, cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: pre.says, ask: pre.ask, error: null }
       : await runTurn({ bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre, file });
+    if (redo && messageId) for (const e of store.db.prepare("select id from events where request_id = ? and seq <= ? and state = 'done' order by seq").all("msg:" + messageId, redo.before)) {   // the first try saved it: he is told, also when the model does not name it again
+      if (r.says.some((s) => s.id === e.id)) continue; const s = bus.told(e.id);
+      if (s?.saved && !s.ask && !r.reply.includes(s.text)) { r.says.push(s); r.reply = [/^(ok|okay|done|noted)[.!]?$/i.test(r.reply) ? "" : r.reply.replace(/\n?Nothing new was saved from this message\.$/, "").replace(/Nothing was recorded\.$/, "Only what is listed below was saved."), s.text].filter(Boolean).join("\n"); }
+    }
     if (file && !r.error) r.reply = r.says.length || r.other ? `${r.reply}\nThe picture was not read: ${NO_PICTURES}` : `${NO_PICTURES} Nothing was saved.`;
-    hist.setAsked(r.ask ? { scope, ...r.ask } : r.other || /\?/.test(r.reply) ? { scope, kind: "other" } : null);
+    await soft(() => { hist.setAsked(r.ask ? { scope, ...r.ask } : r.other || /\?/.test(r.reply) ? { scope, kind: "other" } : null);
     if (r.ask?.kind === "change") hist.setPending({ params: r.ask.params, text: r.ask.text });
     else if (pre?.drop || r.says.some((s) => s.changed)) hist.setPending(null);
-    hist.add(scope, "user", `Channel: ${channel}\n${text}`); hist.add(scope, "assistant", r.reply);
-    await bus.verify();
+    hist.add(scope, "user", `Channel: ${channel}\n${text}`); hist.add(scope, "assistant", r.reply); });
+    await soft(() => bus.verify());
     return { ...r, cost: r.cost + total.cost, calls: r.calls + total.calls, secs: Math.round((Date.now() - t0) / 100) / 10 };
   } finally { hist.close(); store.close(); }
 }
+// After a stopped message (and after a message of his that was only a picture) nothing waits for a yes any more.
+export function closeQuestions(home, scope, answer = null) { try { const h = openHistory(home); try { h.setAsked(null); if (answer) { h.setPending(null); h.add(scope, "assistant", answer); } } finally { h.close(); } } catch (e) { if (!storage(e)) throw e; } }
 async function main() {
-  if (process.argv.includes("--check")) { await check(path.resolve(arg("home"))); return console.log(JSON.stringify({ checked: true })); }
+  if (process.argv.includes("--check")) { const log = await check(path.resolve(arg("home"))); if (log) delete log.damaged_marks; return console.log(JSON.stringify({ checked: true, log })); }
   const r = await handle({ home: path.resolve(arg("home")), channel: arg("channel", "inbox"), session: arg("session"), messageId: arg("message-id"), file: process.argv.includes("--file"), text: fs.readFileSync(0, "utf8").trim() });
   console.log(JSON.stringify({ reply: r.reply, cost: r.cost, calls: r.calls, tokens: r.tokens, tools: r.tools, error: r.error, secs: r.secs }));
 }
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch((e) => { console.log(JSON.stringify({ reply: "I could not finish. Nothing was recorded.", cost: 0, calls: 0, tools: [], error: "program error: " + String(e.message).slice(0, 120) })); process.exit(0); });
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch((e) => { console.log(JSON.stringify({ reply: "I could not finish. Nothing was recorded.", cost: 0, calls: 0, tools: [], error: "program error: " + (e?.code ?? e?.name ?? "error") })); process.exit(0); });

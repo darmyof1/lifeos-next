@@ -4,7 +4,7 @@ import path from "node:path";
 const [L, mode, item, owner, amount] = process.argv.slice(2);
 const src = new URL("../bus/src/", import.meta.url).href;
 const { openStore } = await import(src + "store.js"); const { createWriters } = await import(src + "writers.js"); const { validatePublish } = await import(src + "validate.js");
-const store = openStore(path.join(L, "bus", "bus.sqlite")); const writers = createWriters({ store, root: path.join(L, "workspaces") });
+const store = openStore(path.join(L, "bus", "bus.sqlite"), { logDir: path.join(L, "bus", "log") }); const writers = createWriters({ store, root: path.join(L, "workspaces") });
 const v = validatePublish(owner, { type: "purchase.recorded", item, status: "paid", amount: Number(amount), currency: "DOP", owner, request_id: "stage-" + item }); if (!v.ok) { console.log("invalid", v.error); process.exit(1); }
 const ev = v.ev; ev.host_msg = true; ev.woken = false;
 const { event } = store.publish(ev, { deadlineMs: 1000 });

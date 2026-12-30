@@ -22,7 +22,9 @@ export function loadDef(root, owner, topic) {
 export function saveDef(root, def) {
   const p = defPath(root, def.owner, def.name);
   fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.writeFileSync(p, YAML.stringify(def));
+  const tmp = `${p}.${process.pid}.tmp`, fd = fs.openSync(tmp, "w");   // whole or not at all, also when stopped in between
+  try { fs.writeSync(fd, YAML.stringify(def)); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+  fs.renameSync(tmp, p);
 }
 // The fields an agent asked for, checked. Returns { ok, fields, required } or { ok:false, error }.
 export function cleanFields(list) {

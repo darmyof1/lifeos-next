@@ -10,9 +10,9 @@ const { handle } = await import("../app/agent.mjs");
 execFileSync("python3", [new URL("mk.py", import.meta.url).pathname], { stdio: "ignore" });
 let cost = 0, seq = 0;
 function fresh() {
-  const home = fs.mkdtempSync(path.join(H, "scratch59-fix-"));
-  for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.cpSync(path.join(H, "scratch59", "seed", a), path.join(home, "workspaces", a, "state"), { recursive: true });
-  fs.mkdirSync(path.join(home, "bus")); fs.copyFileSync(path.join(H, "scratch59", "home", "loop1", "bus", "reactions.json"), path.join(home, "bus", "reactions.json"));
+  const home = fs.mkdtempSync(path.join(H, "scratch61-fix-"));
+  for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.cpSync(path.join(H, "scratch61", "seed", a), path.join(home, "workspaces", a, "state"), { recursive: true });
+  fs.mkdirSync(path.join(home, "bus")); fs.copyFileSync(path.join(H, "scratch61", "home", "loop1", "bus", "reactions.json"), path.join(home, "bus", "reactions.json"));
   return home;
 }
 const files = (home) => Object.fromEntries(["coo", "cos", "cho", "cfo", "clo"].flatMap((a) => fs.readdirSync(path.join(home, "workspaces", a, "state")).filter((f) => /\.(md|csv)$/.test(f)).map((f) => [`${a}/${f}`, fs.readFileSync(path.join(home, "workspaces", a, "state", f), "utf8")])));
@@ -93,7 +93,7 @@ for (const how of ["yes", "approve"]) {
 }
 await Promise.all(Object.entries(CASES).filter(([n]) => !only.length || only.includes(n)).map(async ([name, fn]) => { for (let i = 1; i <= 5; i++) await once(name, fn, i); }));
 function finish() {
-  fs.writeFileSync(path.join(H, "handover", "h59", "runs", `livefix-${Date.now()}.json`), JSON.stringify({ cost, results }, null, 1), { flag: "wx" });
+  fs.writeFileSync(path.join(H, "handover", "h61", "runs", `livefix-${Date.now()}.json`), JSON.stringify({ cost, results }, null, 1), { flag: "wx" });
   const by = {}; for (const r of results) { by[r.name] ??= [0, 0]; by[r.name][0] += r.pass ? 1 : 0; by[r.name][1] += 1; }
   console.log(Object.entries(by).map(([n, [p, t]]) => `${n} ${p}/${t}`).join(", "), "| cost", cost.toFixed(4));
 }

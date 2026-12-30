@@ -7,7 +7,7 @@ export function makeChecker({ run, alert = null, log = () => {}, now = () => Dat
     if (running) { if (!stuckAlerted && now() - startedAt >= stuckMs) { stuckAlerted = true; await send("The bus check has not finished for 5 minutes. Look at the gateway log."); } return; }
     running = true; startedAt = now();
     try { await run(); errorAlerted = false; stuckAlerted = false; }
-    catch (e) { try { log(`event-bus: check failed: ${String(e?.message ?? e).slice(0, 120)}`); } catch { /* ignore */ } if (!errorAlerted) { errorAlerted = true; await send("The bus check failed. Look at the gateway log."); } }
+    catch (e) { try { log(`event-bus: check failed: ${e?.code ?? e?.name ?? "error"}`); } catch { /* ignore */ } if (!errorAlerted) { errorAlerted = true; await send("The bus check failed. Look at the gateway log."); } }
     finally { running = false; }
   }
   return { tick };

@@ -2,13 +2,19 @@
 // pending writes (so a crash between two lines can be completed without a duplicate), and notices for the CEO.
 import { DatabaseSync } from "node:sqlite";
 import { createHash } from "node:crypto";
-import { createDailyLog } from "./dailylog.js";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { createDailyLog, scanLog, applyEntries, entry, LogError } from "./dailylog.js";
 
-export function openStore(path, { now = () => Date.now(), logDir = null } = {}) {
-  const db = new DatabaseSync(path);
+// Handover 61: the log is the main record. Every change goes through tx(): the log lines of the change are written and flushed first, then the database commits.
+// Killed in between: the next tx() (every start has one) finds the lines and takes them over. The log cannot be written: nothing is changed anywhere and LogError is thrown.
+export function openStore(file, { now = () => Date.now(), logDir = null } = {}) {
+  const db = new DatabaseSync(file);
   const dlog = logDir ? createDailyLog(logDir, now) : null;
-  const L = (fn) => { if (dlog) { try { fn(dlog); } catch { /* the readable log never blocks a write */ } } };
-  db.exec(`pragma journal_mode = wal; pragma busy_timeout = 15000;
+  let depth = 0, buffer = [], broken = null, trouble = null;
+  const L = (e) => { if (dlog) buffer.push(e); };
+  db.exec(`pragma busy_timeout = 15000; pragma journal_mode = wal; pragma synchronous = full;
     create table if not exists events (
       seq integer primary key autoincrement, id text unique not null, request_id text not null, ts integer not null,
       from_agent text not null, to_agent text, type text not null, item text, status text, follows text,
@@ -20,8 +26,40 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
     create table if not exists calls (cid integer primary key autoincrement, ts integer not null, from_agent text not null, tool text not null, outcome text not null, event_id text, detail text);
     create table if not exists missing (event_id text not null, tag text not null default '', kind text not null, ts integer not null, primary key (event_id, tag, kind));
     create table if not exists filestate (agent text not null, file text not null, lines integer not null, hash text not null, primary key (agent, file));
+    create table if not exists meta (k text primary key, v text not null);
     create table if not exists notices (nid integer primary key autoincrement, event_id text unique not null, ts integer not null, text text not null, shown integer not null default 0);`);
-  const tx = (fn) => { db.exec("begin immediate"); try { const r = fn(); db.exec("commit"); return r; } catch (e) { db.exec("rollback"); throw e; } };
+  const meta = (k) => { const r = db.prepare("select v from meta where k = ?").get(k); return r ? JSON.parse(r.v) : null; };
+  const setMeta = (k, v) => db.prepare("insert into meta (k, v) values (?,?) on conflict(k) do update set v = excluded.v").run(k, JSON.stringify(v));
+  // Where the store stands in the log: { n: the last number it holds, file, size }. The same as the end of the log: nothing to do. Otherwise a save was cut off.
+  function catchUp() {
+    broken = null; const end = dlog.end(), pos = meta("log");
+    if (!pos) {   // the first time with this code
+      const old = end?.file ? scanLog(dlog.dir) : null;
+      if (old?.entries.length && !db.prepare("select 1 from events limit 1").get()) { broken = new LogError("the database is empty and the log is not: rebuild it first"); return; }
+      return void setMeta("log", { n: old?.n ?? 0, file: end?.file ?? null, size: end?.size ?? 0 });
+    }
+    if (!end || (end.file === pos.file && end.size === pos.size)) return;   // no folder: the next write says so
+    const s = scanLog(dlog.dir, { from: pos.file }), fresh = s.entries.filter((e) => e.log && e.log[0] > pos.n), groups = new Map();
+    for (const e of fresh) { const g = e.log[0] - e.log[1]; groups.set(g, [...(groups.get(g) ?? []), e]); }
+    for (const [g, es] of groups) if (es.length === es[0].log[2]) applyEntries(api, es); else L(entry.void(g, g + es[0].log[2] - 1));
+    if (s.cut && s.cut[0] > pos.n) L(entry.void(...s.cut));   // half of a save: it was never confirmed
+    setMeta("log", { n: Math.max(pos.n, s.n, ...buffer.map((e) => e.obj.to)), file: end.file, size: end.size });
+  }
+  const tx = (fn) => {
+    if (depth) return fn();   // part of a bigger change
+    db.exec("begin immediate"); depth = 1; buffer = []; let undo = null;
+    try {
+      if (dlog) { try { catchUp(); } catch { broken = new LogError("the log could not be read"); } }
+      const r = fn();
+      if (buffer.length) { if (broken) throw broken; const w = dlog.append(buffer, meta("log")); undo = w.undo; setMeta("log", w.pos); }
+      db.exec("commit"); undo = null; if (buffer.length) api.troubleOver("log"); return r;
+    } catch (e) {
+      if (undo) { try { undo(); } catch { /* the next start finishes this save, and says so */ } }
+      try { db.exec("rollback"); } catch { /* already rolled back */ }
+      if (dlog && (e instanceof LogError || /^ERR_SQLITE/.test(e?.code ?? "")) && trouble) trouble(e);
+      throw e;
+    } finally { depth = 0; buffer = []; }
+  };
   const row = (r) => (r ? { ...r, fields: JSON.parse(r.fields_json), result: r.result_json ? JSON.parse(r.result_json) : null } : null);
   const ymd = (t) => new Date(t - 4 * 3600 * 1000).toISOString().replace(/[-:T]/g, "").slice(0, 14);
   const norm = (s) => String(s ?? "").toLowerCase().replace(/\s*\([^)]*\)\s*$/, "").trim().replace(/\s+/g, " ");   // "tea set (second one)" is the item "tea set"
@@ -49,9 +87,19 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
       return f.start === ev.fields.start && f.end === ev.fields.end && share(f.title ?? o.item, ev.fields.title ?? ev.item);
     }) ?? null;
   }
-  const hist = (id, state, note) => db.prepare("insert into history (event_id, ts, state, note) values (?,?,?,?)").run(id, now(), state, note ?? null);
+  const hist = (id, state, note, ts) => db.prepare("insert into history (event_id, ts, state, note) values (?,?,?,?)").run(id, ts, state, note ?? null);
+  const troubleSpots = (kind) => [path.join(path.dirname(path.resolve(file)), `alerted-${kind}`), path.join(os.tmpdir(), `lifeos-${createHash("sha256").update(path.resolve(file)).digest("hex").slice(0, 16)}-${kind}`)];
   const api = {
-    db, tx,
+    db, tx, meta, setMeta, logDir,
+    onTrouble: (fn) => { trouble = fn; },   // called when a save could not be written
+    setLogPosition: (end, n) => setMeta("log", { n, file: end?.file ?? null, size: end?.size ?? 0 }),
+    // One alert for one trouble: remembered beside the database, or in the temporary folder when that cannot be written.
+    troubleOnce(kind) {
+      const spots = troubleSpots(kind); if (spots.some((p) => fs.existsSync(p))) return false;
+      for (const p of spots) { try { fs.writeFileSync(p, ""); if (fs.existsSync(p)) break; } catch { /* the next place */ } }
+      return true;
+    },
+    troubleOver(kind) { for (const p of troubleSpots(kind)) { try { fs.rmSync(p, { force: true }); } catch { /* stays */ } } },
     // Stores an event once. The same request ID, type, item and status returns the first event (duplicate:true).
     publish(ev, { deadlineMs = 120000 } = {}) {
       return tx(() => {
@@ -69,9 +117,9 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
         const id = `bus-${ymd(t)}-${String(n).padStart(4, "0")}`;
         db.prepare("insert into events (id, request_id, ts, from_agent, to_agent, type, item, status, follows, fields_json, state, test, dedupe_key, base_key, item_norm, host_msg, woken, deadline) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
           .run(id, requestId, t, ev.from, ev.to, ev.type, ev.item, ev.status, ev.follows, JSON.stringify(ev.fields), "accepted", ev.test, key, base, norm(ev.item), ev.host_msg ? 1 : 0, ev.woken ? 1 : 0, t + deadlineMs);
-        hist(id, "accepted", null);
+        hist(id, "accepted", null, t);
         const made = db.prepare("select * from events where id = ?").get(id);
-        L((d) => d.event({ ...made, fields: JSON.parse(made.fields_json), fields_json: undefined }));
+        L(entry.event({ ...made, fields: JSON.parse(made.fields_json), fields_json: undefined }));
         return { event: row(made), duplicate: false };
       });
     },
@@ -79,14 +127,16 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
     // The only edit an event ever gets: its state (and reason/result with it). Every change is also written to history.
     setState(id, state, { reason = null, result = null, attempts = null, deadline = null } = {}) {
       return tx(() => {
+        const t = now(); if (state === "done" && db.prepare("select state from events where id = ?").get(id)?.state === "done") return;   // another process finished it: one entry is enough
         db.prepare("update events set state = ?, reason = coalesce(?, reason), result_json = coalesce(?, result_json), attempts = coalesce(?, attempts), deadline = coalesce(?, deadline) where id = ?")
           .run(state, reason, result === null ? null : JSON.stringify(result), attempts, deadline, id);
-        hist(id, state, reason);
+        hist(id, state, reason, t);
         const e = db.prepare("select state, reason, result_json, attempts, deadline from events where id = ?").get(id);
-        L((d) => d.state(id, { state: e.state, reason: e.reason, result: e.result_json ? JSON.parse(e.result_json) : null, attempts: e.attempts, deadline: e.deadline, ts: now() }));
+        L(entry.state(id, { state: e.state, reason: e.reason, result: e.result_json ? JSON.parse(e.result_json) : null, attempts: e.attempts, deadline: e.deadline, note: reason, ts: t }));
       });
     },
-    setStatus(id, status) { db.prepare("update events set status = ? where id = ?").run(status, id); L((d) => d.status(id, status)); },
+    setStatus: (id, status) => tx(() => { db.prepare("update events set status = ? where id = ?").run(status, id); L(entry.status(id, status)); }),
+    setFields: (id, fields, to_agent) => tx(() => { db.prepare("update events set fields_json = ?, to_agent = ? where id = ?").run(JSON.stringify(fields), to_agent, id); L(entry.fields(id, fields, to_agent)); }),
     // A wrong status is put right by a NEW entry; the old one is not edited.
     correctStatus(id, status, why) {
       const o = this.get(id), made = this.publish({ type: "status.corrected", from: "coo", to: null, request_id: "fix:" + id, item: o.item, status, follows: id, fields: { was: o.status, why }, new: false, test: 0, host_msg: false, woken: false }).event;
@@ -94,7 +144,7 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
     },
     restoreStatus(o) { db.prepare("update events set status = ? where id = ?").run(o.status, o.id); },
     // Atomic claim: only one process can take an event whose limit has passed (the plugin may be loaded in more than one process).
-    claim(id, oldDeadline, newDeadline) { return db.prepare("update events set deadline = ? where id = ? and deadline = ? and state in ('accepted','delivered')").run(newDeadline, id, oldDeadline).changes === 1; },
+    claim: (id, oldDeadline, newDeadline) => tx(() => { const ok = db.prepare("update events set deadline = ? where id = ? and deadline = ? and state in ('accepted','delivered')").run(newDeadline, id, oldDeadline).changes === 1; if (ok) L(entry.deadline(id, newDeadline)); return ok; }),
     logCall: (from_agent, tool, outcome, event_id = null, detail = null) => db.prepare("insert into calls (ts, from_agent, tool, outcome, event_id, detail) values (?,?,?,?,?,?)").run(now(), String(from_agent), tool, outcome, event_id, detail ? String(detail).slice(0, 160) : null),
     history: (id) => db.prepare("select ts, state, note from history where event_id = ? order by hid").all(id),
     unfinished: () => db.prepare("select * from events where state in ('accepted','delivered') order by seq").all().map(row),
@@ -121,12 +171,17 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
     markProblem: (event_id, tag, kind) => db.prepare("insert or ignore into missing (event_id, tag, kind, ts) values (?,?,?,?)").run(event_id, tag, kind, now()).changes === 1,
     problems: () => db.prepare("select event_id, tag, kind from missing").all(),
     clearProblem: (event_id, tag, kind) => db.prepare("delete from missing where event_id = ? and tag = ? and kind = ?").run(event_id, tag, kind),
-    addWrite: (event_id, tag, agent, file, line, { quiet = false } = {}) => { const c = db.prepare("insert or ignore into writes (event_id, tag, agent, file, line) values (?,?,?,?,?)").run(event_id, tag, agent, file, line); if (!quiet && c.changes) L((d) => d.line({ event_id, tag, agent, file, line })); return c; },
+    addWrite: (event_id, tag, agent, file, line, { quiet = false } = {}) => tx(() => { const c = db.prepare("insert or ignore into writes (event_id, tag, agent, file, line) values (?,?,?,?,?)").run(event_id, tag, agent, file, line); if (!quiet && c.changes) L(entry.line({ event_id, tag, agent, file, line })); return c; }),
     writesOf: (event_id) => db.prepare("select * from writes where event_id = ? order by rowid").all(event_id),
     pendingWrites: () => db.prepare("select * from writes where done = 0 order by rowid").all(),
-    markWrite: (event_id, tag, { quiet = false } = {}) => { const c = db.prepare("update writes set done = 1 where event_id = ? and tag = ?").run(event_id, tag); if (!quiet) L((d) => d.written(event_id, tag)); return c; },
+    // snap: the file as it was after this line (number of lines and their hash), so the check of older lines can be rebuilt from the log too
+    markWrite: (event_id, tag, { quiet = false, snap = null } = {}) => tx(() => {
+      const c = db.prepare("update writes set done = 1 where event_id = ? and tag = ?").run(event_id, tag);
+      if (snap?.hash) api.setFileState(snap.agent, snap.file, snap.lines, snap.hash);
+      if (!quiet) L(entry.written({ event_id, tag, ...(snap ? { agent: snap.agent, file: snap.file, lines: snap.lines, hash: snap.hash } : {}) })); return c;
+    }),
     // One notice per event: returns true only the first time.
-    addNotice: (event_id, text) => { const ts = now(); const ok = db.prepare("insert or ignore into notices (event_id, ts, text) values (?,?,?)").run(event_id, ts, text).changes === 1; if (ok) L((d) => d.notice(event_id, text, ts)); return ok; },
+    addNotice: (event_id, text) => tx(() => { const ts = now(); const ok = db.prepare("insert or ignore into notices (event_id, ts, text) values (?,?,?)").run(event_id, ts, text).changes === 1; if (ok) L(entry.notice(event_id, text, ts)); return ok; }),
     // Used only to rebuild an empty store from the readable log (see dailylog.js): the rows come back exactly as they were.
     restoreEvent(o) {
       const f = JSON.stringify(o.fields);
@@ -136,8 +191,10 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
     },
     restoreState(o) {
       db.prepare("update events set state = ?, reason = ?, result_json = ?, attempts = ?, deadline = ? where id = ?").run(o.state, o.reason ?? null, o.result === null || o.result === undefined ? null : JSON.stringify(o.result), o.attempts ?? 0, o.deadline ?? null, o.id);
-      db.prepare("insert into history (event_id, ts, state, note) values (?,?,?,?)").run(o.id, o.ts ?? now(), o.state, o.reason ?? null);
+      db.prepare("insert into history (event_id, ts, state, note) values (?,?,?,?)").run(o.id, o.ts ?? now(), o.state, (o.note !== undefined ? o.note : o.reason) ?? null);
     },
+    restoreFields(o) { db.prepare("update events set fields_json = ?, to_agent = ? where id = ?").run(JSON.stringify(o.fields), o.to_agent ?? null, o.id); },
+    restoreDeadline(o) { db.prepare("update events set deadline = ? where id = ?").run(o.deadline, o.id); },
     restoreNotice(o) { db.prepare("insert or ignore into notices (event_id, ts, text) values (?,?,?)").run(o.event_id, o.ts ?? now(), o.text); },
     recordInbound: (session_key, message_id) => db.prepare("insert into inbound (session_key, message_id, ts) values (?,?,?) on conflict(session_key) do update set message_id = excluded.message_id, ts = excluded.ts").run(session_key, String(message_id), now()),
     latestInbound: (session_key) => db.prepare("select message_id from inbound where session_key = ?").get(session_key)?.message_id ?? null,
@@ -147,5 +204,6 @@ export function openStore(path, { now = () => Date.now(), logDir = null } = {}) 
     counts: () => ({ events: db.prepare("select count(*) c from events").get().c, unfinished: db.prepare("select count(*) c from events where state in ('accepted','delivered')").get().c, failed: db.prepare("select count(*) c from events where state = 'failed'").get().c, notices: db.prepare("select count(*) c from notices").get().c }),
     close: () => db.close(),
   };
+  if (dlog && !meta("log")) tx(() => {});   // the starting point in the log is set before the first save
   return api;
 }

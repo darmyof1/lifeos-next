@@ -1,17 +1,10 @@
 // Field checks. Every error is short and says what to correct. Refuses card-like and token-like values.
 import { AGENTS, TYPES, ITEM_STATUS, OWNER_FILE, mayRequest } from "./config.js";
+import { check } from "../../app/filter.mjs";
 import { cleanFields, columnsFor, squash } from "./topicdef.js";
 
-const CARD = /\b(?:\d[ -]?){13,19}\b/g;
-const luhn = (digits) => { let s = 0, d = false; for (let i = digits.length - 1; i >= 0; i--) { let n = +digits[i]; if (d) { n *= 2; if (n > 9) n -= 9; } s += n; d = !d; } return s % 10 === 0; };
-const cardLike = (s) => (s.match(CARD) ?? []).some((m) => { const dg = m.replace(/\D/g, ""); return dg.length >= 13 && dg.length <= 19 && luhn(dg); });
-const TOKEN = /(xox[abprs]-|sk-[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{12,}|[A-Za-z0-9+/_-]{40,}={0,2}|password\s*[:=]|passwd\s*[:=]|api[_ -]?key\s*[:=])/i;
-
-export function secretLike(value) {
-  const raw = typeof value === "string" ? value : JSON.stringify(value ?? "");
-  const s = raw.replace(/\bbus-\d{14}-\d{4}\b/g, "bus-id");   // event IDs are made by code: their digits are not a card number (the CEO may quote one in "approve <ID>")
-  return cardLike(s) || TOKEN.test(s);
-}
+// The second lock: the same rules as the filter in front of the AI (app/filter.mjs). The names of the fields are looked at too.
+export const secretLike = (value) => !check(value).ok;
 const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s);
 const addMinutes = (s, m) => { const d = new Date(s.replace(" ", "T") + ":00Z"); d.setUTCMinutes(d.getUTCMinutes() + m); return d.toISOString().slice(0, 16).replace("T", " "); };
 const addDays = (s, n) => { const d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -23,9 +16,9 @@ export function validatePublish(from, p) {
   const bad = (error) => ({ ok: false, error });
   if (!AGENTS.includes(from)) return bad("unknown sender: the host did not name one of the five agents");
   if (!p || typeof p !== "object") return bad("send an object with type and the fields for that type");
+  const ids = Object.fromEntries(["moves", "follows", "delete_of"].filter((k) => /^bus-\d+-\d+$/.test(p[k] ?? "")).map((k) => [k, "id"]));   // an event ID is made by code: its digits are no card number
+  if (secretLike({ ...p, ...ids })) return bad("refused: the event looks like it holds a card number, password or token; leave it out");   // first, so no other error text can repeat a part of it
   if (!TYPES.includes(p.type)) return bad(`unknown type "${String(p.type).slice(0, 40)}": use one of ${TYPES.join(", ")}`);
-  const { moves, follows, request_id, delete_of, ...scan } = p; // event IDs and request IDs are made by code or copied from it: not scanned
-  if (secretLike(scan) || secretLike(String(request_id ?? ""))) return bad("refused: the event looks like it holds a card number, password or token; leave it out");
   if (p.to !== undefined && !AGENTS.includes(p.to)) return bad(`unknown agent "${String(p.to).slice(0, 20)}": use one of ${AGENTS.join(", ")}`);
   const ev = { type: p.type, from, to: p.to ?? null, request_id: p.request_id ? String(p.request_id).slice(0, 60) : null, item: p.item ? String(p.item).trim().replace(/\s+/g, " ").slice(0, 120) : null, status: p.status ?? null, follows: p.follows ?? null, fields: {}, new: p.new === true };
   const need = (k) => (p[k] === undefined || p[k] === null || p[k] === "" ? `missing ${k}` : null);

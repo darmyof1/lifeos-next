@@ -25,9 +25,9 @@ export function createDispatcher({ store, wake, limits = LIMITS, now = () => Dat
           return { ok: true, state: "done", answer: String(r.text).slice(0, 1500) };
         }
         lastError = r && r.error ? String(r.error).slice(0, 120) : "empty answer";
-      } catch (e) { lastError = String(e.message).slice(0, 120); }
+      } catch (e) { lastError = e?.message === "time limit" ? "time limit" : "error"; }   // never the text of an error: it can hold a part of a message
     }
-    await fail(ev, `${lastError} after ${tries} tries`, `The bus could not deliver ${ev.type} ${ev.item ?? ""} to ${ev.to_agent} (${lastError}). Event ${ev.id} is marked failed.`);
+    await fail(ev, `${lastError} after ${tries} tries`, `The bus could not deliver ${ev.type} to ${ev.to_agent}. Event ${ev.id} is marked failed.`);
     return { ok: false, state: "failed", error: `not delivered to ${ev.to_agent}: ${lastError}` };
   }
   // Events left accepted or delivered (for example by a gateway restart) are picked up again; past their limit they fail with a notice.

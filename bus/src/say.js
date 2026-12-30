@@ -32,7 +32,9 @@ function lineFor(params, r, ev) {
   if (params.type === "alert.raised" || params.type === "ceo.asked" || params.type === "question.asked") return null;
   if (r.confirm) return { saved: false, key, confirm: r.confirm, text: `${r.confirm.text} Reply yes` };
   if (r.ask_which) return { saved: false, key, which: true, text: r.ask_which };
+  const later = `Not saved yet: ${what}: it could not be written completely. I finish it by myself: do not send it again`;
   if (!r.ok) {
+    if (r.unfinished) return { saved: false, key, text: later };
     if (r.which && !r.not_deleted) return { saved: false, key, which: true, text: `Which ${what}? ${r.which.map((e) => `${e.amount} ${e.currency ?? "DOP"}${e.date ? " (" + e.date + ")" : ""}${e.owner ? ", " + e.owner.toUpperCase() : ""}`).join(" or ")}. Nothing was changed.` };
     if (r.not_deleted) return { saved: false, key, text: r.which.length ? `Not deleted: which one? ${r.which.map((e) => `${e.name}, ${e.start} (reply: delete ${e.event_id})`).join("; ")}` : "Not deleted: which one? Name the calendar entry" };
     if (r.missing) return { saved: false, key, text: `Not saved: ${params.topic || what}: missing ${r.missing.join(", ")}` };
@@ -47,10 +49,10 @@ function lineFor(params, r, ev) {
     if (r.deleted) return { saved: true, key, text: `Deleted from the calendar: ${r.deleted}` };
     if (f.delete_of) return { saved: true, key, text: `Delete request already stored: ${f.delete_of}` };
     if (r.conflict) return { saved: false, key, text: `Not on the calendar: ${f.title} ${f.start} overlaps ${r.conflict} (noted as a conflict)` };
-    if (r.state !== "done") return { saved: false, key, text: `Not saved: ${what}: the calendar entry is not finished` };
+    if (r.state !== "done") return { saved: false, key, text: later };
     const when = f.all_day ? `${f.all_day.first_day}${f.all_day.days === 1 ? "" : " to " + f.all_day.last_day} (all day)` : `${f.start} to ${f.end.slice(0, 10) === f.start.slice(0, 10) ? f.end.slice(11) : f.end}`;
     return { saved: true, key, text: `${r.duplicate ? "Already saved" : "Saved"}: calendar: ${f.title}, ${when}${f.moves ? " (moved)" : ""}` };
   }
-  if (r.state !== "done") return { saved: false, key, text: `Not saved: ${what}: not finished yet` };
+  if (r.state !== "done") return { saved: false, key, text: later };
   return { saved: true, key, text: `${r.duplicate ? "Already saved" : "Saved"}: ${describe(ev)}` };
 }

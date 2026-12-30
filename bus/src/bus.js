@@ -11,12 +11,15 @@ import { norm, closest } from "./names.js";
 import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
 import { approvalIn, orderIn, namedEntries, namesIt, titleOf } from "./ceo.js";
 import { sayFor } from "./say.js";
+import { compareLog, countsLine } from "./logcheck.js";
 import { loadDef, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields } from "./topicdef.js";
 
 const brief = (ev) => ({ event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
 const CSV_FILE = /^[a-z0-9][a-z0-9-]*\.csv$/;   // 58 step 1: a topic kept in a .csv file: the header line of the FILE gives the columns
 const WRITABLE = (f) => PLAIN_FILE.test(f) || CSV_FILE.test(f);
+export const TROUBLE_TEXT = "LifeOS: records cannot be written to disk. Nothing is saved until this is repaired.";
+export const DIFF_TEXT = "LifeOS: the log and the database are not the same, or a log line cannot be read";
 export const ALERT_TEXT = "LifeOS: a record needs checking";   // generic on purpose: no item, amount or ID
 
 export function createBus({ store, root, wake, now = () => Date.now(), limits = LIMITS, notify = null, allowedTypes = null, alert = null, reactionsFile = null }) {
@@ -24,6 +27,9 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   const writers = createWriters({ store, root });
   let alertFn = alert;   // the phone alert: ONE generic text, sent once per failed event or missing line; a failing alert never blocks anything
   const setAlert = (fn) => { alertFn = fn; };
+  // The log, the database or a file cannot be written: ONE generic alert until it works again (handover 61, B3).
+  const trouble = (kind) => { if (store.troubleOnce(kind) && alertFn) { try { Promise.resolve(alertFn(TROUBLE_TEXT)).catch(() => {}); } catch { /* a failed alert never blocks */ } } };
+  store.onTrouble(() => trouble("log"));
   const notifyAll = async (n) => {
     if (notify) { try { await notify(n); } catch { /* the notice row stays */ } }
     if (alertFn) { try { await alertFn(ALERT_TEXT); } catch { /* a failed alert never blocks */ } }
@@ -65,7 +71,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   }
 
   async function publish(from, params, ctx = {}) {
-    const r = await publish0(from, params, ctx);
+    let r; try { r = await publish0(from, params, ctx); } catch (e) { r = { ok: false, stored: false, error: e?.code === "ELOG" ? "the log could not be written" : "it could not be written" }; }   // nothing was stored: the log comes first
+    if (!r.ok && r.event_id && store.get(r.event_id)?.state === "accepted") { r.unfinished = true; trouble("file"); }
     try { const say = sayFor(params ?? {}, r, r.event_id ? store.get(r.event_id) : null); if (say) r.say = { ...say, id: r.event_id ?? null }; } catch { /* the line never blocks a publish */ }
     try { store.logCall(from, "bus_publish", r.ok ? (r.duplicate ? "duplicate" : "ok") : "refused", r.event_id ?? null, r.ok ? null : r.error); } catch { /* logging never blocks a publish */ }
     return r;
@@ -80,7 +87,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (isQuiet(now(), cfg.quiet)) { store.setState(ev.id, "held", { reason: "quiet hours" }); return { state: "held", note: "kept for the morning (quiet hours 22:00 to 07:00); do not mention it now" }; }
     const task = fill(rule.task, { ...(ev.fields.detail ?? {}), ...vars, summary: ev.fields.summary ?? ev.item });
     const target = { ...ev, to_agent: rule.wake, fields: { ...ev.fields, reacted: true } };
-    store.db.prepare("update events set fields_json = ?, to_agent = ? where id = ?").run(JSON.stringify(target.fields), rule.wake, ev.id);
+    store.setFields(ev.id, target.fields, rule.wake);
     const r = await dispatcher.deliver(store.get(ev.id), task);
     if (!r.ok) return { state: "failed", note: r.error };
     const q = store.publish({ type: "ceo.asked", from: rule.wake, to: null, request_id: ev.request_id + "#proposal", item: ev.item, status: null, follows: ev.id, fields: { question: r.answer, options: ["yes", "no"], pending: { alert: ev.id, kind: ev.fields.kind }, told: !fromHeld }, new: false, test: 0, host_msg: false, woken: true }).event;
@@ -125,12 +132,14 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   // A message done again after a stop (Part 2): what the first attempt stored is not stored again, even when the agent words it differently the second time.
   // redo = { before: the newest event when the message was taken up again, used: the events already matched }. Each stored event answers one new publish.
   function alreadyStored(ev, redo) {
-    if (!["purchase.recorded", "record.logged"].includes(ev.type) || !ev.request_id) return null;
+    if (!["purchase.recorded", "record.logged", "budget.set", "calendar.requested"].includes(ev.type) || !ev.request_id) return null;
     const words = (s) => norm(s).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
     const near = (a, b) => words(a).some((w) => words(b).some((v) => v.startsWith(w) || w.startsWith(v)));
     const numbers = (f) => [...new Set(JSON.stringify([f.values ?? null, f.note ?? ""]).match(/\d+(?:\.\d+)?/g) ?? [])].sort().join("|");
     const hit = store.db.prepare("select * from events where request_id = ? and type = ? and seq <= ? and state != 'failed' order by seq").all(ev.request_id, ev.type, redo.before).find((o) => {
       if (redo.used.has(o.id)) return false; const f = JSON.parse(o.fields_json);
+      if (ev.type === "budget.set") return f.amount === ev.fields.amount && f.currency === ev.fields.currency && f.period === ev.fields.period;
+      if (ev.type === "calendar.requested") return (f.delete_of ?? null) === (ev.fields.delete_of ?? null) && (f.moves ?? null) === (ev.fields.moves ?? null) && f.start === ev.fields.start && f.end === ev.fields.end;
       if (ev.type === "purchase.recorded") return f.amount === ev.fields.amount && f.currency === ev.fields.currency && o.status === ev.status;
       return f.owner === ev.fields.owner && norm(f.topic ?? "") === norm(ev.fields.topic ?? "") && numbers(f) === numbers(ev.fields) && (numbers(f) !== "" || near(`${o.item} ${f.note}`, `${ev.item} ${ev.fields.note}`));
     });
@@ -268,11 +277,12 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (src && (src.type === "alert.raised" || (src.type === "ceo.asked" && src.fields.pending?.alert))) return { ok: false, error: "no reaction to a reaction: an agent woken by an alert does not raise another" };
     }
     if (from === "coo" && ctx?.ceoMessage != null && !ctx.confirmed) { const ask = namedOrConfirmed(ev, params, ctx.ceoMessage); if (ask) return ask; }
-    if (ctx?.redo) { const had = alreadyStored(ev, ctx.redo); if (had) return { ok: true, restored: true, event_id: had.id, state: had.state }; }
+    if (ctx?.redo) { const had = alreadyStored(ev, ctx.redo); if (had) return { ...(had.type === "calendar.requested" && had.state === "done" ? calendarResult(had.id) : { ok: true, event_id: had.id, state: had.state }), restored: true }; }
     if (ev.host_msg && ctx?.sessionKey) ev.fields = { ...ev.fields, _sess: createHash("sha1").update(ctx.sessionKey).digest("hex").slice(0, 10) };   // which session made it: the same CEO message in ANOTHER session is a redelivery
     const pub = store.publish(ev, { deadlineMs: limits.wakeMs * (limits.retries + 1) + 30000 });
     const stored = pub.event;
     if (pub.duplicate && ev.type === "record.logged") return { ok: true, duplicate: true, stored: false, event_id: stored.id, state: stored.state, tell_agent: `NOT stored again: a record with the same owner, topic and numbers from this message is already stored (${stored.id}, ${stored.item}). If it is a second real one (another time of day, another thing), publish it again with new true.` };
+    if (pub.duplicate && ev.type === "calendar.requested" && stored.state === "done" && store.writesOf(stored.id).length) return { ...calendarResult(stored.id), duplicate: true, tell_ceo: "This exact event was already stored from this message, so nothing new was written; the first result stands." };
     if (pub.duplicate) return { ok: true, duplicate: true, event_id: stored.id, state: stored.state, result: stored.result, tell_ceo: "This exact event was already stored from this message, so nothing new was written; the first result stands.", note: "the same event was already stored; this is the first result" };
     try {
       if (ev.type === "alert.raised") { const x = await react(stored, {}); return { ok: true, event_id: stored.id, state: x.state, proposal: x.proposal, note: x.note, proposal_id: x.proposal_id }; }
@@ -282,16 +292,16 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
         if (ev.type === "topic.created") return { ...r, file: ev.fields.file, required: ev.fields.required, tell_ceo: `Made. Required fields: ${ev.fields.required.join(", ") || "none"}. Tell him which fields you took as required.` };
         if (ev.type === "topic.field_added") return r;
         const bp = r.ok ? budgetPassed(store.get(stored.id)) : null;
-        if (bp) {   // the alert is made by code; the reaction runs now; its text comes back to the agent that told us, who tells the CEO
+        if (bp) try {   // the alert is made by code; the reaction runs now; its text comes back to the agent that told us, who tells the CEO
           const a = store.publish({ type: "alert.raised", from: "coo", to: null, request_id: ev.request_id + "#budget", item: "budget.passed", status: "raised", follows: stored.id, fields: { kind: "budget.passed", detail: bp, summary: null }, new: false, test: 0, host_msg: false, woken: true }).event;
           const x = await react(a, bp); r.reaction = { kind: "budget.passed", state: x.state, proposal: x.proposal, note: x.note };
-        }
+        } catch { /* the purchase itself is saved; only the alert about the budget is not */ }
         return r;
       }
       if (ev.type === "calendar.requested") return await calendar(stored);
       if (ev.type === "question.asked") { const r = await dispatcher.deliver(stored); return r.ok ? { ok: true, event_id: stored.id, state: "done", answer: r.answer } : { ok: false, event_id: stored.id, error: r.error, state: "failed" }; }
     } catch (e) {
-      return { ok: false, event_id: stored.id, state: store.get(stored.id).state, error: `not recorded: ${String(e.message).slice(0, 120)}. The bus completes it at the next start, do not say it is recorded.` };
+      return { ok: false, event_id: stored.id, state: store.get(stored.id).state, error: "not recorded: it could not be written completely. The program finishes it by itself: do not publish it again and do not say it is recorded." };
     }
     return { ok: false, error: "unhandled type" };
   }
@@ -312,12 +322,28 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
 
   // fix 2: the status says what really happened to the journal, never what was asked
   const outcomeOf = (ev, plan) => (plan.conflict ? "conflict" : plan.deleted ? "deleted" : plan.needsApproval || plan.waiting ? "delete-pending-approval" : ev.fields.moves ? "moved" : "written");
-  async function calendar(ev) {
+  // the lines and the status of a calendar event are stored as ONE change, so a stop leaves either no plan or the whole plan
+  const planEntry = (ev) => store.tx(() => {
+    if (store.writesOf(ev.id).length) return null;
     const plan = planCalendar(ev, root);
-    if (plan.error) { store.setStatus(ev.id, "refused"); store.setState(ev.id, "failed", { reason: plan.error }); return { ok: false, event_id: ev.id, error: plan.error }; }
-    store.tx(() => { for (const l of plan.lines) store.addWrite(ev.id, l.tag, l.agent, l.file, l.line); });
+    if (plan.error) { store.setStatus(ev.id, "refused"); store.setState(ev.id, "failed", { reason: plan.error }); return plan; }
+    for (const l of plan.lines) store.addWrite(ev.id, l.tag, l.agent, l.file, l.line);
+    store.setStatus(ev.id, outcomeOf(ev, plan)); return plan;
+  });
+  const resultOf = (e) => (e.status === "deleted" ? { deleted: true } : e.status === "delete-pending-approval" ? { pending_approval: true } : e.status === "conflict" ? { conflict: true } : { written: true });
+  // what he is told about an entry that is already there (done again after a stop, or finished by another process): read from its stored lines
+  function calendarResult(id) {
+    const e = store.get(id), [name, start, end, , , jid, , detail] = (store.writesOf(id).at(-1)?.line ?? "").split("|").map((x) => x.trim()), base = { ok: true, event_id: id, state: e.state };
+    if (e.status === "deleted") return { ...base, deleted: name, journal_event_id: jid };
+    if (e.status === "delete-pending-approval") return { ...base, needs_approval: true, journal_event_id: jid, entry: name, start, end };
+    if (e.status === "conflict") return { ...base, conflict: /reason=overlaps ([^;]*)/.exec(detail ?? "")?.[1] ?? "another entry", proposal: null };
+    return { ...base, landed: ["cos/calendar-journal.md"], start: e.fields.start, end: e.fields.end };
+  }
+  async function calendar(ev) {
+    const plan = planEntry(ev);
+    if (!plan) { writers.run(ev); store.setState(ev.id, "done", { result: resultOf(store.get(ev.id)) }); return calendarResult(ev.id); }   // another process has planned it
+    if (plan.error) return { ok: false, event_id: ev.id, error: plan.error };
     writers.run(ev);
-    store.setStatus(ev.id, outcomeOf(ev, plan));
     const note = ev.fields.note ?? undefined;
     if (plan.conflict) {
       const r = await dispatcher.deliver(store.get(ev.id), `A calendar conflict: ${ev.fields.title} ${ev.fields.start} to ${ev.fields.end} overlaps ${plan.conflict.with}. The conflict line is already written. Propose the nearest free slot of the same length.`);
@@ -379,7 +405,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (q.view === "open") {   // questions asked of the CEO that no one has closed yet; every agent sees all of them
       const rows = store.search({ item: q.item, type: "ceo.asked", named: !!q.item, includeTests: true, limit: 50 }).filter((e) => e.state === "open");
       const out = rows.map((e) => ({ event_id: e.id, asked_by: e.from_agent, item: e.item, question: e.fields.question, options: e.fields.options, pending: e.fields.pending, told: e.fields.told !== false, asked_at: new Date(e.ts).toISOString() }));
-      for (const e of rows.filter((x) => x.fields.told === false)) { store.db.prepare("update events set fields_json = ? where id = ?").run(JSON.stringify({ ...e.fields, told: true }), e.id); }   // reading a proposal counts as telling the CEO: once
+      for (const e of rows.filter((x) => x.fields.told === false)) { try { store.setFields(e.id, { ...e.fields, told: true }, e.to_agent); } catch { /* told again next time */ } }   // reading a proposal counts as telling the CEO: once
       return { ok: true, view: "open", open: out };
     }
     if (q.view === "search") {
@@ -449,25 +475,25 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   // At start: finish unfinished writes without duplicates, close calendar events whose line is already written (no wake of the CoS),
   // then re-wake or fail what was left in flight.
   async function recover() {
-    const fixed = writers.recover();
+    try { store.tx(() => {}); } catch { return { writes_completed: 0, redelivered: 0, failed: 0 }; }   // a save that reached the log and not the database is taken over here
+    const w = writers.recover(), fixed = w.fixed; let failed = w.failed;
+    // An unfinished event is finished at once, whoever started it: every step is one change under the write lock, so two processes cannot do it twice.
     for (const ev of store.unfinished()) {
-      const stale = ev.deadline && ev.deadline < now();
-      if (ev.type === "calendar.requested") {
-        if (store.writesOf(ev.id).length === 0) {
-          if (!stale) continue;
-          const plan = planCalendar(ev, root); if (plan.error) continue;
-          store.tx(() => { for (const l of plan.lines) store.addWrite(ev.id, l.tag, l.agent, l.file, l.line); });
+      try {
+        if (ev.type === "ceo.asked") { store.setState(ev.id, "open"); continue; }
+        if (ev.type === "status.corrected") { store.setState(ev.id, "done"); continue; }
+        if (ev.type === "calendar.requested") {
+          if (planEntry(ev)?.error) continue;
           writers.run(ev);
-          store.setStatus(ev.id, outcomeOf(ev, plan));
+          if (store.writesOf(ev.id).every((x) => x.done)) store.setState(ev.id, "done", { result: { ...resultOf(store.get(ev.id)), closed: "at start" } });
+          continue;
         }
-        if (store.writesOf(ev.id).every((w) => w.done)) store.setState(ev.id, "done", { result: { written: true, closed: "at start" } });
-        continue;
-      }
-      if (!["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created", "topic.field_added"].includes(ev.type)) continue;
-      writeDef(ev);
-      if (store.writesOf(ev.id).length === 0) { if (!stale) continue; writers.plan(ev); writers.run(ev); } // stored, but the crash came before its lines were planned
-      if (store.writesOf(ev.id).every((w) => w.done)) store.setState(ev.id, "done", { result: { landed: "completed at start" } });
+        if (!["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created", "topic.field_added"].includes(ev.type)) continue;
+        writeDef(ev); writers.plan(ev); writers.run(ev);
+        if (store.writesOf(ev.id).every((x) => x.done)) store.setState(ev.id, "done", { result: { landed: "completed at start" } });
+      } catch { failed += 1; }
     }
+    if (failed) trouble("file"); else store.troubleOver("file");
     for (const ev of store.search({ type: "alert.raised", includeTests: true, limit: 50 }).filter((e) => e.state === "held")) await react(ev, {}, { fromHeld: true });   // held for the morning
     const swept = await dispatcher.sweep();
     return { writes_completed: fixed, ...swept };
@@ -496,5 +522,22 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     for (const p of store.problems()) if (!now_.has(`${p.event_id}|${p.tag}|${p.kind}`)) store.clearProblem(p.event_id, p.tag, p.kind);
     return r;
   }
-  return { publish, read, finish, recover, verify, setAlert, setReactionsFile, topics, store, writers, dispatcher };
+  // Rule 7: the log against the database, at every start and once a day. It repairs nothing; a new difference or a new unreadable line gives ONE alert.
+  async function compare(log = () => {}) {
+    if (!store.logDir) return null;
+    if (!fs.existsSync(store.logDir) && store.meta("log")?.file) { trouble("log"); log("log check: the log folder is not there"); return { ok: false, gone: true }; }
+    const c = compareLog(store, store.logDir), known = store.meta("log_alerted") ?? { mark: "", damaged: [], lost: 0 };
+    const news = (c.mark && c.mark !== known.mark) || c.damaged_marks.some((m) => !known.damaged.includes(m)) || c.lost > known.lost;
+    if (news || c.mark !== known.mark) store.setMeta("log_alerted", { mark: c.mark, damaged: [...new Set([...known.damaged, ...c.damaged_marks])], lost: Math.max(known.lost, c.lost) });
+    log(countsLine(c));
+    if (news && alertFn) { try { await alertFn(DIFF_TEXT); } catch { /* a failed alert never blocks */ } }
+    return c;
+  }
+  // the line about something that is stored already: for a message done again after a stop, when the agent does not name it a second time
+  function told(id) {
+    const e = store.get(id); if (!e || e.state !== "done") return null;
+    const s = sayFor({ type: e.type, item: e.item, status: e.status, delete_of: e.fields.delete_of, moves: e.fields.moves }, e.type === "calendar.requested" ? calendarResult(id) : { ok: true, event_id: id, state: e.state }, e);
+    return s && { ...s, id };
+  }
+  return { told, compare, publish, read, finish, recover, verify, setAlert, setReactionsFile, topics, store, writers, dispatcher };
 }

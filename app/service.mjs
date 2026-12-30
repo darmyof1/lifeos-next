@@ -8,13 +8,16 @@ import { execFile } from "node:child_process";
 import { DatabaseSync } from "node:sqlite";
 import { SocketModeClient, LogLevel } from "@slack/socket-mode";
 import { WebClient } from "@slack/web-api";
-import { handle, check, openHistory } from "./agent.mjs";
+import { handle, check, openHistory, closeQuestions } from "./agent.mjs";
+import { check as filter, stoppedAnswer } from "./filter.mjs";
 
 const H = os.homedir(), HOME = process.env.LIFEOS_HOME || path.join(H, "lifeos-next-service", "data");
 const SECRETS = process.env.LIFEOS_SECRETS || path.join(H, ".config", "lifeos-next", "slack.env"), KEY_FILE = process.env.LIFEOS_KEY_FILE || path.join(H, "loop1", "openai.env");
 const ALERT = process.env.LIFEOS_ALERT || path.join(H, "bin", "notify-ceo.sh"), CHECK_MS = Number(process.env.LIFEOS_CHECK_MS || 15000), DAY_CAP = Number(process.env.LIFEOS_DAY_CAP || 1);
 const NAMES = { "next-inbox": "inbox", "next-life": "life" }, FIRST_SIGN = "Working on it…", THREAD_DAYS = 7, MARGIN = 120;
 const log = (...x) => console.log(...x);
+// a crash is one line with the name of the error: never its text, which can hold a part of a message
+for (const e of ["uncaughtException", "unhandledRejection"]) process.on(e, (x) => { console.error("the program stopped: " + (/^[A-Z][A-Za-z0-9_]+$/.test(x?.code ?? x?.name ?? "") ? x?.code ?? x.name : "error")); process.exit(1); });
 const die = (what) => { console.error("cannot start: " + what); process.exit(1); };
 const alert = (title, text) => { try { execFile(ALERT, [title, text], { timeout: 15000 }, () => {}); } catch { /* an alert never blocks */ } };
 
@@ -30,10 +33,11 @@ process.env.OPENAI_API_KEY = value(lines(KEY_FILE), "OPENAI_API_KEY") || die("no
 // ---- the inbox
 fs.mkdirSync(HOME, { recursive: true, mode: 0o700 });
 const db = new DatabaseSync(path.join(HOME, "inbox.sqlite"));
-db.exec(`pragma journal_mode = wal; create table if not exists msgs (id integer primary key autoincrement, channel text not null, ts text not null, thread_ts text, text text not null,
+db.exec(`pragma busy_timeout = 15000; pragma journal_mode = wal; pragma secure_delete = on; create table if not exists msgs (id integer primary key autoincrement, channel text not null, ts text not null, thread_ts text, text text not null,
   state text not null default 'new', ack_ts text, answer text, attempts integer not null default 0, unique(channel, ts));
   create table if not exists kv (k text primary key, v text not null)`);
 try { db.exec("alter table msgs add column file integer not null default 0"); } catch { /* the column is there */ }   // 1: a picture or file came with the message
+try { db.exec("alter table msgs add column stopped text"); } catch { /* the column is there */ }   // the kind of private value the filter found; the text itself is never written
 const get = (k) => db.prepare("select v from kv where k = ?").get(k)?.v ?? null;
 const set = (k, v) => db.prepare("insert into kv (k, v) values (?,?) on conflict(k) do update set v = excluded.v").run(k, String(v));
 const update = (id, o) => db.prepare(`update msgs set ${Object.keys(o).map((k) => k + " = ?").join(", ")} where id = ?`).run(...Object.values(o), id);
@@ -61,12 +65,26 @@ function receive(m) {
   const text = unescape(String(m.text ?? "")).trim();
   if ((!text && !m.files?.length && m.subtype !== "file_share") || Number(m.ts) <= Number(get("first_start"))) return;   // a picture or file alone is answered too
   const thread = m.thread_ts && m.thread_ts !== m.ts ? m.thread_ts : null;
-  const r = db.prepare("insert or ignore into msgs (channel, ts, thread_ts, text, file) values (?,?,?,?,?)").run(m.channel, m.ts, thread, text, m.files?.length || m.subtype === "file_share" ? 1 : 0);
+  const seen = filter(text); let r;   // BEFORE anything is written: of a stopped message only its place, time and kind are kept
+  try { r = db.prepare("insert or ignore into msgs (channel, ts, thread_ts, text, file, stopped) values (?,?,?,?,?,?)").run(m.channel, m.ts, thread, seen.ok ? text : "", m.files?.length || m.subtype === "file_share" ? 1 : 0, seen.ok ? null : seen.kind); }
+  catch { return cannotStore(m.channel, m.ts, thread, seen.ok ? CANNOT : stoppedAnswer(seen.kind)); }
   if (!r.changes) return;
   const id = Number(r.lastInsertRowid);
   signChain = signChain.then(() => firstSign(id)).catch(() => log("could not show the first sign"));
   signs.set(id, signChain);
   kick();
+}
+// The disk is full or gone: he reads it at once, from memory; this message is not done later either (it is closed as soon as the disk works again).
+const CANNOT = "Not saved: I cannot write to my disk. Send it again when this is repaired.", refused = new Map();
+function cannotStore(channel, ts, thread_ts, answer) {
+  const k = channel + "|" + ts; if (refused.has(k)) return; refused.set(k, { channel, ts, thread_ts, answer });
+  diskAlert(); web.chat.postMessage({ channel, text: answer, ...(thread_ts ? { thread_ts } : {}), metadata: { event_type: "lifeos_answer", event_payload: { for: ts } } }).catch(() => log("could not answer"));
+}
+let diskAlerted = false;
+function diskAlert() { if (diskAlerted) return; diskAlerted = true; if (!fs.existsSync(path.join(HOME, "bus", "alerted-log"))) alert("LifeOS", "LifeOS: records cannot be written to disk. Nothing is saved until this is repaired."); }
+function closeRefused() {
+  for (const [k, m] of refused) { try { db.prepare("insert or ignore into msgs (channel, ts, thread_ts, text, state, answer) values (?,?,?,'','done',?)").run(m.channel, m.ts, m.thread_ts, m.answer); refused.delete(k); } catch { return; } }
+  diskAlerted = false;
 }
 const row = (id) => db.prepare("select * from msgs where id = ?").get(id);
 async function firstSign(id) {
@@ -91,7 +109,6 @@ async function deliver(id) {
 // ---- one message at a time, in order; the 15-second check takes its turn between messages
 let chain = Promise.resolve(), queued = false;
 function kick() { if (!queued) { queued = true; chain = chain.then(drain); } }
-const newestSeq = () => { try { const b = new DatabaseSync(path.join(HOME, "bus", "bus.sqlite"), { readOnly: true }); const n = b.prepare("select coalesce(max(seq), 0) n from events").get().n; b.close(); return n; } catch { return 0; } };
 async function drain() {
   queued = false;
   for (;;) {
@@ -108,19 +125,20 @@ async function drain() {
 }
 async function turn(m) {
   const area = channels.get(m.channel), redo = m.state === "working";
+  if (!m.stopped && m.text) { const seen = filter(m.text); if (!seen.ok) { m.stopped = seen.kind; update(m.id, { text: "", stopped: seen.kind }); } }   // written before there was a filter
+  if (m.stopped) { const answer = stoppedAnswer(m.stopped); closeQuestions(HOME, m.thread_ts ? `${area}:${m.thread_ts}` : area, answer); return update(m.id, { state: "answered", answer }); }
   if (m.attempts >= 3) return update(m.id, { state: "answered", answer: "Not finished: this message stopped the program three times. Ask what was saved before you send it again." });
-  if (!m.text) { forgetAsked(); return update(m.id, { state: "answered", answer: "I can only read text for now. Nothing was saved." }); }
-  const before = redo ? newestSeq() : 0;   // done again: everything this message stored the first time is in the store by now
+  if (!m.text) { closeQuestions(HOME, area); return update(m.id, { state: "answered", answer: "I can only read text for now. Nothing was saved." }); }
   update(m.id, { state: "working", attempts: m.attempts + 1 });
   if (!budget.ok()) { limitAlert(); return update(m.id, { state: "answered", answer: "Daily limit reached, not saved." }); }
   const session = m.thread_ts ? `${area}:${m.thread_ts}` : area;
   if (m.thread_ts) seedThread(m, session);
   let answer;
   try {
-    const r = await handle({ home: HOME, channel: area, session, messageId: `${area}-${m.ts}`, text: m.text, file: !!m.file, budget, redo: redo ? { before, used: new Set() } : null, alertCommand: ALERT });
+    const r = await handle({ home: HOME, channel: area, session, messageId: `${area}-${m.ts}`, text: m.text, file: !!m.file, budget, redo: redo ? {} : null, alertCommand: ALERT, log });
     answer = r.reply || "OK";
     if (r.error === "daily limit") limitAlert();
-    else if (r.error && !r.says.some((s) => s.saved)) answer = "Not saved: the model did not answer. Send it again later.";
+    else if (r.error && !["filter", "records cannot be opened"].includes(r.error) && !r.says.some((s) => s.saved)) answer = "Not saved: the model did not answer. Send it again later.";
     if (m.thread_ts && /\?|Not saved/.test(answer)) mirror(area, m.text, answer);   // an open question can be answered in the channel too
   } catch {
     log("a turn failed");
@@ -128,7 +146,6 @@ async function turn(m) {
   }
   update(m.id, { state: "answered", answer });
 }
-function forgetAsked() { const h = openHistory(HOME); h.setAsked(null); h.close(); }   // it was his next message: a later yes is not about the delete question
 function mirror(area, text, answer) { const h = openHistory(HOME); h.add(area, "user", `Channel: ${area}\n${text}`); h.add(area, "assistant", answer); h.close(); }
 // a thread is its own conversation; it starts with the message it hangs under and the answer to it
 function seedThread(m, session) {
@@ -164,7 +181,7 @@ async function catchUp() {
 const beat = () => fs.writeFileSync(path.join(HOME, "heartbeat"), new Date().toISOString() + "\n");
 function tick() {
   chain = chain.then(async () => {
-    try { if (fs.existsSync(path.join(HOME, "bus", "bus.sqlite"))) await check(HOME, ALERT); beat(); if (connected && caughtUp) set("seen_until", (Date.now() / 1000).toFixed(6)); }
+    try { if (fs.existsSync(path.join(HOME, "bus", "bus.sqlite"))) await check(HOME, ALERT, log); beat(); if (refused.size || diskAlerted) closeRefused(); if (connected && caughtUp) set("seen_until", (Date.now() / 1000).toFixed(6)); }
     catch { log("the 15-second check failed"); }
     if (db.prepare("select 1 from msgs where state != 'done' limit 1").get()) kick();
   });
@@ -181,6 +198,7 @@ async function main() {
   socket.on("connected", async () => { connected = true; await catchUp(); kick(); log("ready"); });
   for (const e of ["reconnecting", "disconnected", "close"]) socket.on(e, () => { connected = false; });
   beat();
+  tick();   // the start check, before his first message
   await socket.start();
   setInterval(tick, CHECK_MS);
   kick();
