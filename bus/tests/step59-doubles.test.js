@@ -49,3 +49,9 @@ test("59-2i field names match without capitals, spaces, hyphens and underscores"
   const r = await t.bus.publish("coo", { type: "record.logged", owner: "cho", item: "w", topic: "body", values: { "Measurement-Details": "81 kg", "next_checkup date": "2027-01-01" }, request_id: "f1" });
   assert.equal(r.ok, true, JSON.stringify(r)); assert.match(t.read("cho", "body.md"), /81 kg \| 2027-01-01/);
 });
+test("62-E3 the purchase and a record of the same thing in the same topic from one message: only the purchase is stored; another thing is stored", async () => {
+  const t = setup(), dir = path.join(t.root, "clo", "state"); fs.appendFileSync(path.join(dir, "topics.md"), "ecommerce purchases | ecommerce-purchases.md | date, site, item, amount, status, note, run ID, event ID | 2026-11-02\n");
+  const v = (item) => ({ type: "record.logged", owner: "clo", topic: "ecommerce purchases", item, note: "Ordered on Amazon; already paid", values: { site: "Amazon", item, amount: "89", status: "paid" }, request_id: "m1" }); const p = await t.bus.publish("coo", buy({ topic: "ecommerce purchases" })); assert.equal(p.ok, true, p.error);
+  for (const x of [v("mechanical keyboard"), { ...v("keyboard"), new: true }]) { const r = await t.bus.publish("coo", x); assert.equal(r.stored, false, JSON.stringify(r)); } assert.equal(lines(t.read("clo", "ecommerce-purchases.md"), "keyboard").length, 1);
+  assert.notEqual((await t.bus.publish("coo", v("desk lamp"))).covered, true);
+});

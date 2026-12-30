@@ -24,3 +24,7 @@ test("61-R4 a loose (one hour) above the Saved line of a calendar entry is dropp
   const says = [{ saved: true, text: "Saved: calendar: Dentist, 2027-01-05 15:00 to 16:00" }];
   assert.equal(cleanOwn("(one hour).", says, "dentist at 3pm").own, ""); assert.match(cleanOwn("It overlaps the gym for one hour.", says, "dentist at 3pm").own, /overlaps/);
 });
+test("62-E2 a watched show with the general topic lifestyle is not stored as a loose note either", async () => {
+  const t = setup(), dir = path.join(t.root, "clo", "state"); fs.copyFileSync(new URL("../../app/topics/clo/tv-shows.yaml", import.meta.url), path.join(dir, "tv-shows.topic.yaml")); fs.appendFileSync(path.join(dir, "topics.md"), "lifestyle | state/lifestyle.md | columns not read | 2026-11-01\n");
+  const r = await t.bus.publish("coo", { type: "record.logged", owner: "clo", item: "Arrow", note: "Watched Arrow", topic: "lifestyle", request_id: "a" }); assert.equal(r.ok, false, JSON.stringify(r)); assert.match(r.error, /topic tv shows/); assert.equal(t.store.counts().events, 0);
+});

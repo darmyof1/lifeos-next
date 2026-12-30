@@ -117,7 +117,7 @@ export function compose(text, says, message, file = false) {
 const FILE_NOTE = "A picture or file came with this message. You cannot see it. Record only what his words say. Never ask him to send or upload it.";
 const NO_PICTURES = "I can't see pictures yet.";
 // ---- one turn: messages in, tool calls run, ONE answer out
-export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null, pre = null, file = false }) {
+export async function runTurn({ bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null, pre = null, file = false, waiting = null }) {
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [...(pre?.says ?? [])], error: null, ask: null };
   let other = false;   // something in this answer besides a delete question asks him
   const earlier = hist.last(scope), clean = earlier.filter((m) => filter(m.content).ok); let left = earlier.length - clean.length;
@@ -159,7 +159,8 @@ export async function runTurn({ bus, hist, root, scope, sessionKey, text, system
       if (!result) {
         try {
           if (name === "bus_publish" && pre?.ids?.has(args.delete_of)) result = { ok: true, note: "the program already handled this" };
-          else if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo }); addSay(out.says, say); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; }
+          else if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo }); const again = say?.confirm && waiting && say.confirm.text === waiting.text && !/\d|\b(chang|correct|fix|wrong|instead|refund|return|mov|yes|yep|ok|okay|sure|please|that|do it|s[ií]\b)/i.test(ceoMessage ?? "");
+            if (again) { result = { ok: false, error: "nothing was changed: this message is about something else, and he was already asked about that change. Answer this message only." }; } else { addSay(out.says, say); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; } }
           else if (name === "bus_read") result = bus.read(AGENT, args);
           else if (name === "bus_finish") result = bus.finish(AGENT, args);
           else if (name === "read") result = readState(root, args.path);
@@ -212,7 +213,7 @@ export async function handle({ home, channel = "inbox", session = null, messageI
     const t0 = Date.now(), scope = session ?? channel, marker = await soft(() => hist.asked(messageId)) ?? null, lastAnswer = hist.last(scope).filter((m) => m.role === "assistant").pop()?.content ?? null;
     const pre = await beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending: hist.pending() });
     const r = pre && pre.reply !== undefined ? { reply: pre.reply, cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: pre.says, ask: pre.ask, error: null }
-      : await runTurn({ bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre, file });
+      : await runTurn({ bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre, file, waiting: hist.pending() });
     if (redo && messageId) for (const e of store.db.prepare("select id from events where request_id = ? and seq <= ? and state = 'done' order by seq").all("msg:" + messageId, redo.before)) {   // the first try saved it: he is told, also when the model does not name it again
       if (r.says.some((s) => s.id === e.id)) continue; const s = bus.told(e.id);
       if (s?.saved && !s.ask && !r.reply.includes(s.text)) { r.says.push(s); r.reply = [/^(ok|okay|done|noted)[.!]?$/i.test(r.reply) ? "" : r.reply.replace(/\n?Nothing new was saved from this message\.$/, "").replace(/Nothing was recorded\.$/, "Only what is listed below was saved."), s.text].filter(Boolean).join("\n"); }

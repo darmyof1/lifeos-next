@@ -72,3 +72,8 @@ test("R1 done again after a stop: what was already stored is not stored twice, i
   await t.bus.publish("coo", { type: "record.logged", owner: "clo", item: "ran", note: "ran a little", request_id: "m" }, ctx(redo));
   assert.deepEqual(t.store.search({ limit: 20 }).length, 3, "only the run is new");
 });
+test("62-E5 a length he said in hours counts when the field is in minutes, and the other way round; a made-up length still counts as missing", async () => {
+  const { checkValues } = await import("../src/topicdef.js"), def = (unit) => ({ fields: [{ name: "how long", type: "number", unit, required: true }] }), go = (unit, v, said) => checkValues(def(unit), { "how long": v }, "", said, [said]);
+  for (const [u, v, s] of [["minutes", 180, "Had one today at 2 pm, 3 hours, pain 6"], ["min", 90, "it took 1.5 hours"], ["minutes", 90, "1h 30m"], ["minutes", 90, "an hour and a half"], ["minutes", 75, "1 hour and 15 minutes"], ["hours", 1.5, "90 minutes"], ["hours", 1.5, "1 hour 30 minutes"], ["minutes", 30, "half an hour"], ["minutes", 120, "duró 2 horas"], ["minutes", 60, "an hour"]]) assert.equal(go(u, v, s).ok, true, `${s} -> ${v} ${u}`);
+  for (const [u, v, s] of [["minutes", 180, "had a migraine at 2 pm, pain 6"], ["minutes", 120, "3 hours"], ["kg", 180, "3 hours"], ["minutes", 360, "at 2 pm, pain 6"]]) assert.equal(go(u, v, s).ok, false, `${s} -> ${v} ${u}`);
+});

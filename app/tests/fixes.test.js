@@ -163,6 +163,10 @@ test("G4 something else in between: the yes changes nothing and he is asked agai
   const r = await send(home, "yes", [500]); assert.equal(changes(home), 0); assert.match(r.reply, /^Nothing changed yet\.\nChange creatine.*Reply yes$/);
   assert.equal((await send(home, "yes", [500])).reply, DONE);
 });
+test("62-E4 the model proposes the same change again on a message about something else: he is not asked again, and a later yes changes nothing yet", async () => {
+  const home = await bought(); await send(home, "change 900 to 950", [500]); const t = await send(home, "man, traffic was insane today", fix("creatine", 950)); assert.doesNotMatch(t.reply, /Change|Saved/);
+  const r = await send(home, "yes", [500]); assert.equal(changes(home), 0); assert.match(r.reply, /^Nothing changed yet\.\nChange creatine.*Reply yes$/);
+});
 test("G4b another conversation: nothing changes, he is asked there", async () => {
   const home = await bought(); await send(home, "change 900 to 950", [500]);
   const r = await send(home, "yes", [500], { session: "s1:thread" }); assert.equal(changes(home), 0); assert.match(r.reply, /Nothing changed yet/);

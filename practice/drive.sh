@@ -6,11 +6,11 @@ H="$(cd "$(dirname "$0")" && pwd)"; R=~/handover/h62/runs${ROUND:-}; mkdir -p $R
 python3 ~/handover/h58/requests-58.py > $R/spec-40.json || exit 1
 for n in 1 2 3 4 5 6 7; do SCRATCH_N=$n python3 $H/mk.py > /dev/null || exit 1; done
 log() { echo "$(date -u +%H:%M) $*" >> $R/drive.log; }
-hard() { for c in $2; do for r in 1 2 3 4 5; do SCRATCH_N=$1 python3 $H/hard.py $c $r; done; done > $R/hard-$1.log 2>&1; log "hard $2 done"; }
+hard() { for c in $2; do for r in 1 2 3 4 5; do RUN_TAG=${ROUND:-} SCRATCH_N=$1 python3 $H/hard.py $c $r; done; done > $R/hard-$1.log 2>&1; log "hard $2 done"; }
 cases() { n=$1; shift; for c in "$@"; do RUN_TAG="$c-" SCRATCH_N=$n python3 $H/cases.py $c; done > $R/cases-$n.log 2>&1; log "cases $n done"; }
 log start
-(SCRATCH_N=1 SPEC=$R/spec-40.json python3 $H/runner.py scored 1 > $R/scored.log 2>&1; log "scored exit $?") &
-(SCRATCH_N=2 python3 $H/runner.py purchases 1 > $R/purchases.log 2>&1; log "purchases exit $?"; hard 2 "1 2") &
+(RUN_TAG=${ROUND:-} SCRATCH_N=1 SPEC=$R/spec-40.json python3 $H/runner.py scored 1 > $R/scored.log 2>&1; log "scored exit $?") &
+(RUN_TAG=${ROUND:-} SCRATCH_N=2 python3 $H/runner.py purchases 1 > $R/purchases.log 2>&1; log "purchases exit $?"; hard 2 "1 2") &
 hard 3 "3 5" & hard 4 "4" & hard 5 "6" &
 cases 6 delete-question approve-with-id false-approval order-dentist order-tent order-two-dentists &
 cases 7 yoga-stretching keyboard oil-with-price weight-corrected arrow-complete arrow-incomplete arrow-dropped new-topic &

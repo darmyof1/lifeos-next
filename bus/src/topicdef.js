@@ -74,6 +74,17 @@ function onlyRepeats(def, data, noteField) {
 const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 const ORDINALS = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth"];
 const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+// The lengths of time he said, in minutes: "3 hours" fits a field in minutes, "90 minutes" one in hours.
+const TIME_WORDS = { an: 1, a: 1, una: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, dos: 2, tres: 3 };
+function minutesIn(texts) {
+  const out = new Set(), HOUR = "(?:h|hrs?|hours?|horas?)", MIN = "(?:m|mins?|minutes?|minutos?)", W = Object.keys(TIME_WORDS).join("|"), val = (x) => TIME_WORDS[x] ?? Number(x.replace(",", "."));
+  for (const t of texts) { const s = String(t).toLowerCase();
+    if (/\b(?:half an hour|media hora)\b/.test(s)) out.add(30);
+    for (const m of s.matchAll(new RegExp(`(?<![\\w.])(\\d+(?:[.,]\\d+)?|${W})(\\s+and a half)?\\s*${HOUR}(?![a-z])(\\s+(?:and a half|y media))?(?:\\s*(?:and|y|,)?\\s*(\\d+)\\s*${MIN}?(?![\\w:.]))?`, "g"))) { const h = val(m[1]) + (m[2] || m[3] ? 0.5 : 0); out.add(Math.round(h * 60)); if (m[4]) out.add(Math.round(h * 60 + Number(m[4]))); }
+    for (const m of s.matchAll(new RegExp(`(?<![\\w.])(\\d+(?:[.,]\\d+)?)\\s*${MIN}(?![a-z])`, "g"))) out.add(Math.round(val(m[1])));
+  }
+  return out;
+}
 export function numbersIn(texts) {
   const out = new Set();
   for (const text of texts) {
@@ -118,7 +129,9 @@ export function checkValues(def, values, note, message = null, words = null, tod
   for (const f of def.fields.filter((x) => NOTE_FIELD.test(x.name))) if (data[f.name] !== undefined && onlyRepeats(def, data, f)) delete data[f.name];
   if (words !== null) {   // a number in a required field must be one he said; otherwise the agent made it up and it counts as missing
     const his = numbersIn(words), must = new Set([...def.fields.filter((f) => f.required).map((f) => f.name), ...Object.values(def.required_when ?? {}).flat(), ...(def.at_least_one ?? [])]);
-    for (const f of def.fields) if (must.has(f.name) && typeof data[f.name] === "number" && !his.has(data[f.name])) delete data[f.name];
+    for (const f of def.fields) if (must.has(f.name) && typeof data[f.name] === "number" && !his.has(data[f.name])) {
+      const unit = /^(?:m|mins?|minutes?)$/i.test(f.unit ?? "") ? 1 : /^(?:h|hrs?|hours?)$/i.test(f.unit ?? "") ? 60 : 0; if (!unit || !minutesIn(words).has(Math.round(data[f.name] * unit))) delete data[f.name];
+    }
   }
   const status = def.fields.find((f) => f.type === "choice" && def.required_when?.[data[f.name]]);
   const required = status ? def.required_when[data[status.name]] : def.fields.filter((f) => f.required).map((f) => f.name);
