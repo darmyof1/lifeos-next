@@ -56,7 +56,7 @@ def score(name, turns):   # turns: [(reply, lines added by that message)]
         need(why, len(events("purchase.recorded")) == 1 and len(events("record.logged")) == 1, "events: %d purchases, %d records" % (len(events("purchase.recorded")), len(events("record.logged"))))
         need(why, len(has(everything, "3200", f="cfo/state/budget")) == 1, "no budget line"); need(why, len(has(everything, "oil", "honda", f="vehicle-maintenance.csv")) == 1, "no maintenance row")
     if name == "weight-corrected":
-        need(why, len(has(turns[0][1], "80.2", f="body-measurements")) == 1, "80.2 not stored in body measurements"); need(why, len(has(turns[1][1], "79.2", f="body-measurements")) == 1 and len(everything) == 2, "79.2 not stored once")
+        need(why, len(has(turns[0][1], "80.2", f="body-measurements")) == 1, "80.2 not stored in body measurements"); need(why, len(has(turns[1][1], "79.2", f="body-measurements")) == 1 and len(has(turns[1][1], "taken back", f="body-measurements")) == 1 and len(everything) == 3, "79.2 not stored once and the old line taken back")
     if name == "arrow-complete": need(why, len(has(everything, "arrow | 1 | 2 | watching", f="tv-shows")) == 1 and len(everything) == 1, "not one complete line"); need(why, "Saved: tv shows" in last, "no Saved line")
     if name == "arrow-incomplete":
         need(why, not turns[0][1], "something stored from Watched Arrow"); r = turns[0][0].lower(); need(why, "season" in r and "episode" in r, "did not ask for season and episode")

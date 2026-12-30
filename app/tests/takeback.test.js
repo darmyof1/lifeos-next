@@ -104,3 +104,10 @@ test("65-2k he asks to remove a record and the model only says it could not: the
   const h = home(); await send(h, "my left knee hurts", [callsOf(rec("left knee pain", "hurts")), say("ok")], { channel: "health" });
   const r = await send(h, "remove the knee pain", [say("I couldn't remove it; the system didn't accept the request."), say("OK")], { channel: "health" }); assert.match(r.reply, /^Taken back: .*left knee pain/m); assert.equal(taken(h).length, 1);
 });
+
+test("65-3b what he lost is not what he weighs: '4 pounds lost' is no weight in the week or in the numbers, and the model cannot save it as his weight", async () => {
+  const h = home(), body = (values, o = {}) => callsOf(pub({ type: "record.logged", owner: "cho", topic: "body measurements", item: "weight", values, ...o }));
+  await send(h, "also i lost 4 pounds recently", [body({ weight: "4" }), body({ other: "weight loss 4 pounds" }), say("OK")]); const lines = file(h, "cho/state/body-measurements.md"); assert.doesNotMatch(lines, /weight 4 /); assert.match(lines, /weight loss 4 pounds/);
+  let w = await look(h, { view: "week" }), n = await look(h, { view: "numbers", item: "weight" }); assert.equal(w.body?.weight, undefined, JSON.stringify(w.body)); assert.ok(![n.lowest, n.last, n.latest].some((x) => (x?.value ?? x) === 4), JSON.stringify(n));
+  await send(h, "weighed 80.2 this morning, lost 4 pounds", [body({ weight: "80.2", other: "lost 4 pounds" }), say("OK")]); w = await look(h, { view: "week" }); assert.equal(w.body.weight, 80.2);
+});

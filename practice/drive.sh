@@ -4,6 +4,12 @@
 H="$(cd "$(dirname "$0")" && pwd)"; R=~/handover/h65/runs${ROUND:-}; mkdir -p $R
 [ -e $R/drive.log ] && { echo "a round was already run: keep it, do not write over it"; exit 1; }
 python3 ~/handover/h58/requests-58.py > $R/spec-40.json || exit 1
+# handover 65: a delete question ends with "Reply yes" (no codes), and a correction adds a line "taken back" below the old one
+python3 - $R/spec-40.json <<'PY' || exit 1
+import json, sys
+p = sys.argv[1]; d = json.load(open(p)); r = {x["n"]: x for x in d["requests"]}
+r[34]["reply"]["all"] = ["reply yes"]; r[39]["adds"]["cho/*"] = [3, 3]; r[39]["followup_checks"].append({"file": "cho/*", "has": ["taken back"], "count": 1}); json.dump(d, open(p, "w"))
+PY
 for n in 1 2 3 4 5 6 7 8 9; do SCRATCH_N=$n python3 $H/mk.py > /dev/null || exit 1; done
 log() { echo "$(date -u +%H:%M) $*" >> $R/drive.log; }
 hard() { for c in $2; do for r in 1 2; do RUN_TAG=${ROUND:-} SCRATCH_N=$1 python3 $H/hard.py $c $r; done; done > $R/hard-$1.log 2>&1; log "hard $2 done"; }
