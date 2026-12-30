@@ -1,6 +1,6 @@
 # Status of work63 (handover 63: channels, voices, ideas)
 - Done: A, B, C, D, E. See REPORT-63.md; the 40 answers of the five voices are in results/63/voices.md.
-- The test service: see the end of REPORT-63.md.
+- The new code runs on the test service since 2026-12-30, early morning. It works in the two old channels now.
 - Next: the CEO makes the three channels (below). The planning chat reads the voices. Stage 3 is not started.
 - Blocks: nothing. To know: the real column names of the two vehicle files are not in the repo, see the report, D.
 

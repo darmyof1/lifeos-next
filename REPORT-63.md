@@ -50,3 +50,6 @@ All done. One not possible: the columns of the two old vehicle files. The repo `
 - Seven rounds instead of one, because of the repairs. All are in `results/63/`, with every failure.
 - Slack's documents do not say clearly if the bot token changes after installing the app again. `STATUS.md` tells him to compare.
 
+## Test service
+Installed on the test service; only `lifeos-next` (and its watch timer) restarted. It runs and says "ready", and names the three channels that are not there yet. All 33 records and the log are the same as before; three new list definitions were added (investments, lifestyle, health plan). The one known difference between log and store (an old budget alert) is still there. Safety copy: `~/lifeos-next-service-backup-63-before`.
+Not proven: the names, the pictures and the new channels in the real Slack. That needs the CEO's steps in `STATUS.md`.
