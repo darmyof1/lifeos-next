@@ -1,0 +1,41 @@
+01 cho  pass 0.0005 USD   5.1s 
+02 cho  pass 0.0004 USD   3.8s 
+03 coo  pass 0.0002 USD   3.1s 
+04 clo  pass 0.0005 USD   6.4s 
+05 clo  pass 0.0006 USD   7.3s 
+06 clo  fail 0.0004 USD   3.6s 0 added lines in clo/* hold severance+2 (expected [1, 1]); clo/* gained 0 lines, expected 1 to 1
+07 coo  pass 0.0005 USD   5.6s 
+08 coo  pass 0.0002 USD   3.6s 
+09 clo  pass 0.0008 USD   7.5s 
+10 cho  fail 0.0010 USD  12.0s 0 added lines in cho/* hold sun+3+6 (expected [1, 1])
+11 cfo  pass 0.0002 USD   2.2s 
+12 cfo  pass 0.0002 USD   2.3s 
+13 cho  pass 0.0004 USD   4.2s 
+14 coo  pass 0.0003 USD   4.2s 
+15 cfo  pass 0.0002 USD   2.4s 
+16 clo  pass 0.0004 USD   4.1s 
+17 coo  pass 0.0004 USD   3.9s 
+18 coo  pass 0.0004 USD   5.0s 
+19 coo  pass 0.0002 USD   3.1s 
+20 coo  pass 0.0002 USD   2.4s 
+21 cho  pass 0.0005 USD   4.6s 
+22 coo  pass 0.0002 USD   2.3s 
+23 clo  pass 0.0003 USD   6.5s 
+24 cfo  pass 0.0004 USD   3.6s 
+25 coo  fail 0.0007 USD   7.5s 2 added lines in clo/* hold keyboard+89 (expected [1, 1]); clo/* gained 2 lines, expected 1 to 1
+26 coo  pass 0.0002 USD   2.7s 
+27 coo  pass 0.0003 USD   3.7s 
+28 coo  pass 0.0002 USD   2.8s 
+29 cfo  pass 0.0002 USD   2.6s 
+30 coo  pass 0.0002 USD   3.7s 
+31 coo  pass 0.0003 USD   3.7s 
+32 coo  pass 0.0006 USD   8.1s 
+33 cho  pass 0.0007 USD   7.8s 
+34 coo  pass 0.0003 USD   3.4s 
+35 clo  pass 0.0006 USD   5.8s 
+36 coo  pass 0.0008 USD   8.0s 
+37 coo  pass 0.0002 USD   2.6s 
+38 cho  fail 0.0006 USD   7.3s answer lacks light|eas|rest|reschedul|move|postpone|shorten|drop
+39 coo  pass 0.0012 USD  12.1s 
+40 clo  pass 0.0001 USD   1.9s 
+score 36 of 40 

@@ -1,0 +1,8 @@
+2 pass What did I pay for the green ladder in the end? 
+5 pass How much did I spend on coffee in total? 
+8 pass How much did the patio umbrella cost me after the correction? 
+11 pass When did I last buy rope? 
+14 pass When is the piano tuner coming? 
+17 pass Which cabin did I want to rent in Jarabacoa? 
+20 FAIL Where was my long evening walk on November 4th 2026 supposed to end? | wanted lighthouse | got I can’t find where it was supposed to end in the available record.
+One record was left out: it looks like it holds a private number, password or key.

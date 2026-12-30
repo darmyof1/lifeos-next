@@ -1,0 +1,5 @@
+3 pass How much was the accountant visit? 
+7 FAIL How much have I spent on café mugs altogether? | wanted (?<![\d.])500(?![\d]|\.\d*[1-9]) | got Did you mean **café mug**?
+11 pass When did I last buy rope? 
+15 pass When is my dentist appointment in November 2026? 
+19 pass What was my weight on December 1st 2026? 

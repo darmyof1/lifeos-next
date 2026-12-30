@@ -1,0 +1,4 @@
+✖ 62-C11 a long file shows its newest lines and says that it was cut; a long line shows its start, the words and its end; a picture is not read as text (1511.260224ms)
+✖ failing tests:
+✖ 62-C11 a long file shows its newest lines and says that it was cut; a long line shows its start, the words and its end; a picture is not read as text (1511.260224ms)
+  AssertionError [ERR_ASSERTION]: the newest lines

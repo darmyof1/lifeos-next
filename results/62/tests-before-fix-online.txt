@@ -1,0 +1,12 @@
+✖ 62-E1 a plain purchase does not go to the online orders; an online one does (69.15474ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+--
+✖ failing tests:
+
+test at app/tests/stopped.test.js:86:1
+✖ 62-E1 a plain purchase does not go to the online orders; an online one does (69.15474ms)
+  AssertionError [ERR_ASSERTION]: I paid 271 for a blue mug 1.
+  + actual - expected
+  

@@ -1,0 +1,92 @@
+✔ 61-A1 stops: card (9.612253ms)
+✔ 61-A1 stops: account (4.657506ms)
+✔ 61-A1 stops: id document (2.226892ms)
+✔ 61-A1 stops: password (19.519428ms)
+✔ 61-A1 stops: pin (24.707137ms)
+✔ 61-A1 stops: key (3.207498ms)
+✔ 61-A2 ordinary life goes through (4.809706ms)
+✔ 61-A3 a secret inside an ordinary message, in any place and case, still stops it (0.952325ms)
+✔ 61-A4 the result holds the kind and nothing else, and odd input never throws (36.14868ms)
+✔ 61-A5 what he reads (0.513043ms)
+✖ 62-A1 pw, pwd and psw are words for a password (1.651289ms)
+✖ 62-A2 a PIN with what it is for and the number, without a verb (0.447883ms)
+✖ 62-A3 a row of round amounts is no card; a real card in groups of four is, with any words around it (0.414322ms)
+✔ 62-A4 an event ID with five digits at the end is still our own ID (7.2516ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 11
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 232.008163
+
+✖ failing tests:
+
+test at app/tests/filter.test.js:34:1
+✖ 62-A1 pw, pwd and psw are words for a password (1.651289ms)
+  AssertionError [ERR_ASSERTION]: netflix pw is sunflower
+  + actual - expected
+  
+    {
+  +   ok: true
+  -   kind: 'password',
+  -   ok: false
+    }
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/filter.test.js:35:241)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { ok: true },
+    expected: { ok: false, kind: 'password' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/filter.test.js:38:1
+✖ 62-A2 a PIN with what it is for and the number, without a verb (0.447883ms)
+  AssertionError [ERR_ASSERTION]: pin del cajero 7788
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/filter.test.js:39:207)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/filter.test.js:42:1
+✖ 62-A3 a row of round amounts is no card; a real card in groups of four is, with any words around it (0.414322ms)
+  AssertionError [ERR_ASSERTION]: budget 2026: 1000 2000 3000 4000
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/filter.test.js:43:178)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

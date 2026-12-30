@@ -1,0 +1,5 @@
+4 1 fail ["test fault: the purchase did not land first: [('bus-20261230013815-0001', 'done')]; files: [('clo', 'lifestyle.md', 0), ('cho', 'workout-tracker.md', 0), ('cfo', 'budget.md', 1)]"] 0.00034
+4 2 pass [] 0.00034
+4 3 pass [] 0.00018
+4 4 pass [] 0.00037
+4 5 pass [] 0.00042

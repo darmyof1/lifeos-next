@@ -1,0 +1,24 @@
+== old
+season {'old': '23 of 24'}
+migraine {'old': '17 of 24'}
+keyboard {'old': '24 of 24'}
+arrow {'old': '24 of 24'}
+mug {'old': '24 of 24'}
+traffic {'old': '24 of 24'}
+cost 0.085
+== new
+season {'new': '21 of 24'}
+migraine {'new': '18 of 24'}
+keyboard {'new': '22 of 24'}
+arrow {'new': '23 of 24'}
+mug {'new': '24 of 24'}
+traffic {'new': '23 of 24'}
+cost 0.081
+== fixed
+season {'fixed': '23 of 24'}
+migraine {'fixed': '24 of 24'}
+keyboard {'fixed': '24 of 24'}
+arrow {'fixed': '24 of 24'}
+mug {'fixed': '24 of 24'}
+traffic {'fixed': '24 of 24'}
+cost 0.079

@@ -1,0 +1,12 @@
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261230020212-0001","state":"done","landed":["clo/lifestyle.md"],"say":{"saved":true,"key":"record.logged|clo|lifestyle","text":"Saved: lifestyle: Arrow, Watched Arrow","id":"bus-20261230020212-0001"}}
+  AssertionError [ERR_ASSERTION]: {"ok":true,"event_id":"bus-20261230020212-0002","state":"done","landed":["clo/ecommerce-purchases.md"],"say":{"saved":true,"key":"record.logged|clo|ecommerce purchases","text":"Saved: ecommerce purchases: Amazon, mechanical keyboard, 89, paid","id":"bus-20261230020212-0002"}}
+✔ 62-E4 the model proposes the same change again on a message about something else: he is not asked again, and a later yes changes nothing yet (957.441057ms)
+✔ G4 something else in between: the yes changes nothing and he is asked again (1145.595305ms)
+✔ G4b another conversation: nothing changes, he is asked there (668.975569ms)
+✖ 62-E2 a watched show with the general topic lifestyle is not stored as a loose note either (84.918513ms)
+✖ 62-E3 the purchase and a record of the same thing in the same topic from one message: only the purchase is stored; another thing is stored (136.46832ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Change|Saved/. Input:
+✖ 62-E4 the model proposes the same change again on a message about something else: he is not asked again, and a later yes changes nothing yet (834.922892ms)
+✖ 62-E5 a length he said in hours counts when the field is in minutes, and the other way round; a made-up length still counts as missing (3.64382ms)
+✖ 62-E5 a length he said in hours counts when the field is in minutes, and the other way round; a made-up length still counts as missing (3.64382ms)
+  AssertionError [ERR_ASSERTION]: Had one today at 2 pm, 3 hours, pain 6 -> 180 minutes
