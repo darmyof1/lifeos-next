@@ -26,7 +26,7 @@ All answers to his messages: `results/65/his-messages.md`.
 
 ## Faults found on the way, each with a test that failed first
 - OLD: after "I lost 4 pounds" the week said "Body: 4 kg". What he lost is not counted as his weight now.
-- MINE, "Taking back": in about 1 of 30 the model said "I could not", or "understood", and did nothing. Now code decides from his words: exactly one record fits, it is done; none fits, it asks which one. The last of these repairs (it asks which one) is proven by its test only, not by another round with the real model.
+- MINE, "Taking back": in 5 of 140 the model said "I could not", or "understood", and did nothing. Now code decides from his words: exactly one record fits, it is done; none fits, it asks which one. The last of these repairs (it asks which one) is proven by its test only, not by another round with the real model.
 
 ## Small things
 - The 1 of 40: "a migraine this afternoon", sent at 06:45 in the morning. It asked which day. That is right.
@@ -37,4 +37,5 @@ All answers to his messages: `results/65/his-messages.md`.
 - A pound number given as a weight ("176 pounds") is still stored under kg. Not in this handover, not changed.
 
 ## Test service
-SERVICE_LINE
+Installed at 07:00; only `lifeos-next` and its watch timer restarted. It says "ready". Records, log and lists are the same as before. The one known old difference between log and store is still there. The daily backup is on, next run 02:40. Safety copy: `~/lifeos-next-service-backup-65-before`.
+Not proven: the new code in the real Slack. His steps are in `STATUS.md`.

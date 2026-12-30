@@ -1,6 +1,6 @@
 # Status of work65 (handover 65: what the CEO found in Slack)
 - Done: parts 1 to 5 and the check. See REPORT-65.md; the answers to his 15 messages are in results/65/his-messages.md.
-- The new code runs on the test service since 2026-12-30, INSTALLED.
+- The new code runs on the test service since 2026-12-30, 07:00.
 - Next: the CEO tries it in Slack (below). Stage 3 (restore with his key on another machine) is not started; it needs his yes.
 - Blocks: nothing.
 
