@@ -263,6 +263,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (planned && planned.fields.owner === ev.fields.owner && planned.state === "done") ev.follows = planned.id; // code, not the model, links a payment to its plan
     }
     if (ev.type === "record.logged" && !ev.fields.topic && ev.fields.owner === "cho" && !ev.new && loadDef(root, "cho", "body measurements") && /\b(weigh\w*|weight|waist|body fat)\b\D{0,20}\d/i.test(`${ev.item} ${ev.fields.note}`)) return { ok: false, error: "not saved: this is a body measurement: publish it with topic body measurements and its number fields in values" };
+    if (ev.type === "record.logged" && !ev.fields.topic && ev.fields.owner === "clo" && !ev.new && loadDef(root, "clo", "tv shows") && /\bwatch(ed|ing)\b/i.test(`${ev.item} ${ev.fields.note}`)) return { ok: false, error: "not saved: a show he watched goes under topic tv shows with its fields in values; if a required field is missing, ask him. Only if it is no show, publish this record again with new true" };
     if (ev.type === "record.logged" && !ev.fields.topic && ["cho", "clo"].includes(ev.fields.owner)) {   // 59 point 2: the same thing as a purchase AND as a record without a topic: only the purchase
       const words = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean), mine = words(ev.item);
       const within = (a, b) => a.length > 0 && a.every((w) => b.includes(w));
@@ -395,6 +396,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   const shown = (e) => { const c = store.search({ type: "status.corrected", includeTests: true, limit: 100 }).find((x) => x.follows === e.id); return c ? { ...brief(e), status: c.status, corrected_by: c.id } : brief(e); };
   function read(caller, q = {}) {
     if (!AGENTS.includes(caller)) return { ok: false, error: "unknown caller" };
+    q = Object.fromEntries(Object.entries(q ?? {}).filter(([, v]) => v !== "" && v !== null));   // the model sends the fields it does not use as empty text
+    for (const k of ["from", "to"]) if (q[k] !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(q[k]) || Number.isNaN(Date.parse(q[k])))) return { ok: false, error: `${k} must be a date YYYY-MM-DD; leave it out for all dates` };
     const includeTests = q.include_tests === true;
     if (q.view === "topics") {   // the owner's topic files a purchase can go to (columns fit) and all its topics
       if (!["cho", "clo", "cfo"].includes(q.agent)) return { ok: false, error: "set agent to the owner (cho, clo or cfo)" };

@@ -83,7 +83,7 @@ const LABEL = /^\W*(what|used for|why now|risk if approved|risk if not|recommend
 const ASKS_APPROVAL = /\bapprove\b.{0,30}\bbus-\d|\breply:?\s+["']?(approve|yes)\b|\b(want me to|should i|shall i|do you want (me )?to|(please )?confirm)\b[^?]{0,80}\b(delet|remov|cancel)/i;
 const REPEATS = /\b(i(['’]ve| have)? (also )?(saved|recorded|logged|added|noted|scheduled|created|updated|corrected|booked)|(is|are|has been|have been|was|were) (now )?(saved|recorded|logged|added|scheduled|created|updated|corrected|booked))\b|^(saved|recorded|logged|added|noted|scheduled|created|updated|corrected)\b/i;
 // what only restates a Saved line: the time of a calendar entry just saved, the fields of a topic just made. A clash or a proposal is news and stays.
-const RESTATES = [[/^(Already saved|Saved): calendar:/, /\b\d{1,2}(:\d\d)?\s*[ap]\.?m\b|\b\d{1,2}:\d\d\b|\bappointment\b|\bon (your|the) calendar\b/i], [/^Saved: new topic/, /./]];   // the line of a new topic says it all
+const RESTATES = [[/^(Already saved|Saved): calendar:/, /\b\d{1,2}(:\d\d)?\s*[ap]\.?m\b|\b\d{1,2}:\d\d\b|\bappointment\b|\bon (your|the) calendar\b|^\W*(one|1) hour\W*$/i], [/^Saved: new topic/, /./]];   // the line of a new topic says it all
 const NEWS = /\b(overlaps?|clash(es)?|conflicts?|proposal|propose|heads[- ]up)\b/i;
 export function cleanOwn(text, says, message, file = false) {
   const lines = String(text ?? "").split("\n").filter((l) => !OWN_LINES.test(l));

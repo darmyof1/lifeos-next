@@ -12,8 +12,8 @@ import { check, flat } from "../filter.mjs";
 const CARD = "4111 1111 1111 1111", ANSWER = "This looks like a card number. I did not send it to the AI or save it. Please delete your message in Slack.";
 const t_ = (name, fn, env) => test(name, { timeout: 60000 }, async () => { const w = await world(env); try { await fn(w); } finally { await w.close(); } });
 // every byte under a folder, databases and their side files included
-const all = (dir) => fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => fs.readFileSync(path.join(f.parentPath, f.name), "latin1")).join("\n");
-const clean = (w) => { for (const [n, t] of [["files", all(w.home)], ["service log", w.out], ["alerts", w.alerts().join()], ["model", JSON.stringify(w.model.calls)]]) assert.doesNotMatch(t, /4111|zebra/, n + " hold a part of the message"); };
+const all = (dir) => fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => { try { return fs.readFileSync(path.join(f.parentPath, f.name), "latin1"); } catch (e) { if (e.code === "ENOENT") return ""; throw e; } }).join("\n");   // SQLite takes its side files away when the service closes the database
+const clean = (w) => { for (const [n, t] of [["files", all(w.home)], ["service log", w.out], ["alerts", w.alerts().join()], ["model", JSON.stringify(w.model.calls)]]) { const m = /4111[ .-]?1111|zebra/.exec(t); assert.equal(m, null, m && `${n} hold a part of the message: ${JSON.stringify(t.slice(Math.max(0, m.index - 40), m.index + 30))}`); } };   // two groups: four digits alone also turn up by chance in a checksum
 
 t_("61-A6 a stopped message: one answer, no model call, only place, time and kind are kept, nothing of it in any file, log or alert", async (w) => {
   await w.start(); const m = w.slack.say("next-life", `zebra lunch, card ${CARD}`); await w.finals(1); await sleep(500);

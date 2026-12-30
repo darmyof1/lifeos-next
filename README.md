@@ -20,6 +20,8 @@ On the same bus and the same requests, which is best: five agents, one agent on 
 
 ## What is here
 - bus/: the event bus with the changes of handover 57 (not live)
+- app/filter.mjs: the filter in front of the AI and in front of everything that is saved
+- bus/src/dailylog.js: the plain-text log, the main record. bus/rebuild-from-log.mjs makes the database from it; `node app/agent.mjs --home <folder> --check` compares the two
 - calendar/: the Google calendar scripts
 - ops/: backup, restore, kill switch and alert scripts, for reference
 - app/: the one program (agent.mjs), its instruction file (INSTRUCTIONS.md), the topic definitions (topics/) and its tests

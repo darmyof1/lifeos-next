@@ -18,9 +18,9 @@ def ledger():
     p = OUT + "/progress.json"
     return json.loads(Path(p).read_text(encoding="utf-8")) if os.path.exists(p) else {"days": {}, "total_usd": 0.0}
 def spend(x):
-    g = open(OUT + "/ledger.lock", "w"); fcntl.flock(g, fcntl.LOCK_EX)   # several runs side by side count into one ledger
-    d = ledger(); k = today(); d["days"][k] = round(d["days"].get(k, 0) + x, 5); d["total_usd"] = round(d.get("total_usd", 0) + x, 5)
-    Path(OUT + "/progress.json.new").write_text(json.dumps(d, indent=1), encoding="utf-8"); os.replace(OUT + "/progress.json.new", OUT + "/progress.json"); g.close(); return d
+    with open(OUT + "/ledger.lock", "w") as g:   # several runs side by side count into one ledger
+        fcntl.flock(g, fcntl.LOCK_EX); d = ledger(); k = today(); d["days"][k] = round(d["days"].get(k, 0) + x, 5); d["total_usd"] = round(d.get("total_usd", 0) + x, 5)
+        Path(OUT + "/progress.json.new").write_text(json.dumps(d, indent=1), encoding="utf-8"); os.replace(OUT + "/progress.json.new", OUT + "/progress.json"); return d
 def allowed():
     d = ledger(); k = today()
     if d["days"].get(k, 0) >= DAY_CAP: return False, "daily cost limit of %.2f USD reached" % DAY_CAP

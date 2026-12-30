@@ -7,10 +7,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 LO, HI, ROUND = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]); X = Scratch(); LOCK = lock(); HERE = os.path.dirname(os.path.abspath(__file__)); K = OUT + "/restart/round-%d" % ROUND; os.makedirs(K, exist_ok=True)
 SAY = ["I weighed %s kg this morning.", "Weight %s this morning", "weighed %s today", "My weight this morning: %s kg", "scale says %s kg this morning"]
+def by_value(w):   # 71.0 is saved and told as 71 kg: the value counts, not the way it is written (round 1 was scored wrong here)
+    return re.compile(r"(?<![\d.])%s(?:\.0)?\s*kg" % w[:-2] if w.endswith(".0") else r"(?<![\d.])%s(?!\d)" % re.escape(w))
 def start(): return json.loads(subprocess.run(["node", REPO + "/app/agent.mjs", "--home", X.L, "--check"], env=X.env(), capture_output=True, text=True, timeout=120).stdout)["log"]
 bad = 0
 for n in range(LO, HI + 1):
-    X.reset(); w = "%.1f" % (70.3 + n * 0.7); why = []; hit = re.compile(r"(?<![\d.])%s(?![\d])" % re.escape(w))
+    X.reset(); w = "%.1f" % (70.3 + n * 0.7); why = []; hit = by_value(w)
     a = X.ask("cho", "r%d-%d-a" % (ROUND, n), SAY[n % len(SAY)] % w, "r%d-%d-a" % (ROUND, n))
     r = subprocess.run(["node", HERE + "/stage.mjs", X.L, "crash", "blue rug", "clo", "500"], capture_output=True, text=True)   # another save is cut off in the middle, then the start
     if r.returncode: why.append("test fault: could not stage the crash")
