@@ -1,6 +1,9 @@
 # Next
-**Now: nothing for Claude Code.** The CEO tests stage 2 in Slack: the steps in `STATUS.md`, then 20 messages with invented data. He is the judge.
+**Now: `HANDOVER-65.md`**: what the CEO's own Slack messages of 2026-12-30 showed. It ends stage 2.
 
-If he reports a fault in Slack directly to you: keep the evidence, find the cause, and write it in `STATUS.md` on `work64`. Repair only when he or `NEXT.md` says so.
+- Branch: `work65`, from `main`
+- Model for Claude Code: Opus
+- Invented data only
+- When finished: install on the test service, push, and tell the CEO "65 READY".
 
-After his test: stage 3 (restore with his key on another machine). It needs his yes.
+Stage 3 (restore with his key on another machine) starts only with his yes. Do not start it.
