@@ -1,10 +1,10 @@
 # Next
-**Now: `HANDOVER-62.md`** (stage 1 of the manifest, second part: backup, import, going back).
+1. **First: finish handover 62.** The planning chat accepts it. With the CEO's typed yes: install the code of `main` on the test service, restart only that, turn on its daily backup, make one backup by hand and check that it arrived. The known difference (one old budget alert) may make its restore say "not the same"; report the counts, change nothing. Tell him "SERVICE UPDATED".
+2. **Then: `HANDOVER-63.md`** (stage 2 of the manifest: channels, voices, ideas started by code, missing topics). It needs his typed yes for stage 2.
 
-- Branch: `work62`, from `main`
+- Branch: `work63`, from `main`
 - Model for Claude Code: Opus
 - Invented data only
-- The backup part uses the existing backup key file, settings and private backup repository. That needs the CEO's own yes, typed to you. If he has not given it, ask him once and start with parts A, C and D.
-- When finished: push, and tell the CEO "62 READY". He tells the planning chat, which checks it.
+- When finished: push, and tell the CEO "63 READY". He tells the planning chat, which checks it.
 
-After that: stage 2 (topics, channels, voices, ideas started by code). Do not start it.
+After that: stage 3 (restore with the CEO's key). Do not start it.
