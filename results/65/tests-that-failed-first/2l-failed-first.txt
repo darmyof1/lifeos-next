@@ -1,0 +1,5 @@
+✖ 65-2l the same with 'forget the tea purchase, it never happened' and 'the tea was a mistake'; when no record fits, the model's own answer stays (449.565171ms)
+✖ failing tests:
+✖ 65-2l the same with 'forget the tea purchase, it never happened' and 'the tea was a mistake'; when no record fits, the model's own answer stays (449.565171ms)
+  AssertionError [ERR_ASSERTION]: forget the tea purchase, it never happened
+    actual: 'I couldn’t remove the tea purchase from the record.',

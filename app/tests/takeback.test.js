@@ -123,3 +123,8 @@ test("65-2m the model says 'understood' and does nothing: when his words name ex
   for (const t of ["don't forget the tea", "I drank the wrong tea today", "was the tea purchase a mistake?", "delete my doubts about the knee"]) { const r = await send(h, t, [say("I hear you."), say("OK")]); assert.equal(taken(h).length, 0, t); assert.doesNotMatch(r.reply, /Reply yes|Taken back|Nothing was/, t); }
   const r = await send(h, "the knee pain record was a mistake", [say("Understood—I’ll treat that knee-pain entry as a mistake."), say("OK")]); assert.match(r.reply, /^Taken back: .*left knee pain/m); assert.doesNotMatch(r.reply, /Understood/); assert.equal(taken(h).length, 1);
 });
+
+test("65-2n no record fits his words and the model only says it could not: he is asked which one, in place of a dead end", async () => {
+  const h = home(); await send(h, "my left knee hurts", [callsOf(rec("left knee pain", "hurts")), say("ok")]); const r = await send(h, "remove the thing about my leg", [say("I couldn’t complete that removal."), say("OK")]);
+  assert.equal(r.reply, "I do not find that record. Which one do you mean? Say its name or its day."); assert.equal(taken(h).length, 0);
+});

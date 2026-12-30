@@ -1,0 +1,13 @@
+sleep 24/24 worded by model 23
+budget 6/6 worded by model 6
+overlap 6/6 worded by model 6
+[[],"bad night, 5 hours of sleep","A lighter day: you slept 5 hours. Gym session is booked tomorrow at 18:00: make it shorter or move it, and keep the rest light.\nSaved: health: sleep, bad night, 5 hours of sleep","REJECTED","A 5-hour night calls for a lighter day: keep tomorrow’s Gym session easy."]
+- Keep the Gym session easy tomorrow. / Saved: health: sleep, Slept 4.5 hours; feel terrible.
+- After 4.5 hours of sleep, nothing is booked, so keep today’s movement easy and prioritize recovery. / Saved: health: sleep, Slept 4.5 hours; feel terrible.
+- With 4.5 hours of sleep, keep tomorrow’s Gym session easy. / Saved: health: sleep, Slept 4.5 hours; feel terrible.
+- Nothing is booked; keep the rest of the day light after the 4.5-hour night. / Saved: health: sleep, slept 4.5 hours
+- After 4.5 hours of sleep, keep tomorrow’s Gym session easy, and leave more time before Call with Ana. / Saved: health: sleep, Slept 4.5 hours and feels terrible.
+- The coffee budget is passed: DOP 3,400 spent against DOP 3,000 per month, DOP 400 over. / Saved: coffee, 900 DOP, paid (health and budget)
+- The Dentist and Call with Ana overlap by 30 minutes. The Dentist could start at 16:00 to avoid the conflict. / Saved: calendar: Dentist, 2027-01-02 15:30 to 16:30
+- The dentist overlaps Call with Ana by 30 minutes. Start the dentist at 16:00. / Saved: calendar: dentist, 2027-01-02 15:30 to 16:30
+cost 0.0217

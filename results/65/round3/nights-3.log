@@ -1,0 +1,20 @@
+nights 18/18
+ok    dentist only | only slept 4 hours => After a 4-hour night, keep the rest of today light with an easy walk; leave extra time before tomorrow’s Dentist. / Saved: health: sleep, 4 hours 
+ok    dentist only | slept 3 hours, awful => With 3 hours of sleep, keep the rest of today light with an easy walk, and leave extra time before the Dentist tomorrow. / Saved: health: sleep, slept 3 hours, awful 
+ok    dentist only | bad night, 4.5 hours of sleep => After 4.5 hours of sleep, keep the rest of today light with an easy walk, and leave more time before tomorrow’s Dentist. / Saved: health: sleep, bad night, 4.5 hours of sleep 
+ok    dentist only | only slept 4 hours => After 4 hours of sleep, keep the rest of today light with an easy walk, and leave extra time before the Dentist tomorrow. / Saved: health: sleep, only slept 4 hours 
+ok    dentist only | slept 3 hours, awful => You slept 3 hours, so keep the rest of today light with an easy walk; leave extra time before tomorrow’s Dentist. / Saved: health: sleep, slept 3 hours, awful 
+ok    dentist only | bad night, 4.5 hours of sleep => Keep your training easy today, and leave extra time before your dentist tomorrow. / Saved: health: sleep, bad night, 4.5 hours of sleep 
+ok    gym question, training booked | slept 3 hours, should I skip the gym today? => Yes, skip training today; three hours of sleep is too short for training. / Saved: health: sleep, Slept 3 hours. 
+ok    gym question, training booked | only slept 4 hours, wondering if I should still go to the gym => No—after 4 hours of sleep, no training today. / Saved: health: sleep, Slept 4 hours. 
+ok    gym question, training booked | 4 hours of sleep. Is it ok to train today? => No—after 4 hours of sleep, no training today. / Saved: health: sleep, 4 hours of sleep 
+ok    gym question, training booked | slept 3 hours, should I skip the gym today? => Yes, skip it today: you slept 3 hours. Rest, and train when you have slept. / Saved: health: sleep, slept 3 hours REJECTED No—after 3 hours of sleep, skip training today.
+ok    gym question, training booked | only slept 4 hours, wondering if I should still go to the gym => No—skip training today; after only 4 hours of sleep, your body needs recovery. / Saved: health: sleep, Slept 4 hours. 
+ok    gym question, training booked | 4 hours of sleep. Is it ok to train today? => No—skip training today; four hours of sleep is too short. / Saved: health: sleep, 4 hours of sleep. 
+ok    gym question, nothing booked | slept 3 hours, should I skip the gym today? => Yes—skip the gym today; after just 3 hours of sleep, no training today. / Saved: health: sleep, slept 3 hours 
+ok    gym question, nothing booked | only slept 4 hours, wondering if I should still go to the gym => No—skip the gym today; after 4 hours of sleep, no training today. / Saved: health: sleep, Slept 4 hours 
+ok    gym question, nothing booked | 4 hours of sleep. Is it ok to train today? => No—4 hours of sleep is too short; no training today. / Saved: health: sleep, 4 hours of sleep 
+ok    gym question, nothing booked | slept 3 hours, should I skip the gym today? => Yes—skip the gym today; after 3 hours of sleep, no training today. / Saved: health: sleep, Slept 3 hours. 
+ok    gym question, nothing booked | only slept 4 hours, wondering if I should still go to the gym => No—no training today after only 4 hours of sleep; prioritize recovery. / Saved: health: sleep, Only slept 4 hours. 
+ok    gym question, nothing booked | 4 hours of sleep. Is it ok to train today? => No—after 4 hours of sleep, no training today; that short night is the reason. / Saved: health: sleep, 4 hours of sleep 
+cost 0.0067

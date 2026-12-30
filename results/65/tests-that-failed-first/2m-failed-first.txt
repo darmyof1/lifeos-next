@@ -1,0 +1,5 @@
+✖ 65-2m the model says 'understood' and does nothing: when his words name exactly one record the program takes it back; when they do not, nothing is touched and nothing is asked (626.383476ms)
+✖ failing tests:
+✖ 65-2m the model says 'understood' and does nothing: when his words name exactly one record the program takes it back; when they do not, nothing is touched and nothing is asked (626.383476ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Taken back: .*left knee pain/m. Input:
+    actual: 'Understood—I’ll treat that knee-pain entry as a mistake.',

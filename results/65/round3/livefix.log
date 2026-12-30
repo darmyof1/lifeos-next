@@ -1,0 +1,2 @@
+FAIL new-topic 3 plant line or date:  ["Saved: new topic plant care with date, plant, what I did, how it looks (required: plant, what I did)","Saved: plant care: 2026-12-30, monstera, watered, new leaf coming"]
+delete-yes 5/5, delete-approve 5/5, yes-nothing 5/5, picture-animal 5/5, calendar-noise 5/5, picture-record 5/5, change-no 5/5, short-sleep 5/5, change-yes 5/5, return-it 5/5, weight-and-sleep 5/5, named-at-once 5/5, it-was-950 5/5, new-topic 4/5, change-something-else 5/5, tv-note 5/5 | cost 0.0445

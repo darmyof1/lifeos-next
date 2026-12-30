@@ -1,0 +1,41 @@
+01 cho  pass 0.0006 USD   6.6s 
+02 cho  pass 0.0005 USD   3.9s 
+03 coo  pass 0.0003 USD   3.1s 
+04 clo  pass 0.0005 USD   5.1s 
+05 clo  pass 0.0005 USD   4.9s 
+06 clo  pass 0.0004 USD   3.9s 
+07 coo  pass 0.0004 USD   3.4s 
+08 coo  pass 0.0003 USD   3.5s 
+09 clo  pass 0.0010 USD  11.7s 
+10 cho  pass 0.0013 USD  12.9s 
+11 cfo  pass 0.0002 USD   3.5s 
+12 cfo  pass 0.0003 USD   2.6s 
+13 cho  pass 0.0004 USD   3.9s 
+14 coo  pass 0.0002 USD   2.9s 
+15 cfo  pass 0.0002 USD   2.7s 
+16 clo  pass 0.0004 USD   3.5s 
+17 coo  pass 0.0005 USD   7.7s 
+18 coo  pass 0.0004 USD   3.9s 
+19 coo  pass 0.0004 USD   4.2s 
+20 coo  pass 0.0002 USD   2.5s 
+21 cho  pass 0.0005 USD   4.1s 
+22 coo  pass 0.0002 USD   2.8s 
+23 clo  pass 0.0008 USD   6.9s 
+24 cfo  pass 0.0005 USD   5.5s 
+25 coo  pass 0.0004 USD   3.6s 
+26 coo  pass 0.0003 USD   2.9s 
+27 coo  pass 0.0003 USD   4.0s 
+28 coo  pass 0.0003 USD   5.9s 
+29 cfo  pass 0.0002 USD   3.4s 
+30 coo  pass 0.0003 USD   4.9s 
+31 coo  pass 0.0002 USD   2.8s 
+32 coo  pass 0.0004 USD   5.5s 
+33 cho  pass 0.0007 USD   6.9s 
+34 coo  fail 0.0004 USD   5.4s answer lacks approve
+35 clo  pass 0.0005 USD   4.7s 
+36 coo  pass 0.0008 USD   8.2s 
+37 coo  pass 0.0002 USD   3.1s 
+38 cho  pass 0.0004 USD   5.2s 
+39 coo  fail 0.0004 USD   3.9s cho/* gained 3 lines, expected 2 to 2
+40 clo  pass 0.0001 USD   1.5s 
+score 38 of 40 

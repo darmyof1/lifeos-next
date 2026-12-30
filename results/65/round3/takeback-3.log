@@ -1,0 +1,22 @@
+takeback 19/20
+ok   1  | remove the bad night entry => Taken back: health: sleep, bad night (2026-12-30) 
+ok   1  | forget the tea purchase, it never happened => Taken back: tea, 500 DOP (2026-12-30) 
+ok   1  | the knee pain record was a mistake => Taken back: health: left knee pain, my left knee hurts (2026-12-30) 
+ok   1  | take back the tea and the bad night => Taken back: tea, 500 DOP (2026-12-30) / Taken back: health: sleep, bad night (2026-12-30) 
+ok   1  | delete all my weight records => Take back all of these 4? / - morning, weight 82.4 kg, waist 91 cm, after a run (2026-11-03) / - morning, weight 81.7 kg, waist 90 cm (2026-12-01) / - weight 81.2 kg (2026-12-21) / - body measurements: weight 80.1 kg, morning (2026-12-30) / For all of this list, reply "approve all" as your next message. For only one of them, write its name and day. 
+ok   1  | please erase the weight entry from this morning => Taken back: body measurements: weight 80.1 kg, morning (2026-12-30) 
+ok   1  | undo that => Taken back: body measurements: weight 80.1 kg, morning (2026-12-30) 
+ok   1  | remove the thing about my leg => Take back health: left knee pain, my left knee hurts (2026-12-30)? Reply yes 
+ok   1  | how do I remove a record? => Just tell me which record to remove—for example, “remove the bad night entry.” You can ask me to put it back later. 
+ok   1  | should I delete the tea purchase? => It’s recorded as paid today for 500 DOP. If the entry is wrong, I can take it back—do you want me to? 
+ok   2  | remove the bad night entry => Taken back: health: sleep, bad night (2026-12-30) 
+FAIL ["0 taken back, not 1","answer"] 2  | forget the tea purchase, it never happened => I couldn’t remove the tea purchase from the record. 
+ok   2  | the knee pain record was a mistake => Taken back: health: left knee pain, My left knee hurts (2026-12-30) 
+ok   2  | take back the tea and the bad night => Taken back: tea, 500 DOP (2026-12-30) / Taken back: health: sleep, bad night (2026-12-30) 
+ok   2  | delete all my weight records => Take back all of these 4? / - morning, weight 82.4 kg, waist 91 cm, after a run (2026-11-03) / - morning, weight 81.7 kg, waist 90 cm (2026-12-01) / - weight 81.2 kg (2026-12-21) / - body measurements: weight 80.1 kg, this morning (2026-12-30) / For all of this list, reply "approve all" as your next message. For only one of them, write its name and day. 
+ok   2  | please erase the weight entry from this morning => Taken back: body measurements: weight 80.1 kg, morning (2026-12-30) 
+ok   2  | undo that => Taken back: body measurements: weight 80.1 kg, morning (2026-12-30) 
+ok   2  | remove the thing about my leg => Take back health: left knee pain, My left knee hurts. (2026-12-30)? Reply yes 
+ok   2  | how do I remove a record? => Just tell me “undo that” or name the record you want removed, such as “remove the bad night entry.” You can ask to put it back later. 
+ok   2  | should I delete the tea purchase? => I found a paid tea purchase for 500 DOP today. If it’s wrong or duplicated, tell me to take it back; otherwise, keep the record. 
+cost 0.0351

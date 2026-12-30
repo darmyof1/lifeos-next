@@ -1,0 +1,4 @@
+✖ 65-2k he asks to remove a record and the model only says it could not: the program asks him itself (408.413027ms)
+✖ failing tests:
+✖ 65-2k he asks to remove a record and the model only says it could not: the program asks him itself (408.413027ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Taken back: .*left knee pain/m. Input:

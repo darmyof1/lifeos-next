@@ -174,6 +174,7 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
       else if (ceoMessage !== null && !out.says.length && (ORDER.test(ceoMessage) || BACK.test(ceoMessage))) {   // he asked for it and nothing came of it: the program does it, or asks him, itself. When the model does not even say that it failed: only for words that name exactly one record
         const failed = /\b(?:could(?:n['’]t| not)|can(?:['’]t|not)|did(?:n['’]t| not)|unable|not able|removed|deleted|taken back|put back)\b/i.test(said_), s = failed || !ceoMessage.trim().endsWith("?") ? await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: "", ceoWords, back: !ORDER.test(ceoMessage), sure: !failed }) : null;
         if (s && s.key !== "no-request") { addSay(out.says, s); said_ = ""; }
+        else if (failed && /^\W*(?:please\s+)?(?:remove|delete|erase|undo|forget|take back|scratch)\b/i.test(ceoMessage) && !ceoMessage.trim().endsWith("?")) said_ = "I do not find that record. Which one do you mean? Say its name or its day.";
       }
       const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, ceoMessage).own, root, other });
       let own = y.ask?.kind === "deleteall" ? "" : cleanOwn(said_, out.says, ceoMessage, file).own;

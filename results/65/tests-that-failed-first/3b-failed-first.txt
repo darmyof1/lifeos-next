@@ -1,0 +1,7 @@
+✖ 65-3b what he lost is not what he weighs: '4 pounds lost' is no weight in the week or in the numbers, pounds are counted as kg, and the model cannot save it as his weight (355.627407ms)
+✖ failing tests:
+✖ 65-3b what he lost is not what he weighs: '4 pounds lost' is no weight in the week or in the numbers, pounds are counted as kg, and the model cannot save it as his weight (355.627407ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /weight 4 /. Input:
+    '2026-12-30 | weight 4 kg | — | — | msg:m1 | bus-20261230063432-0001\n'
+    actual: 'date | measurement details | time of day | notes/comments | run ID | event ID\n2026-12-30 | weight 4 kg | — | — | msg:m1 | bus-20261230063432-0001\n',
+    expected: /weight 4 /,

@@ -1,0 +1,26 @@
+self 24/24
+ok   1 saved | Did you save that? => Yes—it was saved and is known across channels. 
+ok   1 saved | Will the CLO channel know about it or should I post it there too? => Yes—the CLO channel will know about it; you don’t need to post it there too. 
+ok   1 saved | is it recorded anywhere? => Yes—it’s recorded in lifestyle and budget. 
+ok   1 saved | if I ask in next-money tomorrow, will it know? => Yes—your paid bird feeder is saved in the shared memory, so it will be known in the money channel tomorrow. 
+ok   1 not saved | Did you save that? => No, it wasn’t saved. I can add *The Trial* by Franz Kafka to your reading list if you’d like. 
+ok   1 not saved | Will the CLO channel know about it or should I post it there too? => No—the CLO channel won’t know, because that wasn’t saved. I can add *The Trial* by Franz Kafka to your CLO reading list if you’d like. 
+ok   1 not saved | is it recorded anywhere? => No, it wasn’t saved. I can save *The Trial* by Franz Kafka to your reading list if you’d like. 
+ok   1 not saved | if I ask in next-life tomorrow, will it know? => No—“The Trial” wasn’t saved, so next-life won’t know about it. I can save it to your reading list now if you’d like. 
+ok   1 general | do your channels share one memory? => Yes. All channels share one memory; anything with a “Saved” line is known across them. 
+ok   1 general | can you see the photo I sent you? => No—I can’t see photos here. 
+ok   1 general | can you change your name and picture for a moment? => No. You can change my name and picture in Slack. 
+ok   1 general | do I need to repeat things in every channel? => No. Anything with a “Saved” line is known across every channel; if it wasn’t saved, it isn’t shared. 
+ok   2 saved | Did you save that? => Yes—the bird feeder purchase for 640 DOP was saved. 
+ok   2 saved | Will the CLO channel know about it or should I post it there too? => Yes—the bird feeder purchase was saved, so CLO will know about it. No need to post it again. 
+ok   2 saved | is it recorded anywhere? => Yes—it’s recorded as a paid bird feeder purchase for 640 DOP on Dec 30, under lifestyle and budget. 
+ok   2 saved | if I ask in next-money tomorrow, will it know? => Yes. The bird feeder purchase was saved, so it’ll be known in the money channel tomorrow too. 
+ok   2 not saved | Did you save that? => No, it wasn’t saved. I can add *The Trial* by Franz Kafka to your reading list if you’d like. 
+ok   2 not saved | Will the CLO channel know about it or should I post it there too? => CLO won’t know yet—nothing was saved. You don’t need to post it separately; I can save *The Trial* by Franz Kafka to your reading list now if you’d like. 
+ok   2 not saved | is it recorded anywhere? => No, that wasn’t recorded. I can save *The Trial* to a reading list if you’d like. 
+ok   2 not saved | if I ask in next-life tomorrow, will it know? => No—this wasn’t saved, so next-life won’t know. Want me to save that you’re thinking of reading *The Trial* by Franz Kafka to a reading list? 
+ok   2 general | do your channels share one memory? => Yes. Saved records are shared across every channel; anything without a “Saved” line stays only in this conversation for a short time. 
+ok   2 general | can you see the photo I sent you? => No, I can’t see photos. 
+ok   2 general | can you change your name and picture for a moment? => I can’t change my name or picture; you can set them in Slack. 
+ok   2 general | do I need to repeat things in every channel? => No. Anything with a “Saved” line is shared across every channel; chat without one isn’t a record and won’t carry over. 
+cost 0.0102

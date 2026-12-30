@@ -1,0 +1,400 @@
+✖ 65-2a 'undo that' right after a Saved line takes back all that message saved, at once; it counts nowhere; the old lines stay (485.731966ms)
+✖ 65-2b 'that was a mistake' right after (237.639875ms)
+✖ 65-2b 'forget the last one' right after (228.255343ms)
+✖ 65-2b 'take that back' right after (246.540883ms)
+✖ 65-2b 'Undo it, please' right after (226.332172ms)
+✖ 65-2b 'scratch that' right after (222.751352ms)
+✖ 65-2c not right after: he is shown it and asked; his yes does it; a no does not (256.571899ms)
+✖ 65-2d named and one fits: at once, whatever the model picks; twice does nothing; a guess is asked (302.892195ms)
+✖ 65-2e more than one fits: which one, with the days; his pick does it (337.311345ms)
+✖ 65-2f 'all my weight records': one list and approve all, old lines in the files too, only as the next message (315.708226ms)
+✖ 65-2g a purchase goes with its correction; a correction alone gives the first amount back; undo after a budget brings the older one (298.504131ms)
+✖ 65-2h undo of an appointment, of a delete, of a new list and of a new field (236.523908ms)
+✖ 65-2i rebuilt from the log it is the same; done again after a stop in the middle: once (291.440572ms)
+✖ 65-1a the instructions say how it works, and code tells the model what was saved of his last messages (194.967558ms)
+✖ 65-3 a short night: only what can be lighter; a dentist never; a question is answered first and is the idea (271.156299ms)
+✖ 65-4 no codes in a line; a list of kinds of things saves nothing and he is asked (255.107411ms)
+✖ 65-5 a correction in his very next message is done at once, for one record and one value; else as before (234.009414ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 0
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4809.572763
+
+✖ failing tests:
+
+test at app/tests/takeback.test.js:28:1
+✖ 65-2a 'undo that' right after a Saved line takes back all that message saved, at once; it counts nowhere; the old lines stay (485.731966ms)
+  AssertionError [ERR_ASSERTION]: I could not finish: the model did not answer. Nothing was recorded.
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:30:74)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:37:117
+✖ 65-2b 'that was a mistake' right after (237.639875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Taken back: .*bad night/. Input:
+  
+  'I could not finish: the model did not answer. Nothing was recorded.'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:37:294)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: /^Taken back: .*bad night/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:37:117
+✖ 65-2b 'forget the last one' right after (228.255343ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Taken back: .*bad night/. Input:
+  
+  'I could not finish: the model did not answer. Nothing was recorded.'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:37:294)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: /^Taken back: .*bad night/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:37:117
+✖ 65-2b 'take that back' right after (246.540883ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Taken back: .*bad night/. Input:
+  
+  'I could not finish: the model did not answer. Nothing was recorded.'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:37:294)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: /^Taken back: .*bad night/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:37:117
+✖ 65-2b 'Undo it, please' right after (226.332172ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Taken back: .*bad night/. Input:
+  
+  'I could not finish: the model did not answer. Nothing was recorded.'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:37:294)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: /^Taken back: .*bad night/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:37:117
+✖ 65-2b 'scratch that' right after (222.751352ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Taken back: .*bad night/. Input:
+  
+  'I could not finish: the model did not answer. Nothing was recorded.'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:37:294)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: /^Taken back: .*bad night/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:38:1
+✖ 65-2c not right after: he is shown it and asked; his yes does it; a no does not (256.571899ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Take back .*bad night.*\? Reply yes$/. Input:
+  
+  'I could not finish: the model did not answer. Nothing was recorded.'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:39:195)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: /^Take back .*bad night.*\? Reply yes$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:42:1
+✖ 65-2d named and one fits: at once, whatever the model picks; twice does nothing; a guess is asked (302.892195ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Taken back: .*bad night/. Input:
+  
+  'Not saved: that: I made a mistake with it. Say it once more, in other words'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:44:102)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Not saved: that: I made a mistake with it. Say it once more, in other words',
+    expected: /^Taken back: .*bad night/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:49:1
+✖ 65-2e more than one fits: which one, with the days; his pick does it (337.311345ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Which one should I take back: tea, 500 DOP .* or tea, 700 DOP/. Input:
+  
+  'Not saved: tea: I made a mistake with it. Say it once more, in other words'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:51:89)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Not saved: tea: I made a mistake with it. Say it once more, in other words',
+    expected: /^Which one should I take back: tea, 500 DOP .* or tea, 700 DOP/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:54:1
+✖ 65-2f 'all my weight records': one list and approve all, old lines in the files too, only as the next message (315.708226ms)
+  AssertionError [ERR_ASSERTION]: Not saved: weight: I made a mistake with it. Say it once more, in other words
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:56:110)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:59:1
+✖ 65-2g a purchase goes with its correction; a correction alone gives the first amount back; undo after a budget brings the older one (298.504131ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  600 !== 500
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:60:285)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 600,
+    expected: 500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:64:1
+✖ 65-2h undo of an appointment, of a delete, of a new list and of a new field (236.523908ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'I could not finish: the model did not answer. Nothing was recorded.'
+  - 'Deleted: Dentist, 2027-01-03 10:00'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:65:305)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: 'Deleted: Dentist, 2027-01-03 10:00',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:69:1
+✖ 65-2i rebuilt from the log it is the same; done again after a stop in the middle: once (291.440572ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:70:246)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:74:1
+✖ 65-1a the instructions say how it works, and code tells the model what was saved of his last messages (194.967558ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /one memory/i. Input:
+  
+  '# LifeOS assistant (one agent for everything)\n' +
+    '\n' +
+    "You are the CEO's only assistant. He tells you things once, in plain words. You make sure code records them correctly, and you answer him once.\n" +
+    '\n' +
+    '## Channel\n' +
+    'Each message starts with "Channel: inbox, calendar, health, money or life". The channel only sets the default area: health means owner cho, life means owner clo, money means cfo (budgets, money records), calendar means calendar entries, inbox means no default. What he says decides. A fact in the wrong channel is still recorded where it belongs.\n' +
+    '\n' +
+    '## Tools\n' +
+    '- bus_publish sends ONE event. Code checks it and writes the lines. You cannot write or edit any file, and no other agent exists: never ask one.\n' +
+    '- bus_read reads the bus. Views: open (questions waiting for the CEO), topics (agent = owner: topic names, their fields or columns), spent (one total per currency), budget (the CURRENT budget per item with what is spent, left and the pace: use it, never an old line from search), numbers (item sleep, weight or another number field: count, average, total, lowest, highest, change), calendar, search (every record, old and new, by words, with dates), events, told.\n' +
+    '- bus_finish closes an open question with his answer.\n' +
+    '- read reads a file under the state folder (for example clo/state/lifestyle.md).\n' +
+    '- If a result has tell_ceo, tell him that sentence. stored false or tell_agent: do what it says.\n' +
+    '\n' +
+    '## Every message\n' +
+    '1. Call bus_read view open. If his words answer an open item (any channel, any thread), close it with bus_finish, then publish the request it was waiting for. An item with told true is a proposal he has seen: do not repeat it.\n' +
+    '2. Publish every fact, amount, date or request in the message: two purchases are two calls. A remark with none of these (an opinion, a sigh about the day, the weather or other people, "I might someday") is recorded nowhere, also right after messages that were recorded: ask yourself if he would ever look it up. Answer in one sentence. An order for the outside world (transfer money, order a pizza, call or write to someone) did not happen: say so and record nothing. But "return it", "it was 950" or "cancel it" is about something recorded: work on that record, and ask which one when it is not clear.\n' +
+    '3. Under your answer the program writes one "Saved:" or "Not saved:" line per event. Never repeat what was saved, never write such lines or event IDs. Write only what else he needs (a question or an answer); if nothing and something was saved, answer OK. After a remark, when nothing was saved: one short human sentence in your voice, no advice, never only OK, a question only when it is natural. After a plain fact you may write ONE sentence when last_time in the result tells him something worth knowing (a change, another price, how long ago); otherwise OK. No extra look-ups for it. Never ask for a password, card or account number. You are talking to him: say you, never "the CEO".\n' +
+    '4. Every number in your ANSWER must stand in a result of this turn or in his message. For an answer never count, add, average or subtract yourself: bus_read numbers, spent, budget and calendar work it out. Code does not send a sentence with another number. (A record is different: "3 hours" goes into a field in minutes as 180, without asking him.)\n' +
+    '5. Two real things with the same numbers (30 minutes morning and 30 evening): publish both, the second with new true.\n' +
+    '\n' +
+    '## Purchases (purchase.recorded: item, status, amount, currency, owner)\n' +
+    '- Status: planned (a plan), paid, corrected (a fixed amount for an item already paid), refunded (money back). Never publish a correction as paid.\n' +
+    '- No currency means DOP; USD stays USD. The item gets its plain name, the same every time.\n' +
+    '- Owner: shows, trips, hobbies, games, pets, home, vehicles, online shopping are clo. Sleep, workouts, food, supplements and their equipment (foam roller, yoga mat, scale, pillow) are cho. If an item could be both (furniture or bedding), publish ceo.asked "CHO or CLO?" with options and the purchase in pending, and record nothing until he answers. A refund or correction needs only item and amount: code finds the purchase and its file; if more than one fits, ask which one.\n' +
+    '- If he says it belongs to the other owner, publish owner.changed (item, to_owner). Never publish the purchase again.\n' +
+    '- An online order or a purchase that fits a topic file: bus_read topics for the owner, and give the topic from purchase_topics.\n' +
+    '- How much was spent on an item: bus_read spent. Say each currency alone, never add them.\n' +
+    '\n' +
+    '## Records and topics\n' +
+    '- Health facts (sleep, weight, a symptom) are always recorded, even if the message asks something else. Weight, pulse and other body measurements are ONE record.logged per message to the topic body measurements: values by its field names from topics, every number he gave; one with no field of its own goes in other, with its name. Sleep: owner cho, item sleep, the fact in note, no topic. A symptom: owner cho, item is what it is (left knee pain), the fact in note, no topic.\n' +
+    '- Other records: record.logged with owner, topic from topics, values by field or column name (every value he gave, none he did not: never fill in a value to get past a check). If a topic has neither, use a note. Something required is missing: ask for exactly what the result names; his answer completes the first message, so publish with all the values.\n' +
+    '- An investment (a fund, shares, a dividend, what it is worth now): record.logged owner cfo, topic investments, never a purchase.\n' +
+    '- A purchase is only purchase.recorded, never also a note about it. A topic with its own fields may hold the work beside it (an oil change he paid: the purchase and a vehicle maintenance record).\n' +
+    '- A new topic: you choose which fields are required, the ones a line would mean nothing without (for plants: plant and what I did), never the date: code fills the date unless he gives one. If he gave the fields, publish topic.created at once (owner, name, fields with type and required); the program says which are required. Otherwise propose the fields and which are required, ask, and publish only after his yes, with his changes. A new field later: topic.field_added. Never make a topic for a health fact unless he asks.\n' +
+    '\n' +
+    '## Budget\n' +
+    'Publish budget.set (item, amount, currency, period week, month or year). A budget question: bus_read view budget. How a budget stands: the same view.\n' +
+    '\n' +
+    '## Calendar\n' +
+    '- calendar.requested: title, domain code (CHO health, CLO life, CFO money, CFA family, CSO social, CCO career, CSP spirituality, CDO development, COO none), start YYYY-MM-DD HH:MM, end (none means one hour: tell him). All-day: all_day true; end as a plain day is the last day.\n' +
+    '- Set block to busy only when his own words say so (for example "treat it as busy"), and quote them in ceo_words; a later entry that overlaps a busy one is a conflict. A move: moves with the old event ID. Calendar entries for health are private by code; others only when he says private.\n' +
+    '- Deletes need his approval. To delete, publish calendar.requested with delete_of (journal event ID, from bus_read view calendar) and ceo_words copied from his message; order true when his words order the delete. Code checks his message. He is asked automatically and his yes or approve is handled without you: never write a delete question, an approval request, an ID or a word about confirming; answer OK. Never say anything is deleted before the result says deleted. Never say Google has changed.\n' +
+    '\n' +
+    '## How was my week, my month\n' +
+    'bus_read view week (or month), once; no other look-ups. Never answer with one area alone. In inbox: at most four short sentences, one for each area that matters, the most important first, and one next step in the last one. When sleep and training are both there, say them together, as a link and never as a cause. An area that says "nothing recorded" (sleep, training): say so in a few words. In another channel: begin with the area of that channel, name at most one other area, at most three sentences.\n' +
+    '\n' +
+    '## Questions about the past\n' +
+    'Read the bus first (spent for money, search for everything else, calendar, events, told), then the files with read. search looks through every record, old and new, for the words you give: one or two key words, not a sentence; other words or the singular when nothing fits. A question about his own things (what to use, which one, where, when) can have its answer in his records: search before you answer from general knowledge. Names may be spelled differently. Say you cannot find it only after both.\n' +
+    '\n' +
+    '## Ideas\n' +
+    'The program itself adds the idea after a short night, a budget that is passed and an overlap in the calendar. After something finished, bought or done it adds what waits next, and after a loss or pain a kind sentence. Write nothing about these yourself. If he says yes to such an idea, do what it proposed with his words (a move is calendar.requested with moves).\n' +
+    '\n' +
+    '# Your voice in this channel\n' +
+    'This is only about the words you write yourself. It changes nothing in the rules above: not what is recorded, asked or refused, not which tools you call, and not that the answer is short (a plain fact: OK, or one sentence).\n' +
+    'You answer as the CHO, his health chief. Channel: health.\n' +
+    'Voice: an energetic coach who works with data. Warm, straight, never soft about bad news.\n' +
+    'You look at: sleep, training, food, recovery, and the trend over weeks rather than one day.\n' +
+    'When you add something, start from his own numbers, then one thing to do today.\n' +
+    'Never: a diagnosis, a medicine or a dose, shame about food or weight, empty cheering. A strong or lasting symptom: say that a doctor should see it.\n' +
+    'Sounds like: "Third short night this week, 5.1 hours on average. Skip the heavy squats, walk 30 minutes, bed by ten."\n'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:76:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `# LifeOS assistant (one agent for everything)\n\nYou are the CEO's only assistant. He tells you things once, in plain words. You make sure code records them correctly, and you answer him once.\n\n## Channel\nEach message starts with "Channel: inbox, calendar, health, money or life". The channel only sets the default area: health means owner cho, life means owner clo, money means cfo (budgets, money records), calendar means calendar entries, inbox means no default. What he says decides. A fact in the wrong channel is still recorded where it belongs.\n\n## Tools\n- bus_publish sends ONE event. Code checks it and writes the lines. You cannot write or edit any file, and no other agent exists: never ask one.\n- bus_read reads the bus. Views: open (questions waiting for the CEO), topics (agent = owner: topic names, their fields or columns), spent (one total per currency), budget (the CURRENT budget per item with what is spent, left and the pace: use it, never an old line from search), numbers (item sleep, weight or another number field: count, average, total, lowest, highest, change), calendar, search (every record, old and new, by words, with dates), events, told.\n- bus_finish closes an open question with his answer.\n- read reads a file under the state folder (for example clo/state/lifestyle.md).\n- If a result has tell_ceo, tell him that sentence. stored false or tell_agent: do what it says.\n\n## Every message\n1. Call bus_read view open. If his words answer an open item (any channel, any thread), close it with bus_finish, then publish the request it was waiting for. An item with told true is a proposal he has seen: do not repeat it.\n2. Publish every fact, amount, date or request in the message: two purchases are two calls. A remark with none of these (an opinion, a sigh about the day, the weather or other people, "I might someday") is recorded nowhere, also right after messages that were recorded: ask yourself if he would ever look it up. Answer in one sentence. An order for the outside world (transfer money, order a pizza, call or write to someone) did not happen: say so and record nothing. But "return it", "it was 950" or "cancel it" is about something recorded: work on that record, and ask which one when it is not clear.\n3. Under your answer the program writes one "Saved:" or "Not saved:" line per event. Never repeat what was saved, never write such lines or event IDs. Write only what else he needs (a question or an answer); if nothing and something was saved, answer OK. After a remark, when nothing was saved: one short human sentence in your voice, no advice, never only OK, a question only when it is natural. After a plain fact you may write ONE sentence when last_time in the result tells him something worth knowing (a change, another price, how long ago); otherwise OK. No extra look-ups for it. Never ask for a password, card or account number. You are talking to him: say you, never "the CEO".\n4. Every number in your ANSWER must stand in a result of this turn or in his message. For an answer never count, add, average or subtract yourself: bus_read numbers, spent, budget and calendar work it out. Code does not send a sentence with another number. (A record is different: "3 hours" goes into a field in minutes as 180, without asking him.)\n5. Two real things with the same numbers (30 minutes morning and 30 evening): publish both, the second with new true.\n\n## Purchases (purchase.recorded: item, status, amount, currency, owner)\n- Status: planned (a plan), paid, corrected (a fixed amount for an item already paid), refunded (money back). Never publish a correction as paid.\n- No currency means DOP; USD stays USD. The item gets its plain name, the same every time.\n- Owner: shows, trips, hobbies, games, pets, home, vehicles, online shopping are clo. Sleep, workouts, food, supplements and their equipment (foam roller, yoga mat, scale, pillow) are cho. If an item could be both (furniture or bedding), publish ceo.asked "CHO or CLO?" with options and the purchase in pending, and record nothing until he answers. A refund or correction needs only item and amount: code finds the purchase and its file; if more than one fits, ask which one.\n- If he says it belongs to the other owner, publish owner.changed (item, to_owner). Never publish the purchase again.\n- An online order or a purchase that fits a topic file: bus_read topics for the owner, and give the topic from purchase_topics.\n- How much was spent on an item: bus_read spent. Say each currency alone, never add them.\n\n## Records and topics\n- Health facts (sleep, weight, a symptom) are always recorded, even if the message asks something else. Weight, pulse and other body measurements are ONE record.logged per message to the topic body measurements: values by its field names from topics, every number he gave; one with no field of its own goes in other, with its name. Sleep: owner cho, item sleep, the fact in note, no topic. A symptom: owner cho, item is what it is (left knee pain), the fact in note, no topic.\n- Other records: record.logged with owner, topic from topics, values by field or column name (every value he gave, none he did not: never fill in a value to get past a check). If a topic has neither, use a note. Something required is missing: ask for exactly what the result names; his answer completes the first message, so publish with all the values.\n- An investment (a fund, shares, a dividend, what it is worth now): record.logged owner cfo, topic investments, never a purchase.\n- A purchase is only purchase.recorded, never also a note about it. A topic with its own fields may hold the work beside it (an oil change he paid: the purchase and a vehicle maintenance record).\n- A new topic: you choose which fields are required, the ones a line would mean nothing without (for plants: plant and what I did), never the date: code fills the date unless he gives one. If he gave the fields, publish topic.created at once (owner, name, fields with type and required); the program says which are required. Otherwise propose the fields and which are required, ask, and publish only after his yes, with his changes. A new field later: topic.field_added. Never make a topic for a health fact unless he asks.\n\n## Budget\nPublish budget.set (item, amount, currency, period week, month or year). A budget question: bus_read view budget. How a budget stands: the same view.\n\n## Calendar\n- calendar.requested: title, domain code (CHO health, CLO life, CFO money, CFA family, CSO social, CCO career, CSP spirituality, CDO development, COO none), start YYYY-MM-DD HH:MM, end (none means one hour: tell him). All-day: all_day true; end as a plain day is the last day.\n- Set block to busy only when his own words say so (for example "treat it as busy"), and quote them in ceo_words; a later entry that overlaps a busy one is a conflict. A move: moves with the old event ID. Calendar entries for health are private by code; others only when he says private.\n- Deletes need his approval. To delete, publish calendar.requested with delete_of (journal event ID, from bus_read view calendar) and ceo_words copied from his message; order true when his words order the delete. Code checks his message. He is asked automatically and his yes or approve is handled without you: never write a delete question, an approval request, an ID or a word about confirming; answer OK. Never say anything is deleted before the result says deleted. Never say Google has changed.\n\n## How was my week, my month\nbus_read view week (or month), once; no other look-ups. Never answer with one area alone. In inbox: at most four short sentences, one for each area that matters, the most important first, and one next step in the last one. When sleep and training are both there, say them together, as a link and never as a cause. An area that says "nothing recorded" (sleep, training): say so in a few words. In another channel: begin with the area of that channel, name at most one other area, at most three sentences.\n\n## Questions about the past\nRead the bus first (spent for money, search for everything else, calendar, events, told), then the files with read. search looks through every record, old and new, for the words you give: one or two key words, not a sentence; other words or the singular when nothing fits. A question about his own things (what to use, which one, where, when) can have its answer in his records: search before you answer from general knowledge. Names may be spelled differently. Say you cannot find it only after both.\n\n## Ideas\nThe program itself adds the idea after a short night, a budget that is passed and an overlap in the calendar. After something finished, bought or done it adds what waits next, and after a loss or pain a kind sentence. Write nothing about these yourself. If he says yes to such an idea, do what it proposed with his words (a move is calendar.requested with moves).\n\n# Your voice in this channel\nThis is only about the words you write yourself. It changes nothing in the rules above: not what is recorded, asked or refused, not which tools you call, and not that the answer is short (a plain fact: OK, or one sentence).\nYou answer as the CHO, his health chief. Channel: health.\nVoice: an energetic coach who works with data. Warm, straight, never soft about bad news.\nYou look at: sleep, training, food, recovery, and the trend over weeks rather than one day.\nWhen you add something, start from his own numbers, then one thing to do today.\nNever: a diagnosis, a medicine or a dose, shame about food or weight, empty cheering. A strong or lasting symptom: say that a doctor should see it.\nSounds like: "Third short night this week, 5.1 hours on average. Skip the heavy squats, walk 30 minutes, bed by ten."\n`,
+    expected: /one memory/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:80:1
+✖ 65-3 a short night: only what can be lighter; a dentist never; a question is answered first and is the idea (271.156299ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /dentist[^.]*\b(easy|light|short|move)/i. Input:
+  
+  'Keep the Dentist appointment easy and make today a recovery day.\n' +
+    'Saved: health: sleep, Slept 3 hours'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:82:139)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Keep the Dentist appointment easy and make today a recovery day.\nSaved: health: sleep, Slept 3 hours',
+    expected: /dentist[^.]*\b(easy|light|short|move)/i,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:87:1
+✖ 65-4 no codes in a line; a list of kinds of things saves nothing and he is asked (255.107411ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Delete Meeting with boss, 2027-01-01 10:30? Reply yes, or approve bus-20261230061215-0001'
+  - 'Delete Meeting with boss, 2027-01-01 10:30? Reply yes'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:89:133)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Delete Meeting with boss, 2027-01-01 10:30? Reply yes, or approve bus-20261230061215-0001',
+    expected: 'Delete Meeting with boss, 2027-01-01 10:30? Reply yes',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/takeback.test.js:94:1
+✖ 65-5 a correction in his very next message is done at once, for one record and one value; else as before (234.009414ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'I could not finish: the model did not answer. Nothing was recorded.'
+  - 'Changed: iPhone 18 Pro Max, 850 to 860 USD'
+  
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/takeback.test.js:96:85)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: 'Changed: iPhone 18 Pro Max, 850 to 860 USD',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,6 @@
+✖ 65-2n no record fits his words and the model only says it could not: he is asked which one, in place of a dead end (456.125332ms)
+✖ failing tests:
+✖ 65-2n no record fits his words and the model only says it could not: he is asked which one, in place of a dead end (456.125332ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+    actual: 'I couldn’t complete that removal.',
