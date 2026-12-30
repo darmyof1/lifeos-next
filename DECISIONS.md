@@ -11,3 +11,5 @@ Short on purpose: one line per decision, newest last. Older history is in the re
 - 2026-12-29: MANIFEST.md, version 3, is approved. It changes one earlier rule: the plain-text log is now the main record, and the database is a copy that can be rebuilt from it.
 - 2026-12-29: The planning chat writes decisions and handovers to `main`. Claude Code reads `NEXT.md` and writes its results on its work branch. The CEO approves in his own words.
 - 2026-12-29: Stage 1 of the manifest may start, with invented data only.
+- 2026-12-30: Handover 61 is accepted: the filter works before the AI, and the log is the main record. The planning chat's own tests: 252 kills at random moments, 1,823 confirmed saves, none lost or doubled; 41 of 43 hidden secrets stopped. The test service runs the new code. The CEO's five Slack messages were all right.
+- 2026-12-30: Links between areas are not left to the model. Its idea after a short night came only 1 time in 3, so code will start such ideas (stage 2).

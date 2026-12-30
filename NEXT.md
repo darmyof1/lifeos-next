@@ -1,9 +1,10 @@
 # Next
-**Now: `HANDOVER-61.md`** (stage 1 of the manifest, first part: the filter and the log). Start of stage 1 approved by the CEO on 2026-12-29.
+**Now: `HANDOVER-62.md`** (stage 1 of the manifest, second part: backup, import, going back).
 
-- Branch: `work61`, from `main`
+- Branch: `work62`, from `main`
 - Model for Claude Code: Opus
 - Invented data only
-- When finished: push, and tell the CEO "61 READY". He tells the planning chat, which checks it.
+- The backup part uses the existing backup key file, settings and private backup repository. That needs the CEO's own yes, typed to you. If he has not given it, ask him once and start with parts A, C and D.
+- When finished: push, and tell the CEO "62 READY". He tells the planning chat, which checks it.
 
-After that: handover 62 (daily backup, import, going back). Do not start it.
+After that: stage 2 (topics, channels, voices, ideas started by code). Do not start it.
