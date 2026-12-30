@@ -1,0 +1,6 @@
+✖ 64-X1 the week is for 'how was my week', not for one number; one weight alone is not called unchanged (320.184382ms)
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ 64-X1 the week is for 'how was my week', not for one number; one weight alone is not called unchanged (320.184382ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:

@@ -1,0 +1,7 @@
+✖ 64-X2 two entries fit his delete and the model only writes an approval text: he is asked which one, with the days (251.88372ms)
+✖ 64-X3 a message done again after a stop is checked for the day too (226.216378ms)
+ℹ pass 0
+ℹ fail 2
+✖ failing tests:
+✖ 64-X2 two entries fit his delete and the model only writes an approval text: he is asked which one, with the days (251.88372ms)
+✖ 64-X3 a message done again after a stop is checked for the day too (226.216378ms)

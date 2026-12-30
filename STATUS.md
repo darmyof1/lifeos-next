@@ -1,8 +1,8 @@
-# Status of work63 (handover 63: channels, voices, ideas)
-- Done: A, B, C, D, E. See REPORT-63.md; the 40 answers of the five voices are in results/63/voices.md.
-- The new code runs on the test service since 2026-12-30, early morning. It works in the two old channels now.
-- Next: the CEO makes the three channels (below). The planning chat reads the voices. Stage 3 is not started.
-- Blocks: nothing. To know: the real column names of the two vehicle files are not in the repo, see the report, D.
+# Status of work64 (handover 64: five weak spots in the answers)
+- Done: parts 1 to 5 and the check. See REPORT-64.md; all answers of the five voices are in results/64/voices.md.
+- The new code runs on the test service since 2026-12-30, 05:37. It works in the two old channels now.
+- Next: the CEO makes the three channels (below) and sends the 20 messages. Stage 3 (restore with his key) is not started; it needs his yes.
+- Blocks: nothing.
 
 ## Your steps in Slack (about 5 minutes)
 1. Make three PRIVATE channels: `next-health`, `next-money`, `next-calendar`.
@@ -15,3 +15,4 @@
    It asks for the bot token, the app token and your member ID. The app token (xapp-) and the member ID do not change with this. Then run `systemctl --user restart lifeos-next`.
 Type tokens only there, never in a chat.
 7. Try: "slept 5 hours" in next-health.
+8. Try: "delete all my appointments" in next-calendar. You get one list; "approve all" as your next message deletes exactly this list.

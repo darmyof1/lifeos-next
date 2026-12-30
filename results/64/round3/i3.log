@@ -1,0 +1,12 @@
+sleep 24/24 worded by model 24
+budget 6/6 worded by model 6
+overlap 6/6 worded by model 6
+- Keep the Gym session easy tomorrow. / Saved: health: sleep, only slept 4.5 hours
+- Nothing is booked today; keep training easy. / Saved: health: sleep, Slept 4.5 hours; feels terrible.
+- With 4.5 hours of sleep, keep tomorrow’s Gym session easy and make it recovery-focused. / Saved: health: sleep, 4.5 hours; feel terrible
+- Nothing is booked; keep training light after 4.5 hours of sleep. / Saved: health: sleep, slept 4.5 hours
+- After 4.5 hours of sleep, keep tomorrow’s Gym session easy. / Saved: health: sleep, Slept 4.5 hours
+- The monthly coffee budget is passed: DOP 3,400 spent against the DOP 3,000 budget, DOP 400 over. / Saved: coffee, 900 DOP, paid (health and budget)
+- The Dentist and Call with Ana overlap by 30 minutes. One way out is for the Dentist to start at 16:00. / Saved: calendar: Dentist, 2027-01-02 15:30 to 16:30
+- Dentist and Call with Ana overlap by 30 minutes. Start the Dentist at 16:00. / Saved: calendar: Dentist, 2027-01-02 15:30 to 16:30
+cost 0.0225

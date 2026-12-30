@@ -1,0 +1,217 @@
+✖ 64-1a a refused try that a later try of the same turn puts right is not shown, also with another owner or type; the log gets no content (377.414687ms)
+✖ 64-1b every refusal of validate.js and of the bus is told in his words (1.623369ms)
+✖ 64-1c partly saved: Saved first, then one question, no Not saved line (283.353117ms)
+✖ 64-2a the day his words name: weekdays, today, tomorrow, dates, before and after a new year (0.993086ms)
+✖ 64-2b a new entry or a move into the past is refused before anything is saved, and the right day is given; then one line (271.050967ms)
+✖ 64-3 bus_read week: one block per area, worked out by code; empty areas are left out, but sleep and training say so (537.038065ms)
+✖ 64-4a a remark never gets only OK: the model is asked once more, then code has a sentence (193.49585ms)
+✖ 64-4b after something is finished or bought, what waits next is told, once a day for the same thing (309.924426ms)
+✖ 64-4c a loss or pain: a kind sentence first, no advice; the doctor by code, once in seven days (247.330353ms)
+✖ 64-5a delete all: one list, the coming ones in order, the past one not offered; approve all deletes exactly the list, each with its line (192.642365ms)
+✖ 64-5b approve all works only as the next message, in the same place, for this list; with no list it does nothing (182.988911ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 0
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2765.859982
+
+✖ failing tests:
+
+test at app/tests/life.test.js:24:1
+✖ 64-1a a refused try that a later try of the same turn puts right is not shown, also with another owner or type; the log gets no content (377.414687ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Not saved/. Input:
+  
+  'Not saved: groceries: owner must be clo or cho (the chief that owns the item)\n' +
+    'Saved: groceries, 1300 DOP, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file://~/handover/h64/before/app/tests/life.test.js:27:65)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Not saved: groceries: owner must be clo or cho (the chief that owns the item)\nSaved: groceries, 1300 DOP, paid (lifestyle and budget)',
+    expected: /Not saved/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at app/tests/life.test.js:31:1
+✖ 64-1b every refusal of validate.js and of the bus is told in his words (1.623369ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/handover/h64/before/bus/src/hiswords.js' imported from ~/handover/h64/before/app/tests/life.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at node:internal/modules/esm/loader:636:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:370:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/handover/h64/before/bus/src/hiswords.js'
+  }
+
+test at app/tests/life.test.js:41:1
+✖ 64-1c partly saved: Saved first, then one question, no Not saved line (283.353117ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Saved: car repair, 18000 DOP[^\n]*\nOuch\. Which vehicle was it\?$|^Saved: car repair, 18000 DOP[^\n]*\nWhich vehicle was it\?$/. Input:
+  
+  'Ouch. Which vehicle was it?\n' +
+    'Saved: car repair, 18000 DOP, paid (lifestyle and budget)\n' +
+    'Not saved: vehicle maintenance: missing vehicle'
+  
+      at TestContext.<anonymous> (file://~/handover/h64/before/app/tests/life.test.js:43:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Ouch. Which vehicle was it?\nSaved: car repair, 18000 DOP, paid (lifestyle and budget)\nNot saved: vehicle maintenance: missing vehicle',
+    expected: /^Saved: car repair, 18000 DOP[^\n]*\nOuch\. Which vehicle was it\?$|^Saved: car repair, 18000 DOP[^\n]*\nWhich vehicle was it\?$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/life.test.js:48:1
+✖ 64-2a the day his words name: weekdays, today, tomorrow, dates, before and after a new year (0.993086ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/handover/h64/before/bus/src/when.js' imported from ~/handover/h64/before/app/tests/life.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at node:internal/modules/esm/loader:636:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:370:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/handover/h64/before/bus/src/when.js'
+  }
+
+test at app/tests/life.test.js:59:1
+✖ 64-2b a new entry or a move into the past is refused before anything is saved, and the right day is given; then one line (271.050967ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Saved: calendar: Haircut, 2026-01-03 11:00 to 12:00\n' +
+  +   'Saved: calendar: Haircut, 2027-01-02 11:00 to 12:00'
+  - 'Saved: calendar: Haircut, 2027-01-02 11:00 to 12:00'
+  
+      at TestContext.<anonymous> (file://~/handover/h64/before/app/tests/life.test.js:61:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: calendar: Haircut, 2026-01-03 11:00 to 12:00\nSaved: calendar: Haircut, 2027-01-02 11:00 to 12:00',
+    expected: 'Saved: calendar: Haircut, 2027-01-02 11:00 to 12:00',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/life.test.js:66:1
+✖ 64-3 bus_read week: one block per area, worked out by code; empty areas are left out, but sleep and training say so (537.038065ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'shortest')
+      at TestContext.<anonymous> (file://~/handover/h64/before/app/tests/life.test.js:71:107)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at app/tests/life.test.js:77:1
+✖ 64-4a a remark never gets only OK: the model is asked once more, then code has a sentence (193.49585ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'OK'
+  - 'Sounds like a long one.'
+  
+      at TestContext.<anonymous> (file://~/handover/h64/before/app/tests/life.test.js:78:128)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'OK',
+    expected: 'Sounds like a long one.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/life.test.js:80:1
+✖ 64-4b after something is finished or bought, what waits next is told, once a day for the same thing (309.924426ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^The Overstory is next on your list\.\nSaved: /. Input:
+  
+  'Saved: reading list: Dune, finished'
+  
+      at TestContext.<anonymous> (file://~/handover/h64/before/app/tests/life.test.js:83:135)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: reading list: Dune, finished',
+    expected: /^The Overstory is next on your list\.\nSaved: /,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/life.test.js:86:1
+✖ 64-4c a loss or pain: a kind sentence first, no advice; the doctor by code, once in seven days (247.330353ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Oh no, I am sorry about the monstera\.\nSaved: /. Input:
+  
+  'Saved: lifestyle: monstera, died'
+  
+      at TestContext.<anonymous> (file://~/handover/h64/before/app/tests/life.test.js:87:177)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: lifestyle: monstera, died',
+    expected: /^Oh no, I am sorry about the monstera\.\nSaved: /,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/life.test.js:94:1
+✖ 64-5a delete all: one list, the coming ones in order, the past one not offered; approve all deletes exactly the list, each with its line (192.642365ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'Gym session,Haircut,Dentist,Call with Ana'
+  
+      at TestContext.<anonymous> (file://~/handover/h64/before/app/tests/life.test.js:96:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Gym session,Haircut,Dentist,Call with Ana',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/life.test.js:99:1
+✖ 64-5b approve all works only as the next message, in the same place, for this list; with no list it does nothing (182.988911ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Nothing was deleted/. Input:
+  
+  'OK'
+  
+      at TestContext.<anonymous> (file://~/handover/h64/before/app/tests/life.test.js:100:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'OK',
+    expected: /Nothing was deleted/,
+    operator: 'match',
+    diff: 'simple'
+  }
