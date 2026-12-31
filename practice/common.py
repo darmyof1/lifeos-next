@@ -3,8 +3,8 @@ SCRATCH_N=N so that independent runs can go side by side), one request to the pr
 0.05 USD stops the script), the one-script-per-scratch-copy lock, and keeping the files of a failed run."""
 from pathlib import Path   # files are read and written with Path (closed at once)
 import atexit, fcntl, json, os, shutil, subprocess, sys, time
-H = os.path.expanduser("~"); OUT = H + "/handover/h66"; os.makedirs(OUT + "/runs", exist_ok=True); os.makedirs(OUT + "/evidence", exist_ok=True)
-DAY_CAP, TOTAL_CAP, REQ_CAP = 0.45, 0.45, 0.05
+H = os.path.expanduser("~"); OUT = os.environ.get("RUN_OUT", H + "/handover/h66"); os.makedirs(OUT + "/runs", exist_ok=True); os.makedirs(OUT + "/evidence", exist_ok=True)
+DAY_CAP = TOTAL_CAP = float(os.environ.get("RUN_CAP", "0.45")); REQ_CAP = float(os.environ.get("RUN_REQ_CAP", "0.05"))
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 N = os.environ.get("SCRATCH_N", ""); assert N == "" or N.isdigit()
 SCRATCH = H + "/scratch66" + ("-" + N if N else "")

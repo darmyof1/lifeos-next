@@ -76,3 +76,10 @@ test("C-10 every turn carries the date line: the model sees it in the CEO's mess
   const hist = m.calls[1].input.slice(0, -1).map((x) => x.content).join("|"); assert.doesNotMatch(hist, /Now: Monday/);   // history is the plain messages; the line is made fresh each turn
   assert.match(last(m.calls[1]), /^Now: Monday 2026-12-28 21:00/);
 });
+test("69-1 the price follows the model, also what is written to the cache; the model and its effort can be set; a model without a price is refused before any call", async () => {
+  const go = async (env) => { const home = mkHome(), m = await fakeModel([{ ...say("Fine."), usage: { input_tokens: 1000, output_tokens: 100, input_tokens_details: { cached_tokens: 500, cache_write_tokens: 200 } } }]); let o = ""; await new Promise((r) => { const p = spawn(process.execPath, [AGENT, "--home", home, "--channel", "life", "--session", "d1", "--message-id", "m1"], { env: { ...process.env, OPENAI_API_KEY: "k", OPENAI_BASE_URL: m.url, C_BACKOFF_MS: "0", ...env } }); p.stdout.on("data", (d) => (o += d)); p.on("close", r); p.stdin.end("what is on my reading list?"); }); m.close(); return { calls: m.calls, r: o ? JSON.parse(o.trim().split("\n").pop()) : null }; };
+  const cost = (p) => (300 * p[0] + 200 * p[3] + 500 * p[1] + 100 * p[2]) / 1e6, near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
+  let x = await go({}); assert.equal(x.calls[0].model, "gpt-6-luna"); assert.equal(x.calls[0].reasoning, undefined); near(x.r.cost, x.calls.length * cost([0.1, 0.01, 0.5, 0.125]));
+  x = await go({ C_MODEL: "gpt-6.1-terra", C_EFFORT: "high" }); assert.equal(x.calls[0].model, "gpt-6.1-terra"); assert.deepEqual(x.calls[0].reasoning, { effort: "high" }); near(x.r.cost, x.calls.length * cost([1, 0.05, 5, 1.25])); x = await go({ C_MODEL: "gpt-6.2-sol" }); near(x.r.cost, x.calls.length * cost([2, 0.1, 10, 2.5]));
+  x = await go({ C_MODEL: "gpt-9-nothing" }); assert.equal(x.calls.length, 0); assert.equal(x.r, null);
+});

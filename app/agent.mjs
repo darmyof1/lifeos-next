@@ -26,11 +26,13 @@ import { beforeModel, cleanOwn, requestInstead, offerYes } from "./program.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const AGENT = "coo";                       // the bus knows the one agent as the COO: it may publish for every owner
 const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked", "owner.changed", "ceo.asked", "topic.created", "topic.field_added", "record.takenback", "setting.changed"];   // an alert is raised by code only (ideas.mjs)
-const PRICE = { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 };   // USD per million tokens, from the model catalog of the host
+const PRICES = {   // USD per million tokens, from OpenAI's price page, 2026-12-30
+  "gpt-6-luna": { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 }, "gpt-6.1-terra": { input: 1, output: 5, cacheRead: 0.05, cacheWrite: 1.25 }, "gpt-6.2-sol": { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 } };
 const HISTORY = 12, ROUNDS = 12, TRIES = 3, BACKOFF = (process.env.C_BACKOFF_MS ?? "0,2000,5000").split(",").map(Number);   // C_BACKOFF_MS is for the tests
 
 const arg = (n, d = null) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; };
-const model = arg("model", "gpt-6-luna"), baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
+const model = arg("model", process.env.C_MODEL || "gpt-6-luna"), effort = process.env.C_EFFORT || null, PRICE = PRICES[model], baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
+if (!PRICE) throw new Error(`no price is known for the model ${model}: the daily limit would count wrong`);
 
 // ---- the instruction text (one file)
 // a total for a time that does not hold everything: the program says it when the answer gives money and does not say it (handover 68)
@@ -115,15 +117,15 @@ async function callModel(body) {
   for (let i = 0; i < TRIES; i++) {
     if (BACKOFF[i]) await sleep(BACKOFF[i]);
     try {
-      const res = await fetch(baseUrl + "/responses", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + process.env.OPENAI_API_KEY }, body: JSON.stringify({ model, ...body }), signal: AbortSignal.timeout(120000) });
+      const res = await fetch(baseUrl + "/responses", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + process.env.OPENAI_API_KEY }, body: JSON.stringify({ model, ...(effort ? { reasoning: { effort } } : {}), ...body }), signal: AbortSignal.timeout(120000) });
       if (res.ok) return { ok: true, body: await res.json() };
       last = "http " + res.status; if (res.status < 429 && res.status !== 408) break;   // a 4xx other than 408/429 will not get better
     } catch (e) { last = String(e.name || "error"); }
   }
   return { ok: false, error: last };
 }
-const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, i = Math.max(0, (u?.input_tokens ?? 0) - c), o = u?.output_tokens ?? 0;
-  return (i * PRICE.input + o * PRICE.output + c * PRICE.cacheRead) / 1e6; };
+const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, w = u?.input_tokens_details?.cache_write_tokens ?? 0, i = Math.max(0, (u?.input_tokens ?? 0) - c - w), o = u?.output_tokens ?? 0;
+  return (i * PRICE.input + o * PRICE.output + c * PRICE.cacheRead + w * PRICE.cacheWrite) / 1e6; };
 
 // ---- the lines under the answer (59 point 4): one per stored or refused event, from the bus's read-back result; the model's own such lines are dropped
 function addSay(says, say, log = () => {}) {

@@ -1,0 +1,6 @@
+name: self care tracker
+owner: cho
+fields:
+  - {name: what, type: text, required: true}
+  - {name: product, type: text, column: "product/treatment details"}
+  - {name: response, type: text}

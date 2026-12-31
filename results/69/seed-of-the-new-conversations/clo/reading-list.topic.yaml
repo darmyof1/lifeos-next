@@ -1,0 +1,6 @@
+name: reading list
+owner: clo
+fields:
+  - {name: title, type: text, required: true}
+  - {name: author, type: text}
+  - {name: what, type: text, default: to read}

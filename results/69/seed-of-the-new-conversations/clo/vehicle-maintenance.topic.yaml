@@ -1,0 +1,8 @@
+name: vehicle maintenance
+owner: clo
+fields:
+  - {name: work, type: text, required: true}
+  - {name: vehicle, type: text, required: true}
+  - {name: cost, type: number}
+  - {name: km, type: integer}
+  - {name: note, type: text}
