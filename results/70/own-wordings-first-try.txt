@@ -1,0 +1,85 @@
+
+## budget+097 run 1 ["set my eating out budget to 6000 a month","burgers 800","no, that is groceries"]
+  missing: R:.*corrected.*grocer  wrong: 
+  Saved: budget eating out, 6000 DOP per month
+  Saved: burgers, 800 DOP, paid (health and budget eating out)
+  The weekly grocery budget is passed: DOP 800 spent against a DOP 150 budget, DOP 650 over. // Changed: burgers to groceries, 800 DOP
+  R:budget.set eating out set 6000 DOP budget:-
+  R:purchase.recorded groceries paid 800 DOP budget:weekly grocery budget
+
+## mind+008 run 1 ["Rocky got his rabies vaccine","no, it was the flu vaccine"]
+  missing:   wrong: R:.*rabies
+  Saved: pet care: vaccine, Rocky, rabies vaccine
+  Changed: vaccine to the flu vaccine
+  R:record.logged clo pet care Rocky rabies the flu vaccine {"what":"the flu vaccine","dog":"Rocky","details":"rabies vaccine"} 
+
+## mind+005 run 1 ["my left knee hurts","sorry, the right one"]
+  missing: A:.*Changed.*right knee  wrong: R:.*left knee
+  Your left knee hurts, and I’m sorry you’re dealing with that. // Saved: health: left knee pain, My left knee hurts.
+  I’m sorry the right one hurts, and I hear your correction. It keeps coming back: a doctor should look at it. // Saved: health: right knee pain, My right knee hurts.
+  R:record.logged cho  left knee pain "" My left knee hurts.
+  R:record.logged cho  right knee pain "" My right knee hurts.
+
+## mind-018 run 1 ["i will start Emma next","make it a great week, team"]
+  missing: R:.*title":"Emma  wrong: A:.*Changed
+  Saved: reading list: Emma, to read
+  Changed: Emma to a great week, team
+  R:record.logged clo reading list a great week, team {"title":"a great week, team","what":"to read"} 
+
+## currency+021 run 1 ["new laptop today, $1,200","US dollars"]
+  missing: R:.*paid.*1200 USD  wrong: R:.*1200 DOP
+  Saved: laptop, 1200 DOP, paid (lifestyle and budget)
+  Change laptop, 1200 DOP (2026-12-30 12:00) to 1200 USD? Reply yes
+  R:purchase.recorded laptop paid 1200 DOP budget:-
+
+## currency+020 run 1 ["I just bought the new iphone 18 pro max for $850","dollars"]
+  missing: R:.*paid.*850 USD  wrong: R:.*850 DOP
+  Saved: iPhone 18 Pro Max, 850 DOP, paid (lifestyle and budget)
+  Change iPhone 18 Pro Max, 850 DOP (2026-12-30 12:00) to 850 USD? Reply yes
+  R:purchase.recorded iPhone 18 Pro Max paid 850 DOP budget:-
+
+## currency+022 run 1 ["paid $60 for a pair of nike running shoes","dollars"]
+  missing: R:.*paid.*60 USD  wrong: R:.* 60 DOP
+  Saved: Nike running shoes, 60 DOP, paid (lifestyle and budget)
+  Put Nike running shoes, 60 DOP (2026-12-30 12:00) in the budget none? Reply yes
+  R:purchase.recorded Nike running shoes paid 60 DOP budget:-
+
+## budget+091 run 1 ["set my eating out budget to 1000 a month","sushi with Ana, 1400"]
+  missing: A:.*1,?000  wrong: 
+  Saved: budget eating out, 1000 DOP per month
+  Saved: sushi, 1400 DOP, planned (health and budget eating out)
+  R:budget.set eating out set 1000 DOP budget:-
+  R:purchase.recorded sushi planned 1400 DOP budget:eating out
+
+## budget-105 run 1 ["set groceries to 5000 a month","bought a phone case for 5500"]
+  missing: R:.*5500  wrong: 
+  Saved: budget groceries, 5000 DOP per month
+  5500 pesos or US dollars?
+  R:budget.set groceries set 5000 DOP budget:-
+
+## whose+059 run 1 ["I weigh 182 and Rocky weighs 22 kg"]
+  missing: R:.*body measurements.*182  wrong: 
+  Saved: pet care: weight, Rocky, 22 kg
+  R:record.logged clo pet care Rocky, weight {"what":"weight","dog":"Rocky","details":"22 kg"} 
+
+## whose-062 run 1 ["weighed myself after walking Rocky: 183"]
+  missing: R:.*body measurements.*183  wrong: 
+  Saved: pet care: weight, Rocky, 183
+  R:record.logged clo pet care Rocky, weight {"what":"weight","dog":"Rocky","details":"183"} 
+
+## whose-065 run 1 ["my trainer measured my waist, 35 inches"]
+  missing: R:.*body measurements.*35  wrong: 
+  Saved: lifestyle: trainer, waist, 35 inches
+  R:record.logged clo  trainer, waist "" 35 inches
+
+## choice+073 run 1 ["going with the show Fargo this weekend"]
+  missing: R:.*tv shows.*Fargo  wrong: A:.*Not saved
+  Which season and episode of *Fargo* are you starting with? // Not saved yet: tv shows. I still need the season and the episode
+  
+
+## choice+075 run 1 ["I'm going to buy a standing desk, around 12000"]
+  missing: R:.*desk.*planned.*12000 DOP  wrong: 
+  Is the standing desk for CHO (health) or CLO (lifestyle)?
+  
+
+ 130 conversations, not as wanted: 14 {"mind +":[10,2],"budget +":[10,2],"mind -":[10,1],"currency +":[10,3],"whose +":[10,1],"choice +":[10,2],"budget -":[10,1],"open +":[10,0],"currency -":[20,0],"whose -":[10,2],"choice -":[10,0],"open -":[10,0]}

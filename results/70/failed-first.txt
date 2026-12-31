@@ -1,0 +1,304 @@
+✖ 70-1 his very next message replaces the name of what was just saved, for every kind of record, without the model (661.9018ms)
+✖ 70-1 a move is done at once: the day, the day and the time, the same time (689.607911ms)
+✖ 70-1 when he words it in another way and the model saves the new one, code takes the old one away (783.291381ms)
+✔ 70-1 no replacement: also, and then, a new fact after sorry, a question, two records before, another topic (7708.577927ms)
+✖ 70-2 code reads the currency from his own words and corrects the model (401.786545ms)
+✖ 70-2 two amounts in one message keep their own currency; the amount of an earlier message; a budget; a return and a correction follow the purchase (448.064157ms)
+✖ 70-2 the currency alone is a correction: no, dollars (637.97299ms)
+✖ 70-3 the number of a pet goes to the pet list, never to his body list (442.206126ms)
+✖ 70-3 a person and a thing: kept as a note, not in his list; the sleep of another is not his sleep (426.003397ms)
+✖ 70-3 a name that nobody knows: asked once who that is; the answer saves it; the next time it is known (432.500792ms)
+✔ 70-3 his own numbers stay his (4448.956318ms)
+✖ 70-4 a stated choice that the model only answers kindly: it is told once to save it, and it is saved (306.089185ms)
+✖ 70-4 still not saved, or only a thought about a new thing: one line says so; 'save it' reaches the model with his words (296.801374ms)
+✔ 70-4 no such line: a remark, a plain question, a thing that is in a list already, something saved (1789.846015ms)
+✖ 70-5 the purchase is put in the budget the model names from the list; code says once that it is passed, with both numbers (732.220622ms)
+✖ 70-5 none, an unknown budget, and he corrects the category (1769.696265ms)
+✖ 70-6 what waits next is never what he just did, and the model may not call it done (400.341137ms)
+✖ 70-6 remind me: one sentence that it cannot, and an open item that every channel and the week show; it can be closed and taken back (289.502375ms)
+✔ 70-6 no open item by code: a question to remind him of something, and a time that the calendar can hold (791.994428ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 4
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23611.385661
+
+✖ failing tests:
+
+test at app/tests/ourmistakes.test.js:28:1
+✖ 70-1 his very next message replaces the name of what was just saved, for every kind of record, without the model (661.9018ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'I could not finish: the model did not answer. Nothing was recorded.'
+  - 'Changed: Dune to Dune Messiah'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:30:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: 'Changed: Dune to Dune Messiah',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:38:1
+✖ 70-1 a move is done at once: the day, the day and the time, the same time (689.607911ms)
+  AssertionError [ERR_ASSERTION]: make it saturday same time
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:41:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: /Changed: Haircut, 2027-01-01 16:00 to 2027-01-02 16:00$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:44:1
+✖ 70-1 when he words it in another way and the model saves the new one, code takes the old one away (783.291381ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Changed: Dune to Dune Messiah$/m. Input:
+  
+  'Saved: reading list: Dune Messiah, to read'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:46:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: reading list: Dune Messiah, to read',
+    expected: /^Changed: Dune to Dune Messiah$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:55:1
+✖ 70-2 code reads the currency from his own words and corrects the model (401.786545ms)
+  AssertionError [ERR_ASSERTION]: bought a phone for $850
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:57:154)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: phone, 850 DOP, paid (lifestyle and budget)',
+    expected: /Saved: phone, 850 USD, paid/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:59:1
+✖ 70-2 two amounts in one message keep their own currency; the amount of an earlier message; a budget; a return and a correction follow the purchase (448.064157ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'creatine USD',
+  +   'whey DOP'
+  -   'creatine DOP',
+  -   'whey USD'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:60:230)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'creatine USD', 'whey DOP' ],
+    expected: [ 'creatine DOP', 'whey USD' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:65:1
+✖ 70-2 the currency alone is a correction: no, dollars (637.97299ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'I could not finish: the model did not answer. Nothing was recorded.'
+  - 'Changed: mouse, 90 DOP to 90 USD'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:66:132)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: 'Changed: mouse, 90 DOP to 90 USD',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:72:1
+✖ 70-3 the number of a pet goes to the pet list, never to his body list (442.206126ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Saved: pet care: weight, Rocky, 22 kg$/m. Input:
+  
+  'Saved: body measurements: weight 22 kg, Rocky'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:73:141)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: body measurements: weight 22 kg, Rocky',
+    expected: /^Saved: pet care: weight, Rocky, 22 kg$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:77:1
+✖ 70-3 a person and a thing: kept as a note, not in his list; the sleep of another is not his sleep (426.003397ms)
+  AssertionError [ERR_ASSERTION]: my wife weighs 60 kg
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:78:267)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: body measurements: weight 60 kg',
+    expected: /^Saved: lifestyle: /m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:81:1
+✖ 70-3 a name that nobody knows: asked once who that is; the answer saves it; the next time it is known (432.500792ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Who is Luna: a pet or a person\?/m. Input:
+  
+  'Saved: body measurements: weight 4 kg'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:82:126)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: body measurements: weight 4 kg',
+    expected: /^Who is Luna: a pet or a person\?/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:91:1
+✖ 70-4 a stated choice that the model only answers kindly: it is told once to save it, and it is saved (306.089185ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Saved: reading list: Crime and Punishment, to read/. Input:
+  
+  'A rich pick, enjoy it.'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:92:186)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'A rich pick, enjoy it.',
+    expected: /Saved: reading list: Crime and Punishment, to read/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:94:1
+✖ 70-4 still not saved, or only a thought about a new thing: one line says so; 'save it' reaches the model with his words (296.801374ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\nNot saved\. Say 'save it' and I will\.$/. Input:
+  
+  'A rich pick, enjoy it.'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:95:135)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'A rich pick, enjoy it.',
+    expected: /\nNot saved\. Say 'save it' and I will\.$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:105:1
+✖ 70-5 the purchase is put in the budget the model names from the list; code says once that it is passed, with both numbers (732.220622ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /eating out/. Input:
+  
+  '{"role":"user","content":"Now: Wednesday 2026-12-30 12:00 AST (America/Santo_Domingo). Coming: Thu 2026-12-31, Fri 2027-01-01, Sat 2027-01-02, Sun 2027-01-03, Mon 2027-01-04, Tue 2027-01-05, Wed 2027-01-06.\\nChannel: money\\nspent 6500 at the steakhouse"}'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:107:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"role":"user","content":"Now: Wednesday 2026-12-30 12:00 AST (America/Santo_Domingo). Coming: Thu 2026-12-31, Fri 2027-01-01, Sat 2027-01-02, Sun 2027-01-03, Mon 2027-01-04, Tue 2027-01-05, Wed 2027-01-06.\\nChannel: money\\nspent 6500 at the steakhouse"}',
+    expected: /eating out/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:110:1
+✖ 70-5 none, an unknown budget, and he corrects the category (1769.696265ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 500
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:113:131)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:118:1
+✖ 70-6 what waits next is never what he just did, and the model may not call it done (400.341137ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /is done/. Input:
+  
+  'Car wash is done, and Car wash is the next date for the car.\n' +
+    'Saved: tire rotation, 1500 DOP, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:119:208)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Car wash is done, and Car wash is the next date for the car.\nSaved: tire rotation, 1500 DOP, paid (lifestyle and budget)',
+    expected: /is done/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:122:1
+✖ 70-6 remind me: one sentence that it cannot, and an open item that every channel and the week show; it can be closed and taken back (289.502375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'I could not finish: the model did not answer. Nothing was recorded.'
+  - 'I cannot remind you at a time, so it is on your open list.\n' +
+  -   'Saved: open: call the bank'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:123:110)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: 'I cannot remind you at a time, so it is on your open list.\nSaved: open: call the bank',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

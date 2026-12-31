@@ -1,0 +1,128 @@
+✖ 70-2 code reads the currency from his own words and corrects the model (418.343801ms)
+✔ 70-2 two amounts in one message keep their own currency; the amount of an earlier message; a budget; a return and a correction follow the purchase (2102.958587ms)
+✔ 70-2 the currency alone is a correction: no, dollars (855.623667ms)
+✖ 70-2b his $850 for the iPhone: asked, nothing saved; his answer saves it; then pesos and other answers (685.198641ms)
+✖ 70-2b he corrects the amount before he answers: the new amount is asked, or saved when he says the currency (624.732506ms)
+✖ 70-2b the last price of the same thing was in another currency: asked by code, also when the model has no doubt (754.621386ms)
+✖ 70-2b no question: he named the currency, or the model has no doubt; an answer about something else saves nothing (1621.872797ms)
+✖ 70-2b 'Those were dollars' as his very next message changes it at once; a correction with $ keeps the currency (636.235609ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 2
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7852.822883
+
+✖ failing tests:
+
+test at app/tests/ourmistakes.test.js:55:1
+✖ 70-2 code reads the currency from his own words and corrects the model (418.343801ms)
+  AssertionError [ERR_ASSERTION]: bought a phone for $850
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:57:154)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: phone, 850 USD, paid (lifestyle and budget)',
+    expected: /Saved: phone, 850 DOP, paid/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:72:1
+✖ 70-2b his $850 for the iPhone: asked, nothing saved; his answer saves it; then pesos and other answers (685.198641ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)'
+  - '850 pesos or US dollars?'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:75:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)',
+    expected: '850 pesos or US dollars?',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:78:1
+✖ 70-2b he corrects the amount before he answers: the new amount is asked, or saved when he says the currency (624.732506ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Changed: iphone, 850 to 860 USD'
+  - '860 pesos or US dollars?'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:79:206)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Changed: iphone, 850 to 860 USD',
+    expected: '860 pesos or US dollars?',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:82:1
+✖ 70-2b the last price of the same thing was in another currency: asked by code, also when the model has no doubt (754.621386ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Saved: vpn, 20 DOP, paid (lifestyle and budget)'
+  - '20 pesos or US dollars?'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:83:163)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: vpn, 20 DOP, paid (lifestyle and budget)',
+    expected: '20 pesos or US dollars?',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:87:1
+✖ 70-2b no question: he named the currency, or the model has no doubt; an answer about something else saves nothing (1621.872797ms)
+  AssertionError [ERR_ASSERTION]: $300 for parking
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:89:176)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: thing, 300 USD, paid (lifestyle and budget)',
+    expected: /Saved: thing, 300 DOP/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:92:1
+✖ 70-2b 'Those were dollars' as his very next message changes it at once; a correction with $ keeps the currency (636.235609ms)
+  AssertionError [ERR_ASSERTION]: Those were dollars
+  + actual - expected
+  
+  + 'I could not finish: the model did not answer. Nothing was recorded.'
+  - 'Changed: tea, 500 DOP to 500 USD'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:93:260)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: 'Changed: tea, 500 DOP to 500 USD',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

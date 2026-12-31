@@ -12,7 +12,7 @@ const t_ = (name, fn, env) => test(name, { timeout: 60000 }, async () => { const
 t_("S1 his message: seen within 3 seconds, one answer in the same message, in the channel he wrote in", async (w) => {
   w.model.delay = 4000; const at = Date.now(); w.slack.say("next-life", "slow bought test-lamp 40");
   await until(() => w.slack.bot().length === 1, "the first sign", 3000); assert.ok(Date.now() - at < 3000);
-  await w.finals(1); assert.equal(w.slack.bot().length, 1); assert.match(w.answers()[0], /Saved: test-lamp, 40 USD/); assert.equal(w.slack.bot()[0].channel, "C0TESTLIFE1"); assert.equal(w.slack.bot()[0].thread_ts, undefined);
+  await w.finals(1); assert.equal(w.slack.bot().length, 1); assert.match(w.answers()[0], /Saved: test-lamp, 40 DOP/); assert.equal(w.slack.bot()[0].channel, "C0TESTLIFE1"); assert.equal(w.slack.bot()[0].thread_ts, undefined);
 });
 t_("S2 bots, other people, edits, deletions and other channels are ignored", async (w) => {
   w.slack.say("next-life", "bought test-a 1", { user: "U0SOMEONE99" }); w.slack.say("next-life", "bought test-b 1", { bot_id: "B0OTHER" });

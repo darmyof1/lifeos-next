@@ -19,6 +19,8 @@ import { askWords } from "../bus/src/hiswords.js";
 import { dayName, addDays } from "../bus/src/when.js";
 import { withVoice, roleText, allowed, onlyKnownNumbers, oneNewSentence, isQuestion } from "./voice.mjs";
 import { savedNote, requestIds } from "./back.mjs";
+import { worthNote } from "../bus/src/currency.js";
+import { TELL_CHOICE, NOT_SAVED, CANNOT_REMIND, choiceIn, inAList, mentions, saveItNote, takesPlaceOf, nameOf, asksReminder } from "./mind.mjs";
 import { ORDER, BACK } from "../bus/src/takeback.js";
 import { ideaFor } from "./ideas.mjs";
 import { beforeModel, cleanOwn, requestInstead, offerYes } from "./program.mjs";
@@ -152,14 +154,14 @@ const REMARK = { inbox: "Heard. One of those days.", health: "I hear you. Some d
 const FILE_NOTE = "A picture or file came with this message. You cannot see it. Record only what his words say. Never ask him to send or upload it.";
 const NO_PICTURES = "I can't see pictures yet.";
 // ---- one turn: messages in, tool calls run, ONE answer out
-export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionKey, text, system, ceoMessage = null, budget = null, redo = null, pre = null, file = false, waiting = null, draft = null, scopeChannel = "inbox", known = null }) {
+export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionKey, text, system, notes = [], ceoMessage = null, budget = null, redo = null, pre = null, file = false, waiting = null, draft = null, scopeChannel = "inbox", known = null }) {
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [...(pre?.says ?? [])], error: null, ask: null, own: "", draft };
-  const results = [], news = []; let looked = false, again_ = false, human_ = false;   // what the tools gave in this turn: the numbers he may be told, and what is news to him
+  const results = [], news = []; let looked = false, again_ = false, human_ = false, told_ = false;   // what the tools gave in this turn: the numbers he may be told, and what is news to him
   let other = false;   // something in this answer besides a delete question asks him
   const earlier = hist.last(scope), clean = earlier.filter((m) => filter(m.content).ok); let left = earlier.length - clean.length;
   if (known) results.push(known);
   const finish = (reply) => (left ? `${reply}\n${leftLine(left)}`.trim() : reply);
-  let input = [...clean.map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}${pre?.note ? "\n(" + pre.note + ")" : ""}${known ? "\n(" + known + ")" : ""}${file ? "\n(" + FILE_NOTE + ")" : ""}` }];
+  let input = [...clean.map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}${pre?.note ? "\n(" + pre.note + ")" : ""}${[known, ...notes].filter(Boolean).map((x) => "\n(" + x + ")").join("")}${file ? "\n(" + FILE_NOTE + ")" : ""}` }];
   const tools = toolDefs();
   // his own words in this conversation, for the checks on what the agent claims he said; a woken agent (no message) has none
   const ceoWords = ceoMessage === null ? [] : [...clean.filter((m) => m.role === "user").map((m) => m.content.replace(/^Channel: \w+\n/, "")), ceoMessage];
@@ -190,6 +192,9 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
       }
       const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, ceoMessage).own, root, other, message: ceoMessage });
       let own = y.ask?.kind === "deleteall" ? "" : cleanOwn(said_, out.says, ceoMessage, file).own;
+      const none = ceoMessage !== null && !file && !pre && !out.says.length && !out.tools.some((t) => t === "bus_publish" || t === "bus_finish"), choice = none && own ? choiceIn(ceoMessage) : null, fresh = choice && !inAList(bus, choice.thing);   // a choice is a fact (handover 70)
+      if (fresh && choice.sure && !told_ && round < ROUNDS - 1) { told_ = true; input.push(...items, { role: "user", content: TELL_CHOICE }); continue; }
+      const unsaved = fresh && !/\?\W*$/.test(own) && (choice.sure || mentions(own, choice.thing));
       const nothing = ceoMessage !== null && !file && !pre && !out.says.length && !out.tools.some((t) => t === "bus_publish" || t === "bus_finish") && (!own || /^\W*(ok|okay|done|noted|got it|understood)\W*$/i.test(own));
       if (nothing && !human_ && round < ROUNDS - 1) { human_ = true; input.push(...items, { role: "user", content: "(The program, not him: he only made a remark, nothing is to be saved. Answer him with ONE short human sentence in your voice. Not OK, no advice he did not ask for.)" }); continue; }
       if (nothing) own = REMARK[scopeChannel] ?? REMARK.inbox;
@@ -202,7 +207,7 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
         own = plainFact ? oneNewSentence(seen.text, ceoMessage, news) : seen.text;
         if (!plainFact && seen.bad.length && isQuestion(ceoMessage)) own = own ? `${own} (I left out a number that I could not check.)` : out.says.length ? "" : looked ? "I found records, but I could not check the numbers of my answer, so I do not send it. Ask me again, or in other words." : "I have no number for that in your records, so I give you none.";
       } } catch (e) { log("a voice failed"); own = out.says.length ? "" : "I could not check my answer against your records, so I do not send it."; }   // a fault here never hides what was saved
-      { const more = own ? notCountedLine(news, own) : ""; if (more) own = `${own} ${more}`; } out.own = own; out.found = looked; out.says = y.says; out.ask = y.ask; out.other = other; out.reply = finish(compose(own || (out.says.length ? "" : said_ && !own ? "OK" : ""), out.says, ceoMessage, file)); return out;
+      { const more = own ? notCountedLine(news, own) : ""; if (more) own = `${own} ${more}`; if (unsaved && own) own = `${own}\n${NOT_SAVED}`; } out.own = own; out.found = looked; out.says = y.says; out.ask = y.ask; out.other = other; out.reply = finish(compose(own || (out.says.length ? "" : said_ && !own ? "OK" : ""), out.says, ceoMessage, file)); return out;
     }
     input.push(...items);   // the model's own items (reasoning comes encrypted when store is false), then the results
     // among the publishes of one answer the purchases run first, so a record of the same thing is seen as that purchase; the other calls keep their place
@@ -217,9 +222,9 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
           else if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo, draft });
             if (args.type === "record.logged") { if (rest.missing && rest.given && Object.keys(rest.given).length) out.draft = { owner: args.owner, topic: args.topic, values: { ...(out.draft && out.draft.topic === args.topic ? out.draft.values : {}), ...rest.given } }; else if (rest.ok && out.draft && out.draft.topic === args.topic) out.draft = null; if (rest.given) delete rest.given; }
             if (rest.last_time) news.push(rest.last_time); const again = say?.confirm && waiting && say.confirm.text === waiting.text && !/\d|\b(chang|correct|fix|wrong|instead|refund|return|mov|yes|yep|ok|okay|sure|please|that|do it|s[ií]\b)/i.test(ceoMessage ?? "");
-            if (again) { result = { ok: false, error: "nothing was changed: this message is about something else, and he was already asked about that change. Answer this message only." }; } else { addSay(out.says, say?.unit ? { ...say, params: args } : say, log); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; } }
+            if (again) { result = { ok: false, error: "nothing was changed: this message is about something else, and he was already asked about that change. Answer this message only." }; } else { addSay(out.says, say?.unit || say?.who || say?.currency ? { ...say, params: args } : say, log); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; } }
           else if (name === "bus_read") { result = args.view === "purchases" ? { ok: false, error: "unknown view" } : ["week", "month"].includes(args.view) && /\bhow (?:much|many|long|often)\b/i.test(ceoMessage ?? "") ? { ok: false, error: "he asks for one thing, not for his whole week: use numbers (sleep, weight), spent, budget, calendar or search, with from and to, and answer only that" } : bus.read(AGENT, args.include_tests && !asksForTests(ceoMessage) ? { ...args, include_tests: false } : args); if (!["open", "topics"].includes(args.view)) { news.push(result); if (result.ok && (result.count || result.found || ["week", "month"].includes(args.view) || result.entries?.length || result.budgets?.length)) looked = true; } }
-          else if (name === "bus_finish") result = bus.finish(AGENT, args);
+          else if (name === "bus_finish") { const it = bus.openItems().find((x) => x.event_id === args.event_id); if (it) { const { say, ...rest } = await bus.publish(AGENT, { type: "record.logged", owner: "cos", item: it.item, status: "done" }, { sessionKey, ceoMessage, ceoWords, redo }); addSay(out.says, say, log); result = rest; } else result = bus.finish(AGENT, args); }
           else if (name === "read") { result = readState(root, args.path); if (result.ok) { const [a, , f] = path.normalize(String(args.path)).replace(/^\.?\/+/, "").split("/"); result.text = bus.visibleText(a, f, result.text); news.push(result.text); looked = true; } }
           else result = { ok: false, error: "unknown tool" };
         } catch { result = { ok: false, error: "the tool failed" }; }
@@ -253,7 +258,7 @@ export async function handle({ home, channel = "inbox", session = null, messageI
   // the filter comes first: a stopped message is written nowhere and sent nowhere; it also ends an open question, so a later yes is not about an old delete
   const seen = filter(text); if (!seen.ok) { const reply = stoppedAnswer(seen.kind); closeQuestions(home, session ?? channel, reply); return { reply, stopped: seen.kind, cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [], ask: null, error: null, secs: 0 }; }
   let store, hist;
-  try { store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log") }); hist = openHistory(home); }
+  try { store = openStore(path.join(busDir, "bus.sqlite"), { logDir: path.join(busDir, "log"), ...(process.env.C_NOW ? { now: clock } : {}) }); hist = openHistory(home); }
   catch { store?.close(); return { reply: "Not saved: my records cannot be opened right now. Send it again later.", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [], ask: null, error: "records cannot be opened", secs: 0 }; }
   const soft = async (fn) => { try { return await fn(); } catch (e) { if (!storage(e)) throw e; } };   // a full disk here must not hide what was saved or not
   try {
@@ -271,8 +276,12 @@ export async function handle({ home, channel = "inbox", session = null, messageI
     const t0 = Date.now(), scope = session ?? channel, marker = await soft(() => hist.asked(messageId)) ?? null, lastAnswer = hist.last(scope).filter((m) => m.role === "assistant").pop()?.content ?? null;
     const recent = await soft(() => hist.recent(scope, String(messageId ?? "-"))) ?? [], known = savedNote({ bus, root, text, recent, now: clock() });
     const pre = await beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending: hist.pending(), recent, now: clock() });
+    const mine = /\d/.test(text) ? bus.currentBudgets().map((b) => b.item) : [], budgetNote = mine.length ? `His budgets: ${mine.join("; ")}. A purchase that belongs to one of them gets that name in budget.` : null;
     const r = pre && pre.reply !== undefined ? { reply: pre.reply, cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: pre.says, ask: pre.ask, error: null }
-      : await runTurn({ log, bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre, file, waiting: hist.pending(), draft: hist.draft(scope), scopeChannel: channel, known });
+      : await runTurn({ log, bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre, file, waiting: hist.pending(), draft: hist.draft(scope), scopeChannel: channel, known, notes: [budgetNote, worthNote(text, channel === "money"), saveItNote({ text, recent, lastAnswer })] });
+    { const saved = r.says.filter((s) => s.saved), place = !r.error && messageId ? takesPlaceOf({ bus, recent, ids: requestIds(store, messageId).map((e) => e.id), text, now: clock() }) : null, say = place && saved.find((s) => s.id === place.now.id);   // he changed his mind in other words, and the model saved the new one: the old one no longer counts
+      if (say) { const { say: gone } = await bus.publish(AGENT, { type: "record.takenback", follows: place.old.id }, { sessionKey, confirmed: true }); if (gone?.saved) { const was = say.text; say.changed = true; say.text = `Changed: ${nameOf(place.old)} to ${nameOf(place.now)}`; r.reply = r.reply.replace(was, say.text); } }
+      if (asksReminder(text) && !pre?.reply && saved.some((s) => /^Saved: open: /.test(s.text)) && !/\bcan(?:no|')t remind\b/i.test(r.reply)) { r.own = CANNOT_REMIND; r.reply = [CANNOT_REMIND, ...r.says.map((s) => s.text)].join("\n"); } }
     if (redo && messageId) for (const e of store.db.prepare("select id from events where request_id = ? and seq <= ? and state = 'done' order by seq").all("msg:" + messageId, redo.before)) {   // the first try saved it: he is told, also when the model does not name it again
       if (r.says.some((s) => s.id === e.id) || pre?.reply !== undefined) continue; const s = bus.told(e.id);
       if (s?.saved && !s.ask && !r.reply.includes(s.text)) { r.says.push(s); r.reply = [/^(ok|okay|done|noted)[.!]?$/i.test(r.reply) ? "" : r.reply.replace(/\n?Nothing new was saved from this message\.$/, "").replace(/Nothing was recorded\.$/, "Only what is listed below was saved."), s.text].filter(Boolean).join("\n"); }

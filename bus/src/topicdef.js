@@ -104,6 +104,8 @@ export function numbersIn(texts) {
   return out;
 }
 // values: what the agent sent by name; note: its free text. Returns { ok, data } (typed values by field name) or { ok:false, missing, errors }.
+// "going with Fargo", "I will watch Dark next": a choice for later, nothing he has seen (handover 70)
+export const saysPlan = (m) => /\b(?:going (?:with|to)|i(?:['’]ll| will)|next|this weekend|pick|decided)\b/i.test(m) && !/\b(?:watched|watching|finished|episode|season|saw|seen)\b/i.test(m);
 export function checkValues(def, values, note, message = null, words = null, today = null) {
   const data = {}, errors = [], units = {};
   const find = (key) => def.fields.find((f) => [f.name, f.column, f.unit ? f.name + f.unit : null, f.unit === "%" ? f.name + "percent" : null].some((n) => n && squash(n) === squash(key)));
@@ -128,7 +130,7 @@ export function checkValues(def, values, note, message = null, words = null, tod
   const given = () => Object.fromEntries(Object.entries(data).filter(([k]) => Object.keys(values ?? {}).some((x) => find(x)?.name === k)));
   if (message !== null) for (const f of def.fields.filter((x) => x.type === "choice")) {
     const words = def.said?.[data[f.name]];
-    if (words && !words.some((w) => new RegExp(`\\b${w}`, "i").test(message))) delete data[f.name];
+    if (words && !(data[f.name] === "planned" && saysPlan(message)) && !words.some((w) => new RegExp(`\\b${w}`, "i").test(message))) delete data[f.name];
   }
   for (const f of def.fields) if (data[f.name] === undefined && f.default !== undefined) data[f.name] = f.default;
   // fix 6: the date is filled by code unless he gave one

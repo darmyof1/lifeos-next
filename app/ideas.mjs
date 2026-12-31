@@ -33,7 +33,7 @@ export function sleepFacts({ bus, root, event, message, now }) {
 export function budgetFacts({ bus, event, now }) {
   if (event.type !== "purchase.recorded" || !["paid", "corrected"].includes(event.status)) return null;
   for (const b of bus.currentBudgets()) {
-    if (!b.period || b.currency !== event.fields.currency || !bus.fitsBudget(b, event.item)) continue; const s = bus.budgetState(b); if (!s?.over) continue;
+    if (!b.period || b.currency !== event.fields.currency || !bus.inBudget(b, { item: event.item, budget: event.fields.budget ?? (event.follows ? bus.store.get(event.follows)?.fields.budget : null) })) continue; const s = bus.budgetState(b); if (!s?.over) continue;
     const window = periodOf(b.period, ast(now).slice(0, 10)).window;   // a week is the last seven days: not said again within seven days
     if (bus.store.search({ type: "alert.raised", item: "budget.passed", includeTests: true, limit: 1000 }).some((a) => a.follows !== event.id && a.fields.detail?.key === b.key && a.fields.detail?.amount === b.amount && (window ? a.fields.detail.window === window : now - a.ts < 7 * 86400000))) continue;
     return { kind: "budget.passed", follows: event.id, facts: { what: "a budget is passed", budget: b.item, amount: b.amount, currency: b.currency, per: b.period, spent: s.spent, over: s.over, ...(window ? { days_left_in_period: s.days_left } : {}), last_purchase: event.item }, detail: { key: b.key, amount: b.amount, window, spent: s.spent } };
@@ -90,7 +90,7 @@ export function fits(text, idea, now) {   // the words are used only when they s
   const t = String(text ?? "").trim(), f = idea.facts, has = (s) => String(s).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2).some((w) => t.toLowerCase().includes(w)); if (!t || t.length > 480 || t.split(/(?<=[.!?])\s+/).length > 4 || DONE.test(t) || /\?/.test(t)) return false;
   if (unknownNumbers(t, allowed([f], idea.kind === "kind.word" ? [f.his_words] : [], now)).length) return false; const num = (n) => new RegExp(`(?<![\\d.])${String(n).replace(".", "\\.")}(?![\\d]|\\.\\d)`).test(t.replace(/(?<=\d),(?=\d{3})/g, ""));
   if (idea.kind === "kind.word") return t.length < 200 && /\w+\W+\w+/.test(t) && !/^\W*(ok|okay|noted|done|saved)\b/i.test(t) && t.split(/(?<=[.!])\s+/).length <= 2 && !ADVICE.test(t);
-  if (idea.kind === "next.waiting") return has(idea.title) && t.split(/(?<=[.!])\s+/).length <= 2;
+  if (idea.kind === "next.waiting") return has(idea.title) && !/\b(?:done|finished|completed|behind you|over|passed|out of the way|taken care of)\b/i.test(t) && t.split(/(?<=[.!])\s+/).length <= 2;
   if (idea.kind === "budget.passed") return num(f.spent) && num(f.amount);
   if (idea.kind === "calendar.overlap") return has(f.new_entry.title) && has(f.overlaps.title);
   const stays = (f.stays_as_it_is ?? []).map((b) => b.title), names = (x, title) => title.toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length > 3 && !/^(?:with|appointment|session)$/.test(w)).some((w) => x.toLowerCase().includes(w));

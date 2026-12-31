@@ -6,7 +6,7 @@ export const ITEM_STATUS = ["planned", "paid", "corrected", "refunded"];
 // Owner file per owner agent (state folder of that agent).
 export const OWNER_FILE = { cho: "health-plan.md", clo: "lifestyle.md", cfo: "budget.md" };
 // Plain records (record.logged) go to the owner's record file; for the CFO that is the investments file.
-export const RECORD_FILE = { cho: "health-plan.md", clo: "lifestyle.md", cfo: "investments.md" };
+export const RECORD_FILE = { cho: "health-plan.md", clo: "lifestyle.md", cfo: "investments.md", cos: "open-items.md" };   // cos: what is open and has no date (handover 70)
 export const LIMITS = { retries: 2, wakeMs: 120000 };
 
 // Who may request a record (design section 6). Returns null when allowed, else a short message.

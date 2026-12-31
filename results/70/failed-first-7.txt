@@ -1,0 +1,85 @@
+✖ 70-7 his amount without a currency goes to the model with its worth in US dollars, so that it can doubt (400.791886ms)
+✖ 70-7 a bare 'dollars' right after a save, a budget by another form of its name, the side after a kind word, no name with a comma (684.123807ms)
+✖ 70-7 two numbers of two in one record: his own is not lost; 'after walking Rocky: 183' and 'my trainer measured my waist' are his (953.711531ms)
+✖ 70-7 a show he goes with is planned: nobody asks for the season (393.675128ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2591.024586
+
+✖ failing tests:
+
+test at app/tests/ourmistakes.test.js:164:1
+✖ 70-7 his amount without a currency goes to the model with its worth in US dollars, so that it can doubt (400.791886ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /850 pesos are about 14 US dollars.*currency_doubt/. Input:
+  
+  '{"role":"user","content":"Now: Wednesday 2026-12-30 12:00 AST (America/Santo_Domingo). Coming: Thu 2026-12-31, Fri 2027-01-01, Sat 2027-01-02, Sun 2027-01-03, Mon 2027-01-04, Tue 2027-01-05, Wed 2027-01-06.\\nChannel: money\\nbought the new iphone for $850\\n(His budgets: weekly grocery budget; monthly eating-out budget. A purchase that belongs to one of them gets that name in budget.)"}'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:165:136)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"role":"user","content":"Now: Wednesday 2026-12-30 12:00 AST (America/Santo_Domingo). Coming: Thu 2026-12-31, Fri 2027-01-01, Sat 2027-01-02, Sun 2027-01-03, Mon 2027-01-04, Tue 2027-01-05, Wed 2027-01-06.\\nChannel: money\\nbought the new iphone for $850\\n(His budgets: weekly grocery budget; monthly eating-out budget. A purchase that belongs to one of them gets that name in budget.)"}',
+    expected: /850 pesos are about 14 US dollars.*currency_doubt/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:168:1
+✖ 70-7 a bare 'dollars' right after a save, a budget by another form of its name, the side after a kind word, no name with a comma (684.123807ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'I could not finish: the model did not answer. Nothing was recorded.'
+  - 'Changed: laptop, 1200 DOP to 1200 USD'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:169:183)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'I could not finish: the model did not answer. Nothing was recorded.',
+    expected: 'Changed: laptop, 1200 DOP to 1200 USD',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:175:1
+✖ 70-7 two numbers of two in one record: his own is not lost; 'after walking Rocky: 183' and 'my trainer measured my waist' are his (953.711531ms)
+  AssertionError [ERR_ASSERTION]: weighed myself after walking Rocky: 183
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:178:240)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: pet care: weight, Rocky, 183',
+    expected: /Saved: body measurements/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:180:1
+✖ 70-7 a show he goes with is planned: nobody asks for the season (393.675128ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Saved: tv shows: Fargo, planned/. Input:
+  
+  'Not saved yet: tv shows. I still need the season and the episode'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:181:197)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Not saved yet: tv shows. I still need the season and the episode',
+    expected: /Saved: tv shows: Fargo, planned/,
+    operator: 'match',
+    diff: 'simple'
+  }

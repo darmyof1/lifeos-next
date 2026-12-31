@@ -92,7 +92,7 @@ test("65-4 no codes in a line; a list of kinds of things saves nothing and he is
 });
 
 test("65-5 a correction in his very next message is done at once, for one record and one value; else as before", async () => {
-  const h = home(), phone = () => send(h, "$850", [callsOf(buy("iPhone 18 Pro Max", 850, { currency: "USD" })), say("OK")], { channel: "money" }), M = { channel: "money" };
+  const h = home(), phone = () => send(h, "850 dollars", [callsOf(buy("iPhone 18 Pro Max", 850, { currency: "USD" })), say("OK")], { channel: "money" }), M = { channel: "money" };
   await phone(); const r = await send(h, "sorry i meant to say 860", [], M); assert.equal(r.reply, "Changed: iPhone 18 Pro Max, 850 to 860 USD"); assert.equal((await look(h, { view: "spent" })).totals.USD, 860); assert.equal((await send(h, "no, 870", [], M)).reply, "Changed: iPhone 18 Pro Max, 860 to 870 USD"); await send(h, "undo that", [], M); assert.equal((await look(h, { view: "spent" })).totals.USD, 860);
   const k = home(); await send(k, "slept 3 hours", [callsOf(rec("sleep", "Slept 3 hours")), say("OK"), say("")]); assert.match((await send(k, "sorry, I meant 4")).reply, /^Changed: sleep, 3 to 4/); const s = await look(k, { view: "numbers", item: "sleep" }); assert.equal(s.count, 1); assert.equal(s.newest.value, 4);
   await send(k, "dentist", [callsOf(cal("Dentist", ast(4) + " 10:00")), say("OK")]); assert.equal((await send(k, "sorry, 11 am")).reply, `Changed: Dentist, ${ast(4)} 10:00 to ${ast(4)} 11:00`);

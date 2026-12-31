@@ -1,5 +1,6 @@
 import { PLAIN as PLAIN_UNIT } from "./units.js";
 import { titleOf } from "./ceo.js";
+import { PLAIN_CURRENCY } from "./currency.js";
 import { hisWords, needWords } from "./hiswords.js";
 
 // The line the CEO reads about one publish (handover 59 point 4). Made by code from the stored event and the read-back result, never by the model.
@@ -10,14 +11,16 @@ export const keyFor = (p) => [p.type, p.owner ?? "", String(p.topic || p.item ||
 export const whenOf = (r) => (/ 00:00$/.test(r.start) && / 00:00$/.test(r.end ?? "") ? r.start.slice(0, 10) : r.start);
 export const RECORD_FILES = { cho: "health-plan.md", clo: "lifestyle.md", cfo: "investments.md" };
 
+const within = (a, b) => { const w = (s) => String(s).toLowerCase().split(/[^\p{L}\p{N}]+/u), have = w(b); return w(a).every((x) => have.includes(x)); };   // the budget "tea" of the purchase "tea" is not said twice
 export function describe(ev) {   // what a stored event holds, in words
   const f = ev.fields;
-  if (ev.type === "purchase.recorded") return `${ev.item}, ${money(f)}, ${ev.status} (${f.topic ? f.topic : base({ clo: "lifestyle.md", cho: "health-plan.md" }[f.owner])} and budget)`;
+  if (ev.type === "purchase.recorded") return `${ev.item}, ${money(f)}, ${ev.status} (${f.topic ? f.topic : base({ clo: "lifestyle.md", cho: "health-plan.md" }[f.owner])} and budget${f.budget && f.budget !== "none" && !within(f.budget, ev.item) ? " " + f.budget : ""})`;
   if (ev.type === "budget.set") return `budget ${ev.item}, ${money(f)} per ${f.period ?? "week"}`;
   if (ev.type === "owner.changed") return `${ev.item} moved to ${String(f.to_owner).toUpperCase()}`;
   if (ev.type === "topic.created") return `new topic ${f.name} with ${f.def ? f.def.fields.map((x) => x.name).join(", ") + (f.required?.length ? ` (required: ${f.required.join(", ")})` : "") : "columns " + f.columns}`;
   if (ev.type === "topic.field_added") return `new field ${f.field.name} in ${f.name}`;
   if (ev.type === "record.logged") {
+    if (f.owner === "cos") return `open: ${ev.item}`;
     if (f.said) return `${f.topic}: ${f.said}`;
     if (f.values) return `${f.topic}: ${Object.values(f.values).join(", ")}`;
     return `${f.topic ? f.topic : base(f.file ?? RECORD_FILES[f.owner])}: ${ev.item}${f.note && f.note.trim().toLowerCase() !== String(ev.item).trim().toLowerCase() ? ", " + f.note : ""}`;
@@ -45,6 +48,9 @@ function lineFor(params, r, ev) {
     if (r.covered) return null; if (!r.ok) return { saved: false, key: "take", del: true, text: r.unfinished ? `Not taken back yet: it could not be written completely. I finish it by myself` : `Nothing was ${params.status === "put back" ? "put" : "taken"} back: ${hisWords(r.error, params, r)}` };
     return ev ? { saved: true, key: "take|" + ev.follows, del: true, text: `${ev.status === "put back" ? "Put back" : "Taken back"}: ${ev.fields.what}` } : null;
   }
+  if (r.ask_currency) return { saved: false, key: `${key}|${params.item}`, which: true, currency: r.ask_currency, text: `${r.ask_currency.amount} ${r.ask_currency.options.map((c) => PLAIN_CURRENCY[c] ?? c).join(" or ")}?` };   // the CEO, 2026-12-31
+  if (r.ask_who) return { saved: false, key, which: true, who: r.ask_who, text: `Who is ${r.ask_who.name}: a pet or a person?` };   // handover 70
+  if (ev?.type === "record.logged" && ev.fields.owner === "cos" && ev.status === "done" && r.ok) return { saved: true, key, text: `Done: ${ev.item}` };
   if (r.ask_unit) return { saved: false, key, which: true, unit: r.ask_unit, text: r.ask_unit.map((a) => `${a.value} ${PLAIN_UNIT[a.options[0]]} or ${PLAIN_UNIT[a.options[1]]}?`).join(" And ") };   // handover 66
   if (params.type === "setting.changed") return r.ok && ev ? { saved: true, key, text: `Remembered: ${ev.item} in ${PLAIN_UNIT[ev.fields.unit]} when you name no unit` } : null;
   if (r.ask_which) return { saved: false, key, which: true, text: r.ask_which };
