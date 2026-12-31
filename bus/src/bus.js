@@ -19,7 +19,7 @@ import { MANY, ASKS_PAST } from "./ceo.js";
 import { currencyOf } from "./currency.js";
 import { whose } from "./whose.js";
 import { sleepHours, series, periodOf, daysBetween, round } from "./numbers.js";
-import { loadDef as loadDefFile, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields, saysPlan } from "./topicdef.js";
+import { loadDef as loadDefFile, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields, saysPlan, numbersIn } from "./topicdef.js";
 
 const brief = (ev) => (ev.type.startsWith("imported.") ? { event_id: ev.id, type: ev.type, item: ev.item, status: ev.status, date: ev.fields.date ?? null, amount: ev.fields.amount, currency: ev.fields.currency, owner: ev.fields.owner, line: ev.fields.sources?.[0]?.text?.slice(0, 300) } : { event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
@@ -248,6 +248,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
         const last = store.search({ item: ev.item, type: "purchase.recorded", named: true, limit: 100 }).filter((e) => e.state === "done" && ["paid", "planned"].includes(e.status) && e.request_id !== ev.request_id).sort((a, b) => a.ts - b.ts || a.seq - b.seq).pop(), was = last && nowOf(last).currency;
         if (was ? was !== "DOP" : p.currency_doubt === true) doubt = { amount: ev.fields.amount, options: ["DOP", was ?? "USD"] };
       }
+    }
+    if (ev.type === "purchase.recorded" && ev.status === "paid" && !ev.new && ctx?.ceoMessage != null && !ctx.confirmed && !numbersIn([ctx.ceoMessage]).has(ev.fields.amount) && !/\b(?:again|another|one more|also|same|two|twice|otra|otro)\b/i.test(ctx.ceoMessage)) {   // "the Honda", after "rotated the tires, cost 1,500": he names no price, so it is the purchase that stands there already (handover 71)
+      const was = store.search({ item: ev.item, type: "purchase.recorded", status: "paid", named: true, limit: 20 }).find((e) => e.state === "done" && !e.type.startsWith("imported.") && e.request_id !== ev.request_id && now() - e.ts < 3600000 && nowOf(e).amount === ev.fields.amount && !store.gone().has(e.id));
+      if (was) return { ok: true, covered: true, event_id: was.id, state: "done", note: "this purchase is saved already, from his message before; nothing was added" };
     }
     if (ev.type === "purchase.recorded") {   // the budget it belongs to: the one the model names, when he has it; else the one whose words are in the name
       const all = currentBudgets(), b = ev.fields.budget && all.find((x) => x.key === budgetKey(ev.fields.budget)), none = /^(?:none|no budget)$/i.test(ev.fields.budget ?? ""), fits = ["paid", "planned"].includes(ev.status) ? all.find((x) => fitsBudget(x, ev.item)) : null;

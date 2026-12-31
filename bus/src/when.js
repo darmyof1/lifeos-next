@@ -37,9 +37,17 @@ export function daysSaid(message, today, oldDay = null) {
   if (oldDay && days.size > 1) days.delete(oldDay);   // "move it from Monday to Wednesday"
   return { days, named: named && days.size > 0 };
 }
+// "a meeting with boss at 10:30 am": a time and no day (handover 71). Today when it is still to come, else tomorrow. null for a move, a day, the past or no order
+const CLOCK = /\b(?:at\s+)?(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\b|\b(?:at\s+)?(\d{1,2}):(\d\d)\b/gi, WANTS = /\b(?:schedule|book|add|set up|put|plan|create|agenda|reserve)\b/i, NO_ORDER = /\b(?:move|change|make it|push|reschedule|instead|postpone|every|each|daily|weekly|delete|cancel|remove)\b|\?\s*$/i;
+export function timeOnly(message, nowMs) {
+  const s = String(message ?? ""), now = new Date(nowMs - 4 * 3600000).toISOString().slice(0, 16), today = now.slice(0, 10), l = [...s.matchAll(CLOCK)]; if (!l.length || l.length > 2 || !WANTS.test(s) || NO_ORDER.test(s) || SAYS_PAST.test(s) || daysSaid(s, today).named) return null;
+  const m = l[0], h = m[3] ? (+m[1] % 12) + (/p/i.test(m[3]) ? 12 : 0) : +m[4], t = `${String(h).padStart(2, "0")}:${m[2] ?? m[5] ?? "00"}`; if (h > 23) return null;
+  return { time: t, day: t > now.slice(11) ? today : addDays(today, 1) };
+}
 // null when the start is fine, else { error for the model, right: the day(s) it should be }
 export function checkStart({ message, start, end = null, allDay = false, nowMs, oldDay = null }) {
   const now = new Date(nowMs - 4 * 3600000).toISOString().slice(0, 16).replace("T", " "), today = now.slice(0, 10), day = start.slice(0, 10), { days, named } = daysSaid(message, today, oldDay);
+  const only = !oldDay && !allDay && timeOnly(message, nowMs); if (only) return day === only.day ? null : { passed: false, right: [only.day], error: `nothing was saved: he gave a time and no day, so it is ${dayName(only.day)} ${only.day}. Publish it again with that day.` };
   const fits = !named || days.has(day), before = allDay ? day < today : start < now, past = SAYS_PAST.test(message) && (!named || fits);
   const running = allDay && end && end.slice(0, 10) > today && named && fits;   // a trip that has begun and is not over
   const explicit = new RegExp(`\\b${day}\\b|\\b${day.slice(0, 4)}\\b`).test(String(message ?? "")) && fits;   // he gave the year himself
