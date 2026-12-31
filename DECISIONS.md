@@ -31,3 +31,5 @@ Short on purpose: one line per decision, newest last. Older history is in the re
 - 2026-12-30: The CEO approved a test of stronger AI models for Records, at most 2 USD.
 - 2026-12-30: The CEO: Records keeps `gpt-6-luna` as it is. More power does not repair instructions. The test (REPORT-69.md) showed no real difference between four models; most misses come from our own code.
 - 2026-12-30: The CEO: an amount without a currency is DOP. A currency he writes counts ("USD", "dollars", "US$", "EUR"). "$" alone is taken as US dollars, as in his "$850" for the phone; the Saved line always shows the currency, so he sees it.
+- 2026-12-31: The CEO: "$" alone means pesos (DOP), like an amount without a currency. US dollars only when he says so. In doubt the assistant asks. This replaces the line of 2026-12-30 about "$".
+- 2026-12-31: The CEO: he opens the pages of the CIO at a private web address (B). The page server listens only inside the VM; which door leads to it (an SSH tunnel first, then a private network or a public port with a login) is decided when the first page works.

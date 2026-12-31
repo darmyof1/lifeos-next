@@ -7,4 +7,6 @@
 - Invented data only
 - When finished: install on the test service, push, "70 READY"
 
-After that: handover 71, the CIO in its own channel. The planning chat writes it now. Do not start it.
+`HANDOVER-70.md`, part 2 (currency) was changed by the CEO on 2026-12-31: read it again.
+
+After that: `HANDOVER-71.md`, the CIO in its own channel. Do not start it before this file says so.

@@ -7,8 +7,12 @@ Seen with every model: "i will start Dune next", then "actually make it Dune Mes
 - The same for a move: "haircut friday at 4", then "make it saturday same time" is done at once, without "Reply yes". It is his rule from 2026-12-30 (his very next message, one thing saved, one value possible).
 - Not a replacement: "also Dune Messiah", "and then Dune Messiah". Both stay.
 
-## 2. Currency
-No currency: DOP. USD, US$, dollars, dolares, EUR, euros and so on: as he says. "$" alone: USD. "RD$", pesos: DOP. Code reads it from his own words and corrects the model. The Saved line always shows it.
+## 2. Currency (CHANGED by the CEO on 2026-12-31)
+- No currency, "$" alone, "RD$", pesos: DOP. He uses pesos most of the time.
+- USD, US$, dollars, dolares, EUR, euros and so on: as he says. Code reads it from his own words and corrects the model.
+- In doubt it asks, once, and saves nothing before: "850 pesos or US dollars?". Doubt means: no currency word, and the amount in pesos makes no sense for the thing ("$850" for a new phone), or the last price of the same thing was in another currency. The model says that it doubts; code asks. An everyday amount is never asked ("tea 500", "$300 for parking").
+- The Saved line always shows the currency. "Those were dollars" as his very next message changes it at once.
+- Test: his "$850" for the iPhone asks. Ten everyday amounts with "$" and ten without do not ask.
 
 ## 3. Whose number is it?
 "Bruno weighs 22 kg" once became a line in his own body list. A measurement with the name of a pet, a person or a thing never goes into his body list, his averages or his week. Code knows the names of the pets from the pet list. A name it does not know: ask once who that is.
