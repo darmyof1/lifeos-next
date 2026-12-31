@@ -35,3 +35,24 @@ The real orders of 2026-12-31 (invented data). The first number: minutes since t
 0.4 USD 0.0001
 0.0 HE: something for my Mondays => I'm on it.
 0.2 CIO: That is all for today: ten orders. I start this one tomorrow.
+8.9 CIO: This page starts your week: what is in the calendar, where your budgets stand, what is still open, and how money, sleep and training went last week. I assumed that a week runs from Monday to Sunday and that you want last week compared with the week before. Checked against your records: 13 numbers, all the same. / LINK/your-monday-page-draft / Say "yes" to keep it, "no" to put it away, or what to change.
+8.9 == something for my Mondays state draft min 8.9 n 1
+8.9 HE: yes => Kept: Your Monday page. I make it again after each save. / LINK/your-monday-page
+8.9 HE: a page about my books => I'm on it.
+13.5 CIO: Your books page shows what you are reading, what is waiting, what you finished month by month, and your stars. I assumed that lines with the same title are one book; money spent on books is left out, because your purchases do not say which ones are books. Checked against your records: 8 numbers, all the same; 15 more I cannot check. / LINK/my-books-draft / Say "yes" to keep it, "no" to put it away, or what to change.
+13.5 == a page about my books state draft min 4.6 n 1
+13.5 HE: yes => Kept: My books. I make it again after each save. / LINK/my-books
+13.5 HE: which pages do I have? => Spending by month, made at 03:47: LINK/spending-by-month / Over budget, made at 03:50: LINK/over-budget / Sleep and training, made at 03:56: LINK/sleep-and-training / Your Monday page, made at 04:06: LINK/your-monday-page / My books, made at 04:11: LINK/my-books
+13.5 USD 0.0001
+0.0 ==  state kept min 0.0 n 3
+0.1 HE: add last year => I'm on it.
+1.6 CIO: The page now also shows last year: its total, and each month of this year next to the same month of last year. A budget that is not passed now says how much is left. Checked against your records: 167 numbers, all the same. / LINK/spending-by-month-draft
+1.6 == add last year state draft min 1.5 n 4
+1.6 HE: yes => Kept: Spending by month. I make it again after each save. / LINK/spending-by-month
+1.6 ==  state kept min 0.0 n 1
+1.6 HE: a budget that is not passed must not say Over by 0.00 DOP => I'm on it.
+2.6 CIO: A budget that is not passed now says how much is left, also in the earlier months. "Over by" stands only where a budget is really passed. Checked against your records: 64 numbers, all the same. / LINK/over-budget-draft
+2.6 == a budget that is not passed must not say Over by 0.00 DOP state draft min 1.1 n 2
+2.6 HE: yes => Kept: Over budget. I make it again after each save. / LINK/over-budget
+2.6 HE: which pages do I have? => Spending by month, made at 04:13: LINK/spending-by-month / Over budget, made at 04:14: LINK/over-budget / Sleep and training, made at 03:56: LINK/sleep-and-training / Your Monday page, made at 04:06: LINK/your-monday-page / My books, made at 04:11: LINK/my-books
+2.6 USD 0.0002

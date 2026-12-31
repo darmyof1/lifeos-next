@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My books</title>
+<style>
+:root{--ink:#18242b;--soft:#56656e;--line:#dbe2e5;--bg:#f3f6f7;--ongoing:#1d6fa5;--planned:#d08a1d;
+--finished:#2f7d5b;--dropped:#8a6f7d;--other:#8b989f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+overflow-wrap:anywhere}
+main{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:2rem;line-height:1.15;margin:0}
+h2{font-size:1.25rem;line-height:1.3;margin:0 0 4px}
+h3{font-size:1rem;margin:0}
+p{margin:0 0 10px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 16px;margin-top:16px}
+.lead{font-size:1.1rem;margin:14px 0 0}
+.soft{color:var(--soft)}.small{font-size:.875rem}.nowrap{white-space:nowrap}
+.bar{display:flex;height:30px;gap:2px;border-radius:6px;overflow:hidden;margin:12px 0}
+.bar i{min-width:4px}
+.ongoing,.reading{background:var(--ongoing)}.planned,.wait{background:var(--planned)}.finished{background:var(--finished)}
+.dropped{background:var(--dropped)}.other,.none{background:var(--other)}
+.key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:18px;
+border-top:1px solid var(--line);padding-top:14px}
+.tiles b{display:block;font-size:1.75rem;line-height:1.2}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{padding:10px 0;border-top:1px solid var(--line)}
+.rows p{margin:4px 0 0}
+.line{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.line>span:first-child{min-width:0}.line>:last-child{text-align:right;flex-shrink:0}
+.track{height:8px;background:#e9eef0;border-radius:4px;margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:4px}
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px 28px;margin-top:12px}
+.years p{margin:0}
+svg{display:block;width:100%;height:auto;max-width:480px;margin-top:6px}
+svg text{font-size:11px;text-anchor:middle;fill:var(--soft)}svg .n{font-weight:700;fill:var(--ink)}
+svg .a{fill:#a9b4ba}.f{fill:var(--finished)}.z{fill:#c6d0d4}
+.star{color:#a86a00}
+.marks{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;margin-top:10px}
+.marks .track{margin:0;height:16px}
+details{margin-top:8px}summary{cursor:pointer;padding:8px 0;color:var(--ongoing);font-weight:600}
+.how ul{margin:6px 0 0;padding-left:20px}.how li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<header><h1>My books</h1><p class="soft">As of 31 Dec 2026</p><p class="lead">You are reading 3 books and 3 books are waiting to be read.</p></header>
+<section><h2>Where your books stand now</h2><div class="bar" aria-hidden="true"><i class="ongoing" style="flex:3 1 0"></i><i class="planned" style="flex:3 1 0"></i><i class="finished" style="flex:2 1 0"></i></div><ul class="key"><li><i class="ongoing"></i>Reading now: <b>3</b></li><li><i class="planned"></i>To read: <b>3</b></li><li><i class="finished"></i>Finished, not started again: <b>2</b></li><li><i class="dropped"></i>Dropped: <b>0</b></li></ul><div class="tiles"><div><b>1</b>finished in 2026 so far</div><div><b>2</b>finished at least once, all time</div><div><b>4.00 stars</b>average of 2 ratings, all time</div></div></section>
+<section><h2>Reading now</h2><p class="soft">The bar shows the days since you last wrote about the book. A long bar: still reading it, or finished or dropped?</p><ul class="rows"><li><div class="line"><span><strong>Salt Roads</strong> <span class="soft">Ines Calder</span></span><b class="nowrap">353 days</b></div><div class="track"><i class="reading" style="width:100.0%"></i></div><p class="soft small">reading since 12 Jan 2026</p></li><li><div class="line"><span><strong>Glass Harbor</strong> <span class="soft">Ines Calder</span></span><b class="nowrap">273 days</b></div><div class="track"><i class="reading" style="width:77.3%"></i></div><p class="soft small">reading since 2 Apr 2026</p></li><li><div class="line"><span><strong>The Overstory</strong> <span class="soft">Richard Powers</span></span><b class="nowrap">41 days</b></div><div class="track"><i class="reading" style="width:11.6%"></i></div><p class="soft small">reading since 20 Nov 2026</p></li></ul></section>
+<section><h2>To read</h2><p class="soft">The bar shows how long each book has been waiting, the longest first.</p><ul class="rows"><li><div class="line"><span><strong>The Ninth Lamp</strong> <span class="soft">Tomas Reyl</span></span><b class="nowrap">258 days</b></div><div class="track"><i class="wait" style="width:100.0%"></i></div><p class="soft small">on the list since 17 Apr 2026</p></li><li><div class="line"><span><strong>Crime and Punishment</strong> <span class="soft">author not recorded</span></span><b class="nowrap">1 day</b></div><div class="track"><i class="wait" style="width:0.4%"></i></div><p class="soft small">on the list since 30 Dec 2026</p></li><li><div class="line"><span><strong>The Trial</strong> <span class="soft">Franz Kafka</span></span><b class="nowrap">1 day</b></div><div class="track"><i class="wait" style="width:0.4%"></i></div><p class="soft small">on the list since 30 Dec 2026</p></li></ul></section>
+<section><h2>Books finished, month by month</h2><p class="soft">By the day you recorded the finish. A flat line means none recorded.</p><div class="years"><div><div class="line"><h3>2026 (not finished yet)</h3><b>1 book</b></div><p class="soft small">2025 up to the same day: 1 · average 4.00 stars</p><svg viewBox="0 0 360 104" role="img" aria-label="Books finished per month in 2026: Feb 1"><rect x="4" y="82" width="22" height="2" class="z"/><text x="15" y="99" class="m">Jan</text><rect x="34" y="20.0" width="22" height="64.0" rx="2" class="f"/><text x="45" y="15.0" class="n">1</text><text x="45" y="99" class="m">Feb</text><rect x="64" y="82" width="22" height="2" class="z"/><text x="75" y="99" class="m">Mar</text><rect x="94" y="82" width="22" height="2" class="z"/><text x="105" y="99" class="m">Apr</text><rect x="124" y="82" width="22" height="2" class="z"/><text x="135" y="99" class="m">May</text><rect x="154" y="82" width="22" height="2" class="z"/><text x="165" y="99" class="m">Jun</text><rect x="184" y="82" width="22" height="2" class="z"/><text x="195" y="99" class="m">Jul</text><rect x="214" y="82" width="22" height="2" class="z"/><text x="225" y="99" class="m">Aug</text><rect x="244" y="82" width="22" height="2" class="z"/><text x="255" y="99" class="m">Sep</text><rect x="274" y="82" width="22" height="2" class="z"/><text x="285" y="99" class="m">Oct</text><rect x="304" y="82" width="22" height="2" class="z"/><text x="315" y="99" class="m">Nov</text><rect x="334" y="82" width="22" height="2" class="z"/><text x="345" y="99" class="m">Dec</text></svg></div><div><div class="line"><h3>2025</h3><b>1 book</b></div><p class="soft small">average 4.00 stars</p><svg viewBox="0 0 360 104" role="img" aria-label="Books finished per month in 2025: Dec 1"><rect x="4" y="82" width="22" height="2" class="z"/><text x="15" y="99" class="m">Jan</text><rect x="34" y="82" width="22" height="2" class="z"/><text x="45" y="99" class="m">Feb</text><rect x="64" y="82" width="22" height="2" class="z"/><text x="75" y="99" class="m">Mar</text><rect x="94" y="82" width="22" height="2" class="z"/><text x="105" y="99" class="m">Apr</text><rect x="124" y="82" width="22" height="2" class="z"/><text x="135" y="99" class="m">May</text><rect x="154" y="82" width="22" height="2" class="z"/><text x="165" y="99" class="m">Jun</text><rect x="184" y="82" width="22" height="2" class="z"/><text x="195" y="99" class="m">Jul</text><rect x="214" y="82" width="22" height="2" class="z"/><text x="225" y="99" class="m">Aug</text><rect x="244" y="82" width="22" height="2" class="z"/><text x="255" y="99" class="m">Sep</text><rect x="274" y="82" width="22" height="2" class="z"/><text x="285" y="99" class="m">Oct</text><rect x="304" y="82" width="22" height="2" class="z"/><text x="315" y="99" class="m">Nov</text><rect x="334" y="20.0" width="22" height="64.0" rx="2" class="f"/><text x="345" y="15.0" class="n">1</text><text x="345" y="99" class="m">Dec</text></svg></div></div></section>
+<section><h2>Every book you finished</h2><p class="soft">The latest first. All of them have stars.</p><ul class="rows"><li><div class="line"><span><strong>Night Trains</strong> <span class="soft">Tomas Reyl</span></span><span><span class="star" aria-hidden="true">★★★★</span> <span class="nowrap">4 stars</span></span></div><p class="soft small">finished 21 Feb 2026</p></li><li><div class="line"><span><strong>The Paper Boat</strong> <span class="soft">Ines Calder</span></span><span><span class="star" aria-hidden="true">★★★★</span> <span class="nowrap">4 stars</span></span></div><p class="soft small">finished 3 Dec 2025</p></li></ul></section>
+<section><h2>How you rate them</h2><p class="soft">The latest stars of each book.</p><div class="marks"><span>4 stars</span><div class="track"><i class="planned" style="width:100.0%"></i></div><b>2 books</b></div></section>
+<section class="how"><h2>How this is counted</h2><ul class="small"><li>Everything comes from your reading list: 12 lines.</li><li>Lines with the same title are one book. Its newest line says how it stands now. A title written in two ways counts as two books.</li><li>A book you finish again later counts again. A second “finished” line straight after the first and within 30 days, for example to add stars, is the same finish.</li><li>The average uses every rating you recorded, so a book rated twice counts twice.</li><li>Money spent on books is not here: your purchases do not say which ones are books.</li></ul></section>
+</main>
+</body>
+</html>

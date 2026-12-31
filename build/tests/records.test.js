@@ -96,3 +96,4 @@ run("71-C14 what the Builder says about its invented files never reaches him: no
   await x.say("again", x.root()); await x.desk.round(); give(x, "p0001-02", { state: "cannot", text: "Last year (2027) cannot be added: your purchases begin on 9 January 2028." }); await x.desk.round(); await x.desk.round(); assert.match(x.last(), /do not hold what this needs/);
   const g = await x.act((b) => guide(b)); assert.match(g, /says nothing about what he has/); const s = await x.act((b) => sampleSet(b, 0).files), years = new Set(parseCsv(s["purchases.csv"]).map((r) => r.date.slice(0, 4)).filter(Boolean)); assert.ok(years.size >= 2, "the sample must hold last year too"); assert.ok(new Set(parseCsv(s["nights.csv"]).map((r) => r.date.slice(0, 4))).size >= 2);
 });
+run("71-C15 the guide says how to show a budget that is not passed", async (x) => { assert.match(await x.act((b) => guide(b)), /not passed.*never .?over by 0/i); });

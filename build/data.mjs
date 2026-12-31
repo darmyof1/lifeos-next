@@ -42,7 +42,7 @@ Days are YYYY-MM-DD, months YYYY-MM. An empty cell means: not recorded. Never gu
   - currency is DOP, USD or another code. There is no exchange rate: never add two currencies. Give each its own total. DOP is the normal one.
   - budget is the budget it belongs to, or empty. area is health or home. date can be empty: such a line is in the total of all time, in no month; say so on the page.
 - \`planned.csv\`: ${HEADS["planned.csv"].join(", ")}. Things to buy later. Not spent.
-- \`budgets.csv\`: ${HEADS["budgets.csv"].join(", ")}. The budget as it is today; for a budget per month use the same amount for the months before and say so. period_from and period_to: the days that count now.
+- \`budgets.csv\`: ${HEADS["budgets.csv"].join(", ")}. The budget as it is today; for a budget per month use the same amount for the months before and say so. period_from and period_to: the days that count now. On the page a budget that is not passed says how much is left, never "over by 0"; "over by" stands only at one that is passed. Leave the over_budget of such a budget out of facts.json.
 - \`nights.csv\`: date, hours. date is the day he told it (the morning after). A missing day was not recorded. A short night has less than 6 hours.
 - \`calendar.csv\`: ${HEADS["calendar.csv"].join(", ")}. Times are YYYY-MM-DD HH:MM.
 - \`open-items.csv\`: since, item. To do, without a day.
