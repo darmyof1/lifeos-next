@@ -17,7 +17,7 @@ const ast = (t) => new Date(t - 4 * HOUR).toISOString(), clockTime = (t, now) =>
 const flat = (s, n) => String(s ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n), MEASURE = /^[a-z][a-z_]{1,40}$/;
 
 // ---- his short words, read by code
-const tokens = (t) => String(t).toLowerCase().replace(/[’']/g, "'").split(/[^\p{L}']+/u).filter(Boolean);
+const tokens = (t) => String(t).toLowerCase().replace(/[\u2019']/g, "'").split(/[^\p{L}']+/u).filter(Boolean);
 const YES = new Set("yes yeah yep yup ok okay sure perfect great good si s\u00ed keep".split(" ")), SOFT = new Set("it this that is looks look love i like please thanks thank you very much nice the page one all so".split(" "));
 export const saysYes = (t) => { const w = tokens(t); return w.length > 0 && w.length <= 8 && !/[?\d]/.test(t) && (w.some((x) => YES.has(x)) || /\blove it\b/i.test(t)) && w.every((x) => YES.has(x) || SOFT.has(x)); };
 export const saysNo = (t) => /^\s*(?:no|nope|nah)(?:[\s,.!]+(?:thanks?|thank you|please|not this|i don'?t (?:want|need|like) (?:it|this)|forget (?:it|this)|(?:put|throw) (?:it|this) away|remove (?:it|this)|delete (?:it|this)))*[\s.!]*$/i.test(t) || /^\s*(?:please\s+)?(?:forget (?:it|this)|(?:put|throw) (?:it|this)(?: page)? away|(?:remove|delete|drop|cancel|stop) (?:it|this)(?: page)?)[\s.!]*$/i.test(t);
