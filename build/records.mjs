@@ -14,7 +14,7 @@ import { withBus } from "./open.mjs";
 
 const HOUR = 3600000, WAIT = Number(process.env.LIFEOS_BUILD_WAIT_MS || 12 * HOUR), AGAIN = Number(process.env.LIFEOS_BUILD_AGAIN_MS || HOUR), QUIET = 5 * 60000;
 const ast = (t) => new Date(t - 4 * HOUR).toISOString(), clockTime = (t, now) => (ast(t).slice(0, 10) === ast(now).slice(0, 10) ? ast(t).slice(11, 16) : `${ast(t).slice(11, 16)} on ${ast(t).slice(0, 10)}`);
-const flat = (s, n) => String(s ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n), MEASURE = /^[a-z][a-z_]{1,40}$/;
+const flat = (s, n) => String(s ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n), noNumbers = (s) => s.split(/(?<=[.!?])\s+/).filter((x) => !/\d/.test(x)).join(" "), MEASURE = /^[a-z][a-z_]{1,40}$/;
 
 // ---- his short words, read by code
 const tokens = (t) => String(t).toLowerCase().replace(/[\u2019']/g, "'").split(/[^\p{L}']+/u).filter(Boolean);
@@ -126,8 +126,8 @@ export function createDesk({ home, exchange = EXCHANGE, word = async () => null,
     const r = readJson(path.join(d, "result.json"), 20000) ?? {}, code = r.state === "done" ? readPlain(path.join(d, "make.py"), 1e6) : null;
     if (r.state === "questions" && Array.isArray(r.questions) && r.questions.length && !p.pending) { const q = r.questions.slice(0, 3).map((x) => flat(x, 300)).filter(Boolean); up(p.id, { state: "questions", asked: now() }); return say(p, `ask-${p.n}`, `${q.length === 1 ? q[0] : q.map((x, i) => `${i + 1}. ${x}`).join("\n")}\nAnswer in one message, or say "decide yourself".`); }
     if (r.state === "questions" && p.pending) { const t = p.pending; up(p.id, { pending: null }); return order(P(p.id), "answer", t); }
-    if (r.state === "cannot") { up(p.id, back(p).state === "failed" ? { state: "cannot" } : back(p)); return say(p, `cannot-${p.n}`, (flat(r.text, 500) || "Your records do not hold what this needs.") + stays(p)); }
-    if (r.state === "done" && code && Number.isInteger(r.version) && r.version > 0 && r.version < 1000) { put(p, `v${r.version}.py`, code); db.prepare("insert or ignore into version (project, v) values (?,?)").run(p.id, r.version); up(p.id, { base: r.version, summary: flat(r.summary, 400).split(/(?<=[.!?])\s+/).filter((s) => !/\d/.test(s)).join(" ") }); if (p.pending && p.kind !== "fix") { const t = p.pending; up(p.id, { pending: null }); return order(P(p.id), "change", t); } return up(p.id, { state: "check", try_v: r.version, box: 0 }); }
+    if (r.state === "cannot") { up(p.id, back(p).state === "failed" ? { state: "cannot" } : back(p)); return say(p, `cannot-${p.n}`, (noNumbers(flat(r.text, 500)) || "Your records do not hold what this needs.") + stays(p)); }
+    if (r.state === "done" && code && Number.isInteger(r.version) && r.version > 0 && r.version < 1000) { put(p, `v${r.version}.py`, code); db.prepare("insert or ignore into version (project, v) values (?,?)").run(p.id, r.version); up(p.id, { base: r.version, summary: noNumbers(flat(r.summary, 400)) }); if (p.pending && p.kind !== "fix") { const t = p.pending; up(p.id, { pending: null }); return order(P(p.id), "change", t); } return up(p.id, { state: "check", try_v: r.version, box: 0 }); }
     up(p.id, back(p)); say(p, `failed-${p.n}`, `I could not do it: ${flat(r.why, 120) || "something went wrong"}.${stays(p)}`);
   }
   function uniqueSlug(p, title) { const s = (slugOf(title).slice(0, 50).replace(/-+$/, "") || "page").replace(/-draft$/, ""); let t = s, i = 1; while (db.prepare("select 1 from project where slug = ? and id != ?").get(t, p.id)) t = `${s}-${++i}`; return t; }

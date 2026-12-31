@@ -10,3 +10,6 @@
 ✖ failing tests:
   AssertionError [ERR_ASSERTION]: /home/me/repo build/setup-build.sh: 1. What must be there
      STOP: this commit is not there.
+
+# failed first, real order: 'add last year' was answered with the dates of the invented sample
+4.6 CIO: Last year (2027) cannot be added, because no spending from 2027 is recorded: your purchases begin on 9 January 2028, and the three without a date could be from any time. If you record your 2027 purchases with their day, amount and currency, last year can be shown; if you keep recording from now on, next year can be comp

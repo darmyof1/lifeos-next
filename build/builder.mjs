@@ -65,7 +65,7 @@ async function test(code, id) {   // what is wrong with the program, in words fo
 const words = (f, max) => { const t = readPlain(f, 20000); return t && t.trim() ? t.trim().slice(0, max) : null; };
 const questionsIn = (t) => { const l = t.split("\n").map((x) => x.replace(/^\s*(?:[-*]|\d+[.)])\s*/, "").trim()).filter((x) => /\?/.test(x)); return (l.length ? l : [cut(t, 300)]).slice(0, 3).map((x) => cut(x, 300)); };
 // no number in what he reads from the CIO: it has seen only invented ones
-const plainSummary = (t) => (t ? t.replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).filter((s) => !/\d/.test(s)).slice(0, 2).join(" ").slice(0, 400) : "");
+const plainSummary = (t, n = 2) => (t ? t.replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).filter((s) => !/\d/.test(s)).slice(0, n).join(" ").slice(0, 400) : "");
 const FIX = /^[a-z0-9_ ().,:'-]{1,120}$/i;
 
 export async function work(id) {
@@ -92,7 +92,7 @@ export async function work(id) {
       let ok = await run(P[o.kind]()); const q = () => words(path.join(W, "questions.md"), 1500), no = () => words(path.join(W, "cannot.md"), 600);
       if (ok && o.kind === "new" && !fs.existsSync(make) && q()) { st.asked = true; save(sf, st); end = { state: "questions", questions: questionsIn(q()) }; }
       if (ok && !end && !fs.existsSync(make) && q()) { fs.rmSync(path.join(W, "questions.md")); ok = await run("No more questions. Decide yourself and build it now."); }
-      if (ok && !end && no()) end = { state: "cannot", text: cut(no(), 500) };
+      if (ok && !end && no()) end = { state: "cannot", text: plainSummary(no(), 4) || "Your records do not hold what this needs." };
       if (ok && !end) {
         const src = () => readPlain(make, 1e6); let bad = src() ? await test(src(), id) : ["There is no result/make.py."];
         if (bad.length) { ok = await run(`I tested result/make.py and it is not right yet.\n${bad.join("\n")}\nRepair it and test everything again.`); if (ok) bad = src() ? await test(src(), id) : ["There is no result/make.py."]; }
@@ -102,7 +102,7 @@ export async function work(id) {
       if (!end && late && !why) end = { state: "failed", why: "it was not finished in 30 minutes" };
       if (stopping) { save(tries, { n: n - 1 }); throw Object.assign(new Error("stop"), { code: "STOP" }); }
     } catch (e) { if (!["BOX", "NOLIMIT"].includes(e?.code)) throw e; why = "service"; log(`${id}: the closed box does not start`); } finally { door.close(); }
-    if (end) { const { code, ...x } = end; save(path.join(dir, `record-${id}.json`), { id, kind: o.kind, state: x.state, minutes: Math.round(used / 6000) / 10, runs, tries: n, repeated: again, use, door: door.log }); finish(id, { ...x, minutes: Math.round(used / 6000) / 10 }, code); fs.rmSync(before, { recursive: true, force: true }); fs.rmSync(tries, { force: true }); return; }
+    if (end) { const { code, ...x } = end; save(path.join(dir, `record-${id}.json`), { id, kind: o.kind, state: x.state, minutes: Math.round(used / 6000) / 10, runs, tries: n, repeated: again, use, door: door.log }); finish(id, { ...x, minutes: Math.round(used / 6000) / 10, runs, use: use.filter((u) => typeof u.utilization === "number").slice(-2) }, code); fs.rmSync(before, { recursive: true, force: true }); fs.rmSync(tries, { force: true }); return; }
     // not its fault: wait, then begin this order again from the state before it
     again += 1; if (why === "service" && again >= SERVICE_TRIES) { finish(id, { state: "failed", why: "Claude could not be reached" }); fs.rmSync(before, { recursive: true, force: true }); return; }
     const until = why === "limit" ? (limit ? limit * 1000 + 90000 : now() + 1800000) : why === "login" ? now() + 1800000 : now() + PAUSE * again; log(`${id}: ${why}; again later`); if (why !== "service") notice(id, { why, until: new Date(until).toISOString() }); used = 0; try { await wait(until - now()); } catch (e) { save(tries, { n: n - 1 }); throw e; }
