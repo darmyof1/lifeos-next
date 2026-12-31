@@ -1,0 +1,42 @@
+/* The one style of every page (the CEO, 2026-12-31). Put this text unchanged into <style>. Colors, letters and bars come only from here. */
+:root{--bg:#f4f5f3;--card:#fff;--ink:#1d2521;--soft:#56615b;--line:#dde2de;--track:#edf0ee;--main:#24775a;--light:#e3efe9;--second:#4577b5;--warn:#c98a1b;--bad:#b3402e;--warntext:#7d530a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:1.8rem;line-height:1.2;margin:0}
+h2{font-size:1.25rem;margin:0 0 12px}
+h3{font-size:1rem;margin:0 0 4px}
+p{margin:4px 0}
+.soft{color:var(--soft);font-size:.875rem}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bad{color:var(--bad);font-weight:650}
+.near{color:var(--warntext);font-weight:650}
+/* a white card for each part of the page */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 16px;margin:16px 0;min-width:0}
+/* the most important number, large and first; then the small ones */
+.top{background:var(--light);border-radius:8px;padding:14px 16px}
+.top .num{font-size:2rem;font-weight:700;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.tile{background:var(--bg);border-radius:8px;padding:12px 14px}
+.tile .num{font-size:1.3rem;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.two>.card{margin:0}
+/* THE graph: lying bars, one line each: name on the left, number on the right, the bar under them */
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0}
+.row .num{font-weight:650}
+.bar{grid-column:1/-1;position:relative;height:22px;background:var(--track);border-radius:4px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--main)}
+.bar i.second{background:var(--second)}
+.bar i.warn{background:var(--warn)}
+.bar i.over{background:var(--bad)}
+.bar i.open{background:repeating-linear-gradient(45deg,var(--main) 0 5px,#7fb39f 5px 10px)}
+.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.bar~.soft{grid-column:1/-1}
+.large .bar{height:40px}
+.large .row{font-size:1.1rem}
+/* a list of short lines */
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{padding:8px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0;color:var(--main);font-weight:600}
