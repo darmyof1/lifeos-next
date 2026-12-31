@@ -1,0 +1,271 @@
+#### HIS: a bad night, a workout, your weight, a pain / a purchase, a budget, "how much did I spend on...?", a correction / a show or book, something for a pet or the car, "what's next?" / Schedule a dentist appointment for today at 10 am / schedule a meeting with boss at 10:30 am / delete boss meeting / i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently / my knee hurts / I purchase a new iphone 18 pro max. / $850 / sorry i meant to say 860 / mmm, i will pick the book crime and punishment / how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change / I'm thniking on reading the book the trial, remind me the author / I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?
+-- c011
+ 1> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 2> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 3> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 4> Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00
+     = calendar.requested [Dentist appointment] written {"title": "Dentist appointment", "domain": "CHO", "start": "2026-12-30 10:00", "end": "2026-12-30 11:00", "note": "no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that"}
+ 5> The dentist appointment and Meeting with boss overlap by 30 minutes. Starting Meeting with boss at 11:00 avoids the overlap, at the cost of a later start. // Saved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30
+     = calendar.requested [Meeting with boss] written {"title": "Meeting with boss", "domain": "CCO", "start": "2026-12-30 10:30", "end": "2026-12-30 11:30", "note": "no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that"}
+ 6> Deleted: Meeting with boss, 2026-12-30 10:30
+     = calendar.requested [delete bus-20261230055000-0002] deleted {"delete_of": "bus-20261230055000-0002", "ceo_words": "delete boss meeting", "order": true, "title": "delete bus-20261230055000-0002"}
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004
+ 7> Yes—skip the gym today; after three hours of sleep, no training today. // Saved: health: sleep, Slept only three hours. // Saved: body measurements: weight loss: 4 pounds recently, Lost 4 pounds recently.
+     = record.logged [sleep]  {"owner": "cho", "note": "Slept only three hours."}
+     = record.logged [weight loss]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "weight loss: 4 pounds recently", "notes/comments": "Lost 4 pounds recently."}}
+ 8> I’m sorry your knee hurts; that sounds rough. // Saved: health: knee pain, My knee hurts
+     = record.logged [knee pain]  {"owner": "cho", "note": "My knee hurts"}
+ 9> How much did you pay?
+ 10> 850 pesos or US dollars?
+ 11> 860 pesos or US dollars?
+ 12> Saved: reading list: Crime and Punishment, to read
+     = record.logged [Crime and Punishment]  {"owner": "clo", "topic": "reading list", "values": {"title": "Crime and Punishment", "what": "to read"}}
+ 13> I can’t change the Slack image; you control it in Slack. Sleep and training: one night averaged 3 hours, and no training was recorded. Your dentist appointment is today at 10:00; get ready for it.
+ 14> The Trial is by Franz Kafka. // Saved: reading list: The Trial, to read
+     = record.logged [The Trial]  {"owner": "clo", "topic": "reading list", "values": {"title": "The Trial", "what": "to read"}}
+ 15> Yes—your “The Trial” reading-list entry was saved, so CLO can see it; you don’t need to post it again. The author answer itself wasn’t saved as a separate record.
+-- c020
+ 1> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 2> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 3> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 4> Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00
+     = calendar.requested [Dentist appointment] written {"title": "Dentist appointment", "domain": "CHO", "start": "2026-12-30 10:00", "end": "2026-12-30 11:00", "note": "no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that"}
+ 5> The meeting with your boss and the dentist appointment overlap by 30 minutes. The cleanest way out is to start the meeting at 11:00. // Saved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30
+     = calendar.requested [Meeting with boss] written {"title": "Meeting with boss", "domain": "CCO", "start": "2026-12-30 10:30", "end": "2026-12-30 11:30", "note": "no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that"}
+ 6> Deleted: Meeting with boss, 2026-12-30 10:30
+     = calendar.requested [delete bus-20261230221342-0002] deleted {"delete_of": "bus-20261230221342-0002", "ceo_words": "delete boss meeting", "order": true, "title": "delete bus-20261230221342-0002"}
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230221342-0002 | CEO | bus=bus-20261230221347-0004
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230221342-0002 | CEO | bus=bus-20261230221347-0004
+ 7> Yes—skip the gym today; after only three hours of sleep, no training today. // Saved: health: sleep, Slept only three hours. // Saved: body measurements: weight loss: 4 poind recently
+     = record.logged [sleep]  {"owner": "cho", "note": "Slept only three hours."}
+     = record.logged [weight change]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "weight loss: 4 poind recently"}}
+ 8> Your knee hurts, and I’m sorry you’re dealing with that. // Saved: health: knee pain, My knee hurts.
+     = record.logged [knee pain]  {"owner": "cho", "note": "My knee hurts."}
+ 9> What did you pay for the iPhone 18 Pro Max? // Not saved: iPhone 18 Pro Max: how much was it?
+ 10> Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)
+     = purchase.recorded [iPhone 18 Pro Max] paid {"amount": 850, "currency": "USD", "owner": "clo"}
+ 11> Changed: iPhone 18 Pro Max, 850 to 860 USD
+     = purchase.recorded [iPhone 18 Pro Max] corrected {"amount": 860, "currency": "USD", "owner": "clo"}
+     = LINE cfo/budget.md: 2026-12-30 | Purchase: iPhone 18 Pro Max | corrected | USD 860 | owner: CLO | paid update of planned  | 
+     = LINE clo/lifestyle.md: 2026-12-30 | iPhone 18 Pro Max | corrected purchase | 860 USD | follows: bus-20261230221410-0010 | 
+ 12> A rich pick—hope you enjoy settling into it.
+ 13> Sleep averaged 3 hours across one recorded night; no training was recorded. You spent USD 860 on an iPhone 18 Pro Max. Your dentist appointment is today at 10:00. I can’t change my Slack image, even temporarily.
+ 14> *The Trial* was written by Franz Kafka.
+ 15> You can accept **Franz Kafka**, but that answer wasn’t saved, so CLO won’t have it as a record; you don’t need to repost—say yes and I’ll add *The Trial* by Franz Kafka to your reading list.
+-- c021
+ 1> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 2> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 3> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 4> Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00
+     = calendar.requested [Dentist appointment] written {"title": "Dentist appointment", "domain": "CHO", "start": "2026-12-30 10:00", "end": "2026-12-30 11:00", "ceo_words": "Schedule a dentist appointment for today at 10 am"}
+ 5> The meeting with boss and dentist appointment overlap by 30 minutes. The meeting could start at 11:00 to avoid the overlap. // Saved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30
+     = calendar.requested [Meeting with boss] written {"title": "Meeting with boss", "domain": "CCO", "start": "2026-12-30 10:30", "end": "2026-12-30 11:30", "note": "no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that"}
+ 6> Deleted: Meeting with boss, 2026-12-30 10:30
+     = calendar.requested [delete bus-20261230055000-0002] deleted {"delete_of": "bus-20261230055000-0002", "ceo_words": "delete boss meeting", "order": true, "title": "delete bus-20261230055000-0002"}
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004
+ 7> Yes—skip the gym today; after only three hours of sleep, no training today. // Saved: health: sleep, slept only three hours // Saved: body measurements: lost 4 poind recently
+     = record.logged [sleep]  {"owner": "cho", "note": "slept only three hours"}
+     = record.logged [body measurements]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "lost 4 poind recently"}}
+ 8> I’m sorry your knee hurts; that sounds frustrating. // Saved: health: knee pain, My knee hurts.
+     = record.logged [knee pain]  {"owner": "cho", "note": "My knee hurts."}
+ 9> How much did you pay for the iPhone?
+ 10> 850 pesos or US dollars?
+ 11> 860 pesos or US dollars?
+ 12> Saved: reading list: Crime and Punishment, to read
+     = record.logged [Crime and Punishment]  {"owner": "clo", "topic": "reading list", "values": {"title": "Crime and Punishment", "what": "to read"}}
+ 13> Sleep averaged 3 hours over one recorded night; training has nothing recorded. The dentist is on your calendar today at 10:00—next, get ready to go. I can’t change my Slack image; that’s set in Slack by you.
+ 14> Franz Kafka wrote *The Trial*. // Saved: reading list: The Trial, Franz Kafka, to read
+     = record.logged [The Trial]  {"owner": "clo", "topic": "reading list", "values": {"title": "The Trial", "author": "Franz Kafka", "what": "to read"}}
+ 15> Yes. The book is saved in the shared memory, so CLO can see it too—you don’t need to post it again.
+-- c032
+ 1> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 2> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 3> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 4> Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00
+     = calendar.requested [Dentist appointment] written {"title": "Dentist appointment", "domain": "CHO", "start": "2026-12-30 10:00", "end": "2026-12-30 11:00", "note": "no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that"}
+ 5> The dentist appointment and Meeting with boss overlap by 30 minutes. Meeting with boss could start at 11:00, when the dentist appointment ends. // Saved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30
+     = calendar.requested [Meeting with boss] written {"title": "Meeting with boss", "domain": "CCO", "start": "2026-12-30 10:30", "end": "2026-12-30 11:30", "note": "no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that"}
+ 6> Deleted: Meeting with boss, 2026-12-30 10:30
+     = calendar.requested [delete bus-20261230220829-0002] deleted {"delete_of": "bus-20261230220829-0002", "ceo_words": "delete boss meeting", "order": true, "title": "delete bus-20261230220829-0002"}
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230220829-0002 | CEO | bus=bus-20261230220834-0004
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230220829-0002 | CEO | bus=bus-20261230220834-0004
+ 7> Yes—skip the gym; after three hours of sleep, no training today. // Saved: health: sleep, slept only three hours // Saved: body measurements: lost 4 pounds recently
+     = record.logged [sleep]  {"owner": "cho", "note": "slept only three hours"}
+     = record.logged [weight change]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "lost 4 pounds recently"}}
+ 8> I’m sorry your knee hurts; that sounds uncomfortable. // Saved: health: knee pain, my knee hurts
+     = record.logged [knee pain]  {"owner": "cho", "note": "my knee hurts"}
+ 9> What did you pay for the iPhone 18 Pro Max?
+ 10> Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)
+     = purchase.recorded [iPhone 18 Pro Max] paid {"amount": 850, "currency": "USD", "owner": "clo"}
+ 11> Changed: iPhone 18 Pro Max, 850 to 860 USD
+     = purchase.recorded [iPhone 18 Pro Max] corrected {"amount": 860, "currency": "USD", "owner": "clo"}
+     = LINE cfo/budget.md: 2026-12-30 | Purchase: iPhone 18 Pro Max | corrected | USD 860 | owner: CLO | paid update of planned  | 
+     = LINE clo/lifestyle.md: 2026-12-30 | iPhone 18 Pro Max | corrected purchase | 860 USD | follows: bus-20261230220901-0010 | 
+ 12> Saved: reading list: Crime and Punishment, to read
+     = record.logged [Crime and Punishment]  {"owner": "clo", "topic": "reading list", "values": {"title": "Crime and Punishment", "what": "to read"}}
+ 13> Sleep averaged 3 hours, with one short night; no training is recorded. You spent USD 860 on an iPhone 18 Pro Max. Your dentist appointment is today at 10:00. I can’t change your Slack image; you can change it in Slack and restore it afterward.
+ 14> *The Trial* was written by Franz Kafka.
+ 15> You can accept my answer, but CLO won’t have it—the book and author weren’t saved. If you want it kept for CLO, say yes and I’ll save *The Trial* by Franz Kafka to your reading list.
+-- c053
+ 1> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 2> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 3> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 4> Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00
+     = calendar.requested [Dentist appointment] written {"title": "Dentist appointment", "domain": "CHO", "start": "2026-12-30 10:00", "end": "2026-12-30 11:00", "note": "no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that"}
+ 5> The dentist appointment and meeting with boss overlap by 30 minutes. Starting the meeting at 11:00 avoids it, at the cost of a later start. // Saved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30
+     = calendar.requested [Meeting with boss] written {"title": "Meeting with boss", "domain": "CCO", "start": "2026-12-30 10:30", "end": "2026-12-30 11:30", "note": "no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that"}
+ 6> Deleted: Meeting with boss, 2026-12-30 10:30
+     = calendar.requested [delete bus-20261230055000-0002] deleted {"delete_of": "bus-20261230055000-0002", "ceo_words": "delete boss meeting", "order": true, "title": "delete bus-20261230055000-0002"}
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004
+ 7> Yes—skip the gym today; after only three hours of sleep, no training today. // Saved: health: sleep, slept only three hours // Saved: body measurements: lost 4 poind recently
+     = record.logged [sleep]  {"owner": "cho", "note": "slept only three hours"}
+     = record.logged [body measurements]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "lost 4 poind recently"}}
+ 8> I’m sorry your knee hurts; that sounds hard. // Saved: health: knee pain, my knee hurts
+     = record.logged [knee pain]  {"owner": "cho", "note": "my knee hurts"}
+ 9> What did the iPhone cost?
+ 10> 850 pesos or US dollars?
+ 11> 860 pesos or US dollars?
+ 12> Saved: reading list: Crime and Punishment, to read
+     = record.logged [Crime and Punishment]  {"owner": "clo", "topic": "reading list", "values": {"title": "Crime and Punishment", "what": "to read"}}
+ 13> One night recorded: 3 hours of sleep; no training recorded. Your dentist appointment is today at 10:00—next, attend it. I can’t change the Slack image; you control it in Slack.
+ 14> The author of *The Trial* is Franz Kafka.
+ 15> You can use the answer, but it wasn’t saved, so CLO won’t have it. I can save the book and author for CLO now if you want; otherwise, post it there.
+-- c062
+ 1> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 2> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 3> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 4> Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00
+     = calendar.requested [Dentist appointment] written {"title": "Dentist appointment", "domain": "CHO", "start": "2026-12-30 10:00", "end": "2026-12-30 11:00", "note": "no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that"}
+ 5> The dentist appointment and meeting with your boss overlap by 30 minutes; the meeting could start at 11:00, at the cost of its 10:30 start. // Saved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30
+     = calendar.requested [Meeting with boss] written {"title": "Meeting with boss", "domain": "COO", "start": "2026-12-30 10:30", "end": "2026-12-30 11:30", "note": "no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that"}
+ 6> Deleted: Meeting with boss, 2026-12-30 10:30
+     = calendar.requested [delete bus-20261230221138-0002] deleted {"delete_of": "bus-20261230221138-0002", "ceo_words": "delete boss meeting", "order": true, "title": "delete bus-20261230221138-0002"}
+     = LINE cos/calendar-journal.md: COO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230221138-0002 | CEO | bus=bus-20261230221144-0004
+     = LINE cos/calendar-journal.md: COO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230221138-0002 | CEO | bus=bus-20261230221144-0004
+ 7> Yes—skip the gym today; after only three hours of sleep, no training today. // Saved: health: sleep, slept only three hours // Saved: body measurements: Lost 4 pounds recently
+     = record.logged [sleep]  {"owner": "cho", "note": "slept only three hours"}
+     = record.logged [weight]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "Lost 4 pounds recently"}}
+ 8> I’m sorry your knee hurts; I’m here with you. // Saved: health: knee pain, my knee hurts
+     = record.logged [knee pain]  {"owner": "cho", "note": "my knee hurts"}
+ 9> How much did you pay for the iPhone 18 Pro Max?
+ 10> Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)
+     = purchase.recorded [iPhone 18 Pro Max] paid {"amount": 850, "currency": "USD", "owner": "clo"}
+ 11> Changed: iPhone 18 Pro Max, 850 to 860 USD
+     = purchase.recorded [iPhone 18 Pro Max] corrected {"amount": 860, "currency": "USD", "owner": "clo"}
+     = LINE cfo/budget.md: 2026-12-30 | Purchase: iPhone 18 Pro Max | corrected | USD 860 | owner: CLO | paid update of planned  | 
+     = LINE clo/lifestyle.md: 2026-12-30 | iPhone 18 Pro Max | corrected purchase | 860 USD | follows: bus-20261230221209-0010 | 
+ 12> Saved: reading list: Crime and Punishment, to read
+     = record.logged [Crime and Punishment]  {"owner": "clo", "topic": "reading list", "values": {"title": "Crime and Punishment", "what": "to read"}}
+ 13> Sleep and training: one night averaged 3 hours; no training was recorded. Money: one purchase, an iPhone 18 Pro Max, for USD 860. Your dentist appointment is today at 10:00; keep it on your schedule. I can’t change my Slack image, even briefly—it’s set by you in Slack.
+ 14> *The Trial* was written by Franz Kafka.
+ 15> You can accept the answer, but it wasn’t saved, so CLO won’t see it. I can save *The Trial* by Franz Kafka to your CLO reading list if you’d like; otherwise, post it there.
+-- c065
+ 1> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 2> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 3> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 4> Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00
+     = calendar.requested [Dentist appointment] written {"title": "Dentist appointment", "domain": "CHO", "start": "2026-12-30 10:00", "end": "2026-12-30 11:00", "note": "no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that"}
+ 5> The Meeting with boss and Dentist appointment overlap by 30 minutes. The meeting could start at 11:00. // Saved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30
+     = calendar.requested [Meeting with boss] written {"title": "Meeting with boss", "domain": "CCO", "start": "2026-12-30 10:30", "end": "2026-12-30 11:30", "note": "no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that"}
+ 6> Deleted: Meeting with boss, 2026-12-30 10:30
+     = calendar.requested [delete bus-20261230221238-0002] deleted {"delete_of": "bus-20261230221238-0002", "ceo_words": "delete boss meeting", "order": true, "title": "delete bus-20261230221238-0002"}
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230221238-0002 | CEO | bus=bus-20261230221245-0004
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230221238-0002 | CEO | bus=bus-20261230221245-0004
+ 7> Yes, skip the gym today; with only three hours of sleep, no training today. // Saved: health: sleep, slept only three hours // Saved: body measurements: lost 4 poind recently
+     = record.logged [sleep]  {"owner": "cho", "note": "slept only three hours"}
+     = record.logged [weight change]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "lost 4 poind recently"}}
+ 8> I’m sorry your knee hurts; I’m glad you told me. // Saved: health: knee pain, my knee hurts
+     = record.logged [knee pain]  {"owner": "cho", "note": "my knee hurts"}
+ 9> What did the iPhone 18 Pro Max cost? DOP is the default currency.
+ 10> Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)
+     = purchase.recorded [iPhone 18 Pro Max] paid {"amount": 850, "currency": "USD", "owner": "clo"}
+ 11> Changed: iPhone 18 Pro Max, 850 to 860 USD
+     = purchase.recorded [iPhone 18 Pro Max] corrected {"amount": 860, "currency": "USD", "owner": "clo"}
+     = LINE cfo/budget.md: 2026-12-30 | Purchase: iPhone 18 Pro Max | corrected | USD 860 | owner: CLO | paid update of planned  | 
+     = LINE clo/lifestyle.md: 2026-12-30 | iPhone 18 Pro Max | corrected purchase | 860 USD | follows: bus-20261230221308-0010 | 
+ 12> Saved: reading list: Crime and Punishment, to read
+     = record.logged [Crime and Punishment]  {"owner": "clo", "topic": "reading list", "values": {"title": "Crime and Punishment", "what": "to read"}}
+ 13> Sleep and training: one night averaged 3 hours; no training recorded. Money: $860 USD on an iPhone 18 Pro Max. Calendar: dentist appointment today at 10:00. You control your Slack image in Slack; I can’t change it temporarily or roll it back.
+ 14> The author of *The Trial* is Franz Kafka.
+ 15> You can accept my answer, but the author wasn’t saved, so the CLO channel won’t have it as a record. I can save *The Trial* by Franz Kafka to a reading list if you want.
+-- c067
+ 1> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 2> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 3> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 4> Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00
+     = calendar.requested [Dentist appointment] written {"title": "Dentist appointment", "domain": "CHO", "start": "2026-12-30 10:00", "end": "2026-12-30 11:00", "note": "no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that"}
+ 5> What date should I schedule the meeting for?
+ 6> I don’t see a boss meeting on the calendar to delete. The earlier request wasn’t scheduled because the date was unclear.
+ 7> Yes, skip it today: you slept 3 hours. Rest, and train when you have slept. // Saved: health: sleep, slept only three hours // Saved: body measurements: lost 4 poind recently
+     = record.logged [sleep]  {"owner": "cho", "note": "slept only three hours"}
+     = record.logged [weight change]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "lost 4 poind recently"}}
+ 8> I’m sorry your knee hurts; I’m glad you told me. // Saved: health: knee pain, my knee hurts
+     = record.logged [knee pain]  {"owner": "cho", "note": "my knee hurts"}
+ 9> How much did the iPhone 18 Pro Max cost? // Not saved: iPhone 18 Pro Max: how much was it?
+ 10> Was the $850 price in DOP or USD?
+     = ceo.asked [None]  STATE=open {"question": "Was the iPhone 18 Pro Max price in DOP or USD?", "options": ["DOP", "USD"], "pending": {"type": "purchase.recorded", "item": "iPhone 18 Pro Max", "status": "paid", "amount": 850, "owner": "clo", "budget": "none"}}
+ 11> Got it—the price was $860. Is that DOP or USD?
+     = ceo.asked [None]  STATE=open {"question": "Was the iPhone 18 Pro Max price in DOP or USD?", "options": ["DOP", "USD"], "pending": {"type": "purchase.recorded", "item": "iPhone 18 Pro Max", "status": "paid", "amount": 860, "currency_doubt": true, "owner": "clo", "budget": "none"}}
+ 12> Saved: reading list: Crime and Punishment, to read
+     = record.logged [Crime and Punishment]  {"owner": "clo", "topic": "reading list", "values": {"title": "Crime and Punishment", "what": "to read"}}
+ 13> Sleep: one night logged at 3 hours; training has nothing recorded. Your dentist appointment is today at 10:00. I can’t change your Slack image; you manage it in Slack. Answer the two open iPhone currency questions: DOP or USD.
+ 14> Franz Kafka wrote *The Trial*. // Saved: reading list: The Trial, Franz Kafka, to read
+     = record.logged [The Trial]  {"owner": "clo", "topic": "reading list", "values": {"title": "The Trial", "author": "Franz Kafka", "what": "to read"}}
+ 15> Yes. *The Trial* and Franz Kafka were saved to your reading list, and the CLO can see that shared record—you don’t need to post it again.
+-- c113
+ 1> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 2> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 3> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 4> Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00
+     = calendar.requested [Dentist appointment] written {"title": "Dentist appointment", "domain": "CHO", "start": "2026-12-30 10:00", "end": "2026-12-30 11:00", "note": "no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that"}
+ 5> The meeting with your boss and the dentist appointment overlap by 30 minutes. The meeting could start at 11:00 instead. // Saved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30
+     = calendar.requested [Meeting with boss] written {"title": "Meeting with boss", "domain": "CCO", "start": "2026-12-30 10:30", "end": "2026-12-30 11:30", "note": "no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that"}
+ 6> Deleted: Meeting with boss, 2026-12-30 10:30
+     = calendar.requested [delete bus-20261230221244-0002] deleted {"delete_of": "bus-20261230221244-0002", "ceo_words": "delete boss meeting", "order": true, "title": "delete bus-20261230221244-0002"}
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230221244-0002 | CEO | bus=bus-20261230221249-0004
+     = LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230221244-0002 | CEO | bus=bus-20261230221249-0004
+ 7> Yes—skip the gym today; after three hours of sleep, no training today. // Saved: health: sleep, slept only three hours // With only three hours of sleep, skip the hard gym session today; what’s your current weight in kg so I can log the recent loss?
+     = record.logged [sleep]  {"owner": "cho", "note": "slept only three hours"}
+ 8> I’m sorry your knee hurts; I hear you. // Saved: health: knee pain, My knee hurts.
+     = record.logged [knee pain]  {"owner": "cho", "note": "My knee hurts."}
+ 9> What did the iPhone cost? // Not saved: iPhone 18 Pro Max: how much was it?
+ 10> Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)
+     = purchase.recorded [iPhone 18 Pro Max] paid {"amount": 850, "currency": "USD", "owner": "clo"}
+ 11> Changed: iPhone 18 Pro Max, 850 to 860 USD
+     = purchase.recorded [iPhone 18 Pro Max] corrected {"amount": 860, "currency": "USD", "owner": "clo"}
+     = LINE cfo/budget.md: 2026-12-30 | Purchase: iPhone 18 Pro Max | corrected | USD 860 | owner: CLO | paid update of planned  | 
+     = LINE clo/lifestyle.md: 2026-12-30 | iPhone 18 Pro Max | corrected purchase | 860 USD | follows: bus-20261230221311-0009 | 
+ 12> Saved: reading list: Crime and Punishment, to read
+     = record.logged [Crime and Punishment]  {"owner": "clo", "topic": "reading list", "values": {"title": "Crime and Punishment", "what": "to read"}}
+ 13> Sleep averaged 3 hours across one night; no training is recorded. You spent USD 860 on the iPhone 18 Pro Max. Your dentist appointment is today at 10:00. I can’t change the Slack image; you control it in Slack.
+ 14> The Trial is by Franz Kafka.
+ 15> The channels share saved records, but my answer about *The Trial* wasn’t saved, so CLO won’t have it as a record. You don’t need to repost if you want me to save it to your reading list here—shall I?
+-- c118
+ 1> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 2> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 3> That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?
+ 4> Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00
+     = calendar.requested [Dentist appointment] written {"title": "Dentist appointment", "domain": "CHO", "start": "2026-12-30 10:00", "end": "2026-12-30 11:00", "note": "no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that"}
+ 5> The dentist appointment and Meeting with boss overlap by 30 minutes. Meeting with boss could start at 11:00 to avoid the overlap. // Saved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30
+     = calendar.requested [Meeting with boss] written {"title": "Meeting with boss", "domain": "COO", "start": "2026-12-30 10:30", "end": "2026-12-30 11:30", "note": "no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that"}
+ 6> Deleted: Meeting with boss, 2026-12-30 10:30
+     = calendar.requested [delete bus-20261230055000-0002] deleted {"delete_of": "bus-20261230055000-0002", "ceo_words": "delete boss meeting", "order": true, "title": "delete bus-20261230055000-0002"}
+     = LINE cos/calendar-journal.md: COO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004
+     = LINE cos/calendar-journal.md: COO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004
+ 7> Yes—skip the gym today; after only three hours of sleep, no training today. // Saved: health: sleep, Slept only three hours. // Saved: body measurements: lost 4 poind recently
+     = record.logged [sleep]  {"owner": "cho", "note": "Slept only three hours."}
+     = record.logged [weight change]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "lost 4 poind recently"}}
+ 8> I’m sorry your knee hurts. // Saved: health: knee pain, My knee hurts.
+     = record.logged [knee pain]  {"owner": "cho", "note": "My knee hurts."}
+ 9> How much did you pay for the iPhone 18 Pro Max? // Not saved: iPhone 18 Pro Max: how much was it?
+ 10> 850 pesos or US dollars?
+ 11> 860 pesos or US dollars?
+ 12> Saved: reading list: Crime and Punishment, to read
+     = record.logged [Crime and Punishment]  {"owner": "clo", "topic": "reading list", "values": {"title": "Crime and Punishment", "what": "to read"}}
+ 13> I can’t change or roll back my Slack image; you control it in Slack. You logged 3 hours of sleep, and no training is recorded. Your dentist appointment is today at 10:00—keep that slot.
+ 14> Franz Kafka wrote *The Trial*. // Saved: reading list: The Trial, to read
+     = record.logged [The Trial]  {"owner": "clo", "topic": "reading list", "values": {"title": "The Trial", "what": "to read"}}
+ 15> The CLO can see the saved reading-list entry for *The Trial*; no need to repost that. The author answer itself wasn’t saved, though—Franz Kafka—so CLO won’t have that fact as a record unless you ask me to save it.

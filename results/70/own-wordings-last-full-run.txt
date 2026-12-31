@@ -1,0 +1,7 @@
+
+## choice+070 run 1 ["mmm, i will pick the book crime and punishment"]
+  missing:   wrong: A:.*Not saved
+  Not saved: Crime and Punishment: how much was it? // Saved: reading list: Crime and Punishment, to read
+  R:record.logged clo reading list Crime and Punishment {"title":"Crime and Punishment","what":"to read"} 
+
+ 260 conversations, not as wanted: 1 {"mind +":[20,0],"budget +":[20,0],"mind -":[20,0],"currency +":[20,0],"whose +":[20,0],"choice +":[20,1],"budget -":[20,0],"open +":[20,0],"currency -":[40,0],"whose -":[20,0],"choice -":[20,0],"open -":[20,0]}

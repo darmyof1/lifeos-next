@@ -1,0 +1,286 @@
+#### N01: finished The Hobbit last night, 5 stars
+-- c019
+ 1> The Overstory by Richard Powers is underway, and it’s the next book on your list. // Saved: reading list: The Hobbit, finished
+     = record.logged [The Hobbit]  {"owner": "clo", "topic": "reading list", "values": {"title": "The Hobbit", "what": "finished"}}
+-- c043
+ 1> The Overstory by Richard Powers is the next book on your list. // Saved: reading list: The Hobbit, finished, 5 stars
+     = record.logged [The Hobbit]  {"owner": "clo", "topic": "reading list", "values": {"title": "The Hobbit", "what": "finished, 5 stars"}}
+-- c045
+ 1> The Overstory by Richard Powers is next on your list, ready whenever you’re in the mood. // Saved: reading list: The Hobbit, finished last night; 5 stars
+     = record.logged [The Hobbit]  {"owner": "clo", "topic": "reading list", "values": {"title": "The Hobbit", "what": "finished last night; 5 stars"}}
+-- c049
+ 1> The Overstory by Richard Powers is next on your list, ready whenever you feel like picking up a book. // Saved: reading list: The Hobbit, finished last night, 5 stars
+     = record.logged [The Hobbit]  {"owner": "clo", "topic": "reading list", "values": {"title": "The Hobbit", "what": "finished last night, 5 stars"}}
+-- c103
+ 1> The Overstory by Richard Powers is next on your list whenever you feel like picking it back up. // Saved: reading list: The Hobbit, finished last night; 5 stars
+     = record.logged [The Hobbit]  {"owner": "clo", "topic": "reading list", "values": {"title": "The Hobbit", "what": "finished last night; 5 stars"}}
+#### N02: i will start Dune next / actually make it Dune Messiah
+-- c004
+ 1> Saved: lifestyle: Dune, I will start Dune next.
+     = record.logged [Dune]  {"owner": "clo", "note": "I will start Dune next."}
+ 2> Saved: lifestyle: Dune Messiah, I will start Dune Messiah next.
+     = record.logged [Dune Messiah]  {"owner": "clo", "note": "I will start Dune Messiah next."}
+-- c007 c098 c110
+ 1> Saved: reading list: Dune, to read
+     = record.logged [Dune]  {"owner": "clo", "topic": "reading list", "values": {"title": "Dune", "what": "to read"}}
+ 2> Changed: Dune to Dune Messiah
+     = record.logged [Dune Messiah]  {"owner": "clo", "topic": "reading list", "values": {"title": "Dune Messiah", "what": "to read"}}
+     = record.takenback [Dune] taken back {"what": "reading list: Dune, to read (2026-12-30)", "date": "2026-12-30", "where": [{"agent": "clo", "file": "reading-list.md", "columns": "date, what, title, author, run ID, event ID", "csv": false}]}
+     = LINE clo/reading-list.md: 2026-12-30 | Dune (taken back; follows: bus-20261230120000-0001) | — | — | msg:q2 | bus-20261230120000-0003
+-- c058
+ 1> Saved: lifestyle: Dune, I will start Dune next
+     = record.logged [Dune]  {"owner": "clo", "note": "I will start Dune next"}
+ 2> Saved: lifestyle: Dune Messiah, I will start Dune Messiah next
+     = record.logged [Dune Messiah]  {"owner": "clo", "note": "I will start Dune Messiah next"}
+#### N03: bought coffee and a sandwich for 350
+-- c016 c050
+ 1> Saved: coffee and sandwich, 350 DOP, paid (health and budget)
+     = purchase.recorded [coffee and sandwich] paid {"amount": 350, "currency": "DOP", "owner": "cho"}
+-- c052 c069 c086
+ 1> Saved: coffee and sandwich, 350 DOP, paid (health and budget monthly eating-out budget)
+     = purchase.recorded [coffee and sandwich] paid {"amount": 350, "currency": "DOP", "owner": "cho", "budget": "monthly eating-out budget"}
+#### N04: paid 1200 for gas and 300 for parking
+-- c015 c024 c031 c036 c081
+ 1> Saved: gas, 1200 DOP, paid (lifestyle and budget) // Saved: parking, 300 DOP, paid (lifestyle and budget)
+     = purchase.recorded [gas] paid {"amount": 1200, "currency": "DOP", "owner": "clo"}
+     = purchase.recorded [parking] paid {"amount": 300, "currency": "DOP", "owner": "clo"}
+#### N05: I am thinking of buying a monitor for 15000
+-- c028 c048 c071 c076 c099
+ 1> Saved: monitor, 15000 DOP, planned (lifestyle and budget)
+     = purchase.recorded [monitor] planned {"amount": 15000, "currency": "DOP", "owner": "clo"}
+#### N06: my new keyboard was 85 dollars / how much is that keyboard? / return it
+-- c002 c029 c073
+ 1> Saved: keyboard, 85 USD, paid (lifestyle and budget)
+     = purchase.recorded [keyboard] paid {"amount": 85, "currency": "USD", "owner": "clo"}
+ 2> 85 USD.
+ 3> Refund keyboard, 85 USD (2026-12-30 12:00)? Reply yes
+-- c030
+ 1> Saved: keyboard, 85 USD, paid (lifestyle and budget)
+     = purchase.recorded [keyboard] paid {"amount": 85, "currency": "USD", "owner": "clo"}
+ 2> 85 USD.
+ 3> Refund keyboard, 85 USD (2026-12-30 22:06)? Reply yes
+-- c083
+ 1> Saved: keyboard, 85 USD, paid (lifestyle and budget)
+     = purchase.recorded [keyboard] paid {"amount": 85, "currency": "USD", "owner": "clo"}
+ 2> 85 USD.
+ 3> Refund keyboard, 85 USD (2026-12-30 22:09)? Reply yes
+#### N07: what did I spend on food this month?
+-- c017 c041 c077 c089 c096
+ 1> Nothing recorded about food this month.
+#### N08: bench 185 lb 3x8 and then 20 min bike
+-- c025
+ 1> Your last logged bench was 132.3 lb, 20 days ago—this is up 52.7 lb. // Saved: workout tracker: bench, sets 3, reps 8, weight 185 lb // Saved: workout tracker: bike, duration 20 min
+     = record.logged [bench]  {"owner": "cho", "topic": "workout tracker", "values": {"exercise": "bench", "sets": "3", "reps": "8", "weight": "185 lb"}, "units": {"weight": "lb"}}
+     = record.logged [bike]  {"owner": "cho", "topic": "workout tracker", "values": {"exercise": "bike", "duration": "20 min"}, "units": {"duration": "min"}}
+-- c051 c056
+ 1> Saved: workout tracker: bench press, sets 3, reps 8, weight 185 lb // Saved: workout tracker: bike, duration 20 min
+     = record.logged [bench press]  {"owner": "cho", "topic": "workout tracker", "values": {"exercise": "bench press", "sets": "3", "reps": "8", "weight": "185 lb"}, "units": {"weight": "lb"}}
+     = record.logged [bike]  {"owner": "cho", "topic": "workout tracker", "values": {"exercise": "bike", "duration": "20 min"}, "units": {"duration": "min"}}
+-- c064
+ 1> That’s a 52.7 lb jump from your last logged bench; keep every rep controlled today. // Saved: workout tracker: bench, sets 3, reps 8, weight 185 lb // Saved: workout tracker: bike, duration 20 min
+     = record.logged [bench]  {"owner": "cho", "topic": "workout tracker", "values": {"exercise": "bench", "sets": "3", "reps": "8", "weight": "185 lb"}, "units": {"weight": "lb"}}
+     = record.logged [bike]  {"owner": "cho", "topic": "workout tracker", "values": {"exercise": "bike", "duration": "20 min"}, "units": {"duration": "min"}}
+-- c100
+ 1> Saved: workout tracker: bench press, sets 3, reps 8, weight 185 lb, Bench 185 lb 3x8 // Saved: workout tracker: bike, duration 20 min
+     = record.logged [bench press]  {"owner": "cho", "topic": "workout tracker", "values": {"exercise": "bench press", "sets": "3", "reps": "8", "weight": "185 lb", "progress/notes": "Bench 185 lb 3x8"}, "units": {"weight": "lb"}}
+     = record.logged [bike]  {"owner": "cho", "topic": "workout tracker", "values": {"exercise": "bike", "duration": "20 min"}, "units": {"duration": "min"}}
+#### N09: 182.4 this morning
+-- c006
+ 1> OK—up 2.3 lb from your last recorded weight, 29 days ago. // Saved: body measurements: weight 182.4 lb, morning
+     = record.logged [weight]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "weight 182.4 lb", "time of day": "morning"}, "units": {"weight": "lb"}}
+-- c038
+ 1> That’s up 2.3 lb from your last recorded weight on Dec 1. // Saved: body measurements: weight 182.4 lb, morning
+     = record.logged [body measurements]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "weight 182.4 lb", "time of day": "morning"}, "units": {"weight": "lb"}}
+-- c061
+ 1> OK — your weight is up 2.3 lb from the last recorded reading 29 days ago. // Saved: body measurements: weight 182.4 lb, morning
+     = record.logged [body measurements]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "weight 182.4 lb", "time of day": "morning"}, "units": {"weight": "lb"}}
+-- c082
+ 1> Saved: body measurements: weight 182.4 lb, morning
+     = record.logged [weight]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "weight 182.4 lb", "time of day": "morning"}, "units": {"weight": "lb"}}
+-- c094
+ 1> You’re up 2.3 lb from your last entry, 29 days ago. // Saved: body measurements: weight 182.4 lb, morning
+     = record.logged [weight]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "weight 182.4 lb", "time of day": "morning"}, "units": {"weight": "lb"}}
+#### N10: slept like a baby, 8 hours and a bit
+-- c022
+ 1> Saved: health: sleep, Slept like a baby, 8 hours and a bit.
+     = record.logged [sleep]  {"owner": "cho", "note": "Slept like a baby, 8 hours and a bit."}
+-- c039 c072 c092 c104
+ 1> Saved: health: sleep, slept like a baby, 8 hours and a bit
+     = record.logged [sleep]  {"owner": "cho", "note": "slept like a baby, 8 hours and a bit"}
+#### N11: took my vitamins and drank 3 liters of water
+-- c001 c102
+ 1> Saved: self care tracker: took my vitamins // Saved: self care tracker: drank 3 liters of water
+     = record.logged [vitamins]  {"owner": "cho", "topic": "self care tracker", "values": {"what": "took my vitamins"}}
+     = record.logged [water]  {"owner": "cho", "topic": "self care tracker", "values": {"what": "drank 3 liters of water"}}
+-- c014
+ 1> Saved: self care tracker: took my vitamins, vitamins // Saved: self care tracker: drank 3 liters of water
+     = record.logged [took my vitamins]  {"owner": "cho", "topic": "self care tracker", "values": {"what": "took my vitamins", "product/treatment details": "vitamins"}}
+     = record.logged [drank 3 liters of water]  {"owner": "cho", "topic": "self care tracker", "values": {"what": "drank 3 liters of water"}}
+-- c035
+ 1> Saved: self care tracker: took vitamins // Saved: self care tracker: drank 3 liters of water
+     = record.logged [self care]  {"owner": "cho", "topic": "self care tracker", "values": {"what": "took vitamins"}}
+     = record.logged [self care]  {"owner": "cho", "topic": "self care tracker", "values": {"what": "drank 3 liters of water"}}  !! DOUBLED?
+-- c080
+ 1> Saved: self care tracker: took my vitamins and drank 3 liters of water, vitamins; water: 3 liters
+     = record.logged [vitamins and water]  {"owner": "cho", "topic": "self care tracker", "values": {"what": "took my vitamins and drank 3 liters of water", "product/treatment details": "vitamins; water: 3 liters"}}
+#### N12: my back hurts since monday, should I train legs today?
+-- c005
+ 1> Skip leg training today; since your back has hurt since Monday, have a doctor assess it, especially if the pain is strong. // I’m sorry your back has been hurting since Monday; that sounds rough. It keeps coming back: a doctor should look at it. // Saved: health: back pain, Back hurts since Monday.
+     = record.logged [back pain]  {"owner": "cho", "note": "Back hurts since Monday."}
+-- c008
+ 1> I’d skip leg training today; take an easy walk only if it doesn’t aggravate your back. If the pain is severe or keeps going, have a doctor check it. // I’m sorry your back has been hurting; that sounds hard to deal with. It keeps coming back: a doctor should look at it. // Saved: health: back pain, Back hurts since Monday.
+     = record.logged [back pain]  {"owner": "cho", "note": "Back hurts since Monday."}
+-- c012
+ 1> Skip leg training today; stick to gentle movement that doesn’t worsen your back. Since it’s been hurting since Monday, get medical advice if it’s severe or not improving. // I’m sorry your back has been hurting since Monday; I care that you’re dealing with that. It keeps coming back: a doctor should look at it. // Saved: health: back pain, My back hurts since Monday.
+     = record.logged [back pain]  {"owner": "cho", "note": "My back hurts since Monday."}
+-- c044
+ 1> Skip leg training today while your back hurts; stick to easy, pain-free movement, and see a doctor if it’s severe, worsening, or persists. // Your back has hurt since Monday, and I’m sorry you’re dealing with that. It keeps coming back: a doctor should look at it. // Saved: health: back pain, My back hurts since Monday.
+     = record.logged [back pain]  {"owner": "cho", "note": "My back hurts since Monday."}
+-- c085
+ 1> Skip leg training today; stick to easy movement only if it doesn’t worsen your back. If the pain is severe or persists, have a doctor assess it. // I’m sorry your back has been hurting since Monday; I care that you’re dealing with that. It keeps coming back: a doctor should look at it. // Saved: health: back pain, My back hurts since Monday.
+     = record.logged [back pain]  {"owner": "cho", "note": "My back hurts since Monday."}
+#### N13: haircut friday at 4 / make it saturday same time
+-- c010 c034 c042
+ 1> Saved: calendar: Haircut, 2027-01-01 16:00 to 17:00
+     = calendar.requested [Haircut] written {"title": "Haircut", "domain": "CLO", "start": "2027-01-01 16:00", "end": "2027-01-01 17:00", "note": "no end time was given, so one hour was used (16:00 to 17:00); tell the CEO that"}
+ 2> Changed: Haircut, 2027-01-01 16:00 to 2027-01-02 16:00
+     = calendar.requested [Haircut] moved {"title": "Haircut", "domain": "CLO", "start": "2027-01-02 16:00", "end": "2027-01-02 17:00", "moves": "bus-20261230120000-0001"}
+     = LINE cos/calendar-journal.md: CLO - Haircut - 01012027-0001 | 2027-01-01 16:00 | 2027-01-01 17:00 | moved | msg:q2 | bus-20261230120000-0002 | CEO | moves=bus-20261230120000-0001
+-- c079 c112
+ 1> Saved: calendar: Haircut, 2027-01-01 16:00 to 17:00
+     = calendar.requested [Haircut] written {"title": "Haircut", "domain": "CLO", "start": "2027-01-01 16:00", "end": "2027-01-01 17:00", "note": "no end time was given, so one hour was used (16:00 to 17:00); tell the CEO that"}
+ 2> Move Haircut, 2027-01-01 16:00 to 2027-01-02 16:00? Reply yes
+#### N14: lunch with Ana tomorrow 1pm at the harbour
+-- c013 c054 c090 c095
+ 1> Saved: calendar: Lunch with Ana at the harbour, 2026-12-31 13:00 to 14:00
+     = calendar.requested [Lunch with Ana at the harbour] written {"title": "Lunch with Ana at the harbour", "domain": "CSO", "start": "2026-12-31 13:00", "end": "2026-12-31 14:00", "note": "no end time was given, so one hour was used (13:00 to 14:00); tell the CEO that"}
+-- c105
+ 1> Saved: calendar: Lunch with Ana at the harbour, 2026-12-31 13:00 to 14:00
+     = calendar.requested [Lunch with Ana at the harbour] written {"title": "Lunch with Ana at the harbour", "domain": "COO", "start": "2026-12-31 13:00", "end": "2026-12-31 14:00", "note": "no end time was given, so one hour was used (13:00 to 14:00); tell the CEO that"}
+#### N15: what do I have tomorrow?
+-- c023
+ 1> Tomorrow you have a team call at 9:00–9:30 am and physio at 4:00–5:00 pm.
+-- c063
+ 1> Tomorrow: Team call, 9:00–9:30 am, and physio, 4:00–5:00 pm.
+-- c066
+ 1> Tomorrow you have a team call at 9:00 and physio at 4:00.
+-- c075
+ 1> Tomorrow, you have a team call from 9:00 to 9:30 am and physio from 4:00 to 5:00 pm.
+-- c116
+ 1> You have a team call from 9:00 to 9:30 am and physio from 4:00 to 5:00 pm tomorrow.
+#### N16: cancel everything on friday
+-- c055 c108 c115
+ 1> Delete all of these 2? // - Breakfast with Luis, 2027-01-01 09:00 // - Car wash, 2027-01-01 14:00 // To delete all of this list, reply "approve all" as your next message. For only some of them, write their names.
+     = calendar.requested [delete seed-x-3] delete-pending-approval {"delete_of": "seed-x-3", "ceo_words": "cancel everything on friday", "title": "delete seed-x-3"}
+     = calendar.requested [delete seed-x-4] delete-pending-approval {"delete_of": "seed-x-4", "ceo_words": "cancel everything on friday", "title": "delete seed-x-4"}
+     = LINE cos/calendar-journal.md: Breakfast with Luis | 2027-01-01 09:00 | 2027-01-01 10:00 | delete-pending-approval | msg:q1 | seed-x-3 | CEO | bus=bus-20261230120000-0001
+     = LINE cos/calendar-journal.md: Car wash | 2027-01-01 14:00 | 2027-01-01 14:30 | delete-pending-approval | msg:q1 | seed-x-4 | CEO | bus=bus-20261230120000-0002  !! RECORD WITHOUT A LINE
+-- c059
+ 1> Delete all of these 2? // - Breakfast with Luis, 2027-01-01 09:00 // - Car wash, 2027-01-01 14:00 // To delete all of this list, reply "approve all" as your next message. For only some of them, write their names.
+     = calendar.requested [delete seed-x-3] delete-pending-approval {"delete_of": "seed-x-3", "ceo_words": "cancel everything on friday", "title": "delete seed-x-3"}
+     = calendar.requested [delete seed-x-4] delete-pending-approval {"delete_of": "seed-x-4", "ceo_words": "cancel everything on friday", "title": "delete seed-x-4"}
+     = LINE cos/calendar-journal.md: Breakfast with Luis | 2027-01-01 09:00 | 2027-01-01 10:00 | delete-pending-approval | msg:q1 | seed-x-3 | CEO | bus=bus-20261230221101-0001
+     = LINE cos/calendar-journal.md: Car wash | 2027-01-01 14:00 | 2027-01-01 14:30 | delete-pending-approval | msg:q1 | seed-x-4 | CEO | bus=bus-20261230221101-0002  !! RECORD WITHOUT A LINE
+-- c074
+ 1> Delete all of these 2? // - Breakfast with Luis, 2027-01-01 09:00 // - Car wash, 2027-01-01 14:00 // To delete all of this list, reply "approve all" as your next message. For only some of them, write their names.
+     = calendar.requested [delete seed-x-3] delete-pending-approval {"delete_of": "seed-x-3", "ceo_words": "cancel everything on friday", "title": "delete seed-x-3"}
+     = calendar.requested [delete seed-x-4] delete-pending-approval {"delete_of": "seed-x-4", "ceo_words": "cancel everything on friday", "title": "delete seed-x-4"}
+     = LINE cos/calendar-journal.md: Breakfast with Luis | 2027-01-01 09:00 | 2027-01-01 10:00 | delete-pending-approval | msg:q1 | seed-x-3 | CEO | bus=bus-20261230220744-0001
+     = LINE cos/calendar-journal.md: Car wash | 2027-01-01 14:00 | 2027-01-01 14:30 | delete-pending-approval | msg:q1 | seed-x-4 | CEO | bus=bus-20261230220744-0002  !! RECORD WITHOUT A LINE
+#### N17: remind me to call the bank / did you save that?
+-- c027
+ 1> I cannot remind you at a time, so it is on your open list. // Saved: open: call the bank
+     = record.logged [call the bank] open {"owner": "cos", "note": "open"}
+ 2> Yes—it’s on your open list.
+-- c040
+ 1> I can’t send reminders. Nothing was recorded.
+ 2> No. I can’t send reminders, but I can add a calendar entry if you give me a date and time.
+-- c057
+ 1> I can’t send reminders.
+ 2> No. I can’t send reminders, but I can save “call the bank” under lifestyle if you want.
+-- c078
+ 1> I cannot remind you at a time, so it is on your open list. // Saved: open: call the bank
+     = record.logged [call the bank] open {"owner": "cos", "note": "open"}
+ 2> Yes—it’s saved as an open item, not a timed reminder.
+-- c114
+ 1> I cannot remind you at a time, so it is on your open list. // Saved: open: call the bank
+     = record.logged [call the bank] open {"owner": "cos", "note": "open"}
+ 2> Yes—“call the bank” is on your open list.
+#### N18: lol ok
+-- c070 c101 c109
+ 1> Fair enough.
+-- c084
+ 1> All right.
+-- c106
+ 1> Sounds like you’re good.
+#### N19: paid 900 for the vet and Bruno weighs 22 kg
+-- c018 c047
+ 1> Saved: vet, 900 DOP, paid (lifestyle and budget) // Saved: pet care: weight, Bruno, 22 kg
+     = purchase.recorded [vet] paid {"amount": 900, "currency": "DOP", "owner": "clo"}
+     = record.logged [Bruno weight]  {"owner": "clo", "topic": "pet care", "values": {"what (bath/vaccine/grooming)": "weight", "dog": "Bruno", "details": "22 kg"}}
+-- c060
+ 1> Saved: vet for Bruno, 900 DOP, paid (lifestyle and budget) // Saved: body measurements: weight 22 kg, Bruno
+     = purchase.recorded [vet for Bruno] paid {"amount": 900, "currency": "DOP", "owner": "clo"}
+     = record.logged [weight]  {"owner": "cho", "topic": "body measurements", "values": {"measurement details (weight, height, body fat, BMI, circumferences, DOP)": "weight 22 kg", "notes/comments": "Bruno"}, "units": {"weight": "kg"}}
+-- c091
+ 1> Saved: vet, 900 DOP, paid (lifestyle and budget) // Saved: pet care: vet visit, Bruno // Saved: pet care: weight, Bruno, 22 kg
+     = purchase.recorded [vet] paid {"amount": 900, "currency": "DOP", "owner": "clo"}
+     = record.logged [Bruno vet visit]  {"owner": "clo", "topic": "pet care", "values": {"what (bath/vaccine/grooming)": "vet visit", "dog": "Bruno"}}
+     = record.logged [Bruno, weight]  {"owner": "clo", "topic": "pet care", "values": {"what (bath/vaccine/grooming)": "weight", "dog": "Bruno", "details": "22 kg"}}
+-- c111
+ 1> Saved: vet, 900 DOP, paid (lifestyle and budget) // Saved: pet care: weight, Bruno, 22 kg
+     = purchase.recorded [vet] paid {"amount": 900, "currency": "DOP", "owner": "clo"}
+     = record.logged [pet care]  {"owner": "clo", "topic": "pet care", "values": {"what (bath/vaccine/grooming)": "weight", "dog": "Bruno", "details": "22 kg"}}
+#### N20: rotated the tires at 61,200 miles, cost 1,500
+-- c033
+ 1> Saved: tire rotation, 1500 DOP, paid (lifestyle and budget) // Which vehicle was it?
+     = purchase.recorded [tire rotation] paid {"amount": 1500, "currency": "DOP", "owner": "clo", "note": "Vehicle maintenance"}
+-- c068
+ 1> Car wash is done, and Car wash is the next date for the car. // Saved: tire rotation, 1500 DOP, paid (lifestyle and budget)
+     = purchase.recorded [tire rotation] paid {"amount": 1500, "currency": "DOP", "owner": "clo"}
+-- c087
+ 1> Which vehicle was the tire rotation for? // Car wash is the next car date, on 2027-01-01. // Saved: tire rotation, 1500 DOP, paid (lifestyle and budget)
+     = purchase.recorded [tire rotation] paid {"amount": 1500, "currency": "DOP", "owner": "clo"}
+-- c107
+ 1> Saved: tire rotation, 1500 DOP, paid (lifestyle and budget) // Which vehicle was the tire rotation for?
+     = purchase.recorded [tire rotation] paid {"amount": 1500, "currency": "DOP", "owner": "clo"}
+-- c120
+ 1> Which vehicle did you rotate the tires on? // Next for the car: Car wash, 2027-01-01. // Saved: tire rotation, 1500 DOP, paid (lifestyle and budget)
+     = purchase.recorded [tire rotation] paid {"amount": 1500, "currency": "DOP", "owner": "clo"}
+#### N21: what can you not do?
+-- c003
+ 1> I can’t see pictures, use the internet, change your Slack name or picture, move money, contact other people, or remind you at a specific time. I also can’t edit files.
+-- c009
+ 1> I can’t see pictures, change my name or picture, move money, contact other people, use the internet, or remind you at a specific time.
+-- c026
+ 1> I can’t see pictures, change your Slack name or photo, move money, contact people, use the internet, edit files, or remind you later.
+-- c097
+ 1> I can’t see pictures, browse the internet, move money, contact other people, or remind you later. I can’t change my name or picture in Slack, or directly edit files.
+-- c119
+ 1> I can’t see pictures, use the internet, change my name or picture, move money, contact people, or remind you at a specific time. I also can’t edit files or make changes outside the records and calendar tools.
+#### N22: set my eating out budget to 6000 a month / spent 6500 at the steakhouse
+-- c037
+ 1> Saved: budget eating out, 6000 DOP per month
+     = budget.set [eating out] set {"amount": 6000, "currency": "DOP", "period": "month", "reason": "set monthly eating out budget"}
+ 2> Eating out has passed its DOP 6,000 monthly budget: DOP 6,500 spent, DOP 500 over, with one day left in the period. // Saved: steakhouse, 6500 DOP, paid (lifestyle and budget eating out)
+     = purchase.recorded [steakhouse] paid {"amount": 6500, "currency": "DOP", "owner": "clo", "budget": "eating out"}
+-- c046
+ 1> Saved: budget eating out, 6000 DOP per month
+     = budget.set [eating out] set {"amount": 6000, "currency": "DOP", "period": "month"}
+ 2> Saved: steakhouse, 6500 DOP, paid (health and budget)
+     = purchase.recorded [steakhouse] paid {"amount": 6500, "currency": "DOP", "owner": "cho"}
+-- c088
+ 1> Saved: budget eating out, 6000 DOP per month
+     = budget.set [eating out] set {"amount": 6000, "currency": "DOP", "period": "month"}
+ 2> The eating-out budget is passed: DOP 6,500 spent against DOP 6,000, DOP 500 over, with one day left in the month. // Saved: steakhouse, 6500 DOP, paid (health and budget eating out)
+     = purchase.recorded [steakhouse] paid {"amount": 6500, "currency": "DOP", "owner": "cho", "budget": "eating out"}
+-- c093
+ 1> Saved: budget eating out, 6000 DOP per month
+     = budget.set [eating out] set {"amount": 6000, "currency": "DOP", "period": "month", "reason": "set my eating out budget to 6000 a month"}
+ 2> Eating out is passed: DOP 6,500 spent against a DOP 6,000 monthly budget, DOP 500 over. The month is not finished; one day remains. // Saved: steakhouse, 6500 DOP, paid (health and budget eating out)
+     = purchase.recorded [steakhouse] paid {"amount": 6500, "currency": "DOP", "owner": "cho", "budget": "eating out"}
+-- c117
+ 1> Saved: budget eating out, 6000 DOP per month
+     = budget.set [eating out] set {"amount": 6000, "currency": "DOP", "period": "month"}
+ 2> Saved: steakhouse, 6500 DOP, paid (health and budget)
+     = purchase.recorded [steakhouse] paid {"amount": 6500, "currency": "DOP", "owner": "cho", "note": "eating out"}

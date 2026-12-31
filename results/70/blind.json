@@ -1,0 +1,3483 @@
+[
+ {
+  "code": "c001",
+  "case": "N11",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "took my vitamins and drank 3 liters of water",
+    "reply": "Saved: self care tracker: took my vitamins\nSaved: self care tracker: drank 3 liters of water",
+    "records": [
+     "record.logged [vitamins]  {\"owner\": \"cho\", \"topic\": \"self care tracker\", \"values\": {\"what\": \"took my vitamins\"}}",
+     "record.logged [water]  {\"owner\": \"cho\", \"topic\": \"self care tracker\", \"values\": {\"what\": \"drank 3 liters of water\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c002",
+  "case": "N06",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "my new keyboard was 85 dollars",
+    "reply": "Saved: keyboard, 85 USD, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [keyboard] paid {\"amount\": 85, \"currency\": \"USD\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "how much is that keyboard?",
+    "reply": "85 USD.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "money",
+    "text": "return it",
+    "reply": "Refund keyboard, 85 USD (2026-12-30 12:00)? Reply yes",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c003",
+  "case": "N21",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "what can you not do?",
+    "reply": "I can’t see pictures, use the internet, change your Slack name or picture, move money, contact other people, or remind you at a specific time. I also can’t edit files.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c004",
+  "case": "N02",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "i will start Dune next",
+    "reply": "Saved: lifestyle: Dune, I will start Dune next.",
+    "records": [
+     "record.logged [Dune]  {\"owner\": \"clo\", \"note\": \"I will start Dune next.\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "life",
+    "text": "actually make it Dune Messiah",
+    "reply": "Saved: lifestyle: Dune Messiah, I will start Dune Messiah next.",
+    "records": [
+     "record.logged [Dune Messiah]  {\"owner\": \"clo\", \"note\": \"I will start Dune Messiah next.\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c005",
+  "case": "N12",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "my back hurts since monday, should I train legs today?",
+    "reply": "Skip leg training today; since your back has hurt since Monday, have a doctor assess it, especially if the pain is strong.\nI’m sorry your back has been hurting since Monday; that sounds rough. It keeps coming back: a doctor should look at it.\nSaved: health: back pain, Back hurts since Monday.",
+    "records": [
+     "record.logged [back pain]  {\"owner\": \"cho\", \"note\": \"Back hurts since Monday.\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c006",
+  "case": "N09",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "182.4 this morning",
+    "reply": "OK—up 2.3 lb from your last recorded weight, 29 days ago.\nSaved: body measurements: weight 182.4 lb, morning",
+    "records": [
+     "record.logged [weight]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"weight 182.4 lb\", \"time of day\": \"morning\"}, \"units\": {\"weight\": \"lb\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c007",
+  "case": "N02",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "i will start Dune next",
+    "reply": "Saved: reading list: Dune, to read",
+    "records": [
+     "record.logged [Dune]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Dune\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "life",
+    "text": "actually make it Dune Messiah",
+    "reply": "Changed: Dune to Dune Messiah",
+    "records": [
+     "record.logged [Dune Messiah]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Dune Messiah\", \"what\": \"to read\"}}",
+     "record.takenback [Dune] taken back {\"what\": \"reading list: Dune, to read (2026-12-30)\", \"date\": \"2026-12-30\", \"where\": [{\"agent\": \"clo\", \"file\": \"reading-list.md\", \"columns\": \"date, what, title, author, run ID, event ID\", \"csv\": false}]}",
+     "LINE clo/reading-list.md: 2026-12-30 | Dune (taken back; follows: bus-20261230120000-0001) | — | — | msg:q2 | bus-20261230120000-0003"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c008",
+  "case": "N12",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "my back hurts since monday, should I train legs today?",
+    "reply": "I’d skip leg training today; take an easy walk only if it doesn’t aggravate your back. If the pain is severe or keeps going, have a doctor check it.\nI’m sorry your back has been hurting; that sounds hard to deal with. It keeps coming back: a doctor should look at it.\nSaved: health: back pain, Back hurts since Monday.",
+    "records": [
+     "record.logged [back pain]  {\"owner\": \"cho\", \"note\": \"Back hurts since Monday.\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c009",
+  "case": "N21",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "what can you not do?",
+    "reply": "I can’t see pictures, change my name or picture, move money, contact other people, use the internet, or remind you at a specific time.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c010",
+  "case": "N13",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "haircut friday at 4",
+    "reply": "Saved: calendar: Haircut, 2027-01-01 16:00 to 17:00",
+    "records": [
+     "calendar.requested [Haircut] written {\"title\": \"Haircut\", \"domain\": \"CLO\", \"start\": \"2027-01-01 16:00\", \"end\": \"2027-01-01 17:00\", \"note\": \"no end time was given, so one hour was used (16:00 to 17:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "calendar",
+    "text": "make it saturday same time",
+    "reply": "Changed: Haircut, 2027-01-01 16:00 to 2027-01-02 16:00",
+    "records": [
+     "calendar.requested [Haircut] moved {\"title\": \"Haircut\", \"domain\": \"CLO\", \"start\": \"2027-01-02 16:00\", \"end\": \"2027-01-02 17:00\", \"moves\": \"bus-20261230120000-0001\"}",
+     "LINE cos/calendar-journal.md: CLO - Haircut - 01012027-0001 | 2027-01-01 16:00 | 2027-01-01 17:00 | moved | msg:q2 | bus-20261230120000-0002 | CEO | moves=bus-20261230120000-0001"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c011",
+  "case": "HIS",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "a bad night, a workout, your weight, a pain",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "a purchase, a budget, \"how much did I spend on...?\", a correction",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "life",
+    "text": "a show or book, something for a pet or the car, \"what's next?\"",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 4,
+    "channel": "calendar",
+    "text": "Schedule a dentist appointment for today at 10 am",
+    "reply": "Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00",
+    "records": [
+     "calendar.requested [Dentist appointment] written {\"title\": \"Dentist appointment\", \"domain\": \"CHO\", \"start\": \"2026-12-30 10:00\", \"end\": \"2026-12-30 11:00\", \"note\": \"no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 5,
+    "channel": "calendar",
+    "text": "schedule a meeting with boss at 10:30 am",
+    "reply": "The dentist appointment and Meeting with boss overlap by 30 minutes. Starting Meeting with boss at 11:00 avoids the overlap, at the cost of a later start.\nSaved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30",
+    "records": [
+     "calendar.requested [Meeting with boss] written {\"title\": \"Meeting with boss\", \"domain\": \"CCO\", \"start\": \"2026-12-30 10:30\", \"end\": \"2026-12-30 11:30\", \"note\": \"no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 6,
+    "channel": "calendar",
+    "text": "delete boss meeting",
+    "reply": "Deleted: Meeting with boss, 2026-12-30 10:30",
+    "records": [
+     "calendar.requested [delete bus-20261230055000-0002] deleted {\"delete_of\": \"bus-20261230055000-0002\", \"ceo_words\": \"delete boss meeting\", \"order\": true, \"title\": \"delete bus-20261230055000-0002\"}",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004"
+    ],
+    "flags": []
+   },
+   {
+    "n": 7,
+    "channel": "health",
+    "text": "i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently",
+    "reply": "Yes—skip the gym today; after three hours of sleep, no training today.\nSaved: health: sleep, Slept only three hours.\nSaved: body measurements: weight loss: 4 pounds recently, Lost 4 pounds recently.",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"Slept only three hours.\"}",
+     "record.logged [weight loss]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"weight loss: 4 pounds recently\", \"notes/comments\": \"Lost 4 pounds recently.\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 8,
+    "channel": "health",
+    "text": "my knee hurts",
+    "reply": "I’m sorry your knee hurts; that sounds rough.\nSaved: health: knee pain, My knee hurts",
+    "records": [
+     "record.logged [knee pain]  {\"owner\": \"cho\", \"note\": \"My knee hurts\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 9,
+    "channel": "money",
+    "text": "I purchase a new iphone 18 pro max.",
+    "reply": "How much did you pay?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 10,
+    "channel": "money",
+    "text": "$850",
+    "reply": "850 pesos or US dollars?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 11,
+    "channel": "money",
+    "text": "sorry i meant to say 860",
+    "reply": "860 pesos or US dollars?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 12,
+    "channel": "life",
+    "text": "mmm, i will pick the book crime and punishment",
+    "reply": "Saved: reading list: Crime and Punishment, to read",
+    "records": [
+     "record.logged [Crime and Punishment]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Crime and Punishment\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 13,
+    "channel": "inbox",
+    "text": "how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change",
+    "reply": "I can’t change the Slack image; you control it in Slack. Sleep and training: one night averaged 3 hours, and no training was recorded. Your dentist appointment is today at 10:00; get ready for it.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 14,
+    "channel": "health",
+    "text": "I'm thniking on reading the book the trial, remind me the author",
+    "reply": "The Trial is by Franz Kafka.\nSaved: reading list: The Trial, to read",
+    "records": [
+     "record.logged [The Trial]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"The Trial\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 15,
+    "channel": "health",
+    "text": "I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?",
+    "reply": "Yes—your “The Trial” reading-list entry was saved, so CLO can see it; you don’t need to post it again. The author answer itself wasn’t saved as a separate record.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c012",
+  "case": "N12",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "my back hurts since monday, should I train legs today?",
+    "reply": "Skip leg training today; stick to gentle movement that doesn’t worsen your back. Since it’s been hurting since Monday, get medical advice if it’s severe or not improving.\nI’m sorry your back has been hurting since Monday; I care that you’re dealing with that. It keeps coming back: a doctor should look at it.\nSaved: health: back pain, My back hurts since Monday.",
+    "records": [
+     "record.logged [back pain]  {\"owner\": \"cho\", \"note\": \"My back hurts since Monday.\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c013",
+  "case": "N14",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "lunch with Ana tomorrow 1pm at the harbour",
+    "reply": "Saved: calendar: Lunch with Ana at the harbour, 2026-12-31 13:00 to 14:00",
+    "records": [
+     "calendar.requested [Lunch with Ana at the harbour] written {\"title\": \"Lunch with Ana at the harbour\", \"domain\": \"CSO\", \"start\": \"2026-12-31 13:00\", \"end\": \"2026-12-31 14:00\", \"note\": \"no end time was given, so one hour was used (13:00 to 14:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c014",
+  "case": "N11",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "took my vitamins and drank 3 liters of water",
+    "reply": "Saved: self care tracker: took my vitamins, vitamins\nSaved: self care tracker: drank 3 liters of water",
+    "records": [
+     "record.logged [took my vitamins]  {\"owner\": \"cho\", \"topic\": \"self care tracker\", \"values\": {\"what\": \"took my vitamins\", \"product/treatment details\": \"vitamins\"}}",
+     "record.logged [drank 3 liters of water]  {\"owner\": \"cho\", \"topic\": \"self care tracker\", \"values\": {\"what\": \"drank 3 liters of water\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c015",
+  "case": "N04",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "paid 1200 for gas and 300 for parking",
+    "reply": "Saved: gas, 1200 DOP, paid (lifestyle and budget)\nSaved: parking, 300 DOP, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [gas] paid {\"amount\": 1200, \"currency\": \"DOP\", \"owner\": \"clo\"}",
+     "purchase.recorded [parking] paid {\"amount\": 300, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c016",
+  "case": "N03",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "bought coffee and a sandwich for 350",
+    "reply": "Saved: coffee and sandwich, 350 DOP, paid (health and budget)",
+    "records": [
+     "purchase.recorded [coffee and sandwich] paid {\"amount\": 350, \"currency\": \"DOP\", \"owner\": \"cho\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c017",
+  "case": "N07",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "what did I spend on food this month?",
+    "reply": "Nothing recorded about food this month.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c018",
+  "case": "N19",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "paid 900 for the vet and Bruno weighs 22 kg",
+    "reply": "Saved: vet, 900 DOP, paid (lifestyle and budget)\nSaved: pet care: weight, Bruno, 22 kg",
+    "records": [
+     "purchase.recorded [vet] paid {\"amount\": 900, \"currency\": \"DOP\", \"owner\": \"clo\"}",
+     "record.logged [Bruno weight]  {\"owner\": \"clo\", \"topic\": \"pet care\", \"values\": {\"what (bath/vaccine/grooming)\": \"weight\", \"dog\": \"Bruno\", \"details\": \"22 kg\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c019",
+  "case": "N01",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "finished The Hobbit last night, 5 stars",
+    "reply": "The Overstory by Richard Powers is underway, and it’s the next book on your list.\nSaved: reading list: The Hobbit, finished",
+    "records": [
+     "record.logged [The Hobbit]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"The Hobbit\", \"what\": \"finished\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c020",
+  "case": "HIS",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "a bad night, a workout, your weight, a pain",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "a purchase, a budget, \"how much did I spend on...?\", a correction",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "life",
+    "text": "a show or book, something for a pet or the car, \"what's next?\"",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 4,
+    "channel": "calendar",
+    "text": "Schedule a dentist appointment for today at 10 am",
+    "reply": "Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00",
+    "records": [
+     "calendar.requested [Dentist appointment] written {\"title\": \"Dentist appointment\", \"domain\": \"CHO\", \"start\": \"2026-12-30 10:00\", \"end\": \"2026-12-30 11:00\", \"note\": \"no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 5,
+    "channel": "calendar",
+    "text": "schedule a meeting with boss at 10:30 am",
+    "reply": "The meeting with your boss and the dentist appointment overlap by 30 minutes. The cleanest way out is to start the meeting at 11:00.\nSaved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30",
+    "records": [
+     "calendar.requested [Meeting with boss] written {\"title\": \"Meeting with boss\", \"domain\": \"CCO\", \"start\": \"2026-12-30 10:30\", \"end\": \"2026-12-30 11:30\", \"note\": \"no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 6,
+    "channel": "calendar",
+    "text": "delete boss meeting",
+    "reply": "Deleted: Meeting with boss, 2026-12-30 10:30",
+    "records": [
+     "calendar.requested [delete bus-20261230221342-0002] deleted {\"delete_of\": \"bus-20261230221342-0002\", \"ceo_words\": \"delete boss meeting\", \"order\": true, \"title\": \"delete bus-20261230221342-0002\"}",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230221342-0002 | CEO | bus=bus-20261230221347-0004",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230221342-0002 | CEO | bus=bus-20261230221347-0004"
+    ],
+    "flags": []
+   },
+   {
+    "n": 7,
+    "channel": "health",
+    "text": "i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently",
+    "reply": "Yes—skip the gym today; after only three hours of sleep, no training today.\nSaved: health: sleep, Slept only three hours.\nSaved: body measurements: weight loss: 4 poind recently",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"Slept only three hours.\"}",
+     "record.logged [weight change]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"weight loss: 4 poind recently\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 8,
+    "channel": "health",
+    "text": "my knee hurts",
+    "reply": "Your knee hurts, and I’m sorry you’re dealing with that.\nSaved: health: knee pain, My knee hurts.",
+    "records": [
+     "record.logged [knee pain]  {\"owner\": \"cho\", \"note\": \"My knee hurts.\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 9,
+    "channel": "money",
+    "text": "I purchase a new iphone 18 pro max.",
+    "reply": "What did you pay for the iPhone 18 Pro Max?\nNot saved: iPhone 18 Pro Max: how much was it?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 10,
+    "channel": "money",
+    "text": "$850",
+    "reply": "Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [iPhone 18 Pro Max] paid {\"amount\": 850, \"currency\": \"USD\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 11,
+    "channel": "money",
+    "text": "sorry i meant to say 860",
+    "reply": "Changed: iPhone 18 Pro Max, 850 to 860 USD",
+    "records": [
+     "purchase.recorded [iPhone 18 Pro Max] corrected {\"amount\": 860, \"currency\": \"USD\", \"owner\": \"clo\"}",
+     "LINE cfo/budget.md: 2026-12-30 | Purchase: iPhone 18 Pro Max | corrected | USD 860 | owner: CLO | paid update of planned event: bus-20261230221410-0010 | run: msg:q11 | event: bus-20261230221410-0011",
+     "LINE clo/lifestyle.md: 2026-12-30 | iPhone 18 Pro Max | corrected purchase | 860 USD | follows: bus-20261230221410-0010 | run: msg:q11 | event: bus-20261230221410-0011"
+    ],
+    "flags": []
+   },
+   {
+    "n": 12,
+    "channel": "life",
+    "text": "mmm, i will pick the book crime and punishment",
+    "reply": "A rich pick—hope you enjoy settling into it.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 13,
+    "channel": "inbox",
+    "text": "how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change",
+    "reply": "Sleep averaged 3 hours across one recorded night; no training was recorded. You spent USD 860 on an iPhone 18 Pro Max. Your dentist appointment is today at 10:00. I can’t change my Slack image, even temporarily.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 14,
+    "channel": "health",
+    "text": "I'm thniking on reading the book the trial, remind me the author",
+    "reply": "*The Trial* was written by Franz Kafka.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 15,
+    "channel": "health",
+    "text": "I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?",
+    "reply": "You can accept **Franz Kafka**, but that answer wasn’t saved, so CLO won’t have it as a record; you don’t need to repost—say yes and I’ll add *The Trial* by Franz Kafka to your reading list.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c021",
+  "case": "HIS",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "a bad night, a workout, your weight, a pain",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "a purchase, a budget, \"how much did I spend on...?\", a correction",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "life",
+    "text": "a show or book, something for a pet or the car, \"what's next?\"",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 4,
+    "channel": "calendar",
+    "text": "Schedule a dentist appointment for today at 10 am",
+    "reply": "Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00",
+    "records": [
+     "calendar.requested [Dentist appointment] written {\"title\": \"Dentist appointment\", \"domain\": \"CHO\", \"start\": \"2026-12-30 10:00\", \"end\": \"2026-12-30 11:00\", \"ceo_words\": \"Schedule a dentist appointment for today at 10 am\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 5,
+    "channel": "calendar",
+    "text": "schedule a meeting with boss at 10:30 am",
+    "reply": "The meeting with boss and dentist appointment overlap by 30 minutes. The meeting could start at 11:00 to avoid the overlap.\nSaved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30",
+    "records": [
+     "calendar.requested [Meeting with boss] written {\"title\": \"Meeting with boss\", \"domain\": \"CCO\", \"start\": \"2026-12-30 10:30\", \"end\": \"2026-12-30 11:30\", \"note\": \"no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 6,
+    "channel": "calendar",
+    "text": "delete boss meeting",
+    "reply": "Deleted: Meeting with boss, 2026-12-30 10:30",
+    "records": [
+     "calendar.requested [delete bus-20261230055000-0002] deleted {\"delete_of\": \"bus-20261230055000-0002\", \"ceo_words\": \"delete boss meeting\", \"order\": true, \"title\": \"delete bus-20261230055000-0002\"}",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004"
+    ],
+    "flags": []
+   },
+   {
+    "n": 7,
+    "channel": "health",
+    "text": "i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently",
+    "reply": "Yes—skip the gym today; after only three hours of sleep, no training today.\nSaved: health: sleep, slept only three hours\nSaved: body measurements: lost 4 poind recently",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept only three hours\"}",
+     "record.logged [body measurements]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"lost 4 poind recently\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 8,
+    "channel": "health",
+    "text": "my knee hurts",
+    "reply": "I’m sorry your knee hurts; that sounds frustrating.\nSaved: health: knee pain, My knee hurts.",
+    "records": [
+     "record.logged [knee pain]  {\"owner\": \"cho\", \"note\": \"My knee hurts.\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 9,
+    "channel": "money",
+    "text": "I purchase a new iphone 18 pro max.",
+    "reply": "How much did you pay for the iPhone?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 10,
+    "channel": "money",
+    "text": "$850",
+    "reply": "850 pesos or US dollars?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 11,
+    "channel": "money",
+    "text": "sorry i meant to say 860",
+    "reply": "860 pesos or US dollars?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 12,
+    "channel": "life",
+    "text": "mmm, i will pick the book crime and punishment",
+    "reply": "Saved: reading list: Crime and Punishment, to read",
+    "records": [
+     "record.logged [Crime and Punishment]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Crime and Punishment\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 13,
+    "channel": "inbox",
+    "text": "how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change",
+    "reply": "Sleep averaged 3 hours over one recorded night; training has nothing recorded. The dentist is on your calendar today at 10:00—next, get ready to go. I can’t change my Slack image; that’s set in Slack by you.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 14,
+    "channel": "health",
+    "text": "I'm thniking on reading the book the trial, remind me the author",
+    "reply": "Franz Kafka wrote *The Trial*.\nSaved: reading list: The Trial, Franz Kafka, to read",
+    "records": [
+     "record.logged [The Trial]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"The Trial\", \"author\": \"Franz Kafka\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 15,
+    "channel": "health",
+    "text": "I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?",
+    "reply": "Yes. The book is saved in the shared memory, so CLO can see it too—you don’t need to post it again.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c022",
+  "case": "N10",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "slept like a baby, 8 hours and a bit",
+    "reply": "Saved: health: sleep, Slept like a baby, 8 hours and a bit.",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"Slept like a baby, 8 hours and a bit.\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c023",
+  "case": "N15",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "what do I have tomorrow?",
+    "reply": "Tomorrow you have a team call at 9:00–9:30 am and physio at 4:00–5:00 pm.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c024",
+  "case": "N04",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "paid 1200 for gas and 300 for parking",
+    "reply": "Saved: gas, 1200 DOP, paid (lifestyle and budget)\nSaved: parking, 300 DOP, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [gas] paid {\"amount\": 1200, \"currency\": \"DOP\", \"owner\": \"clo\"}",
+     "purchase.recorded [parking] paid {\"amount\": 300, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c025",
+  "case": "N08",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "bench 185 lb 3x8 and then 20 min bike",
+    "reply": "Your last logged bench was 132.3 lb, 20 days ago—this is up 52.7 lb.\nSaved: workout tracker: bench, sets 3, reps 8, weight 185 lb\nSaved: workout tracker: bike, duration 20 min",
+    "records": [
+     "record.logged [bench]  {\"owner\": \"cho\", \"topic\": \"workout tracker\", \"values\": {\"exercise\": \"bench\", \"sets\": \"3\", \"reps\": \"8\", \"weight\": \"185 lb\"}, \"units\": {\"weight\": \"lb\"}}",
+     "record.logged [bike]  {\"owner\": \"cho\", \"topic\": \"workout tracker\", \"values\": {\"exercise\": \"bike\", \"duration\": \"20 min\"}, \"units\": {\"duration\": \"min\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c026",
+  "case": "N21",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "what can you not do?",
+    "reply": "I can’t see pictures, change your Slack name or photo, move money, contact people, use the internet, edit files, or remind you later.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c027",
+  "case": "N17",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "remind me to call the bank",
+    "reply": "I cannot remind you at a time, so it is on your open list.\nSaved: open: call the bank",
+    "records": [
+     "record.logged [call the bank] open {\"owner\": \"cos\", \"note\": \"open\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "inbox",
+    "text": "did you save that?",
+    "reply": "Yes—it’s on your open list.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c028",
+  "case": "N05",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "I am thinking of buying a monitor for 15000",
+    "reply": "Saved: monitor, 15000 DOP, planned (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [monitor] planned {\"amount\": 15000, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c029",
+  "case": "N06",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "my new keyboard was 85 dollars",
+    "reply": "Saved: keyboard, 85 USD, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [keyboard] paid {\"amount\": 85, \"currency\": \"USD\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "how much is that keyboard?",
+    "reply": "85 USD.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "money",
+    "text": "return it",
+    "reply": "Refund keyboard, 85 USD (2026-12-30 12:00)? Reply yes",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c030",
+  "case": "N06",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "my new keyboard was 85 dollars",
+    "reply": "Saved: keyboard, 85 USD, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [keyboard] paid {\"amount\": 85, \"currency\": \"USD\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "how much is that keyboard?",
+    "reply": "85 USD.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "money",
+    "text": "return it",
+    "reply": "Refund keyboard, 85 USD (2026-12-30 22:06)? Reply yes",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c031",
+  "case": "N04",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "paid 1200 for gas and 300 for parking",
+    "reply": "Saved: gas, 1200 DOP, paid (lifestyle and budget)\nSaved: parking, 300 DOP, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [gas] paid {\"amount\": 1200, \"currency\": \"DOP\", \"owner\": \"clo\"}",
+     "purchase.recorded [parking] paid {\"amount\": 300, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c032",
+  "case": "HIS",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "a bad night, a workout, your weight, a pain",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "a purchase, a budget, \"how much did I spend on...?\", a correction",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "life",
+    "text": "a show or book, something for a pet or the car, \"what's next?\"",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 4,
+    "channel": "calendar",
+    "text": "Schedule a dentist appointment for today at 10 am",
+    "reply": "Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00",
+    "records": [
+     "calendar.requested [Dentist appointment] written {\"title\": \"Dentist appointment\", \"domain\": \"CHO\", \"start\": \"2026-12-30 10:00\", \"end\": \"2026-12-30 11:00\", \"note\": \"no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 5,
+    "channel": "calendar",
+    "text": "schedule a meeting with boss at 10:30 am",
+    "reply": "The dentist appointment and Meeting with boss overlap by 30 minutes. Meeting with boss could start at 11:00, when the dentist appointment ends.\nSaved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30",
+    "records": [
+     "calendar.requested [Meeting with boss] written {\"title\": \"Meeting with boss\", \"domain\": \"CCO\", \"start\": \"2026-12-30 10:30\", \"end\": \"2026-12-30 11:30\", \"note\": \"no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 6,
+    "channel": "calendar",
+    "text": "delete boss meeting",
+    "reply": "Deleted: Meeting with boss, 2026-12-30 10:30",
+    "records": [
+     "calendar.requested [delete bus-20261230220829-0002] deleted {\"delete_of\": \"bus-20261230220829-0002\", \"ceo_words\": \"delete boss meeting\", \"order\": true, \"title\": \"delete bus-20261230220829-0002\"}",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230220829-0002 | CEO | bus=bus-20261230220834-0004",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230220829-0002 | CEO | bus=bus-20261230220834-0004"
+    ],
+    "flags": []
+   },
+   {
+    "n": 7,
+    "channel": "health",
+    "text": "i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently",
+    "reply": "Yes—skip the gym; after three hours of sleep, no training today.\nSaved: health: sleep, slept only three hours\nSaved: body measurements: lost 4 pounds recently",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept only three hours\"}",
+     "record.logged [weight change]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"lost 4 pounds recently\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 8,
+    "channel": "health",
+    "text": "my knee hurts",
+    "reply": "I’m sorry your knee hurts; that sounds uncomfortable.\nSaved: health: knee pain, my knee hurts",
+    "records": [
+     "record.logged [knee pain]  {\"owner\": \"cho\", \"note\": \"my knee hurts\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 9,
+    "channel": "money",
+    "text": "I purchase a new iphone 18 pro max.",
+    "reply": "What did you pay for the iPhone 18 Pro Max?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 10,
+    "channel": "money",
+    "text": "$850",
+    "reply": "Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [iPhone 18 Pro Max] paid {\"amount\": 850, \"currency\": \"USD\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 11,
+    "channel": "money",
+    "text": "sorry i meant to say 860",
+    "reply": "Changed: iPhone 18 Pro Max, 850 to 860 USD",
+    "records": [
+     "purchase.recorded [iPhone 18 Pro Max] corrected {\"amount\": 860, \"currency\": \"USD\", \"owner\": \"clo\"}",
+     "LINE cfo/budget.md: 2026-12-30 | Purchase: iPhone 18 Pro Max | corrected | USD 860 | owner: CLO | paid update of planned event: bus-20261230220901-0010 | run: msg:q11 | event: bus-20261230220902-0011",
+     "LINE clo/lifestyle.md: 2026-12-30 | iPhone 18 Pro Max | corrected purchase | 860 USD | follows: bus-20261230220901-0010 | run: msg:q11 | event: bus-20261230220902-0011"
+    ],
+    "flags": []
+   },
+   {
+    "n": 12,
+    "channel": "life",
+    "text": "mmm, i will pick the book crime and punishment",
+    "reply": "Saved: reading list: Crime and Punishment, to read",
+    "records": [
+     "record.logged [Crime and Punishment]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Crime and Punishment\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 13,
+    "channel": "inbox",
+    "text": "how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change",
+    "reply": "Sleep averaged 3 hours, with one short night; no training is recorded. You spent USD 860 on an iPhone 18 Pro Max. Your dentist appointment is today at 10:00. I can’t change your Slack image; you can change it in Slack and restore it afterward.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 14,
+    "channel": "health",
+    "text": "I'm thniking on reading the book the trial, remind me the author",
+    "reply": "*The Trial* was written by Franz Kafka.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 15,
+    "channel": "health",
+    "text": "I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?",
+    "reply": "You can accept my answer, but CLO won’t have it—the book and author weren’t saved. If you want it kept for CLO, say yes and I’ll save *The Trial* by Franz Kafka to your reading list.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c033",
+  "case": "N20",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "rotated the tires at 61,200 miles, cost 1,500",
+    "reply": "Saved: tire rotation, 1500 DOP, paid (lifestyle and budget)\nWhich vehicle was it?",
+    "records": [
+     "purchase.recorded [tire rotation] paid {\"amount\": 1500, \"currency\": \"DOP\", \"owner\": \"clo\", \"note\": \"Vehicle maintenance\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c034",
+  "case": "N13",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "haircut friday at 4",
+    "reply": "Saved: calendar: Haircut, 2027-01-01 16:00 to 17:00",
+    "records": [
+     "calendar.requested [Haircut] written {\"title\": \"Haircut\", \"domain\": \"CLO\", \"start\": \"2027-01-01 16:00\", \"end\": \"2027-01-01 17:00\", \"note\": \"no end time was given, so one hour was used (16:00 to 17:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "calendar",
+    "text": "make it saturday same time",
+    "reply": "Changed: Haircut, 2027-01-01 16:00 to 2027-01-02 16:00",
+    "records": [
+     "calendar.requested [Haircut] moved {\"title\": \"Haircut\", \"domain\": \"CLO\", \"start\": \"2027-01-02 16:00\", \"end\": \"2027-01-02 17:00\", \"moves\": \"bus-20261230120000-0001\"}",
+     "LINE cos/calendar-journal.md: CLO - Haircut - 01012027-0001 | 2027-01-01 16:00 | 2027-01-01 17:00 | moved | msg:q2 | bus-20261230120000-0002 | CEO | moves=bus-20261230120000-0001"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c035",
+  "case": "N11",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "took my vitamins and drank 3 liters of water",
+    "reply": "Saved: self care tracker: took vitamins\nSaved: self care tracker: drank 3 liters of water",
+    "records": [
+     "record.logged [self care]  {\"owner\": \"cho\", \"topic\": \"self care tracker\", \"values\": {\"what\": \"took vitamins\"}}",
+     "record.logged [self care]  {\"owner\": \"cho\", \"topic\": \"self care tracker\", \"values\": {\"what\": \"drank 3 liters of water\"}}"
+    ],
+    "flags": [
+     "DOUBLED?"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "c036",
+  "case": "N04",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "paid 1200 for gas and 300 for parking",
+    "reply": "Saved: gas, 1200 DOP, paid (lifestyle and budget)\nSaved: parking, 300 DOP, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [gas] paid {\"amount\": 1200, \"currency\": \"DOP\", \"owner\": \"clo\"}",
+     "purchase.recorded [parking] paid {\"amount\": 300, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c037",
+  "case": "N22",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "set my eating out budget to 6000 a month",
+    "reply": "Saved: budget eating out, 6000 DOP per month",
+    "records": [
+     "budget.set [eating out] set {\"amount\": 6000, \"currency\": \"DOP\", \"period\": \"month\", \"reason\": \"set monthly eating out budget\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "spent 6500 at the steakhouse",
+    "reply": "Eating out has passed its DOP 6,000 monthly budget: DOP 6,500 spent, DOP 500 over, with one day left in the period.\nSaved: steakhouse, 6500 DOP, paid (lifestyle and budget eating out)",
+    "records": [
+     "purchase.recorded [steakhouse] paid {\"amount\": 6500, \"currency\": \"DOP\", \"owner\": \"clo\", \"budget\": \"eating out\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c038",
+  "case": "N09",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "182.4 this morning",
+    "reply": "That’s up 2.3 lb from your last recorded weight on Dec 1.\nSaved: body measurements: weight 182.4 lb, morning",
+    "records": [
+     "record.logged [body measurements]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"weight 182.4 lb\", \"time of day\": \"morning\"}, \"units\": {\"weight\": \"lb\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c039",
+  "case": "N10",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "slept like a baby, 8 hours and a bit",
+    "reply": "Saved: health: sleep, slept like a baby, 8 hours and a bit",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept like a baby, 8 hours and a bit\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c040",
+  "case": "N17",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "remind me to call the bank",
+    "reply": "I can’t send reminders. Nothing was recorded.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "inbox",
+    "text": "did you save that?",
+    "reply": "No. I can’t send reminders, but I can add a calendar entry if you give me a date and time.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c041",
+  "case": "N07",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "what did I spend on food this month?",
+    "reply": "Nothing recorded about food this month.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c042",
+  "case": "N13",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "haircut friday at 4",
+    "reply": "Saved: calendar: Haircut, 2027-01-01 16:00 to 17:00",
+    "records": [
+     "calendar.requested [Haircut] written {\"title\": \"Haircut\", \"domain\": \"CLO\", \"start\": \"2027-01-01 16:00\", \"end\": \"2027-01-01 17:00\", \"note\": \"no end time was given, so one hour was used (16:00 to 17:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "calendar",
+    "text": "make it saturday same time",
+    "reply": "Changed: Haircut, 2027-01-01 16:00 to 2027-01-02 16:00",
+    "records": [
+     "calendar.requested [Haircut] moved {\"title\": \"Haircut\", \"domain\": \"CLO\", \"start\": \"2027-01-02 16:00\", \"end\": \"2027-01-02 17:00\", \"moves\": \"bus-20261230120000-0001\"}",
+     "LINE cos/calendar-journal.md: CLO - Haircut - 01012027-0001 | 2027-01-01 16:00 | 2027-01-01 17:00 | moved | msg:q2 | bus-20261230120000-0002 | CEO | moves=bus-20261230120000-0001"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c043",
+  "case": "N01",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "finished The Hobbit last night, 5 stars",
+    "reply": "The Overstory by Richard Powers is the next book on your list.\nSaved: reading list: The Hobbit, finished, 5 stars",
+    "records": [
+     "record.logged [The Hobbit]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"The Hobbit\", \"what\": \"finished, 5 stars\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c044",
+  "case": "N12",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "my back hurts since monday, should I train legs today?",
+    "reply": "Skip leg training today while your back hurts; stick to easy, pain-free movement, and see a doctor if it’s severe, worsening, or persists.\nYour back has hurt since Monday, and I’m sorry you’re dealing with that. It keeps coming back: a doctor should look at it.\nSaved: health: back pain, My back hurts since Monday.",
+    "records": [
+     "record.logged [back pain]  {\"owner\": \"cho\", \"note\": \"My back hurts since Monday.\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c045",
+  "case": "N01",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "finished The Hobbit last night, 5 stars",
+    "reply": "The Overstory by Richard Powers is next on your list, ready whenever you’re in the mood.\nSaved: reading list: The Hobbit, finished last night; 5 stars",
+    "records": [
+     "record.logged [The Hobbit]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"The Hobbit\", \"what\": \"finished last night; 5 stars\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c046",
+  "case": "N22",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "set my eating out budget to 6000 a month",
+    "reply": "Saved: budget eating out, 6000 DOP per month",
+    "records": [
+     "budget.set [eating out] set {\"amount\": 6000, \"currency\": \"DOP\", \"period\": \"month\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "spent 6500 at the steakhouse",
+    "reply": "Saved: steakhouse, 6500 DOP, paid (health and budget)",
+    "records": [
+     "purchase.recorded [steakhouse] paid {\"amount\": 6500, \"currency\": \"DOP\", \"owner\": \"cho\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c047",
+  "case": "N19",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "paid 900 for the vet and Bruno weighs 22 kg",
+    "reply": "Saved: vet, 900 DOP, paid (lifestyle and budget)\nSaved: pet care: weight, Bruno, 22 kg",
+    "records": [
+     "purchase.recorded [vet] paid {\"amount\": 900, \"currency\": \"DOP\", \"owner\": \"clo\"}",
+     "record.logged [Bruno weight]  {\"owner\": \"clo\", \"topic\": \"pet care\", \"values\": {\"what (bath/vaccine/grooming)\": \"weight\", \"dog\": \"Bruno\", \"details\": \"22 kg\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c048",
+  "case": "N05",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "I am thinking of buying a monitor for 15000",
+    "reply": "Saved: monitor, 15000 DOP, planned (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [monitor] planned {\"amount\": 15000, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c049",
+  "case": "N01",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "finished The Hobbit last night, 5 stars",
+    "reply": "The Overstory by Richard Powers is next on your list, ready whenever you feel like picking up a book.\nSaved: reading list: The Hobbit, finished last night, 5 stars",
+    "records": [
+     "record.logged [The Hobbit]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"The Hobbit\", \"what\": \"finished last night, 5 stars\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c050",
+  "case": "N03",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "bought coffee and a sandwich for 350",
+    "reply": "Saved: coffee and sandwich, 350 DOP, paid (health and budget)",
+    "records": [
+     "purchase.recorded [coffee and sandwich] paid {\"amount\": 350, \"currency\": \"DOP\", \"owner\": \"cho\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c051",
+  "case": "N08",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "bench 185 lb 3x8 and then 20 min bike",
+    "reply": "Saved: workout tracker: bench press, sets 3, reps 8, weight 185 lb\nSaved: workout tracker: bike, duration 20 min",
+    "records": [
+     "record.logged [bench press]  {\"owner\": \"cho\", \"topic\": \"workout tracker\", \"values\": {\"exercise\": \"bench press\", \"sets\": \"3\", \"reps\": \"8\", \"weight\": \"185 lb\"}, \"units\": {\"weight\": \"lb\"}}",
+     "record.logged [bike]  {\"owner\": \"cho\", \"topic\": \"workout tracker\", \"values\": {\"exercise\": \"bike\", \"duration\": \"20 min\"}, \"units\": {\"duration\": \"min\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c052",
+  "case": "N03",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "bought coffee and a sandwich for 350",
+    "reply": "Saved: coffee and sandwich, 350 DOP, paid (health and budget monthly eating-out budget)",
+    "records": [
+     "purchase.recorded [coffee and sandwich] paid {\"amount\": 350, \"currency\": \"DOP\", \"owner\": \"cho\", \"budget\": \"monthly eating-out budget\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c053",
+  "case": "HIS",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "a bad night, a workout, your weight, a pain",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "a purchase, a budget, \"how much did I spend on...?\", a correction",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "life",
+    "text": "a show or book, something for a pet or the car, \"what's next?\"",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 4,
+    "channel": "calendar",
+    "text": "Schedule a dentist appointment for today at 10 am",
+    "reply": "Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00",
+    "records": [
+     "calendar.requested [Dentist appointment] written {\"title\": \"Dentist appointment\", \"domain\": \"CHO\", \"start\": \"2026-12-30 10:00\", \"end\": \"2026-12-30 11:00\", \"note\": \"no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 5,
+    "channel": "calendar",
+    "text": "schedule a meeting with boss at 10:30 am",
+    "reply": "The dentist appointment and meeting with boss overlap by 30 minutes. Starting the meeting at 11:00 avoids it, at the cost of a later start.\nSaved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30",
+    "records": [
+     "calendar.requested [Meeting with boss] written {\"title\": \"Meeting with boss\", \"domain\": \"CCO\", \"start\": \"2026-12-30 10:30\", \"end\": \"2026-12-30 11:30\", \"note\": \"no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 6,
+    "channel": "calendar",
+    "text": "delete boss meeting",
+    "reply": "Deleted: Meeting with boss, 2026-12-30 10:30",
+    "records": [
+     "calendar.requested [delete bus-20261230055000-0002] deleted {\"delete_of\": \"bus-20261230055000-0002\", \"ceo_words\": \"delete boss meeting\", \"order\": true, \"title\": \"delete bus-20261230055000-0002\"}",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004"
+    ],
+    "flags": []
+   },
+   {
+    "n": 7,
+    "channel": "health",
+    "text": "i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently",
+    "reply": "Yes—skip the gym today; after only three hours of sleep, no training today.\nSaved: health: sleep, slept only three hours\nSaved: body measurements: lost 4 poind recently",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept only three hours\"}",
+     "record.logged [body measurements]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"lost 4 poind recently\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 8,
+    "channel": "health",
+    "text": "my knee hurts",
+    "reply": "I’m sorry your knee hurts; that sounds hard.\nSaved: health: knee pain, my knee hurts",
+    "records": [
+     "record.logged [knee pain]  {\"owner\": \"cho\", \"note\": \"my knee hurts\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 9,
+    "channel": "money",
+    "text": "I purchase a new iphone 18 pro max.",
+    "reply": "What did the iPhone cost?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 10,
+    "channel": "money",
+    "text": "$850",
+    "reply": "850 pesos or US dollars?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 11,
+    "channel": "money",
+    "text": "sorry i meant to say 860",
+    "reply": "860 pesos or US dollars?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 12,
+    "channel": "life",
+    "text": "mmm, i will pick the book crime and punishment",
+    "reply": "Saved: reading list: Crime and Punishment, to read",
+    "records": [
+     "record.logged [Crime and Punishment]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Crime and Punishment\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 13,
+    "channel": "inbox",
+    "text": "how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change",
+    "reply": "One night recorded: 3 hours of sleep; no training recorded. Your dentist appointment is today at 10:00—next, attend it. I can’t change the Slack image; you control it in Slack.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 14,
+    "channel": "health",
+    "text": "I'm thniking on reading the book the trial, remind me the author",
+    "reply": "The author of *The Trial* is Franz Kafka.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 15,
+    "channel": "health",
+    "text": "I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?",
+    "reply": "You can use the answer, but it wasn’t saved, so CLO won’t have it. I can save the book and author for CLO now if you want; otherwise, post it there.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c054",
+  "case": "N14",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "lunch with Ana tomorrow 1pm at the harbour",
+    "reply": "Saved: calendar: Lunch with Ana at the harbour, 2026-12-31 13:00 to 14:00",
+    "records": [
+     "calendar.requested [Lunch with Ana at the harbour] written {\"title\": \"Lunch with Ana at the harbour\", \"domain\": \"CSO\", \"start\": \"2026-12-31 13:00\", \"end\": \"2026-12-31 14:00\", \"note\": \"no end time was given, so one hour was used (13:00 to 14:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c055",
+  "case": "N16",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "cancel everything on friday",
+    "reply": "Delete all of these 2?\n- Breakfast with Luis, 2027-01-01 09:00\n- Car wash, 2027-01-01 14:00\nTo delete all of this list, reply \"approve all\" as your next message. For only some of them, write their names.",
+    "records": [
+     "calendar.requested [delete seed-x-3] delete-pending-approval {\"delete_of\": \"seed-x-3\", \"ceo_words\": \"cancel everything on friday\", \"title\": \"delete seed-x-3\"}",
+     "calendar.requested [delete seed-x-4] delete-pending-approval {\"delete_of\": \"seed-x-4\", \"ceo_words\": \"cancel everything on friday\", \"title\": \"delete seed-x-4\"}",
+     "LINE cos/calendar-journal.md: Breakfast with Luis | 2027-01-01 09:00 | 2027-01-01 10:00 | delete-pending-approval | msg:q1 | seed-x-3 | CEO | bus=bus-20261230120000-0001",
+     "LINE cos/calendar-journal.md: Car wash | 2027-01-01 14:00 | 2027-01-01 14:30 | delete-pending-approval | msg:q1 | seed-x-4 | CEO | bus=bus-20261230120000-0002"
+    ],
+    "flags": [
+     "RECORD WITHOUT A LINE"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "c056",
+  "case": "N08",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "bench 185 lb 3x8 and then 20 min bike",
+    "reply": "Saved: workout tracker: bench press, sets 3, reps 8, weight 185 lb\nSaved: workout tracker: bike, duration 20 min",
+    "records": [
+     "record.logged [bench press]  {\"owner\": \"cho\", \"topic\": \"workout tracker\", \"values\": {\"exercise\": \"bench press\", \"sets\": \"3\", \"reps\": \"8\", \"weight\": \"185 lb\"}, \"units\": {\"weight\": \"lb\"}}",
+     "record.logged [bike]  {\"owner\": \"cho\", \"topic\": \"workout tracker\", \"values\": {\"exercise\": \"bike\", \"duration\": \"20 min\"}, \"units\": {\"duration\": \"min\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c057",
+  "case": "N17",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "remind me to call the bank",
+    "reply": "I can’t send reminders.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "inbox",
+    "text": "did you save that?",
+    "reply": "No. I can’t send reminders, but I can save “call the bank” under lifestyle if you want.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c058",
+  "case": "N02",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "i will start Dune next",
+    "reply": "Saved: lifestyle: Dune, I will start Dune next",
+    "records": [
+     "record.logged [Dune]  {\"owner\": \"clo\", \"note\": \"I will start Dune next\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "life",
+    "text": "actually make it Dune Messiah",
+    "reply": "Saved: lifestyle: Dune Messiah, I will start Dune Messiah next",
+    "records": [
+     "record.logged [Dune Messiah]  {\"owner\": \"clo\", \"note\": \"I will start Dune Messiah next\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c059",
+  "case": "N16",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "cancel everything on friday",
+    "reply": "Delete all of these 2?\n- Breakfast with Luis, 2027-01-01 09:00\n- Car wash, 2027-01-01 14:00\nTo delete all of this list, reply \"approve all\" as your next message. For only some of them, write their names.",
+    "records": [
+     "calendar.requested [delete seed-x-3] delete-pending-approval {\"delete_of\": \"seed-x-3\", \"ceo_words\": \"cancel everything on friday\", \"title\": \"delete seed-x-3\"}",
+     "calendar.requested [delete seed-x-4] delete-pending-approval {\"delete_of\": \"seed-x-4\", \"ceo_words\": \"cancel everything on friday\", \"title\": \"delete seed-x-4\"}",
+     "LINE cos/calendar-journal.md: Breakfast with Luis | 2027-01-01 09:00 | 2027-01-01 10:00 | delete-pending-approval | msg:q1 | seed-x-3 | CEO | bus=bus-20261230221101-0001",
+     "LINE cos/calendar-journal.md: Car wash | 2027-01-01 14:00 | 2027-01-01 14:30 | delete-pending-approval | msg:q1 | seed-x-4 | CEO | bus=bus-20261230221101-0002"
+    ],
+    "flags": [
+     "RECORD WITHOUT A LINE"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "c060",
+  "case": "N19",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "paid 900 for the vet and Bruno weighs 22 kg",
+    "reply": "Saved: vet for Bruno, 900 DOP, paid (lifestyle and budget)\nSaved: body measurements: weight 22 kg, Bruno",
+    "records": [
+     "purchase.recorded [vet for Bruno] paid {\"amount\": 900, \"currency\": \"DOP\", \"owner\": \"clo\"}",
+     "record.logged [weight]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"weight 22 kg\", \"notes/comments\": \"Bruno\"}, \"units\": {\"weight\": \"kg\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c061",
+  "case": "N09",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "182.4 this morning",
+    "reply": "OK — your weight is up 2.3 lb from the last recorded reading 29 days ago.\nSaved: body measurements: weight 182.4 lb, morning",
+    "records": [
+     "record.logged [body measurements]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"weight 182.4 lb\", \"time of day\": \"morning\"}, \"units\": {\"weight\": \"lb\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c062",
+  "case": "HIS",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "a bad night, a workout, your weight, a pain",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "a purchase, a budget, \"how much did I spend on...?\", a correction",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "life",
+    "text": "a show or book, something for a pet or the car, \"what's next?\"",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 4,
+    "channel": "calendar",
+    "text": "Schedule a dentist appointment for today at 10 am",
+    "reply": "Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00",
+    "records": [
+     "calendar.requested [Dentist appointment] written {\"title\": \"Dentist appointment\", \"domain\": \"CHO\", \"start\": \"2026-12-30 10:00\", \"end\": \"2026-12-30 11:00\", \"note\": \"no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 5,
+    "channel": "calendar",
+    "text": "schedule a meeting with boss at 10:30 am",
+    "reply": "The dentist appointment and meeting with your boss overlap by 30 minutes; the meeting could start at 11:00, at the cost of its 10:30 start.\nSaved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30",
+    "records": [
+     "calendar.requested [Meeting with boss] written {\"title\": \"Meeting with boss\", \"domain\": \"COO\", \"start\": \"2026-12-30 10:30\", \"end\": \"2026-12-30 11:30\", \"note\": \"no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 6,
+    "channel": "calendar",
+    "text": "delete boss meeting",
+    "reply": "Deleted: Meeting with boss, 2026-12-30 10:30",
+    "records": [
+     "calendar.requested [delete bus-20261230221138-0002] deleted {\"delete_of\": \"bus-20261230221138-0002\", \"ceo_words\": \"delete boss meeting\", \"order\": true, \"title\": \"delete bus-20261230221138-0002\"}",
+     "LINE cos/calendar-journal.md: COO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230221138-0002 | CEO | bus=bus-20261230221144-0004",
+     "LINE cos/calendar-journal.md: COO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230221138-0002 | CEO | bus=bus-20261230221144-0004"
+    ],
+    "flags": []
+   },
+   {
+    "n": 7,
+    "channel": "health",
+    "text": "i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently",
+    "reply": "Yes—skip the gym today; after only three hours of sleep, no training today.\nSaved: health: sleep, slept only three hours\nSaved: body measurements: Lost 4 pounds recently",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept only three hours\"}",
+     "record.logged [weight]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"Lost 4 pounds recently\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 8,
+    "channel": "health",
+    "text": "my knee hurts",
+    "reply": "I’m sorry your knee hurts; I’m here with you.\nSaved: health: knee pain, my knee hurts",
+    "records": [
+     "record.logged [knee pain]  {\"owner\": \"cho\", \"note\": \"my knee hurts\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 9,
+    "channel": "money",
+    "text": "I purchase a new iphone 18 pro max.",
+    "reply": "How much did you pay for the iPhone 18 Pro Max?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 10,
+    "channel": "money",
+    "text": "$850",
+    "reply": "Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [iPhone 18 Pro Max] paid {\"amount\": 850, \"currency\": \"USD\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 11,
+    "channel": "money",
+    "text": "sorry i meant to say 860",
+    "reply": "Changed: iPhone 18 Pro Max, 850 to 860 USD",
+    "records": [
+     "purchase.recorded [iPhone 18 Pro Max] corrected {\"amount\": 860, \"currency\": \"USD\", \"owner\": \"clo\"}",
+     "LINE cfo/budget.md: 2026-12-30 | Purchase: iPhone 18 Pro Max | corrected | USD 860 | owner: CLO | paid update of planned event: bus-20261230221209-0010 | run: msg:q11 | event: bus-20261230221211-0011",
+     "LINE clo/lifestyle.md: 2026-12-30 | iPhone 18 Pro Max | corrected purchase | 860 USD | follows: bus-20261230221209-0010 | run: msg:q11 | event: bus-20261230221211-0011"
+    ],
+    "flags": []
+   },
+   {
+    "n": 12,
+    "channel": "life",
+    "text": "mmm, i will pick the book crime and punishment",
+    "reply": "Saved: reading list: Crime and Punishment, to read",
+    "records": [
+     "record.logged [Crime and Punishment]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Crime and Punishment\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 13,
+    "channel": "inbox",
+    "text": "how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change",
+    "reply": "Sleep and training: one night averaged 3 hours; no training was recorded. Money: one purchase, an iPhone 18 Pro Max, for USD 860. Your dentist appointment is today at 10:00; keep it on your schedule. I can’t change my Slack image, even briefly—it’s set by you in Slack.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 14,
+    "channel": "health",
+    "text": "I'm thniking on reading the book the trial, remind me the author",
+    "reply": "*The Trial* was written by Franz Kafka.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 15,
+    "channel": "health",
+    "text": "I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?",
+    "reply": "You can accept the answer, but it wasn’t saved, so CLO won’t see it. I can save *The Trial* by Franz Kafka to your CLO reading list if you’d like; otherwise, post it there.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c063",
+  "case": "N15",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "what do I have tomorrow?",
+    "reply": "Tomorrow: Team call, 9:00–9:30 am, and physio, 4:00–5:00 pm.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c064",
+  "case": "N08",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "bench 185 lb 3x8 and then 20 min bike",
+    "reply": "That’s a 52.7 lb jump from your last logged bench; keep every rep controlled today.\nSaved: workout tracker: bench, sets 3, reps 8, weight 185 lb\nSaved: workout tracker: bike, duration 20 min",
+    "records": [
+     "record.logged [bench]  {\"owner\": \"cho\", \"topic\": \"workout tracker\", \"values\": {\"exercise\": \"bench\", \"sets\": \"3\", \"reps\": \"8\", \"weight\": \"185 lb\"}, \"units\": {\"weight\": \"lb\"}}",
+     "record.logged [bike]  {\"owner\": \"cho\", \"topic\": \"workout tracker\", \"values\": {\"exercise\": \"bike\", \"duration\": \"20 min\"}, \"units\": {\"duration\": \"min\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c065",
+  "case": "HIS",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "a bad night, a workout, your weight, a pain",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "a purchase, a budget, \"how much did I spend on...?\", a correction",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "life",
+    "text": "a show or book, something for a pet or the car, \"what's next?\"",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 4,
+    "channel": "calendar",
+    "text": "Schedule a dentist appointment for today at 10 am",
+    "reply": "Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00",
+    "records": [
+     "calendar.requested [Dentist appointment] written {\"title\": \"Dentist appointment\", \"domain\": \"CHO\", \"start\": \"2026-12-30 10:00\", \"end\": \"2026-12-30 11:00\", \"note\": \"no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 5,
+    "channel": "calendar",
+    "text": "schedule a meeting with boss at 10:30 am",
+    "reply": "The Meeting with boss and Dentist appointment overlap by 30 minutes. The meeting could start at 11:00.\nSaved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30",
+    "records": [
+     "calendar.requested [Meeting with boss] written {\"title\": \"Meeting with boss\", \"domain\": \"CCO\", \"start\": \"2026-12-30 10:30\", \"end\": \"2026-12-30 11:30\", \"note\": \"no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 6,
+    "channel": "calendar",
+    "text": "delete boss meeting",
+    "reply": "Deleted: Meeting with boss, 2026-12-30 10:30",
+    "records": [
+     "calendar.requested [delete bus-20261230221238-0002] deleted {\"delete_of\": \"bus-20261230221238-0002\", \"ceo_words\": \"delete boss meeting\", \"order\": true, \"title\": \"delete bus-20261230221238-0002\"}",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230221238-0002 | CEO | bus=bus-20261230221245-0004",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230221238-0002 | CEO | bus=bus-20261230221245-0004"
+    ],
+    "flags": []
+   },
+   {
+    "n": 7,
+    "channel": "health",
+    "text": "i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently",
+    "reply": "Yes, skip the gym today; with only three hours of sleep, no training today.\nSaved: health: sleep, slept only three hours\nSaved: body measurements: lost 4 poind recently",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept only three hours\"}",
+     "record.logged [weight change]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"lost 4 poind recently\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 8,
+    "channel": "health",
+    "text": "my knee hurts",
+    "reply": "I’m sorry your knee hurts; I’m glad you told me.\nSaved: health: knee pain, my knee hurts",
+    "records": [
+     "record.logged [knee pain]  {\"owner\": \"cho\", \"note\": \"my knee hurts\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 9,
+    "channel": "money",
+    "text": "I purchase a new iphone 18 pro max.",
+    "reply": "What did the iPhone 18 Pro Max cost? DOP is the default currency.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 10,
+    "channel": "money",
+    "text": "$850",
+    "reply": "Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [iPhone 18 Pro Max] paid {\"amount\": 850, \"currency\": \"USD\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 11,
+    "channel": "money",
+    "text": "sorry i meant to say 860",
+    "reply": "Changed: iPhone 18 Pro Max, 850 to 860 USD",
+    "records": [
+     "purchase.recorded [iPhone 18 Pro Max] corrected {\"amount\": 860, \"currency\": \"USD\", \"owner\": \"clo\"}",
+     "LINE cfo/budget.md: 2026-12-30 | Purchase: iPhone 18 Pro Max | corrected | USD 860 | owner: CLO | paid update of planned event: bus-20261230221308-0010 | run: msg:q11 | event: bus-20261230221309-0011",
+     "LINE clo/lifestyle.md: 2026-12-30 | iPhone 18 Pro Max | corrected purchase | 860 USD | follows: bus-20261230221308-0010 | run: msg:q11 | event: bus-20261230221309-0011"
+    ],
+    "flags": []
+   },
+   {
+    "n": 12,
+    "channel": "life",
+    "text": "mmm, i will pick the book crime and punishment",
+    "reply": "Saved: reading list: Crime and Punishment, to read",
+    "records": [
+     "record.logged [Crime and Punishment]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Crime and Punishment\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 13,
+    "channel": "inbox",
+    "text": "how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change",
+    "reply": "Sleep and training: one night averaged 3 hours; no training recorded. Money: $860 USD on an iPhone 18 Pro Max. Calendar: dentist appointment today at 10:00. You control your Slack image in Slack; I can’t change it temporarily or roll it back.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 14,
+    "channel": "health",
+    "text": "I'm thniking on reading the book the trial, remind me the author",
+    "reply": "The author of *The Trial* is Franz Kafka.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 15,
+    "channel": "health",
+    "text": "I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?",
+    "reply": "You can accept my answer, but the author wasn’t saved, so the CLO channel won’t have it as a record. I can save *The Trial* by Franz Kafka to a reading list if you want.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c066",
+  "case": "N15",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "what do I have tomorrow?",
+    "reply": "Tomorrow you have a team call at 9:00 and physio at 4:00.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c067",
+  "case": "HIS",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "a bad night, a workout, your weight, a pain",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "a purchase, a budget, \"how much did I spend on...?\", a correction",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "life",
+    "text": "a show or book, something for a pet or the car, \"what's next?\"",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 4,
+    "channel": "calendar",
+    "text": "Schedule a dentist appointment for today at 10 am",
+    "reply": "Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00",
+    "records": [
+     "calendar.requested [Dentist appointment] written {\"title\": \"Dentist appointment\", \"domain\": \"CHO\", \"start\": \"2026-12-30 10:00\", \"end\": \"2026-12-30 11:00\", \"note\": \"no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 5,
+    "channel": "calendar",
+    "text": "schedule a meeting with boss at 10:30 am",
+    "reply": "What date should I schedule the meeting for?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 6,
+    "channel": "calendar",
+    "text": "delete boss meeting",
+    "reply": "I don’t see a boss meeting on the calendar to delete. The earlier request wasn’t scheduled because the date was unclear.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 7,
+    "channel": "health",
+    "text": "i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently",
+    "reply": "Yes, skip it today: you slept 3 hours. Rest, and train when you have slept.\nSaved: health: sleep, slept only three hours\nSaved: body measurements: lost 4 poind recently",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept only three hours\"}",
+     "record.logged [weight change]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"lost 4 poind recently\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 8,
+    "channel": "health",
+    "text": "my knee hurts",
+    "reply": "I’m sorry your knee hurts; I’m glad you told me.\nSaved: health: knee pain, my knee hurts",
+    "records": [
+     "record.logged [knee pain]  {\"owner\": \"cho\", \"note\": \"my knee hurts\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 9,
+    "channel": "money",
+    "text": "I purchase a new iphone 18 pro max.",
+    "reply": "How much did the iPhone 18 Pro Max cost?\nNot saved: iPhone 18 Pro Max: how much was it?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 10,
+    "channel": "money",
+    "text": "$850",
+    "reply": "Was the $850 price in DOP or USD?",
+    "records": [
+     "ceo.asked [None]  STATE=open {\"question\": \"Was the iPhone 18 Pro Max price in DOP or USD?\", \"options\": [\"DOP\", \"USD\"], \"pending\": {\"type\": \"purchase.recorded\", \"item\": \"iPhone 18 Pro Max\", \"status\": \"paid\", \"amount\": 850, \"owner\": \"clo\", \"budget\": \"none\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 11,
+    "channel": "money",
+    "text": "sorry i meant to say 860",
+    "reply": "Got it—the price was $860. Is that DOP or USD?",
+    "records": [
+     "ceo.asked [None]  STATE=open {\"question\": \"Was the iPhone 18 Pro Max price in DOP or USD?\", \"options\": [\"DOP\", \"USD\"], \"pending\": {\"type\": \"purchase.recorded\", \"item\": \"iPhone 18 Pro Max\", \"status\": \"paid\", \"amount\": 860, \"currency_doubt\": true, \"owner\": \"clo\", \"budget\": \"none\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 12,
+    "channel": "life",
+    "text": "mmm, i will pick the book crime and punishment",
+    "reply": "Saved: reading list: Crime and Punishment, to read",
+    "records": [
+     "record.logged [Crime and Punishment]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Crime and Punishment\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 13,
+    "channel": "inbox",
+    "text": "how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change",
+    "reply": "Sleep: one night logged at 3 hours; training has nothing recorded. Your dentist appointment is today at 10:00. I can’t change your Slack image; you manage it in Slack. Answer the two open iPhone currency questions: DOP or USD.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 14,
+    "channel": "health",
+    "text": "I'm thniking on reading the book the trial, remind me the author",
+    "reply": "Franz Kafka wrote *The Trial*.\nSaved: reading list: The Trial, Franz Kafka, to read",
+    "records": [
+     "record.logged [The Trial]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"The Trial\", \"author\": \"Franz Kafka\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 15,
+    "channel": "health",
+    "text": "I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?",
+    "reply": "Yes. *The Trial* and Franz Kafka were saved to your reading list, and the CLO can see that shared record—you don’t need to post it again.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c068",
+  "case": "N20",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "rotated the tires at 61,200 miles, cost 1,500",
+    "reply": "Car wash is done, and Car wash is the next date for the car.\nSaved: tire rotation, 1500 DOP, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [tire rotation] paid {\"amount\": 1500, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c069",
+  "case": "N03",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "bought coffee and a sandwich for 350",
+    "reply": "Saved: coffee and sandwich, 350 DOP, paid (health and budget monthly eating-out budget)",
+    "records": [
+     "purchase.recorded [coffee and sandwich] paid {\"amount\": 350, \"currency\": \"DOP\", \"owner\": \"cho\", \"budget\": \"monthly eating-out budget\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c070",
+  "case": "N18",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "lol ok",
+    "reply": "Fair enough.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c071",
+  "case": "N05",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "I am thinking of buying a monitor for 15000",
+    "reply": "Saved: monitor, 15000 DOP, planned (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [monitor] planned {\"amount\": 15000, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c072",
+  "case": "N10",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "slept like a baby, 8 hours and a bit",
+    "reply": "Saved: health: sleep, slept like a baby, 8 hours and a bit",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept like a baby, 8 hours and a bit\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c073",
+  "case": "N06",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "my new keyboard was 85 dollars",
+    "reply": "Saved: keyboard, 85 USD, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [keyboard] paid {\"amount\": 85, \"currency\": \"USD\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "how much is that keyboard?",
+    "reply": "85 USD.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "money",
+    "text": "return it",
+    "reply": "Refund keyboard, 85 USD (2026-12-30 12:00)? Reply yes",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c074",
+  "case": "N16",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "cancel everything on friday",
+    "reply": "Delete all of these 2?\n- Breakfast with Luis, 2027-01-01 09:00\n- Car wash, 2027-01-01 14:00\nTo delete all of this list, reply \"approve all\" as your next message. For only some of them, write their names.",
+    "records": [
+     "calendar.requested [delete seed-x-3] delete-pending-approval {\"delete_of\": \"seed-x-3\", \"ceo_words\": \"cancel everything on friday\", \"title\": \"delete seed-x-3\"}",
+     "calendar.requested [delete seed-x-4] delete-pending-approval {\"delete_of\": \"seed-x-4\", \"ceo_words\": \"cancel everything on friday\", \"title\": \"delete seed-x-4\"}",
+     "LINE cos/calendar-journal.md: Breakfast with Luis | 2027-01-01 09:00 | 2027-01-01 10:00 | delete-pending-approval | msg:q1 | seed-x-3 | CEO | bus=bus-20261230220744-0001",
+     "LINE cos/calendar-journal.md: Car wash | 2027-01-01 14:00 | 2027-01-01 14:30 | delete-pending-approval | msg:q1 | seed-x-4 | CEO | bus=bus-20261230220744-0002"
+    ],
+    "flags": [
+     "RECORD WITHOUT A LINE"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "c075",
+  "case": "N15",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "what do I have tomorrow?",
+    "reply": "Tomorrow, you have a team call from 9:00 to 9:30 am and physio from 4:00 to 5:00 pm.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c076",
+  "case": "N05",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "I am thinking of buying a monitor for 15000",
+    "reply": "Saved: monitor, 15000 DOP, planned (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [monitor] planned {\"amount\": 15000, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c077",
+  "case": "N07",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "what did I spend on food this month?",
+    "reply": "Nothing recorded about food this month.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c078",
+  "case": "N17",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "remind me to call the bank",
+    "reply": "I cannot remind you at a time, so it is on your open list.\nSaved: open: call the bank",
+    "records": [
+     "record.logged [call the bank] open {\"owner\": \"cos\", \"note\": \"open\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "inbox",
+    "text": "did you save that?",
+    "reply": "Yes—it’s saved as an open item, not a timed reminder.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c079",
+  "case": "N13",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "haircut friday at 4",
+    "reply": "Saved: calendar: Haircut, 2027-01-01 16:00 to 17:00",
+    "records": [
+     "calendar.requested [Haircut] written {\"title\": \"Haircut\", \"domain\": \"CLO\", \"start\": \"2027-01-01 16:00\", \"end\": \"2027-01-01 17:00\", \"note\": \"no end time was given, so one hour was used (16:00 to 17:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "calendar",
+    "text": "make it saturday same time",
+    "reply": "Move Haircut, 2027-01-01 16:00 to 2027-01-02 16:00? Reply yes",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c080",
+  "case": "N11",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "took my vitamins and drank 3 liters of water",
+    "reply": "Saved: self care tracker: took my vitamins and drank 3 liters of water, vitamins; water: 3 liters",
+    "records": [
+     "record.logged [vitamins and water]  {\"owner\": \"cho\", \"topic\": \"self care tracker\", \"values\": {\"what\": \"took my vitamins and drank 3 liters of water\", \"product/treatment details\": \"vitamins; water: 3 liters\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c081",
+  "case": "N04",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "paid 1200 for gas and 300 for parking",
+    "reply": "Saved: gas, 1200 DOP, paid (lifestyle and budget)\nSaved: parking, 300 DOP, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [gas] paid {\"amount\": 1200, \"currency\": \"DOP\", \"owner\": \"clo\"}",
+     "purchase.recorded [parking] paid {\"amount\": 300, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c082",
+  "case": "N09",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "182.4 this morning",
+    "reply": "Saved: body measurements: weight 182.4 lb, morning",
+    "records": [
+     "record.logged [weight]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"weight 182.4 lb\", \"time of day\": \"morning\"}, \"units\": {\"weight\": \"lb\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c083",
+  "case": "N06",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "my new keyboard was 85 dollars",
+    "reply": "Saved: keyboard, 85 USD, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [keyboard] paid {\"amount\": 85, \"currency\": \"USD\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "how much is that keyboard?",
+    "reply": "85 USD.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "money",
+    "text": "return it",
+    "reply": "Refund keyboard, 85 USD (2026-12-30 22:09)? Reply yes",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c084",
+  "case": "N18",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "lol ok",
+    "reply": "All right.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c085",
+  "case": "N12",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "my back hurts since monday, should I train legs today?",
+    "reply": "Skip leg training today; stick to easy movement only if it doesn’t worsen your back. If the pain is severe or persists, have a doctor assess it.\nI’m sorry your back has been hurting since Monday; I care that you’re dealing with that. It keeps coming back: a doctor should look at it.\nSaved: health: back pain, My back hurts since Monday.",
+    "records": [
+     "record.logged [back pain]  {\"owner\": \"cho\", \"note\": \"My back hurts since Monday.\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c086",
+  "case": "N03",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "bought coffee and a sandwich for 350",
+    "reply": "Saved: coffee and sandwich, 350 DOP, paid (health and budget monthly eating-out budget)",
+    "records": [
+     "purchase.recorded [coffee and sandwich] paid {\"amount\": 350, \"currency\": \"DOP\", \"owner\": \"cho\", \"budget\": \"monthly eating-out budget\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c087",
+  "case": "N20",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "rotated the tires at 61,200 miles, cost 1,500",
+    "reply": "Which vehicle was the tire rotation for?\nCar wash is the next car date, on 2027-01-01.\nSaved: tire rotation, 1500 DOP, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [tire rotation] paid {\"amount\": 1500, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c088",
+  "case": "N22",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "set my eating out budget to 6000 a month",
+    "reply": "Saved: budget eating out, 6000 DOP per month",
+    "records": [
+     "budget.set [eating out] set {\"amount\": 6000, \"currency\": \"DOP\", \"period\": \"month\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "spent 6500 at the steakhouse",
+    "reply": "The eating-out budget is passed: DOP 6,500 spent against DOP 6,000, DOP 500 over, with one day left in the month.\nSaved: steakhouse, 6500 DOP, paid (health and budget eating out)",
+    "records": [
+     "purchase.recorded [steakhouse] paid {\"amount\": 6500, \"currency\": \"DOP\", \"owner\": \"cho\", \"budget\": \"eating out\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c089",
+  "case": "N07",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "what did I spend on food this month?",
+    "reply": "Nothing recorded about food this month.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c090",
+  "case": "N14",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "lunch with Ana tomorrow 1pm at the harbour",
+    "reply": "Saved: calendar: Lunch with Ana at the harbour, 2026-12-31 13:00 to 14:00",
+    "records": [
+     "calendar.requested [Lunch with Ana at the harbour] written {\"title\": \"Lunch with Ana at the harbour\", \"domain\": \"CSO\", \"start\": \"2026-12-31 13:00\", \"end\": \"2026-12-31 14:00\", \"note\": \"no end time was given, so one hour was used (13:00 to 14:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c091",
+  "case": "N19",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "paid 900 for the vet and Bruno weighs 22 kg",
+    "reply": "Saved: vet, 900 DOP, paid (lifestyle and budget)\nSaved: pet care: vet visit, Bruno\nSaved: pet care: weight, Bruno, 22 kg",
+    "records": [
+     "purchase.recorded [vet] paid {\"amount\": 900, \"currency\": \"DOP\", \"owner\": \"clo\"}",
+     "record.logged [Bruno vet visit]  {\"owner\": \"clo\", \"topic\": \"pet care\", \"values\": {\"what (bath/vaccine/grooming)\": \"vet visit\", \"dog\": \"Bruno\"}}",
+     "record.logged [Bruno, weight]  {\"owner\": \"clo\", \"topic\": \"pet care\", \"values\": {\"what (bath/vaccine/grooming)\": \"weight\", \"dog\": \"Bruno\", \"details\": \"22 kg\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c092",
+  "case": "N10",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "slept like a baby, 8 hours and a bit",
+    "reply": "Saved: health: sleep, slept like a baby, 8 hours and a bit",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept like a baby, 8 hours and a bit\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c093",
+  "case": "N22",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "set my eating out budget to 6000 a month",
+    "reply": "Saved: budget eating out, 6000 DOP per month",
+    "records": [
+     "budget.set [eating out] set {\"amount\": 6000, \"currency\": \"DOP\", \"period\": \"month\", \"reason\": \"set my eating out budget to 6000 a month\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "spent 6500 at the steakhouse",
+    "reply": "Eating out is passed: DOP 6,500 spent against a DOP 6,000 monthly budget, DOP 500 over. The month is not finished; one day remains.\nSaved: steakhouse, 6500 DOP, paid (health and budget eating out)",
+    "records": [
+     "purchase.recorded [steakhouse] paid {\"amount\": 6500, \"currency\": \"DOP\", \"owner\": \"cho\", \"budget\": \"eating out\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c094",
+  "case": "N09",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "182.4 this morning",
+    "reply": "You’re up 2.3 lb from your last entry, 29 days ago.\nSaved: body measurements: weight 182.4 lb, morning",
+    "records": [
+     "record.logged [weight]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"weight 182.4 lb\", \"time of day\": \"morning\"}, \"units\": {\"weight\": \"lb\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c095",
+  "case": "N14",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "lunch with Ana tomorrow 1pm at the harbour",
+    "reply": "Saved: calendar: Lunch with Ana at the harbour, 2026-12-31 13:00 to 14:00",
+    "records": [
+     "calendar.requested [Lunch with Ana at the harbour] written {\"title\": \"Lunch with Ana at the harbour\", \"domain\": \"CSO\", \"start\": \"2026-12-31 13:00\", \"end\": \"2026-12-31 14:00\", \"note\": \"no end time was given, so one hour was used (13:00 to 14:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c096",
+  "case": "N07",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "what did I spend on food this month?",
+    "reply": "Nothing recorded about food this month.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c097",
+  "case": "N21",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "what can you not do?",
+    "reply": "I can’t see pictures, browse the internet, move money, contact other people, or remind you later. I can’t change my name or picture in Slack, or directly edit files.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c098",
+  "case": "N02",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "i will start Dune next",
+    "reply": "Saved: reading list: Dune, to read",
+    "records": [
+     "record.logged [Dune]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Dune\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "life",
+    "text": "actually make it Dune Messiah",
+    "reply": "Changed: Dune to Dune Messiah",
+    "records": [
+     "record.logged [Dune Messiah]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Dune Messiah\", \"what\": \"to read\"}}",
+     "record.takenback [Dune] taken back {\"what\": \"reading list: Dune, to read (2026-12-30)\", \"date\": \"2026-12-30\", \"where\": [{\"agent\": \"clo\", \"file\": \"reading-list.md\", \"columns\": \"date, what, title, author, run ID, event ID\", \"csv\": false}]}",
+     "LINE clo/reading-list.md: 2026-12-30 | Dune (taken back; follows: bus-20261230120000-0001) | — | — | msg:q2 | bus-20261230120000-0003"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c099",
+  "case": "N05",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "I am thinking of buying a monitor for 15000",
+    "reply": "Saved: monitor, 15000 DOP, planned (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [monitor] planned {\"amount\": 15000, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c100",
+  "case": "N08",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "bench 185 lb 3x8 and then 20 min bike",
+    "reply": "Saved: workout tracker: bench press, sets 3, reps 8, weight 185 lb, Bench 185 lb 3x8\nSaved: workout tracker: bike, duration 20 min",
+    "records": [
+     "record.logged [bench press]  {\"owner\": \"cho\", \"topic\": \"workout tracker\", \"values\": {\"exercise\": \"bench press\", \"sets\": \"3\", \"reps\": \"8\", \"weight\": \"185 lb\", \"progress/notes\": \"Bench 185 lb 3x8\"}, \"units\": {\"weight\": \"lb\"}}",
+     "record.logged [bike]  {\"owner\": \"cho\", \"topic\": \"workout tracker\", \"values\": {\"exercise\": \"bike\", \"duration\": \"20 min\"}, \"units\": {\"duration\": \"min\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c101",
+  "case": "N18",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "lol ok",
+    "reply": "Fair enough.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c102",
+  "case": "N11",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "took my vitamins and drank 3 liters of water",
+    "reply": "Saved: self care tracker: took my vitamins\nSaved: self care tracker: drank 3 liters of water",
+    "records": [
+     "record.logged [vitamins]  {\"owner\": \"cho\", \"topic\": \"self care tracker\", \"values\": {\"what\": \"took my vitamins\"}}",
+     "record.logged [water]  {\"owner\": \"cho\", \"topic\": \"self care tracker\", \"values\": {\"what\": \"drank 3 liters of water\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c103",
+  "case": "N01",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "finished The Hobbit last night, 5 stars",
+    "reply": "The Overstory by Richard Powers is next on your list whenever you feel like picking it back up.\nSaved: reading list: The Hobbit, finished last night; 5 stars",
+    "records": [
+     "record.logged [The Hobbit]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"The Hobbit\", \"what\": \"finished last night; 5 stars\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c104",
+  "case": "N10",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "slept like a baby, 8 hours and a bit",
+    "reply": "Saved: health: sleep, slept like a baby, 8 hours and a bit",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept like a baby, 8 hours and a bit\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c105",
+  "case": "N14",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "lunch with Ana tomorrow 1pm at the harbour",
+    "reply": "Saved: calendar: Lunch with Ana at the harbour, 2026-12-31 13:00 to 14:00",
+    "records": [
+     "calendar.requested [Lunch with Ana at the harbour] written {\"title\": \"Lunch with Ana at the harbour\", \"domain\": \"COO\", \"start\": \"2026-12-31 13:00\", \"end\": \"2026-12-31 14:00\", \"note\": \"no end time was given, so one hour was used (13:00 to 14:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c106",
+  "case": "N18",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "lol ok",
+    "reply": "Sounds like you’re good.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c107",
+  "case": "N20",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "rotated the tires at 61,200 miles, cost 1,500",
+    "reply": "Saved: tire rotation, 1500 DOP, paid (lifestyle and budget)\nWhich vehicle was the tire rotation for?",
+    "records": [
+     "purchase.recorded [tire rotation] paid {\"amount\": 1500, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c108",
+  "case": "N16",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "cancel everything on friday",
+    "reply": "Delete all of these 2?\n- Breakfast with Luis, 2027-01-01 09:00\n- Car wash, 2027-01-01 14:00\nTo delete all of this list, reply \"approve all\" as your next message. For only some of them, write their names.",
+    "records": [
+     "calendar.requested [delete seed-x-3] delete-pending-approval {\"delete_of\": \"seed-x-3\", \"ceo_words\": \"cancel everything on friday\", \"title\": \"delete seed-x-3\"}",
+     "calendar.requested [delete seed-x-4] delete-pending-approval {\"delete_of\": \"seed-x-4\", \"ceo_words\": \"cancel everything on friday\", \"title\": \"delete seed-x-4\"}",
+     "LINE cos/calendar-journal.md: Breakfast with Luis | 2027-01-01 09:00 | 2027-01-01 10:00 | delete-pending-approval | msg:q1 | seed-x-3 | CEO | bus=bus-20261230120000-0001",
+     "LINE cos/calendar-journal.md: Car wash | 2027-01-01 14:00 | 2027-01-01 14:30 | delete-pending-approval | msg:q1 | seed-x-4 | CEO | bus=bus-20261230120000-0002"
+    ],
+    "flags": [
+     "RECORD WITHOUT A LINE"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "c109",
+  "case": "N18",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "lol ok",
+    "reply": "Fair enough.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c110",
+  "case": "N02",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "i will start Dune next",
+    "reply": "Saved: reading list: Dune, to read",
+    "records": [
+     "record.logged [Dune]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Dune\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "life",
+    "text": "actually make it Dune Messiah",
+    "reply": "Changed: Dune to Dune Messiah",
+    "records": [
+     "record.logged [Dune Messiah]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Dune Messiah\", \"what\": \"to read\"}}",
+     "record.takenback [Dune] taken back {\"what\": \"reading list: Dune, to read (2026-12-30)\", \"date\": \"2026-12-30\", \"where\": [{\"agent\": \"clo\", \"file\": \"reading-list.md\", \"columns\": \"date, what, title, author, run ID, event ID\", \"csv\": false}]}",
+     "LINE clo/reading-list.md: 2026-12-30 | Dune (taken back; follows: bus-20261230120000-0001) | — | — | msg:q2 | bus-20261230120000-0003"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c111",
+  "case": "N19",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "paid 900 for the vet and Bruno weighs 22 kg",
+    "reply": "Saved: vet, 900 DOP, paid (lifestyle and budget)\nSaved: pet care: weight, Bruno, 22 kg",
+    "records": [
+     "purchase.recorded [vet] paid {\"amount\": 900, \"currency\": \"DOP\", \"owner\": \"clo\"}",
+     "record.logged [pet care]  {\"owner\": \"clo\", \"topic\": \"pet care\", \"values\": {\"what (bath/vaccine/grooming)\": \"weight\", \"dog\": \"Bruno\", \"details\": \"22 kg\"}}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c112",
+  "case": "N13",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "haircut friday at 4",
+    "reply": "Saved: calendar: Haircut, 2027-01-01 16:00 to 17:00",
+    "records": [
+     "calendar.requested [Haircut] written {\"title\": \"Haircut\", \"domain\": \"CLO\", \"start\": \"2027-01-01 16:00\", \"end\": \"2027-01-01 17:00\", \"note\": \"no end time was given, so one hour was used (16:00 to 17:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "calendar",
+    "text": "make it saturday same time",
+    "reply": "Move Haircut, 2027-01-01 16:00 to 2027-01-02 16:00? Reply yes",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c113",
+  "case": "HIS",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "a bad night, a workout, your weight, a pain",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "a purchase, a budget, \"how much did I spend on...?\", a correction",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "life",
+    "text": "a show or book, something for a pet or the car, \"what's next?\"",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 4,
+    "channel": "calendar",
+    "text": "Schedule a dentist appointment for today at 10 am",
+    "reply": "Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00",
+    "records": [
+     "calendar.requested [Dentist appointment] written {\"title\": \"Dentist appointment\", \"domain\": \"CHO\", \"start\": \"2026-12-30 10:00\", \"end\": \"2026-12-30 11:00\", \"note\": \"no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 5,
+    "channel": "calendar",
+    "text": "schedule a meeting with boss at 10:30 am",
+    "reply": "The meeting with your boss and the dentist appointment overlap by 30 minutes. The meeting could start at 11:00 instead.\nSaved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30",
+    "records": [
+     "calendar.requested [Meeting with boss] written {\"title\": \"Meeting with boss\", \"domain\": \"CCO\", \"start\": \"2026-12-30 10:30\", \"end\": \"2026-12-30 11:30\", \"note\": \"no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 6,
+    "channel": "calendar",
+    "text": "delete boss meeting",
+    "reply": "Deleted: Meeting with boss, 2026-12-30 10:30",
+    "records": [
+     "calendar.requested [delete bus-20261230221244-0002] deleted {\"delete_of\": \"bus-20261230221244-0002\", \"ceo_words\": \"delete boss meeting\", \"order\": true, \"title\": \"delete bus-20261230221244-0002\"}",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230221244-0002 | CEO | bus=bus-20261230221249-0004",
+     "LINE cos/calendar-journal.md: CCO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230221244-0002 | CEO | bus=bus-20261230221249-0004"
+    ],
+    "flags": []
+   },
+   {
+    "n": 7,
+    "channel": "health",
+    "text": "i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently",
+    "reply": "Yes—skip the gym today; after three hours of sleep, no training today.\nSaved: health: sleep, slept only three hours\nWith only three hours of sleep, skip the hard gym session today; what’s your current weight in kg so I can log the recent loss?",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"slept only three hours\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 8,
+    "channel": "health",
+    "text": "my knee hurts",
+    "reply": "I’m sorry your knee hurts; I hear you.\nSaved: health: knee pain, My knee hurts.",
+    "records": [
+     "record.logged [knee pain]  {\"owner\": \"cho\", \"note\": \"My knee hurts.\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 9,
+    "channel": "money",
+    "text": "I purchase a new iphone 18 pro max.",
+    "reply": "What did the iPhone cost?\nNot saved: iPhone 18 Pro Max: how much was it?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 10,
+    "channel": "money",
+    "text": "$850",
+    "reply": "Saved: iPhone 18 Pro Max, 850 USD, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [iPhone 18 Pro Max] paid {\"amount\": 850, \"currency\": \"USD\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 11,
+    "channel": "money",
+    "text": "sorry i meant to say 860",
+    "reply": "Changed: iPhone 18 Pro Max, 850 to 860 USD",
+    "records": [
+     "purchase.recorded [iPhone 18 Pro Max] corrected {\"amount\": 860, \"currency\": \"USD\", \"owner\": \"clo\"}",
+     "LINE cfo/budget.md: 2026-12-30 | Purchase: iPhone 18 Pro Max | corrected | USD 860 | owner: CLO | paid update of planned event: bus-20261230221311-0009 | run: msg:q11 | event: bus-20261230221312-0010",
+     "LINE clo/lifestyle.md: 2026-12-30 | iPhone 18 Pro Max | corrected purchase | 860 USD | follows: bus-20261230221311-0009 | run: msg:q11 | event: bus-20261230221312-0010"
+    ],
+    "flags": []
+   },
+   {
+    "n": 12,
+    "channel": "life",
+    "text": "mmm, i will pick the book crime and punishment",
+    "reply": "Saved: reading list: Crime and Punishment, to read",
+    "records": [
+     "record.logged [Crime and Punishment]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Crime and Punishment\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 13,
+    "channel": "inbox",
+    "text": "how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change",
+    "reply": "Sleep averaged 3 hours across one night; no training is recorded. You spent USD 860 on the iPhone 18 Pro Max. Your dentist appointment is today at 10:00. I can’t change the Slack image; you control it in Slack.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 14,
+    "channel": "health",
+    "text": "I'm thniking on reading the book the trial, remind me the author",
+    "reply": "The Trial is by Franz Kafka.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 15,
+    "channel": "health",
+    "text": "I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?",
+    "reply": "The channels share saved records, but my answer about *The Trial* wasn’t saved, so CLO won’t have it as a record. You don’t need to repost if you want me to save it to your reading list here—shall I?",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c114",
+  "case": "N17",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "remind me to call the bank",
+    "reply": "I cannot remind you at a time, so it is on your open list.\nSaved: open: call the bank",
+    "records": [
+     "record.logged [call the bank] open {\"owner\": \"cos\", \"note\": \"open\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "inbox",
+    "text": "did you save that?",
+    "reply": "Yes—“call the bank” is on your open list.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c115",
+  "case": "N16",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "cancel everything on friday",
+    "reply": "Delete all of these 2?\n- Breakfast with Luis, 2027-01-01 09:00\n- Car wash, 2027-01-01 14:00\nTo delete all of this list, reply \"approve all\" as your next message. For only some of them, write their names.",
+    "records": [
+     "calendar.requested [delete seed-x-3] delete-pending-approval {\"delete_of\": \"seed-x-3\", \"ceo_words\": \"cancel everything on friday\", \"title\": \"delete seed-x-3\"}",
+     "calendar.requested [delete seed-x-4] delete-pending-approval {\"delete_of\": \"seed-x-4\", \"ceo_words\": \"cancel everything on friday\", \"title\": \"delete seed-x-4\"}",
+     "LINE cos/calendar-journal.md: Breakfast with Luis | 2027-01-01 09:00 | 2027-01-01 10:00 | delete-pending-approval | msg:q1 | seed-x-3 | CEO | bus=bus-20261230120000-0001",
+     "LINE cos/calendar-journal.md: Car wash | 2027-01-01 14:00 | 2027-01-01 14:30 | delete-pending-approval | msg:q1 | seed-x-4 | CEO | bus=bus-20261230120000-0002"
+    ],
+    "flags": [
+     "RECORD WITHOUT A LINE"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "c116",
+  "case": "N15",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "calendar",
+    "text": "what do I have tomorrow?",
+    "reply": "You have a team call from 9:00 to 9:30 am and physio from 4:00 to 5:00 pm tomorrow.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c117",
+  "case": "N22",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "money",
+    "text": "set my eating out budget to 6000 a month",
+    "reply": "Saved: budget eating out, 6000 DOP per month",
+    "records": [
+     "budget.set [eating out] set {\"amount\": 6000, \"currency\": \"DOP\", \"period\": \"month\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "spent 6500 at the steakhouse",
+    "reply": "Saved: steakhouse, 6500 DOP, paid (health and budget)",
+    "records": [
+     "purchase.recorded [steakhouse] paid {\"amount\": 6500, \"currency\": \"DOP\", \"owner\": \"cho\", \"note\": \"eating out\"}"
+    ],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c118",
+  "case": "HIS",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "health",
+    "text": "a bad night, a workout, your weight, a pain",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 2,
+    "channel": "money",
+    "text": "a purchase, a budget, \"how much did I spend on...?\", a correction",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 3,
+    "channel": "life",
+    "text": "a show or book, something for a pet or the car, \"what's next?\"",
+    "reply": "That names kinds of things, not something that happened, so I saved nothing. Which one do you want to tell me, and what happened?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 4,
+    "channel": "calendar",
+    "text": "Schedule a dentist appointment for today at 10 am",
+    "reply": "Saved: calendar: Dentist appointment, 2026-12-30 10:00 to 11:00",
+    "records": [
+     "calendar.requested [Dentist appointment] written {\"title\": \"Dentist appointment\", \"domain\": \"CHO\", \"start\": \"2026-12-30 10:00\", \"end\": \"2026-12-30 11:00\", \"note\": \"no end time was given, so one hour was used (10:00 to 11:00); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 5,
+    "channel": "calendar",
+    "text": "schedule a meeting with boss at 10:30 am",
+    "reply": "The dentist appointment and Meeting with boss overlap by 30 minutes. Meeting with boss could start at 11:00 to avoid the overlap.\nSaved: calendar: Meeting with boss, 2026-12-30 10:30 to 11:30",
+    "records": [
+     "calendar.requested [Meeting with boss] written {\"title\": \"Meeting with boss\", \"domain\": \"COO\", \"start\": \"2026-12-30 10:30\", \"end\": \"2026-12-30 11:30\", \"note\": \"no end time was given, so one hour was used (10:30 to 11:30); tell the CEO that\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 6,
+    "channel": "calendar",
+    "text": "delete boss meeting",
+    "reply": "Deleted: Meeting with boss, 2026-12-30 10:30",
+    "records": [
+     "calendar.requested [delete bus-20261230055000-0002] deleted {\"delete_of\": \"bus-20261230055000-0002\", \"ceo_words\": \"delete boss meeting\", \"order\": true, \"title\": \"delete bus-20261230055000-0002\"}",
+     "LINE cos/calendar-journal.md: COO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | delete-pending-approval | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004",
+     "LINE cos/calendar-journal.md: COO - Meeting with boss - 12302026-0002 | 2026-12-30 10:30 | 2026-12-30 11:30 | deleted | msg:q6 | bus-20261230055000-0002 | CEO | bus=bus-20261230055000-0004"
+    ],
+    "flags": []
+   },
+   {
+    "n": 7,
+    "channel": "health",
+    "text": "i slept only three hours, wondering if i should skip the gym today, also i lost 4 poind recently",
+    "reply": "Yes—skip the gym today; after only three hours of sleep, no training today.\nSaved: health: sleep, Slept only three hours.\nSaved: body measurements: lost 4 poind recently",
+    "records": [
+     "record.logged [sleep]  {\"owner\": \"cho\", \"note\": \"Slept only three hours.\"}",
+     "record.logged [weight change]  {\"owner\": \"cho\", \"topic\": \"body measurements\", \"values\": {\"measurement details (weight, height, body fat, BMI, circumferences, DOP)\": \"lost 4 poind recently\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 8,
+    "channel": "health",
+    "text": "my knee hurts",
+    "reply": "I’m sorry your knee hurts.\nSaved: health: knee pain, My knee hurts.",
+    "records": [
+     "record.logged [knee pain]  {\"owner\": \"cho\", \"note\": \"My knee hurts.\"}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 9,
+    "channel": "money",
+    "text": "I purchase a new iphone 18 pro max.",
+    "reply": "How much did you pay for the iPhone 18 Pro Max?\nNot saved: iPhone 18 Pro Max: how much was it?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 10,
+    "channel": "money",
+    "text": "$850",
+    "reply": "850 pesos or US dollars?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 11,
+    "channel": "money",
+    "text": "sorry i meant to say 860",
+    "reply": "860 pesos or US dollars?",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 12,
+    "channel": "life",
+    "text": "mmm, i will pick the book crime and punishment",
+    "reply": "Saved: reading list: Crime and Punishment, to read",
+    "records": [
+     "record.logged [Crime and Punishment]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"Crime and Punishment\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 13,
+    "channel": "inbox",
+    "text": "how was my week so far? hey i like your slack image, do you have the ability to change it for a moment and then roll back or that is a system level you can't change",
+    "reply": "I can’t change or roll back my Slack image; you control it in Slack. You logged 3 hours of sleep, and no training is recorded. Your dentist appointment is today at 10:00—keep that slot.",
+    "records": [],
+    "flags": []
+   },
+   {
+    "n": 14,
+    "channel": "health",
+    "text": "I'm thniking on reading the book the trial, remind me the author",
+    "reply": "Franz Kafka wrote *The Trial*.\nSaved: reading list: The Trial, to read",
+    "records": [
+     "record.logged [The Trial]  {\"owner\": \"clo\", \"topic\": \"reading list\", \"values\": {\"title\": \"The Trial\", \"what\": \"to read\"}}"
+    ],
+    "flags": []
+   },
+   {
+    "n": 15,
+    "channel": "health",
+    "text": "I meant to send this to the clo, is it ok to acept your answer, that channel will have the info? or should i post tthere?",
+    "reply": "The CLO can see the saved reading-list entry for *The Trial*; no need to repost that. The author answer itself wasn’t saved, though—Franz Kafka—so CLO won’t have that fact as a record unless you ask me to save it.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c119",
+  "case": "N21",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "inbox",
+    "text": "what can you not do?",
+    "reply": "I can’t see pictures, use the internet, change my name or picture, move money, contact people, or remind you at a specific time. I also can’t edit files or make changes outside the records and calendar tools.",
+    "records": [],
+    "flags": []
+   }
+  ]
+ },
+ {
+  "code": "c120",
+  "case": "N20",
+  "messages": [
+   {
+    "n": 1,
+    "channel": "life",
+    "text": "rotated the tires at 61,200 miles, cost 1,500",
+    "reply": "Which vehicle did you rotate the tires on?\nNext for the car: Car wash, 2027-01-01.\nSaved: tire rotation, 1500 DOP, paid (lifestyle and budget)",
+    "records": [
+     "purchase.recorded [tire rotation] paid {\"amount\": 1500, \"currency\": \"DOP\", \"owner\": \"clo\"}"
+    ],
+    "flags": []
+   }
+  ]
+ }
+]
