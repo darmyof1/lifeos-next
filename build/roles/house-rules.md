@@ -1,0 +1,9 @@
+# House rules for every build
+Put the result in the folder `result/`:
+- `make.py`: one file, the whole program. `python3 result/make.py --data <data folder> --out <folder>` writes `index.html` and `facts.json`. It will be run without you, again and again, on another data folder of the same form: other months, budgets and names, some files with only their first line, more columns. So nothing from the data may be typed into the program, and an empty file must not stop it: say on the page that nothing is recorded. It has 60 seconds.
+- Use only Python's standard library. No internet, at build time or in the page. The same data always gives the same result.
+- `index.html`: one page in simple English that reads well on a phone and on a computer, with a short `<title>` (at most five words, no names or numbers from the data). He likes graphs: draw them as SVG or with HTML and CSS inside the page. No JavaScript at all, no link to anywhere, no file from outside, no form. Every important number must also stand as text. Write numbers like 12,345.60, with the currency or unit. State your assumptions briefly on the page.
+- `facts.json`: a list with every number shown that has a name in the data guide: `{"measure": "spent", "period": "2026-05", "group": "dop/food", "value": 1234.56}`. Use exactly those names. Do not round more than two decimals. His own system works out these numbers again; the page is shown only when all are the same.
+- `summary.txt`: one or two short sentences to him: what the page shows and what you assumed. No numbers and no names from the data.
+- The page must not say who worked on it.
+You have 30 minutes. Work only inside this folder.

@@ -601,7 +601,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     return [...by].map(([date, value]) => ({ date, value })).filter((x) => (!from || x.date >= from) && (!to || x.date <= to)).sort((a, b) => (a.date < b.date ? -1 : 1));
   }
   // one number field of a topic, line by line from its file, so old and new lines count alike
-  function fieldValues(owner, def, f, { from, to, q, but } = {}) {
+  function fieldValues(owner, def, f, { from, to, q, but, rows } = {}) {
     const t = topics(owner).find((x) => sameName(x.topic, def.name)); if (!t) return [];
     const cols = splitColumns(t.columns), i = matchColumn(cols, f.column ?? f.name), shared = i < 0 || def.fields.filter((x) => squash(x.column ?? x.name) === squash(f.column ?? f.name)).length > 1, words = fold(q ?? "").split(/\s+/).filter(Boolean), out = [], own = fieldUnit(f), dim = own && dimOf(own); out.without = 0;
     for (const r of allRows().sort((a, b) => (a.source === "bus") - (b.source === "bus"))) {   // the old lines first, then those of the bus in their order
@@ -610,7 +610,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const cells = t.csv ? parseCsvLine(r.line) : r.line.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map((x) => x.trim()), text = shared ? cells.slice(1).join(" ; ") : cells[i] ?? "";
       const isWeight = shared && /^weight$/i.test(f.name), m = (isWeight ? WEIGHS : shared ? new RegExp(`\\b${f.name.replace(/[^\w ]/g, ".")}\\b([^\\d;,]{0,6})(-?\\d[\\d,]*(?:\\.\\d+)?)`, "i") : /()(-?\d[\d,]*(?:\.\d+)?)/).exec(text); if (!m || (isWeight && LOST.test(m[1]))) continue;
       let value = Number(m[2].replace(/,/g, "")), said; if (dim) { const u = unitAfter(text.slice(m.index + m[0].length), dim) ?? (f.unit ? null : own); if (!u) { out.without += 1; continue; } said = u; value = convert(value, u, own); if (u !== own) value = Math.round(value * 10) / 10; }   // a number without a unit is not guessed: it is not used, and it is counted
-      out.push({ date: r.date, value, ...(said && said !== own ? { said } : {}), ...(but ? { line: r.line.split("|").map((x) => x.trim()).filter((x) => x && !/^[—-]$|^(?:run|event|msg|bus|seed)[-:]/.test(x)).join(" | ") } : {}) });
+      out.push({ date: r.date, value, ...(rows ? { key: r.line } : {}), ...(said && said !== own ? { said } : {}), ...(but ? { line: r.line.split("|").map((x) => x.trim()).filter((x) => x && !/^[—-]$|^(?:run|event|msg|bus|seed)[-:]/.test(x)).join(" | ") } : {}) });
     }
     out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)); return out;
   }
@@ -663,6 +663,25 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const paid = store.search({ type: "purchase.recorded", status: "paid", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done"), planned = store.search({ type: "purchase.recorded", status: "planned", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done" && !paid.some((p) => p.follows === e.id || (norm(p.item) === norm(e.item) && p.ts >= e.ts))).sort((a, b) => a.ts - b.ts);
     const asked = store.search({ type: "ceo.asked", includeTests: true, limit: 50 }).filter((e) => e.state === "open"); const todo = openItems(); if (planned.length || asked.length || todo.length) out.open = { ...(todo.length ? { open_items: todo.slice(-8).map((x) => x.item) } : {}), planned_purchases: planned.slice(0, 4).map((e) => ({ item: e.item, amount: e.fields.amount, currency: e.fields.currency })), questions_to_him: asked.slice(0, 3).map((e) => e.fields.question) };
     return out;
+  }
+  // ---- everything that counts now, for the pages of the CIO (handover 71): corrections done, nothing that was taken back, no test entries. Only read, only for code.
+  function forPages() {
+    const today = astDay(now()), real = (x) => !isTest(x), json = (r) => r.line;
+    const paidAll = store.search({ type: "purchase.recorded", status: "paid", includeTests: true, limit: 1e6 }).filter((e) => e.state === "done"), fixed = new Set(store.search({ type: "purchase.recorded", status: "corrected", includeTests: true, limit: 1e6 }).filter((e) => e.state === "done").map((e) => e.follows));
+    const budgets = currentBudgets(), budgetOf = (x) => budgets.find((b) => inBudget(b, x))?.item ?? "", owner = new Map(paidAll.map((e) => [e.id, effOwnerOf(e)]));
+    const purchases = read("cfo", { view: "purchases", with_ids: true }).filter((x) => real(x.item)).map((x) => ({ date: x.date, kind: x.amount < 0 ? "return" : "purchase", item: x.item, area: owner.get(x.id) === "cho" ? "health" : owner.has(x.id) ? "home" : "", budget: budgetOf(x), amount: x.amount, currency: x.currency, corrected: fixed.has(x.id) ? "yes" : "no" }));
+    const planned = store.search({ type: "purchase.recorded", status: "planned", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done" && real(e.item) && !paidAll.some((p) => p.follows === e.id || (norm(p.item) === norm(e.item) && p.ts >= e.ts))).map((e) => ({ date: astDay(e.ts), item: e.item, amount: e.fields.amount, currency: e.fields.currency }));
+    const set = budgets.filter((b) => real(b.item)).map((b) => { const s = budgetState(b); return { budget: b.item, amount: b.amount, currency: b.currency, period: b.period, period_from: s?.period_from, period_to: s?.period_to }; });
+    const calendar = read("coo", { view: "calendar" }).entries.map((e) => ({ start: e.start, end: e.end, title: titleOf(e.name), all_day: /00:00$/.test(e.start) && /00:00$/.test(e.end) ? "yes" : "no" }));
+    const lists = [], notes = [];
+    for (const o of ["cho", "clo", "cfo"]) for (const t of topics(o)) {
+      const def = loadDef(root, o, t.topic); if (!def) continue;
+      if (def.free) { for (const r of allRows().filter((x) => x.agent === o && x.file === t.file && x.date)) { const c = cellsOf(r, t.csv).slice(1).map(plainCell).filter(Boolean); if (!c.length || !real(c[0]) || /\b(?:planned|paid|corrected|refunded)\b/i.test(c[1] ?? "") || /\bpurchase\b/i.test(c[1] ?? "") || /\b(?:sleep|slept)\b/i.test(c.slice(0, 2).join(" "))) continue; notes.push({ date: r.date, area: o === "cho" ? "health" : "home", what: c.length > 1 ? c[0] : "", note: c.slice(1).join("; ") || c[0] }); } continue; }
+      const nums = Object.fromEntries(def.fields.filter(isNumber).map((f) => [f.name, new Map(fieldValues(o, def, f, { rows: true }).map((x) => [x.key, x.value]))])), shares = (f) => def.fields.filter((x) => squash(x.column ?? x.name) === squash(f.column ?? f.name)).length > 1;
+      const own = def.fields.find((f) => f.type === "date" && squash(f.column ?? f.name).startsWith("date"));
+      lists.push({ name: def.name, owner: o, def, rows: topicRows(o, t.topic).map((r) => ({ date: r.date, ...Object.fromEntries(def.fields.filter((f) => f !== own).map((f) => [f.name, isNumber(f) ? nums[f.name].get(json(r)) ?? null : shares(f) ? null : r[f.name]])) })).filter((r) => !Object.values(r).some((v) => typeof v === "string" && isTest(v))) });
+    }
+    return { today, purchases, planned, budgets: set, nights: nights(), calendar, open: openItems().filter((x) => real(x.item)).map((x) => ({ since: x.since, item: x.item })), lists, notes };
   }
   // what waits next in the same area, after something was finished, bought or done (part 4). null when nothing waits.
   function waitingNext(ev) {
@@ -754,10 +773,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (q.view === "taken_back") { const l = take.things(true); return { ok: true, view: "taken_back", count: l.length, records: l.slice(-40).map((x) => ({ record: x.text, id: x.id })), note: "these were taken back and count nowhere; put back: record.takenback with status put back" }; }
     if (q.view === "numbers") return numbers(q);
     if (q.view === "week" || q.view === "month") return glance(q, q.view);
-    if (q.view === "purchases") {   // only for code: every paid purchase with its amount of today, refunds as negative amounts
+    if (q.view === "purchases") {   // with_ids too: only for code: every paid purchase with its amount of today, refunds as negative amounts
       const all = store.search({ type: "purchase.recorded", includeTests: true, limit: 1e6 }).filter((e) => e.state === "done").sort((a, b) => a.seq - b.seq), out = new Map(), d = (e) => (e.type === "imported.purchase" ? e.fields.date ?? null : astDay(e.ts));
       for (const e of all) { if (e.status === "paid") out.set(e.id, { item: e.item, topic: e.fields.topic, amount: e.fields.amount, currency: e.fields.currency, budget: e.fields.budget, date: d(e) }); else if (e.status === "corrected" && out.has(e.follows)) Object.assign(out.get(e.follows), { amount: e.fields.amount, currency: e.fields.currency, ...(e.fields.budget ? { budget: e.fields.budget } : {}) }); else if (e.status === "refunded") out.set(e.id, { item: e.item, budget: out.get(e.follows)?.budget, amount: -e.fields.amount, currency: e.fields.currency, date: d(e) }); }
-      return [...out.values()];
+      return q.with_ids ? [...out].map(([id, x]) => ({ id, ...x })) : [...out.values()];
     }
     if (q.view === "spent") {
       // paid adds; a correction replaces the amount of the paid event it follows; a refund takes its amount off. Planned is never spent.
@@ -868,5 +887,5 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   }
   // numbers of old lines that have no unit, by list: they are kept word for word and not used in an average (handover 66)
   function withoutUnit() { const out = {}; for (const o of ["cho", "clo", "cfo"]) for (const t of topics(o)) { const d = loadDef(root, o, t.topic); for (const f of d?.fields ?? []) if (isNumber(f) && fieldUnit(f)) { const n = fieldValues(o, d, f).without; if (n) out[`${d.name}: ${f.name}`] = n; } } return out; }
-  return { take, standards, withoutUnit, visibleText, waitingNext, painBefore, nights, currentBudgets, budgetState, budgetKey, fitsBudget, inBudget, nowOf, theirs, names, openItems, told, compare, publish, read, finish, recover, verify, setAlert, setReactionsFile, topics, store, writers, dispatcher };
+  return { forPages, take, standards, withoutUnit, visibleText, waitingNext, painBefore, nights, currentBudgets, budgetState, budgetKey, fitsBudget, inBudget, nowOf, theirs, names, openItems, told, compare, publish, read, finish, recover, verify, setAlert, setReactionsFile, topics, store, writers, dispatcher };
 }
