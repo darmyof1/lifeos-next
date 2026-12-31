@@ -33,6 +33,13 @@ const arg = (n, d = null) => { const i = process.argv.indexOf("--" + n); return 
 const model = arg("model", "gpt-6-luna"), baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
 
 // ---- the instruction text (one file)
+// a total for a time that does not hold everything: the program says it when the answer gives money and does not say it (handover 68)
+const SMALL = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" ");
+export function notCountedLine(results, reply) {
+  const t = results.flatMap((r) => (r && typeof r === "object" ? [r.tell_ceo && r.not_counted ? r : null, r.money?.not_counted ? r.money : null, ...(r.budgets ?? []).map((b) => (b.not_counted ? b : null))] : [])).filter(Boolean).at(-1); if (!t || !/\b(?:DOP|USD|EUR|pesos|dollars|spent|purchases?)\b|\$/i.test(reply)) return "";
+  return Object.entries(t.not_counted).every(([k, n]) => new RegExp(`\\b(?:${n}|${SMALL[n] ?? n})\\b`, "i").test(reply) && (k === "without_a_date" ? /\bdate/i : /\bcurrency/i).test(reply)) ? "" : t.tell_ceo;
+}
+export const asksForTests = (message) => /\btest(?:s|ing)\b|\btest-|\btest (?:records?|items?|entr(?:y|ies)|lines?|purchases?|data|runs?)\b/i.test(message ?? "");
 export const instructions = () => fs.readFileSync(path.join(HERE, "INSTRUCTIONS.md"), "utf8");
 
 // ---- the tools: the three bus tools (one shared definition) and a read tool limited to the state folders
@@ -193,7 +200,7 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
         own = plainFact ? oneNewSentence(seen.text, ceoMessage, news) : seen.text;
         if (!plainFact && seen.bad.length && isQuestion(ceoMessage)) own = own ? `${own} (I left out a number that I could not check.)` : out.says.length ? "" : looked ? "I found records, but I could not check the numbers of my answer, so I do not send it. Ask me again, or in other words." : "I have no number for that in your records, so I give you none.";
       } } catch (e) { log("a voice failed"); own = out.says.length ? "" : "I could not check my answer against your records, so I do not send it."; }   // a fault here never hides what was saved
-      out.own = own; out.found = looked; out.says = y.says; out.ask = y.ask; out.other = other; out.reply = finish(compose(own || (out.says.length ? "" : said_ && !own ? "OK" : ""), out.says, ceoMessage, file)); return out;
+      { const more = own ? notCountedLine(news, own) : ""; if (more) own = `${own} ${more}`; } out.own = own; out.found = looked; out.says = y.says; out.ask = y.ask; out.other = other; out.reply = finish(compose(own || (out.says.length ? "" : said_ && !own ? "OK" : ""), out.says, ceoMessage, file)); return out;
     }
     input.push(...items);   // the model's own items (reasoning comes encrypted when store is false), then the results
     // among the publishes of one answer the purchases run first, so a record of the same thing is seen as that purchase; the other calls keep their place
@@ -209,7 +216,7 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
             if (args.type === "record.logged") { if (rest.missing && rest.given && Object.keys(rest.given).length) out.draft = { owner: args.owner, topic: args.topic, values: { ...(out.draft && out.draft.topic === args.topic ? out.draft.values : {}), ...rest.given } }; else if (rest.ok && out.draft && out.draft.topic === args.topic) out.draft = null; if (rest.given) delete rest.given; }
             if (rest.last_time) news.push(rest.last_time); const again = say?.confirm && waiting && say.confirm.text === waiting.text && !/\d|\b(chang|correct|fix|wrong|instead|refund|return|mov|yes|yep|ok|okay|sure|please|that|do it|s[ií]\b)/i.test(ceoMessage ?? "");
             if (again) { result = { ok: false, error: "nothing was changed: this message is about something else, and he was already asked about that change. Answer this message only." }; } else { addSay(out.says, say?.unit ? { ...say, params: args } : say, log); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; } }
-          else if (name === "bus_read") { result = args.view === "purchases" ? { ok: false, error: "unknown view" } : ["week", "month"].includes(args.view) && /\bhow (?:much|many|long|often)\b/i.test(ceoMessage ?? "") ? { ok: false, error: "he asks for one thing, not for his whole week: use numbers (sleep, weight), spent, budget, calendar or search, with from and to, and answer only that" } : bus.read(AGENT, args); if (!["open", "topics"].includes(args.view)) { news.push(result); if (result.ok && (result.count || result.found || ["week", "month"].includes(args.view) || result.entries?.length || result.budgets?.length)) looked = true; } }
+          else if (name === "bus_read") { result = args.view === "purchases" ? { ok: false, error: "unknown view" } : ["week", "month"].includes(args.view) && /\bhow (?:much|many|long|often)\b/i.test(ceoMessage ?? "") ? { ok: false, error: "he asks for one thing, not for his whole week: use numbers (sleep, weight), spent, budget, calendar or search, with from and to, and answer only that" } : bus.read(AGENT, args.include_tests && !asksForTests(ceoMessage) ? { ...args, include_tests: false } : args); if (!["open", "topics"].includes(args.view)) { news.push(result); if (result.ok && (result.count || result.found || ["week", "month"].includes(args.view) || result.entries?.length || result.budgets?.length)) looked = true; } }
           else if (name === "bus_finish") result = bus.finish(AGENT, args);
           else if (name === "read") { result = readState(root, args.path); if (result.ok) { const [a, , f] = path.normalize(String(args.path)).replace(/^\.?\/+/, "").split("/"); result.text = bus.visibleText(a, f, result.text); news.push(result.text); looked = true; } }
           else result = { ok: false, error: "unknown tool" };

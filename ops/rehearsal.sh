@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# rehearsal.sh copy | import | compare | start | stop | delete : the rehearsal with a private copy of his real data (handover 67, stage 4).
+# rehearsal.sh copy | import | compare | start | pause | tests "<his answer>" | stop | delete : the rehearsal with a private copy of his real data (handover 67, stage 4).
 # The copy lives only in ~/lifeos-rehearsal (mode 700). The live folders are only read. The folder of the test service is not touched while the rehearsal runs.
 # Every step prints counts, file names, line numbers and yes or no; never a line, a name or a sum. Every step can be repeated, also after it was killed.
+# Again with new code or a new copy: pause, copy, import, compare, start. The test service stays off, and what he asked before is not answered again: the new store reads only from its start on.
+# tests "3, 5 to 9 are tests, the rest is real": his answer about the list look-at-this.txt; kept as checksums in ~/.lifeos-decisions, which delete leaves there for the real import. Then again.
 set -uo pipefail
 : "${HOME:?}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/.." && pwd)"; R="${HOME:?}/lifeos-rehearsal"; LIVE="${HOME:?}/loop1"; SVC="${HOME:?}/lifeos-next-service"; UNITS="${HOME:?}/.config/systemd/user"; HOOK="${REPO:?}/.git/hooks/pre-push"
@@ -12,7 +14,7 @@ done_() { echo "$STEP: yes"; exit 0; }
 mark() { [ -e "$R/marks/$1" ]; }
 put() { date +%s > "$R/marks/.tmp" && mv "$R/marks/.tmp" "$R/marks/$1"; }
 ctl() { systemctl --user "$@" 2>/dev/null 9>&-; }
-STEP="${1:-}"; case "$STEP" in copy|import|compare|start|stop|delete) ;; *) echo "usage: rehearsal.sh copy | import | compare | start | stop | delete"; exit 2 ;; esac
+DECIDED="${HOME:?}/.lifeos-decisions/old-tests.json"; KNOWN="${HOME:?}/lifeos-ro"; STEP="${1:-}"; case "$STEP" in copy|import|compare|start|pause|tests|stop|delete) ;; *) echo "usage: rehearsal.sh copy | import | compare | start | pause | tests \"<his answer>\" | stop | delete"; exit 2 ;; esac
 [ "$STEP" = copy ] || [ "$STEP" = delete ] || [ -e "$R/.lifeos-rehearsal" ] || die "there is no copy. First: rehearsal.sh copy"
 if [ -e "$R/.lifeos-rehearsal" ]; then mkdir -p "$R/tmp" "$R/marks" "$R/reports"; export TMPDIR="$R/tmp"; fi
 exec 9> "${HOME:?}/.lifeos-rehearsal.lock"; flock -n 9 || die "another step is running"
@@ -21,7 +23,7 @@ readies() { journalctl --user -u "$1" -o cat --no-pager 2>/dev/null 9>&- | grep 
 wait_ready() { local i; for i in $(seq 1 120); do [ "$(readies "$1")" -gt "$2" ] && return 0; sleep 0.5; done; return 1; }
 
 if [ "$STEP" = copy ]; then
-  mark started && die "the rehearsal is running or not yet deleted. First: rehearsal.sh delete"
+  mark started && ! mark paused && die "the rehearsal is running or not yet deleted. First: rehearsal.sh delete, or rehearsal.sh pause to make it new"
   [ ! -e "$R" ] || [ -e "$R/.lifeos-rehearsal" ] || die "the folder lifeos-rehearsal is there and is not mine"
   mkdir -p "$R"; chmod 700 "$R"; : > "$R/.lifeos-rehearsal"; mkdir -p "$R/tmp" "$R/marks" "$R/reports"; export TMPDIR="$R/tmp"
   rm -rf "${R:?}/marks/copied" "${R:?}/marks/imported" "${R:?}/marks/compared" "${R:?}/home"
@@ -33,18 +35,20 @@ if [ "$STEP" = copy ]; then
 fi
 
 if [ "$STEP" = import ]; then
-  mark copied || die "the copy is not complete. First: rehearsal.sh copy"; mark started && die "the rehearsal runs already"
+  mark copied || die "the copy is not complete. First: rehearsal.sh copy"; mark started && ! mark paused && die "the rehearsal runs already"
   rm -rf "${R:?}/marks/imported" "${R:?}/marks/compared" "${R:?}/home"; mkdir -p "$R/home/bus"
-  node --no-warnings "$REPO/app/import.mjs" --from "$R/old" --home "$R/home" --json > "$R/reports/import.json" 2> "$R/tmp/err" || { grep -E '^IMPORT STOPPED: ' "$R/tmp/err"; die "the import did not finish"; }
+  OLDREPO=(); [ -d "$KNOWN/.git" ] && OLDREPO=(--known "$KNOWN")
+  node --no-warnings "$REPO/app/import.mjs" --from "$R/old" --home "$R/home" --decisions "$DECIDED" --look "$R/look-at-this.txt" "${OLDREPO[@]}" --json > "$R/reports/import.json" 2> "$R/tmp/err" || { grep -E '^IMPORT STOPPED: ' "$R/tmp/err"; die "the import did not finish"; }
   python3 -B - "$R" <<'PY' || die "the report of the import cannot be read"
 import json, sys
 R = sys.argv[1]
 with open(R + "/reports/import.json") as f: r = json.load(f)
 with open(R + "/reports/stopped.json", "w") as f: json.dump([[x.rsplit(":", 1)[0], int(x.rsplit(":", 1)[1])] for x in r["stopped_lines"]], f)
-for k in ("lines", "records"): print(k + ": " + ", ".join("%s %s" % (a.replace("_", " "), b) for a, b in r[k].items()))
+for k in ("lines", "records", "purchases"): print(k + ": " + ", ".join("%s %s" % (a.replace("_", " "), b) for a, b in r[k].items()))
 if r.get("old_store"): print("old store: %d events, %d purchases" % (r["old_store"]["events"], r["old_store"]["purchases"]))
-for k in ("dates_that_do_not_exist", "amounts_without_currency_taken_as_DOP", "lines_with_money_that_are_no_purchase", "places_with_another_amount", "same_event_twice_in_one_place", "corrections_or_returns_without_their_purchase", "numbers_without_a_unit"):
+for k in ("dates_that_do_not_exist", "purchases_without_a_currency", "currency_from_a_column_note_or_heading", "lines_with_money_that_are_no_purchase", "places_with_another_amount", "same_event_twice_in_one_place", "corrections_or_returns_without_their_purchase", "numbers_without_a_unit"):
     if r.get(k): print("to look at: %s: %s" % (k.replace("_", " "), r[k]))
+print("the list for him: %d lines that are not certain, %d that are tests" % (r["look"]["unsure"], r["look"]["certain"]))
 x = r["result"]; print("records added %d; not found when reading back %d; log and store the same: %s" % (x["added"], x["missing_after_reading_back"], "yes" if x["log_and_store_the_same"] else "NO"))
 PY
   { node --no-warnings "$REPO/app/seed-topics.mjs" "$R/home/workspaces" --missing && node --no-warnings "$REPO/app/settings.mjs" --home "$R/home" --set "body weight=lb" --set "gym weight=lb" --set "distance=km" --set "body length=in"; } > "$R/tmp/out" 2> "$R/tmp/err" || die "the lists and units of the new system could not be added"
@@ -54,7 +58,7 @@ fi
 
 if [ "$STEP" = compare ]; then
   mark imported || die "the import is not complete. First: rehearsal.sh import"
-  rm -f "${R:?}/marks/compared"; python3 -B "$HERE/rehearsal-compare.py" "$R" "$REPO" 2> "$R/tmp/err"; RC=$?
+  rm -f "${R:?}/marks/compared"; python3 -B "$HERE/rehearsal-compare.py" "$R" "$REPO" "$KNOWN" "$DECIDED" 2> "$R/tmp/err"; RC=$?
   if [ $RC = 0 ]; then put compared; done_; fi
   [ -s "$R/tmp/err" ] && die "the comparison did not finish ($(tail -1 "$R/tmp/err" | grep -oE '^[A-Za-z.]+(Error|Exception)' || echo error), line $(grep -oE 'line [0-9]+' "$R/tmp/err" | tail -1 | tr -dc 0-9))"
   echo "compare: no"; exit 1
@@ -87,7 +91,19 @@ UNITFILE
   printf '[Unit]\nDescription=LifeOS rehearsal: seven days are over\n[Service]\nType=oneshot\nExecStart=%%h/bin/notify-ceo.sh "LifeOS" "The rehearsal with your data runs for seven days. Say: delete the rehearsal."\n' > "$UNITS/$REMIND.service"
   printf '[Unit]\nDescription=LifeOS rehearsal: reminder after seven days\n[Timer]\nOnCalendar=%s\nPersistent=true\n[Install]\nWantedBy=timers.target\n' "$(TZ=UTC date -d "@$(( $(cat "$R/marks/started") + 7 * 86400 ))" '+%Y-%m-%d %H:%M:%S UTC')" > "$UNITS/$REMIND.timer"
   N="$(readies $UNIT)"; ctl daemon-reload; ctl enable $UNIT $REMIND.timer; ctl start $REMIND.timer; ctl start $UNIT; wait_ready $UNIT "$N" || die "the rehearsal did not get ready"
+  rm -f "${R:?}/marks/paused"
   say "the test service and its backup are off: $(if ctl is-active --quiet lifeos-next.service || ctl is-active --quiet lifeos-next-backup.timer; then echo NO; else echo yes; fi)"; say "the rehearsal is ready in the channels: yes"; done_
+fi
+
+if [ "$STEP" = pause ]; then
+  mark started || die "the rehearsal was not started"; mark stopping && die "the rehearsal is being ended"
+  ctl stop $UNIT; ctl is-active --quiet $UNIT && die "the rehearsal did not stop"; put paused
+  say "records made in the rehearsal, gone after the next import: $(node --no-warnings -e 'const {DatabaseSync:D}=require("node:sqlite");console.log(new D(process.argv[1],{readOnly:true}).prepare("select count(*) n from events where type not like ? and type != ?").get("imported.%","setting.changed").n)' "$R/home/bus/bus.sqlite" 2>/dev/null || echo unknown)"; done_
+fi
+if [ "$STEP" = tests ]; then
+  [ -n "${2:-}" ] || die 'say his answer: rehearsal.sh tests "3, 5 to 9 are tests, the rest is real"'; mark imported || die "the import is not complete. First: rehearsal.sh import"
+  node --no-warnings "$REPO/app/oldtests.mjs" --answer "$2" --look "$R/look-at-this.txt" --decisions "$DECIDED" 2>&1 || die "his answer was not used"
+  say "now: pause, import, compare, start"; done_
 fi
 
 stop_() {
@@ -121,4 +137,5 @@ fi
 rm -rf "${HOME:?}/.lifeos-rehearsal.deleting" || die "the folder could not be deleted"
 if [ -e "$HOOK" ] && grep -q "private_words.py" "$HOOK"; then rm -f "${REPO:?}/.git/hooks/pre-push"; fi
 if [ -e "$R" ] || [ -e "$G" ] || [ -e "$UNITS/$UNIT" ]; then die "something is left"; fi
-rm -f "${HOME:?}/.lifeos-rehearsal.lock"; say "the copy, its temporary files and its logs are gone: yes"; done_
+rm -f "${HOME:?}/.lifeos-rehearsal.lock"; [ ! -e "$DECIDED" ] || say "what he said about old tests is kept (checksums only), for the real import: yes"
+say "the copy, its temporary files and its logs are gone: yes"; done_

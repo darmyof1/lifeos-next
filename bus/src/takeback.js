@@ -43,7 +43,7 @@ export function createTakeBack({ store, root, topics, allRows, writable, now }) 
   const dateOf = (e) => (e.type.startsWith("imported.") ? e.fields.date ?? null : astDay(e.ts)), dated = (text, d) => (d && !text.includes(d) ? `${text} (${d})` : text);
   // a record in his words, without codes
   function whatOf(e) {
-    if (/purchase/.test(e.type)) { const f = e.status === "paid" ? amountNow(e) : e.fields; return dated(`${e.item}, ${f.amount} ${f.currency}${e.status === "paid" ? "" : ", " + e.status}`, dateOf(e)); }
+    if (/purchase/.test(e.type)) { const f = e.status === "paid" ? amountNow(e) : e.fields; return dated(`${e.item}, ${f.amount} ${f.currency ?? "(currency not recorded)"}${e.status === "paid" ? "" : ", " + e.status}`, dateOf(e)); }
     if (e.type.startsWith("imported.")) return dated(cells(e.fields.sources?.[0]?.text ?? e.item ?? "").slice(0, 5).filter((x) => x !== e.fields.date).join(", ").slice(0, 160) || String(e.item), e.fields.date);
     return dated(describe(e).replace(/^new topic (.*?) with .*$/s, "the list $1").replace(/^new field (.*?) in /, "the field $1 in "), dateOf(e));
   }

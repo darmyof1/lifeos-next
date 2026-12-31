@@ -16,3 +16,8 @@ export function closest(name, names, max = 5) {
   }
   return out.sort((a, b) => a.d - b.d).slice(0, max).map((x) => x.raw);
 }
+// nearly the same name: one holds the other, all its longer words, or only a few letters differ. "hot air balloon" is not "balloon pump".
+export function nearly(name, other) {
+  const a = norm(name), b = norm(other); if (!a || !b) return false; if (b.includes(a) || (a.includes(b) && b.length > 3)) return true; const l = a.split(" ").filter((w) => w.length > 2), have = b.split(" ");
+  return lev(a, b) <= Math.max(2, Math.floor(a.length * 0.3)) || (l.length > 0 && l.every((w) => have.some((h) => h.includes(w) || lev(w, h) <= 1)));
+}

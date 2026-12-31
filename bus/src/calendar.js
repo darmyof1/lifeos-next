@@ -5,10 +5,12 @@ import path from "node:path";
 
 const JOURNAL = (root) => path.join(root, "cos", "state", "calendar-journal.md");
 const day = (ts) => new Date(ts - 4 * 3600 * 1000).toISOString().slice(0, 10);
-export function readJournal(root) {
-  const p = JOURNAL(root);
+const old = new Map();   // folder -> says of a line whether it is one of our own old live tests (handover 68): the bus of that folder gives it
+export const hideTests = (root, isTest) => old.set(path.resolve(root), isTest);
+export function readJournal(root, { tests = false } = {}) {
+  const p = JOURNAL(root), hide = tests ? null : old.get(path.resolve(root));
   if (!fs.existsSync(p)) return [];
-  return fs.readFileSync(p, "utf8").split("\n").filter((l) => l.includes("|") && !/^name \|/.test(l) && !/^#/.test(l)).map((l) => {
+  return fs.readFileSync(p, "utf8").split("\n").filter((l, i) => l.includes("|") && !/^name \|/.test(l) && !/^#/.test(l) && !hide?.(l, i + 1)).map((l) => {
     const f = l.split("|").map((x) => x.trim());
     return { name: f[0], start: f[1], end: f[2], status: f[3], run: f[4], event: f[5], by: f[6], detail: f[7] ?? "", raw: l };
   });
@@ -72,7 +74,7 @@ export function planCalendar(ev, root) {
     out.push({ tag: ".1", agent, file, line: journalLine({ name: old.name, start: old.start, end: old.end, status: "moved", run, event, by, detail: detail([`moves=${f.moves}`]) }) });
   }
   const others = currentEntries(rows).filter((r) => !f.moves || r.event !== f.moves);
-  const name = entryName(rows, f.domain, f.title, f.start.slice(0, 10));
+  const name = entryName(readJournal(root, { tests: true }), f.domain, f.title, f.start.slice(0, 10));
   const clash = others.find((r) => /block=busy/.test(r.detail) && overlaps(f.start, f.end, r.start, r.end));
   if (clash) {
     out.push({ tag: ".2", agent, file, line: journalLine({ name, start: f.start, end: f.end, status: "conflict", run, event, by, detail: detail([`reason=overlaps ${clash.name}`]) }) });

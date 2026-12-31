@@ -133,12 +133,12 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
       });
     },
     // A record from the old system (handover 62): stored finished, at once, with its old date as its time. key makes a second import of the same line do nothing.
-    addImported({ key, type, item = null, status = null, follows = null, ts = null, fields }) {
+    addImported({ key, type, item = null, status = null, follows = null, ts = null, fields, test = false }) {
       return tx(() => {
         const dedupe = "import:" + key, old = db.prepare("select * from events where dedupe_key = ?").get(dedupe); if (old) return { event: row(old), duplicate: true };
         const t = now(), n = db.prepare("select coalesce(max(seq),0) + 1 as n from events").get().n, id = `bus-${ymd(t)}-${String(n).padStart(4, "0")}`;
         db.prepare("insert into events (id, request_id, ts, from_agent, to_agent, type, item, status, follows, fields_json, state, test, dedupe_key, base_key, item_norm) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-          .run(id, "import", ts ?? t, "coo", null, type, item, status, follows, JSON.stringify(fields), "done", 0, dedupe, dedupe, norm(item));
+          .run(id, "import", ts ?? t, "coo", null, type, item, status, follows, JSON.stringify(fields), "done", test ? 1 : 0, dedupe, dedupe, norm(item));
         const made = db.prepare("select * from events where id = ?").get(id); hist(id, "done", null, made.ts);
         L(entry.event({ ...made, fields: JSON.parse(made.fields_json), fields_json: undefined }));
         return { event: row(made), duplicate: false };
@@ -183,7 +183,7 @@ export function openStore(file, { now = () => Date.now(), logDir = null } = {}) 
       if (status) { q += " and status = ?"; a.push(status); }
       if (type) { const as = SAME_AS[type]; q += as ? " and type in (?, ?)" : " and type = ?"; a.push(type, ...(as ? [as] : [])); } else if (!item) q += " and type not like 'imported.%'";
       if (since) { q += " and ts >= ?"; a.push(since); }
-      if (!includeTests && !named) q += " and test = 0";
+      if (!includeTests && !(named && /^test-/i.test(norm(item)))) q += " and test = 0";   // a test is found only when he asks for tests or names it with test- (handover 68)
       const out = withTakenBack ? null : goneNow().all; if (out?.size) { q += " and id not in (select value from json_each(?))"; a.push(JSON.stringify([...out])); }
       q += " order by seq desc limit ?"; a.push(limit);
       return db.prepare(q).all(...a).map(row);
