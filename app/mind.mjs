@@ -88,7 +88,7 @@ export function reminder(text) {   // the thing, or null when a day, a time or s
 
 // ---- a choice is a fact (part 4)
 export const NOT_SAVED = "Not saved. Say 'save it' and I will.";
-const SURE = /\bi(?:'ll| will| am going to|'m going to|'m gonna| gonna|(?:'ve| have)? (?:decided|picked|chosen)| choose| chose| pick)\b|\bgoing with\b|\blet'?s (?:go with|watch|read)\b|\b(?:my )?next (?:book|show|movie|series|trip) (?:is|will be)\b|\bvoy a\b/i, THINKS = /\b(?:thinking (?:of|about)|considering|tempted to|(?:want|like|planning|plan) to|might|leaning|maybe i(?: should|'ll)|(?:should|could) (?:try|start))\b/i;
+const SURE = /\bi(?:'ll| will| am going to|'m going to|'m gonna| gonna|(?:'ve| have)? (?:decided|picked|chosen)| choose| chose| pick)\b|\bgoing with\b|\blet'?s (?:go with|watch|read)\b|\b(?:my )?next (?:book|show|movie|series|trip) (?:is|will be)\b|\bvoy a\b/i, THINKS = /\b(?:th\w{0,4}king (?:of|on|about)|considering|tempted to|(?:want|like|planning|plan) to|might|leaning|maybe i(?: should|'ll)|(?:should|could) (?:try|start))\b/i;
 const THING = /\b(?:read|reading|watch|watching|pick|picking|choose|buy|buying|order|visit|visiting|travel to|fly to|trip to|vacation (?:in|to)|book|novel|movie|film|show|series|next is|will be|go(?:ing)? with|leer|ver|comprar)\b\s+((?:(?:the|a|an|some|new)\s+)?(?:(?:book|novel|movie|film|show|series)\s+)?.+?)(?=\s*(?:[,.;!?\n]|$)|\s+(?:next|tonight|tomorrow|soon|remind|now|today|this|after|because|then|so)\b)/i;
 const NO_THING = /^(?:it|that|this|them|more|less|something|anything|nothing|a bit|my|your|the news|you|if|how|what|to|in|on|at|over|out|for|up)\b|^\S{1,2}$|\b(?:sleep|bed|break|rest|nap)\b/i;
 export function choiceIn(text) {   // { thing, sure } or null

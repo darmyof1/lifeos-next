@@ -19,7 +19,7 @@ import { OWN_FAULT, askWords } from "../bus/src/hiswords.js";
 import { dayName, addDays } from "../bus/src/when.js";
 import { parts as partsOf, withVoice, roleText, allowed, onlyKnownNumbers, oneNewSentence, isQuestion } from "./voice.mjs";
 import { savedNote, requestIds } from "./back.mjs";
-import { worthNote } from "../bus/src/currency.js";
+import { worthNote, currencyWord } from "../bus/src/currency.js";
 import { lostNumbers, tellLost, TELL_CHOICE, NOT_SAVED, CANNOT_REMIND, choiceIn, inAList, mentions, saveItNote, takesPlaceOf, nameOf, asksReminder } from "./mind.mjs";
 import { ORDER, BACK } from "../bus/src/takeback.js";
 import { ideaFor } from "./ideas.mjs";
@@ -132,10 +132,11 @@ const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, w
 // ---- the lines under the answer (59 point 4): one per stored or refused event, from the bus's read-back result; the model's own such lines are dropped
 function addSay(says, say, log = () => {}) {
   if (!say) return;
-  const same = (x) => (x.thing?.words.length && say.thing?.words.length ? sameThing(x.thing, say.thing) : x.key === say.key);
+  const price = (a, b) => a.saved === false && a.thing?.paid && /how much was it/.test(a.text) && !b.thing?.paid;   // he bought it and the price is missing: a record of the same thing in a list does not answer that
+  const same = (x) => !price(x, say) && (x.thing?.words.length && say.thing?.words.length ? sameThing(x.thing, say.thing) : x.key === say.key);
   let hidden = 0; for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && !says[i].confirm && !says[i].which && (same(says[i]) || (!say.saved && says[i].key === say.key))) { says.splice(i, 1); hidden += 1; }   // a refusal the agent then put right, or an earlier refusal of the same thing
-  if (say.saved === false && !say.confirm && !say.which && !say.missing && says.some((s) => s.saved && !s.ask && sameThing(s.thing, say.thing))) { log("a second try was refused after the first was saved"); return; }
-  if (say.saved) for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && says[i].text.includes(OWN_FAULT) && says[i].thing?.name.length && says[i].thing.name.every((w) => say.text.toLowerCase().includes(w))) { says.splice(i, 1); hidden += 1; }   // tried in a wrong way, then saved: only the last is said
+  if (say.saved === false && !say.confirm && !say.which && !say.missing && says.some((s) => s.saved && !s.ask && !price(say, s) && sameThing(s.thing, say.thing))) { log("a second try was refused after the first was saved"); return; }
+  if (say.saved) for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && (says[i].text.includes(OWN_FAULT) || says[i].thing?.planned) && says[i].thing?.name.length && says[i].thing.name.every((w) => say.text.toLowerCase().includes(w))) { says.splice(i, 1); hidden += 1; }   // tried in a wrong way, then saved: only the last is said
   if (hidden) log(`${hidden} refused ${hidden === 1 ? "try" : "tries"} put right in the same message`);
   if (says.some((s) => (say.id && s.id === say.id && s.saved) || s.text === say.text)) return;   // one line per event
   says.push(say);
@@ -220,6 +221,7 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
       const name = tc.name; let args = {}; let result;
       try { args = JSON.parse(tc.arguments || "{}"); } catch { result = { ok: false, error: "the tool arguments were not valid JSON" }; }
       out.tools.push(name);
+      if (name === "bus_publish" && args.type === "ceo.asked" && args.pending?.type === "purchase.recorded" && ceoMessage !== null && Array.isArray(args.options) && args.options.length > 1 && args.options.every((o) => currencyWord(o))) args = { ...args.pending, currency_doubt: true };   // the currency is asked by code, once
       if (!result) {
         try {
           if (name === "bus_publish" && pre?.ids?.has(args.delete_of)) result = { ok: true, note: "the program already handled this" };

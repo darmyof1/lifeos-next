@@ -1,0 +1,31 @@
+✖ 70-11 the currency is asked by code only, also when the model asks in its own way; a plan with a typing mistake gets the line (665.801736ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 828.135716
+
+✖ failing tests:
+
+test at app/tests/ourmistakes.test.js:216:1
+✖ 70-11 the currency is asked by code only, also when the model asks in its own way; a plan with a typing mistake gets the line (665.801736ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Was the $850 price in DOP or USD?'
+  - '850 pesos or US dollars?'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:218:126)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Was the $850 price in DOP or USD?',
+    expected: '850 pesos or US dollars?',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
