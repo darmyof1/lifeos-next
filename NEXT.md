@@ -1,12 +1,12 @@
 # Next
-**Now: `HANDOVER-70.md`**: repairs in our own code and instructions, after the test of the models.
+**Now: `HANDOVER-71.md`**: the CIO in its own channel, `next-build`. Part 0 first (small leftovers of 70).
 
-- Branch: `work70`, from `main`
+- Branch: `work71`, from `main`
 - Model for Claude Code: Opus
-- Model of Records: stays `gpt-6-luna` with the effort of today (the CEO, 2026-12-30)
-- Invented data only
-- When finished: install on the test service, push, "70 READY"
+- Model of Records: stays `gpt-6-luna` with the effort of today
+- The Builder: the CEO's Claude subscription only, no API key, no paid extra usage
+- Invented data only. Open no port. No sudo: the CEO runs the setup script once
+- When the setup is ready for him: push, write his steps in `STATUS.md`, say "71 SETUP". Go on after he says "setup done"
+- When finished: "71 READY"
 
-`HANDOVER-70.md`, part 2 (currency) was changed by the CEO on 2026-12-31: read it again.
-
-After that: `HANDOVER-71.md`, the CIO in its own channel. Do not start it before this file says so.
+Handover 70 is checked and in `main`.

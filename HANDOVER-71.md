@@ -1,5 +1,5 @@
 # HANDOVER 71: the CIO in its own channel
-From the planning chat, 2026-12-31. NOT STARTED: it begins when `NEXT.md` says so. Invented data only.
+From the planning chat, 2026-12-31. STARTED with work70 in `main`. Invented data only.
 
 ## The goal
 He writes one sentence in `next-build`: "build me a dashboard of my spending by month". The CIO builds it alone and answers with a link to a finished page that shows the data of Records. He says yes, no, or what to change.
@@ -19,6 +19,13 @@ Both halves of the code live in `build/` in this repo, so that one session can w
 3. The Builder has no right to anything of the normal user, and the normal user runs nothing in the Builder's home.
 4. His Claude subscription only. Never an API key, never paid extra usage. At the limit: "My Claude limit is used up until 15:00. I start then."
 5. One order at a time, 30 minutes for each, at most 10 orders a day.
+6. Everything that he writes in a thread of this channel goes through the filter before the Builder gets it: answers and changes too. No number, name or line of the records goes to the Builder, also not in an error message of his program that ran on the real copy: only the kind of the error and the name of the fact.
+
+## Part 0. Leftovers of handover 70 (first, at most 45 minutes, 0.10 USD)
+1. "rotated the tires at 61,200 miles, cost 1,500": it asks which vehicle, but does not say that the miles are not saved yet. The program says it: "Not saved yet: 61,200 miles. Which vehicle?"
+2. "schedule a meeting with boss at 10:30 am", right after "for today at 10 am": once in 5 it asked for the date and saved nothing. A time without a day is today when it is still to come, else tomorrow, and the Saved line shows the day.
+3. "my back hurts since monday": the doctor and the pity come twice, 3 of 3. Once is enough.
+4. Say in `STATUS.md` whether the automatic backup of 02:40 on 2026-12-31 ran (yes or no, nothing else from it).
 
 ## A. The data guide and the copy (Records)
 1. A program writes the guide out of the topic definitions: files, columns, types, units, currencies, what a correction, a return and a taken-back record do, and names for the facts (as in `roles/data-guide.md` of the pilot). It changes when a topic changes.
