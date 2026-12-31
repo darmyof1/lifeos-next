@@ -60,7 +60,7 @@ echo "4. The service of $B"
 if [ ! -e "/var/lib/systemd/linger/$B" ]; then loginctl enable-linger "$B"; touch "$MARK"; fi
 for _ in $(seq 50); do [ -S "/run/user/$BU/bus" ] && break; sleep 0.2; done; [ -S "/run/user/$BU/bus" ] || stop "the services of $B do not start. Run this script again."
 as mkdir -p "$BH/.config/systemd/user"; as cp "$LIB/current/$UNIT" "$BH/.config/systemd/user/$UNIT"
-as systemctl --user daemon-reload; as systemctl --user enable --quiet "$UNIT"; as systemctl --user restart "$UNIT"
+as rm -f "$EX/results/alive"; as systemctl --user daemon-reload; as systemctl --user enable --quiet "$UNIT"; as systemctl --user restart "$UNIT"
 as systemd-run --user --scope --quiet -p MemoryMax=100M -p TasksMax=50 true 2>/dev/null || stop "the memory limit does not work for $B."
 sleep 4; [ "$(as systemctl --user is-active "$UNIT")" = active ] && [ -f "$EX/results/alive" ] || stop "the Builder does not run. Send this line to the planning chat."
 echo "   it runs, and starts again after a restart of the machine"

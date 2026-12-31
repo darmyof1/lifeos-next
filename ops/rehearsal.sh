@@ -73,14 +73,14 @@ if [ "$STEP" = start ]; then
     sums > "$R/marks/.sums" && mv "$R/marks/.sums" "$R/marks/sums"; put started
   fi
   [ "$(sums | cksum)" = "$(cksum < "$R/marks/sums")" ] || die "the folder of the test service changed"
-  ctl stop $UNIT; rm -rf "${R:?}/code"; mkdir -p "$R/code"; (cd "$REPO" && tar cf - --exclude=tests app bus) | (cd "$R/code" && tar xf -); git -C "$REPO" rev-parse HEAD > "$R/code/VERSION"
+  ctl stop $UNIT; rm -rf "${R:?}/code"; mkdir -p "$R/code"; (cd "$REPO" && tar cf - --exclude=tests app bus build) | (cd "$R/code" && tar xf -); git -C "$REPO" rev-parse HEAD > "$R/code/VERSION"
   mkdir -p "$UNITS"; cat > "$UNITS/$UNIT" <<UNITFILE
 [Unit]
 Description=LifeOS rehearsal with a private copy, only until rehearsal.sh delete
 Conflicts=lifeos-next.service
 [Service]
 ExecStart=$(command -v node) --no-warnings %h/lifeos-rehearsal/code/app/service.mjs
-Environment=LIFEOS_HOME=%h/lifeos-rehearsal/home TMPDIR=%h/lifeos-rehearsal/tmp LIFEOS_REHEARSAL=1
+Environment=LIFEOS_HOME=%h/lifeos-rehearsal/home TMPDIR=%h/lifeos-rehearsal/tmp LIFEOS_REHEARSAL=1 LIFEOS_BUILD_EXCHANGE=%h/lifeos-rehearsal/no-builder LIFEOS_BUILD_PORT=0
 Restart=always
 RestartSec=10
 UMask=0077

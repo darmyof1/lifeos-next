@@ -1,0 +1,6 @@
+# failed first, rehearsal test 67-A5 (handover 71): the rehearsal did not copy build/
+  AssertionError [ERR_ASSERTION]: STOP: the rehearsal did not get ready
+  start: no
+  
+  
+  1 !== 0
