@@ -1,0 +1,10 @@
+[Unit]
+Description=LifeOS Builder (the CIO builds pages from invented samples)
+[Service]
+ExecStart=/usr/bin/node /usr/local/lib/lifeos-build/current/builder.mjs
+Restart=always
+RestartSec=15
+UMask=0027
+UnsetEnvironment=ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN
+[Install]
+WantedBy=default.target

@@ -38,14 +38,15 @@ function key() {
 
 // ---- all parts from one moment: nothing can be saved while the write locks are held (a save waits, it is not lost)
 async function copyHome(to) {
-  const files = { bus: path.join(HOME, "bus", "bus.sqlite"), history: path.join(HOME, "c-history.sqlite"), inbox: path.join(HOME, "inbox.sqlite") };
+  const files = { bus: path.join(HOME, "bus", "bus.sqlite"), history: path.join(HOME, "c-history.sqlite"), inbox: path.join(HOME, "inbox.sqlite"), build: path.join(HOME, "build", "build.sqlite") };
   if (!fs.existsSync(files.bus)) stop("there is no store in the folder of the service");
   const held = [], t0 = Date.now(); let ms;
   try {
     for (const f of Object.values(files)) { if (!fs.existsSync(f)) continue; const d = new DatabaseSync(f); held.push(d); d.exec("pragma busy_timeout = 60000; begin immediate"); }
-    const t1 = Date.now(); fs.mkdirSync(path.join(to, "bus"), { recursive: true });
+    const t1 = Date.now(); fs.mkdirSync(path.join(to, "bus"), { recursive: true }); if (fs.existsSync(files.build)) fs.mkdirSync(path.join(to, "build"), { recursive: true });
     for (const f of Object.values(files)) { if (!fs.existsSync(f)) continue; const d = new DatabaseSync(f, { readOnly: true }); try { await backup(d, path.join(to, path.relative(HOME, f)), { rate: 1 << 20 }); } finally { d.close(); } }
     for (const part of ["bus/log", "workspaces"]) { const from = path.join(HOME, part); if (fs.existsSync(from)) for (const rel of under(from)) { const t = path.join(to, part, rel); fs.mkdirSync(path.dirname(t), { recursive: true }); fs.copyFileSync(path.join(from, rel), t, fs.constants.COPYFILE_FICLONE); } }
+    { const from = path.join(HOME, "build"); if (fs.existsSync(from)) for (const rel of under(from).filter((r) => /^p\d{4,}\/(?:v\d+\.py|page\.html|draft\.html)$/.test(r))) { const t = path.join(to, "build", rel); fs.mkdirSync(path.dirname(t), { recursive: true }); fs.copyFileSync(path.join(from, rel), t); } }   // his pages and their programs (handover 71)
     for (const f of ["bus/reactions.json", "bus/notices.jsonl"]) if (fs.existsSync(path.join(HOME, f))) fs.copyFileSync(path.join(HOME, f), path.join(to, f));
     ms = { wait: t1 - t0, held: Date.now() - t1 };
   } finally { for (const d of held.reverse()) { try { d.exec("rollback"); } catch { /* it had no lock */ } d.close(); } }
@@ -87,7 +88,7 @@ async function make(k) {
   const tmp = fs.mkdtempSync(path.join(OUT, ".tmp-")), src = path.join(tmp, "src"); fs.chmodSync(tmp, 0o700);
   try {
     const ms = await copyHome(path.join(src, "data"));
-    for (const part of ["app", "bus"]) for (const rel of under(path.join(CODE, part)).filter((r) => !/(^|\/)(node_modules|tests|__pycache__)\//.test(r))) { const t = path.join(src, "code", part, rel); fs.mkdirSync(path.dirname(t), { recursive: true }); fs.copyFileSync(path.join(CODE, part, rel), t); }
+    for (const part of ["app", "bus", "build"].filter((x) => fs.existsSync(path.join(CODE, x)))) for (const rel of under(path.join(CODE, part)).filter((r) => !/(^|\/)(node_modules|tests|__pycache__)\//.test(r))) { const t = path.join(src, "code", part, rel); fs.mkdirSync(path.dirname(t), { recursive: true }); fs.copyFileSync(path.join(CODE, part, rel), t); }
     fs.writeFileSync(path.join(src, "code", "VERSION"), version() + "\n");
     // is the copy whole? the log of the copy against the store of the copy, on a second copy so that the archive holds the first one untouched
     const probe = path.join(tmp, "probe.sqlite"); fs.copyFileSync(path.join(src, "data/bus/bus.sqlite"), probe);

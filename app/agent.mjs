@@ -126,6 +126,8 @@ async function callModel(body) {
   }
   return { ok: false, error: last };
 }
+// one small question to the model without tools: his words are data in it (the desk of the CIO sorts his message with it, handover 71)
+export async function smallCall(system, text, budget = null) { if (budget && !budget.ok()) return null; const c = await callModel({ instructions: system, input: [{ role: "user", content: text }], store: false }); if (!c.ok) return null; budget?.add(costOf(c.body.usage)); return (c.body.output ?? []).filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((x) => x.text ?? "").join(""); }
 const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, w = u?.input_tokens_details?.cache_write_tokens ?? 0, i = Math.max(0, (u?.input_tokens ?? 0) - c - w), o = u?.output_tokens ?? 0;
   return (i * PRICE.input + o * PRICE.output + c * PRICE.cacheRead + w * PRICE.cacheWrite) / 1e6; };
 

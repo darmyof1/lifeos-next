@@ -34,7 +34,7 @@ export async function world(env = {}, slackOptions = {}) {
   fs.writeFileSync(path.join(dir, "key.env"), "OPENAI_API_KEY=test-not-a-key\n");
   const alerts = path.join(dir, "alerts.txt"); fs.writeFileSync(path.join(dir, "alert.sh"), `#!/bin/sh\necho "$1 | $2" >> ${alerts}\n`, { mode: 0o700 });
   const w = { dir, home, slack, model, proc: null, out: "",
-    env: { ...process.env, LIFEOS_HOME: home, LIFEOS_SECRETS: path.join(dir, "slack.env"), LIFEOS_KEY_FILE: path.join(dir, "key.env"), LIFEOS_ALERT: path.join(dir, "alert.sh"), LIFEOS_CHECK_MS: "200", SLACK_API_URL: slack.url, OPENAI_BASE_URL: model.url, C_BACKOFF_MS: "0,0,0", ...env },
+    env: { ...process.env, LIFEOS_HOME: home, LIFEOS_SECRETS: path.join(dir, "slack.env"), LIFEOS_KEY_FILE: path.join(dir, "key.env"), LIFEOS_ALERT: path.join(dir, "alert.sh"), LIFEOS_CHECK_MS: "200", LIFEOS_BUILD_PORT: "0", LIFEOS_BUILD_EXCHANGE: path.join(dir, "exchange"), LIFEOS_BUILD_ROUND_MS: "200", SLACK_API_URL: slack.url, OPENAI_BASE_URL: model.url, C_BACKOFF_MS: "0,0,0", ...env },
     async start() { w.proc = spawn(process.execPath, [SERVICE], { env: w.env }); w.proc.stdout.on("data", (d) => (w.out += d)); w.proc.stderr.on("data", (d) => (w.out += d)); await until(() => /ready/.test(w.out), "ready: " + w.out); w.out = ""; },
     async stop(sig = "SIGTERM") { if (!w.proc || w.proc.exitCode !== null || w.proc.signalCode) return; const p = new Promise((r) => w.proc.once("exit", r)); w.proc.kill(sig); await p; },
     answers: () => slack.bot().map((m) => m.text),

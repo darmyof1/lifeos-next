@@ -2,7 +2,7 @@
 import http from "node:http";
 import { createHash } from "node:crypto";
 
-export const CEO = "U0TESTCEO01", CHANNELS = { "next-inbox": "C0TESTINBOX", "next-life": "C0TESTLIFE1", "next-health": "C0TESTHEALT", "next-money": "C0TESTMONEY", "next-calendar": "C0TESTCALEN" };
+export const CEO = "U0TESTCEO01", CHANNELS = { "next-inbox": "C0TESTINBOX", "next-life": "C0TESTLIFE1", "next-health": "C0TESTHEALT", "next-money": "C0TESTMONEY", "next-calendar": "C0TESTCALEN", "next-build": "C0TESTBUILD" };
 const frame = (op, data) => { const b = Buffer.from(data), n = b.length; const head = n < 126 ? Buffer.from([0x80 | op, n]) : n < 65536 ? Buffer.from([0x80 | op, 126, n >> 8, n & 255]) : null; return Buffer.concat([head, b]); };
 
 export async function fakeSlack({ hidden = [], customize = true } = {}) {   // hidden: channels that are not there yet; customize: the app may post under other names

@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const CHIEFS = { inbox: { role: "coo", name: "COO", icon: ":clipboard:" }, health: { role: "cho", name: "CHO", icon: ":muscle:" }, life: { role: "clo", name: "CLO", icon: ":palm_tree:" }, money: { role: "cfo", name: "CFO", icon: ":bar_chart:" }, calendar: { role: "cos", name: "CoS", icon: ":calendar:" } };
+export const CHIEFS = { inbox: { role: "coo", name: "COO", icon: ":clipboard:" }, health: { role: "cho", name: "CHO", icon: ":muscle:" }, life: { role: "clo", name: "CLO", icon: ":palm_tree:" }, money: { role: "cfo", name: "CFO", icon: ":bar_chart:" }, calendar: { role: "cos", name: "CoS", icon: ":calendar:" }, build: { role: "cio", name: "CIO", icon: ":hammer_and_wrench:" } };
 export const roleText = (channel) => { if (process.env.C_NO_VOICE) return ""; try { return fs.readFileSync(path.join(HERE, "roles", (CHIEFS[channel] ?? CHIEFS.inbox).role + ".md"), "utf8").trim(); } catch { return ""; } };   // C_NO_VOICE is for the comparison in the check round
 const FRAME = "# Your voice in this channel\nThis is only about the words you write yourself. It changes nothing in the rules above: not what is recorded, asked or refused, not which tools you call, and not that the answer is short (a plain fact: OK, or one sentence).\n";
 export const withVoice = (system, channel) => { const r = roleText(channel); return r ? `${system.trimEnd()}\n\n${FRAME}${r}\n` : system; };

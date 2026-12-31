@@ -5,6 +5,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"; DIR="$HOME/lifeos-next-service"; UNITS="$HOME/.config/systemd/user"
 mkdir -p "$DIR/code" "$UNITS"; chmod 700 "$DIR"
 for part in app bus; do rm -rf "$DIR/code/$part"; mkdir -p "$DIR/code/$part"; (cd "$REPO/$part" && tar cf - --exclude=node_modules --exclude=tests .) | (cd "$DIR/code/$part" && tar xf -); (cd "$DIR/code/$part" && npm ci --omit=dev --silent); done
+rm -rf "$DIR/code/build"; mkdir -p "$DIR/code/build"; (cd "$REPO/build" && tar cf - --exclude=tests .) | (cd "$DIR/code/build" && tar xf -)   # the CIO (handover 71); no packages
 git -C "$REPO" rev-parse HEAD > "$DIR/code/VERSION"
 if [ ! -d "$DIR/data/workspaces" ]; then   # invented data only: the synthetic seed of the scratch copy
   python3 "$REPO/practice/mk.py" >/dev/null

@@ -121,6 +121,6 @@ async function main() {
   for (const [f, what] of [[CLAUDE, "Claude Code"], [SOCAT, "socat"], [TOKEN, "the token"], [ORDERS, "the exchange folder"]]) if (!fs.existsSync(f)) { console.error(`cannot start: ${what} is missing`); process.exit(1); }
   fs.mkdirSync(BASE, { recursive: true, mode: 0o700 }); for (const s of ["SIGTERM", "SIGINT"]) process.on(s, () => { stopping = true; if (running) kill(running); setTimeout(() => process.exit(0), 200); });
   if (process.argv.includes("--once")) { while (await round()) { /* until nothing is left */ } return; }
-  log("ready"); while (!stopping) { let did = false; try { did = await round(); } catch (e) { if (e?.code !== "STOP") log(`an order could not be finished (${e?.code ?? e?.name ?? "error"}); trying again`); await sleep(POLL); } if (!did) await sleep(POLL); }
+  const beat = () => { try { putFile(path.join(RESULTS, "alive"), "1\n"); } catch { /* Records will say it */ } }; beat(); setInterval(beat, 60000).unref(); log("ready"); while (!stopping) { let did = false; try { did = await round(); } catch (e) { if (e?.code !== "STOP") log(`an order could not be finished (${e?.code ?? e?.name ?? "error"}); trying again`); await sleep(POLL); } if (!did) await sleep(POLL); }
 }
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();

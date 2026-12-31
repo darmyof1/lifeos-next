@@ -8,14 +8,16 @@ import { execFile } from "node:child_process";
 import { DatabaseSync } from "node:sqlite";
 import { SocketModeClient, LogLevel } from "@slack/socket-mode";
 import { WebClient } from "@slack/web-api";
-import { handle, check, openHistory, closeQuestions } from "./agent.mjs";
+import { handle, check, openHistory, closeQuestions, smallCall } from "./agent.mjs";
+import { createDesk } from "../build/records.mjs";
+import { servePages } from "../build/pages.mjs";
 import { CHIEFS } from "./voice.mjs";
 import { check as filter, stoppedAnswer } from "./filter.mjs";
 
 const H = os.homedir(), HOME = process.env.LIFEOS_HOME || path.join(H, "lifeos-next-service", "data");
 const SECRETS = process.env.LIFEOS_SECRETS || path.join(H, ".config", "lifeos-next", "slack.env"), KEY_FILE = process.env.LIFEOS_KEY_FILE || path.join(H, "loop1", "openai.env");
 const ALERT = process.env.LIFEOS_ALERT || path.join(H, "bin", "notify-ceo.sh"), CHECK_MS = Number(process.env.LIFEOS_CHECK_MS || 15000), DAY_CAP = Number(process.env.LIFEOS_DAY_CAP || 1);
-const NAMES = { "next-inbox": "inbox", "next-health": "health", "next-life": "life", "next-money": "money", "next-calendar": "calendar" }, LOOK_MS = Number(process.env.LIFEOS_LOOK_MS || 60000), FIRST_SIGN = "Working on it…", THREAD_DAYS = 7, MARGIN = 120;
+const NAMES = { "next-inbox": "inbox", "next-health": "health", "next-life": "life", "next-money": "money", "next-calendar": "calendar", "next-build": "build" }, LOOK_MS = Number(process.env.LIFEOS_LOOK_MS || 60000), FIRST_SIGN = "Working on it…", THREAD_DAYS = 7, MARGIN = 120;
 const log = (...x) => console.log(...x);
 // a crash is one line with the name of the error: never its text, which can hold a part of a message
 for (const e of ["uncaughtException", "unhandledRejection"]) process.on(e, (x) => { console.error("the program stopped: " + (/^[A-Z][A-Za-z0-9_]+$/.test(x?.code ?? x?.name ?? "") ? x?.code ?? x.name : "error")); process.exit(1); });
@@ -129,8 +131,16 @@ async function deliver(id) {
   let m = row(id);
   if (!m.ack_ts) { const found = await findSign(m); if (found) update(id, { ack_ts: found }); else await firstSign(id); m = row(id); }
   await web.chat.update({ channel: m.channel, ts: m.ack_ts, text: escape(m.answer) });
-  update(id, { state: "done" }); signs.delete(id);
+  update(id, { state: "done" }); signs.delete(id); if (desk && m.ack_ts) try { desk.ack(m.channel, m.ts, m.ack_ts); } catch { /* only for a thread under the answer */ }
 }
+
+// ---- the CIO's desk (handover 71): it takes the orders of next-build, shows drafts and makes the kept pages again. A fault in it never stops the records.
+const desk = (() => { try { return createDesk({ home: HOME, log, word: (sys, text) => smallCall(sys, text, budget),
+  post: ({ channel, thread_ts, text, wide, key }) => post(channel, { text: escape(text), thread_ts, unfurl_links: false, unfurl_media: false, ...(wide ? { reply_broadcast: true } : {}), metadata: { event_type: "lifeos_build", event_payload: { key } } }),
+  findPost: async (p, key) => (await web.conversations.replies({ channel: p.channel, ts: p.root, limit: 200, include_all_metadata: true })).messages?.some((x) => x.metadata?.event_type === "lifeos_build" && x.metadata.event_payload?.key === key) }); } catch { log("the build desk cannot start; the rest goes on"); return null; } })();
+const BUILD_MS = Number(process.env.LIFEOS_BUILD_ROUND_MS || 3000);
+function startDesk() { if (!desk) return; servePages({ port: desk.port, secret: desk.secret, pages: desk.pages, log }); let on = false; setInterval(async () => { if (on || !connected) return; on = true; try { await desk.round(); } catch { log("the build desk failed; trying again"); } finally { on = false; } }, BUILD_MS); }
+async function atDesk(m, area) { if (!desk || area !== "build") return null; return desk.message({ channel: m.channel, ts: m.ts, thread: m.thread_ts, text: m.text, ack: m.ack_ts ?? row(m.id).ack_ts }); }
 
 // ---- one message at a time, in order; the 15-second check takes its turn between messages
 let chain = Promise.resolve(), queued = false;
@@ -161,10 +171,13 @@ async function turn(m) {
   if (m.thread_ts) seedThread(m, session);
   let answer;
   try {
-    const r = await handle({ home: HOME, channel: area, session, messageId: `${area}-${m.ts}`, text: m.text, file: !!m.file, budget, redo: redo ? {} : null, alertCommand: ALERT, log });
+    const built = await atDesk(m, area);   // an order, a change, a yes or a no for a page; a fact beside it is still saved below
+    if (built && !built.fact) return update(m.id, { state: "answered", answer: built.answer });
+    const r = await handle({ home: HOME, channel: area, session, messageId: `${area}-${m.ts}`, text: built?.fact ?? m.text, file: !!m.file, budget, redo: redo ? {} : null, alertCommand: ALERT, log });
     answer = r.reply || "OK";
     if (r.error === "daily limit") limitAlert();
     else if (r.error && !["filter", "records cannot be opened"].includes(r.error) && !r.says.some((s) => s.saved)) answer = "Not saved: the model did not answer. Send it again later.";
+    if (built) answer = `${built.answer}\n${answer}`;
     if (m.thread_ts && /\?|Not saved/.test(answer)) mirror(area, m.text, answer);   // an open question can be answered in the channel too
   } catch {
     log("a turn failed");
@@ -226,6 +239,7 @@ async function main() {
   for (const e of ["reconnecting", "disconnected", "close"]) socket.on(e, () => { connected = false; });
   beat();
   tick();   // the start check, before his first message
+  startDesk();
   await socket.start();
   setInterval(tick, CHECK_MS); setInterval(() => { if (missing) lookAgain(); }, LOOK_MS);
   kick();
