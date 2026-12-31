@@ -15,12 +15,12 @@ import { TOOL_SPECS } from "../bus/src/toolspec.js";
 import { makeChecker } from "../bus/src/checker.js";
 import { check as filter, stoppedAnswer, KIND_WORDS, flat } from "./filter.mjs";
 import { sameThing } from "../bus/src/say.js";
-import { askWords } from "../bus/src/hiswords.js";
+import { OWN_FAULT, askWords } from "../bus/src/hiswords.js";
 import { dayName, addDays } from "../bus/src/when.js";
-import { withVoice, roleText, allowed, onlyKnownNumbers, oneNewSentence, isQuestion } from "./voice.mjs";
+import { parts as partsOf, withVoice, roleText, allowed, onlyKnownNumbers, oneNewSentence, isQuestion } from "./voice.mjs";
 import { savedNote, requestIds } from "./back.mjs";
 import { worthNote } from "../bus/src/currency.js";
-import { TELL_CHOICE, NOT_SAVED, CANNOT_REMIND, choiceIn, inAList, mentions, saveItNote, takesPlaceOf, nameOf, asksReminder } from "./mind.mjs";
+import { lostNumbers, tellLost, TELL_CHOICE, NOT_SAVED, CANNOT_REMIND, choiceIn, inAList, mentions, saveItNote, takesPlaceOf, nameOf, asksReminder } from "./mind.mjs";
 import { ORDER, BACK } from "../bus/src/takeback.js";
 import { ideaFor } from "./ideas.mjs";
 import { beforeModel, cleanOwn, requestInstead, offerYes } from "./program.mjs";
@@ -135,6 +135,7 @@ function addSay(says, say, log = () => {}) {
   const same = (x) => (x.thing?.words.length && say.thing?.words.length ? sameThing(x.thing, say.thing) : x.key === say.key);
   let hidden = 0; for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && !says[i].confirm && !says[i].which && (same(says[i]) || (!say.saved && says[i].key === say.key))) { says.splice(i, 1); hidden += 1; }   // a refusal the agent then put right, or an earlier refusal of the same thing
   if (say.saved === false && !say.confirm && !say.which && !say.missing && says.some((s) => s.saved && !s.ask && sameThing(s.thing, say.thing))) { log("a second try was refused after the first was saved"); return; }
+  if (say.saved) for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && says[i].text.includes(OWN_FAULT) && says[i].thing?.name.length && says[i].thing.name.every((w) => say.text.toLowerCase().includes(w))) { says.splice(i, 1); hidden += 1; }   // tried in a wrong way, then saved: only the last is said
   if (hidden) log(`${hidden} refused ${hidden === 1 ? "try" : "tries"} put right in the same message`);
   if (says.some((s) => (say.id && s.id === say.id && s.saved) || s.text === say.text)) return;   // one line per event
   says.push(say);
@@ -156,7 +157,7 @@ const NO_PICTURES = "I can't see pictures yet.";
 // ---- one turn: messages in, tool calls run, ONE answer out
 export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionKey, text, system, notes = [], ceoMessage = null, budget = null, redo = null, pre = null, file = false, waiting = null, draft = null, scopeChannel = "inbox", known = null }) {
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [...(pre?.says ?? [])], error: null, ask: null, own: "", draft };
-  const results = [], news = []; let looked = false, again_ = false, human_ = false, told_ = false;   // what the tools gave in this turn: the numbers he may be told, and what is news to him
+  const results = [], news = []; let looked = false, again_ = false, human_ = false, told_ = false, lost_ = null;   // what the tools gave in this turn: the numbers he may be told, and what is news to him
   let other = false;   // something in this answer besides a delete question asks him
   const earlier = hist.last(scope), clean = earlier.filter((m) => filter(m.content).ok); let left = earlier.length - clean.length;
   if (known) results.push(known);
@@ -194,6 +195,9 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
       let own = y.ask?.kind === "deleteall" ? "" : cleanOwn(said_, out.says, ceoMessage, file).own;
       const none = ceoMessage !== null && !file && !pre && !out.says.length && !out.tools.some((t) => t === "bus_publish" || t === "bus_finish"), choice = none && own ? choiceIn(ceoMessage) : null, fresh = choice && !inAList(bus, choice.thing);   // a choice is a fact (handover 70)
       if (fresh && choice.sure && !told_ && round < ROUNDS - 1) { told_ = true; input.push(...items, { role: "user", content: TELL_CHOICE }); continue; }
+      if (ceoMessage !== null && !file && !pre && !lost_ && !out.error && round < ROUNDS - 1 && out.says.length && out.says.every((s) => s.saved && s.id && !s.ask && !s.del) && !/\?/.test(own) && !isQuestion(ceoMessage)) {
+        const ids = out.says.map((s) => s.id), l = lostNumbers(ceoMessage, partsOf(ceoMessage).nums, ids.map((i) => bus.store.get(i)).filter(Boolean)); if (l.length) { lost_ = ids; input.push(...items, { role: "user", content: tellLost(l) }); continue; }
+      }
       const unsaved = fresh && !/\?\W*$/.test(own) && (choice.sure || mentions(own, choice.thing));
       const nothing = ceoMessage !== null && !file && !pre && !out.says.length && !out.tools.some((t) => t === "bus_publish" || t === "bus_finish") && (!own || /^\W*(ok|okay|done|noted|got it|understood)\W*$/i.test(own));
       if (nothing && !human_ && round < ROUNDS - 1) { human_ = true; input.push(...items, { role: "user", content: "(The program, not him: he only made a remark, nothing is to be saved. Answer him with ONE short human sentence in your voice. Not OK, no advice he did not ask for.)" }); continue; }
@@ -221,6 +225,8 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
           if (name === "bus_publish" && pre?.ids?.has(args.delete_of)) result = { ok: true, note: "the program already handled this" };
           else if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo, draft });
             if (args.type === "record.logged") { if (rest.missing && rest.given && Object.keys(rest.given).length) out.draft = { owner: args.owner, topic: args.topic, values: { ...(out.draft && out.draft.topic === args.topic ? out.draft.values : {}), ...rest.given } }; else if (rest.ok && out.draft && out.draft.topic === args.topic) out.draft = null; if (rest.given) delete rest.given; }
+            if (lost_ && say?.saved && rest.ok && args.type === "record.logged") { const n = bus.store.get(rest.event_id), first = lost_.map((i) => bus.store.get(i)).find((e) => n && e && e.id !== n.id && e.type === n.type && e.fields.owner === n.fields.owner && (e.fields.topic ?? "") === (n.fields.topic ?? "") && String(nameOf(e)).toLowerCase() === String(nameOf(n)).toLowerCase() && !bus.store.gone().has(e.id));   // the fuller record takes the place of the first
+              if (first) { await bus.publish(AGENT, { type: "record.takenback", follows: first.id }, { sessionKey, confirmed: true }); out.says = out.says.filter((s) => s.id !== first.id); } }
             if (rest.last_time) news.push(rest.last_time); const again = say?.confirm && waiting && say.confirm.text === waiting.text && !/\d|\b(chang|correct|fix|wrong|instead|refund|return|mov|yes|yep|ok|okay|sure|please|that|do it|s[ií]\b)/i.test(ceoMessage ?? "");
             if (again) { result = { ok: false, error: "nothing was changed: this message is about something else, and he was already asked about that change. Answer this message only." }; } else { addSay(out.says, say?.unit || say?.who || say?.currency ? { ...say, params: args } : say, log); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; } }
           else if (name === "bus_read") { result = args.view === "purchases" ? { ok: false, error: "unknown view" } : ["week", "month"].includes(args.view) && /\bhow (?:much|many|long|often)\b/i.test(ceoMessage ?? "") ? { ok: false, error: "he asks for one thing, not for his whole week: use numbers (sleep, weight), spent, budget, calendar or search, with from and to, and answer only that" } : bus.read(AGENT, args.include_tests && !asksForTests(ceoMessage) ? { ...args, include_tests: false } : args); if (!["open", "topics"].includes(args.view)) { news.push(result); if (result.ok && (result.count || result.found || ["week", "month"].includes(args.view) || result.entries?.length || result.budgets?.length)) looked = true; } }
@@ -291,7 +297,7 @@ export async function handle({ home, channel = "inbox", session = null, messageI
       if (budget && !budget.ok()) return null; const c = await callModel({ instructions: sys, input: [{ role: "user", content: facts }], store: false }); if (!c.ok) return null; const u = c.body.usage; total.cost += costOf(u); total.calls += 1; budget?.add(costOf(u));
       return (c.body.output ?? []).filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((x) => x.text ?? "").join(""); } }); } catch (e) { if (storage(e)) throw e; log("an idea failed"); return null; } });
     r.idea = idea ?? null;
-    if (idea) { const keep = !idea.instead && (isQuestion(text) || r.other || r.says.some((s) => !s.saved && !/^Not on the calendar/.test(s.text))) ? r.own ?? "" : ""; r.idea = idea; r.reply = r.says.some((s) => s.missing) && r.says.some((s) => s.saved && !s.ask) ? `${idea.text}\n${r.reply}` : [keep, idea.text, ...r.says.map((s) => s.text)].filter(Boolean).join("\n"); r.other = true; }
+    if (idea) { const keep = !idea.instead && (isQuestion(text) || r.other || /\?\s*$/.test(r.own ?? "") || r.says.some((s) => !s.saved && !/^Not on the calendar/.test(s.text))) ? r.own ?? "" : ""; r.idea = idea; r.reply = r.says.some((s) => s.missing) && r.says.some((s) => s.saved && !s.ask) ? `${idea.text}\n${r.reply}` : [keep, idea.text, ...r.says.map((s) => s.text)].filter(Boolean).join("\n"); r.other = true; }
     if (file && !r.error) r.reply = r.says.length || r.other || (isQuestion(text) && r.found && r.own) ? `${r.reply}\nThe picture was not read: ${NO_PICTURES}` : `${NO_PICTURES} Nothing was saved.`;
     await soft(() => { if (!r.error || r.says.some((s) => s.saved)) hist.keep(scope, String(messageId ?? "-" + t0), text, requestIds(store, messageId).map((e) => e.id), clock()); hist.setAsked(r.ask ? { scope, ...r.ask } : r.other || /\?/.test(r.reply) ? { scope, kind: "other" } : null);
     if (r.draft === null) hist.setDraft(null); else if (r.draft && r.draft !== undefined && !r.draft.ts) hist.setDraft({ ...r.draft, scope });

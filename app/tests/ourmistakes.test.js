@@ -182,3 +182,30 @@ test("70-7 a show he goes with is planned: nobody asks for the season", async ()
   const h = home_(), r = await send(h, "going with the show Fargo this weekend", one({ type: "record.logged", owner: "clo", topic: "tv shows", item: "Fargo", values: { show: "Fargo" } })); assert.match(r.reply, /Saved: tv shows: Fargo, planned/);
   const k = home_(), q = await send(k, "watched Fargo", [callsOf(pub({ type: "record.logged", owner: "clo", topic: "tv shows", item: "Fargo", values: { show: "Fargo" } })), say("Which season and episode?")]); assert.doesNotMatch(q.reply, /^Saved/m);
 });
+// ---- what the blind marks of the first full run showed (results/70/marks-first-run.json)
+const trial = { type: "record.logged", owner: "clo", topic: "reading list", item: "The Trial", values: { title: "The Trial", what: "to read" } };
+test("70-8 'remind me the author' is a question: its answer stays beside the saved book, and it is no open item", async () => {
+  const h = home_(); let r = await send(h, "I'm thniking on reading the book the trial, remind me the author", one(trial, "The Trial is by Franz Kafka.")); assert.match(r.reply, /Franz Kafka/); assert.match(r.reply, /Saved: reading list: The Trial/);
+  const k = home_(); r = await send(k, "I'm thinking of reading the trial, remind me the author", [callsOf(pub(trial), pub({ type: "record.logged", owner: "cos", item: "remind me the author" })), say("The Trial is by Franz Kafka.")]); assert.doesNotMatch(r.reply, /open/); assert.match(r.reply, /Kafka/);
+});
+test("70-8 a number of his that stands in no record: the model is told once; the fuller record takes the place of the first", async () => {
+  const h = home_(); let r = await send(h, "finished The Hobbit last night, 5 stars", [callsOf(pub(book("The Hobbit", "finished"))), say("OK"), callsOf(pub(book("The Hobbit", "finished, 5 stars"))), say("OK"), say("")]); assert.match(JSON.stringify(r.models[2].input.at(-1)), /The program.*\b5\b/); assert.match(r.reply, /Saved: reading list: The Hobbit, finished, 5 stars$/m); assert.equal(r.reply.match(/^Saved/gm).length, 1); assert.equal(alive(h, "record.logged").length, 1);
+  const k = home_(); r = await send(k, "rotated the tires at 61,200 miles, cost 1,500", [callsOf(pub(buy("tire rotation", 1500))), say("OK"), say("Which car was it?")]); assert.match(JSON.stringify(r.models[2].input.at(-1)), /61200/); assert.match(r.reply, /Which car/);
+  for (const [t, a] of [["bought tea for 90", buy("tea", 90, { owner: "cho" })], ["slept 7 hours", { type: "record.logged", owner: "cho", item: "sleep", note: "slept 7 hours" }], ["haircut friday at 4", { type: "calendar.requested", title: "Haircut", domain: "CLO", start: "2027-01-01 16:00" }]]) { const x = home_(), q = await send(x, t, one(a)); assert.doesNotMatch(q.models.map((m) => JSON.stringify(m.input.at(-1))).join(), /stands in no record/, t); }
+});
+test("70-8 a book goes to the reading list, not to his notes; 'Not saved' of a thing that was then saved is not said", async () => {
+  const h = home_(), r = await send(h, "mmm, i will pick the book crime and punishment", [callsOf(pub({ type: "record.logged", owner: "clo", item: "read Crime and Punishment", note: "I will pick Crime and Punishment" })), callsOf(pub(book("Crime and Punishment"))), say("OK")]); assert.equal(r.reply, "Saved: reading list: Crime and Punishment, to read"); assert.equal(alive(h, "record.logged").length, 1);
+  const k = home_(), q = await send(k, "i will pick the book crime and punishment", [callsOf(pub({ type: "book.added", item: "Crime and Punishment" })), callsOf(pub(book("Crime and Punishment"))), say("OK")]); assert.equal(q.reply, "Saved: reading list: Crime and Punishment, to read");
+});
+test("70-8 washed the car: the car wash is not next; a bank fee under money is saved; 'maybe I should try reading' gets the line", async () => {
+  let h = home_(), r = await send(h, "washed the car", [callsOf(pub({ type: "record.logged", owner: "clo", topic: "vehicle maintenance", item: "washed the car", values: { work: "washed", vehicle: "car" } })), say("OK"), say("Car wash is next.")]); assert.doesNotMatch(r.reply, /next/i);
+  h = home_(); r = await send(h, "paid the bank fee, 300", one(buy("bank fee", 300, { owner: "cfo" })), { channel: "money" }); assert.match(r.reply, /Saved: bank fee, 300 DOP, paid/);
+  h = home_(); r = await send(h, "what's a good russian novel? maybe I should try reading The Idiot", [say("The Idiot is a great place to start.")]); assert.match(r.reply, /Not saved\. Say 'save it'/);
+});
+// ---- what the third run with the real model showed
+test("70-9 the number in the name of a thing is no price; a wrong first try of the same book leaves no line", async () => {
+  const h = home_(); let r = await send(h, "I purchase a new iphone 18 pro max.", one(buy("iPhone 18 Pro Max", 18, { currency_doubt: true })), { channel: "money" }); assert.match(r.reply, /how much was it\?/i); assert.doesNotMatch(r.reply, /18 pesos/); assert.equal(alive(h, "purchase.recorded").length, 0);
+  for (const [t, item, amount] of [["bought an iphone 18 for 18", "iphone 18", 18], ["bought 3 pizzas for 900", "3 pizzas", 900], ["coffee 350", "coffee 350", 350], ["paid 350 pesos for coffee", "coffee 350", 350]]) { const x = home_(); r = await send(x, t, one(buy(item, amount)), { channel: "money" }); assert.match(r.reply, new RegExp(`Saved: ${item}, ${amount} DOP`), t); }
+  const k = home_(); r = await send(k, "mmm, i will pick the book crime and punishment", [callsOf(pub({ type: "record.logged", owner: "clo", item: "read Crime and Punishment", note: "mmm, i will pick this novel next" })), callsOf(pub(book("Crime and Punishment"))), say("OK")]); assert.equal(r.reply, "Saved: reading list: Crime and Punishment, to read");
+  const z = home_(); r = await send(z, "i will pick the book Emma and the book Dune", [callsOf(pub({ type: "record.logged", owner: "clo", item: "read Emma", note: "will pick" })), callsOf(pub(book("Dune"))), say("OK"), say("OK")]); assert.match(r.reply, /Not saved: .*Emma/); assert.match(r.reply, /Saved: reading list: Dune/);
+});

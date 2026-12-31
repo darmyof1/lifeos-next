@@ -1,0 +1,89 @@
+✖ 70-8 'remind me the author' is a question: its answer stays beside the saved book, and it is no open item (443.208517ms)
+✖ 70-8 a number of his that stands in no record: the model is told once; the fuller record takes the place of the first (425.051213ms)
+✖ 70-8 a book goes to the reading list, not to his notes; 'Not saved' of a thing that was then saved is not said (465.705364ms)
+✖ 70-8 washed the car: the car wash is not next; a bank fee under money is saved; 'maybe I should try reading' gets the line (417.359249ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1909.19544
+
+✖ failing tests:
+
+test at app/tests/ourmistakes.test.js:187:1
+✖ 70-8 'remind me the author' is a question: its answer stays beside the saved book, and it is no open item (443.208517ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Franz Kafka/. Input:
+  
+  'Saved: reading list: The Trial, to read'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:188:164)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: reading list: The Trial, to read',
+    expected: /Franz Kafka/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:191:1
+✖ 70-8 a number of his that stands in no record: the model is told once; the fuller record takes the place of the first (425.051213ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /The program.*\b5\b/. Input:
+  
+  '{"role":"user","content":"{\\"what\\":\\"something is done; this waits next in the same area\\",\\"waits\\":\\"the next book on his list\\",\\"title\\":\\"The Overstory\\",\\"author\\":\\"Richard Powers\\",\\"state\\":\\"begun\\",\\"on_the_list_since\\":\\"2026-11-20\\"}"}'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:192:229)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"role":"user","content":"{\\"what\\":\\"something is done; this waits next in the same area\\",\\"waits\\":\\"the next book on his list\\",\\"title\\":\\"The Overstory\\",\\"author\\":\\"Richard Powers\\",\\"state\\":\\"begun\\",\\"on_the_list_since\\":\\"2026-11-20\\"}"}',
+    expected: /The program.*\b5\b/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:196:1
+✖ 70-8 a book goes to the reading list, not to his notes; 'Not saved' of a thing that was then saved is not said (465.705364ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Saved: lifestyle: read Crime and Punishment, I will pick Crime and Punishment\n' +
+  +   'Saved: reading list: Crime and Punishment, to read'
+  - 'Saved: reading list: Crime and Punishment, to read'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:197:287)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: lifestyle: read Crime and Punishment, I will pick Crime and Punishment\nSaved: reading list: Crime and Punishment, to read',
+    expected: 'Saved: reading list: Crime and Punishment, to read',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/ourmistakes.test.js:200:1
+✖ 70-8 washed the car: the car wash is not next; a bank fee under money is saved; 'maybe I should try reading' gets the line (417.359249ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /next/i. Input:
+  
+  'Car wash is next.\nSaved: vehicle maintenance: washed, car'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/ourmistakes.test.js:201:256)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Car wash is next.\nSaved: vehicle maintenance: washed, car',
+    expected: /next/i,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
