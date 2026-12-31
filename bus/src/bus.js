@@ -232,7 +232,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     }
     if (p.type === "purchase.recorded" && ["paid", "planned"].includes(p.status) && Number(p.amount) > 0 && ctx?.ceoMessage != null && new RegExp(`(?<![\\d.,])${Number(p.amount)}\\s+\\p{L}`, "u").test(String(p.item ?? ""))) {   // "iphone 18 pro max": the number in the name is no price
       const l = [ctx.ceoMessage, ...[].concat(ctx.ceoWords ?? [])].flatMap((t) => [...String(t ?? "").matchAll(/(?<![\d.,])\d[\d,]*(?:\.\d+)?(?:\s*(?:k|mil)\b)?/gi)].map((m) => ({ v: Number(m[0].replace(/[^\d.]/g, "")) * (/[a-z]/i.test(m[0]) ? 1000 : 1), name: new RegExp(`^${m[0]}\\s+\\p{L}+`, "u").exec(String(t).slice(m.index))?.[0].toLowerCase() }))).filter((x) => x.v === Number(p.amount));
-      if (l.length && l.every((x) => x.name && String(p.item).toLowerCase().includes(x.name))) { p = { ...p }; delete p.amount; }
+      if (l.length && l.every((x) => x.name && String(p.item).toLowerCase().includes(x.name))) { return { ok: false, error: `missing amount: ${p.amount} is part of the name of the thing, not its price. He did not say the price. Ask him in one short question what it cost, and say nothing else` }; }
     }
     const v = validatePublish(from, p);
     if (!v.ok) return { ok: false, error: v.error };
