@@ -1,10 +1,10 @@
 # Next
-**The CEO decided on 2026-12-30: invented data only, no production product yet** (`MANIFEST.md`, part 10).
+**Now: `HANDOVER-70.md`**: repairs in our own code and instructions, after the test of the models.
 
-1. With his typed "delete the rehearsal": stop and delete the rehearsal, check, bring the test service back with the code of `main` and its daily backup, make one backup. The private list and its decisions file go too.
-2. Then `HANDOVER-69.md`: which AI model?
-
-- Branch: `work69`, from `main`
+- Branch: `work70`, from `main`
 - Model for Claude Code: Opus
-- At most 2 USD of OpenAI credit, approved by the CEO
-- When finished: "69 READY"
+- Model of Records: stays `gpt-6-luna` with the effort of today (the CEO, 2026-12-30)
+- Invented data only
+- When finished: install on the test service, push, "70 READY"
+
+After that: handover 71, the CIO in its own channel. The planning chat writes it now. Do not start it.

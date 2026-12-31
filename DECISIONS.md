@@ -29,3 +29,5 @@ Short on purpose: one line per decision, newest last. Older history is in the re
 - 2026-12-30: The CEO: there is no production product yet. All data stays invented until he says that the design is final; then the product is built from zero with what we learned. The manifest's path is changed, and `LESSONS.md` collects what worked. The planning chat had planned a switch that he had not decided.
 - 2026-12-30: Handover 68 is accepted. The rehearsal did its work and is deleted.
 - 2026-12-30: The CEO approved a test of stronger AI models for Records, at most 2 USD.
+- 2026-12-30: The CEO: Records keeps `gpt-6-luna` as it is. More power does not repair instructions. The test (REPORT-69.md) showed no real difference between four models; most misses come from our own code.
+- 2026-12-30: The CEO: an amount without a currency is DOP. A currency he writes counts ("USD", "dollars", "US$", "EUR"). "$" alone is taken as US dollars, as in his "$850" for the phone; the Saved line always shows the currency, so he sees it.
