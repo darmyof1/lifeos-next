@@ -2,31 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { world, GOOD } from "./fake.mjs";
-import { createDesk, saysYes, saysNo, backTo } from "../records.mjs";
+import { GOOD } from "./fake.mjs";
+import { desk_, give } from "./desk.mjs";
+import { saysYes, saysNo, backTo } from "../records.mjs";
 import { exportSet, guide, sampleSet } from "../data.mjs";
 import { counter, parseCsv } from "../facts.mjs";
 import { putFolder, putFile, readJson, readPlain, ids } from "../exchange.mjs";
-import { openStore } from "../../bus/src/store.js";
-import { createBus } from "../../bus/src/bus.js";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url)), SEED = path.join(HERE, "../../results/69/seed-of-the-new-conversations"), T0 = Date.parse("2026-12-30T18:05:00Z"), HOUR = 3600000;
-const word = async (sys, text) => (/^THROW/.test(text) ? null : JSON.stringify(/lunch|slept/.test(text) && !/page|graph/.test(text) ? { kind: "other" } : /and paid 300 for lunch/.test(text) ? { kind: "order", fact: "paid 300 for lunch" } : /Remove the spending/i.test(text) ? { kind: "away", page: 1 } : { kind: /"order": he asks for a second/.test(sys) ? "change" : "order" }));
-// a home with invented records, a desk, and the Builder service with a stand-in for Claude
-async function desk_(o = {}) {
-  const w = world(), home = path.join(w.root, "home"); for (const a of fs.readdirSync(SEED)) fs.cpSync(path.join(SEED, a), path.join(home, "workspaces", a, "state"), { recursive: true }); fs.mkdirSync(path.join(home, "bus"));
-  const x = { w, home, t: T0, posts: [], lines: [], fail: false }; x.act = async (fn) => { const store = openStore(path.join(home, "bus/bus.sqlite"), { logDir: path.join(home, "bus/log"), now: () => x.t }), bus = createBus({ store, root: path.join(home, "workspaces"), now: () => x.t, wake: async () => ({ ok: false }) }); try { return await fn(bus, store); } finally { store.close(); } };
-  let n = 0; x.buy = (item, amount, more = {}) => x.act((bus) => bus.publish("coo", { type: "purchase.recorded", item, status: "paid", amount, currency: "DOP", owner: "clo", ...more }, { sessionKey: "s" + ++n, requestId: "r" + n, ceoMessage: `paid ${amount} for ${item}` }));
-  x.open = () => (x.desk = createDesk({ home, exchange: path.join(w.root, "x"), word: o.word ?? word, log: (l) => x.lines.push(l), now: () => x.t, port: 8471, post: async (p) => { if (x.fail) throw new Error("down"); x.posts.push(p); if (x.lost) { x.lost = false; throw new Error("no answer"); } }, findPost: async (p, key) => x.posts.some((q) => q.key === key), ...(o.desk ?? {}) }));
-  let ts = 1000; x.say = (text, thread = null) => x.desk.message({ channel: "C1", ts: String(++ts), thread, text }); x.build = (env = {}) => new Promise((r) => { const p = spawn(process.execPath, ["--no-warnings", path.join(HERE, "../builder.mjs"), "--once"], { env: { ...process.env, ...w.env, ...env } }); p.on("close", r); });
-  x.go = async () => { await x.desk.round(); await x.build(); x.t += 60000; await x.desk.round(); await x.desk.round(); }; x.last = () => x.posts.at(-1)?.text; x.orders = () => ids(w.orders).map((id) => readJson(path.join(w.orders, id, "order.json"))); x.root = () => x.desk.all().at(-1).root; x.end = () => { x.desk.close(); w.end(); };
-  await x.buy("tea", 300); await x.buy("kite", 1200); x.open(); return x;
-}
+const HOUR = 3600000;
 const run = (name, fn, o) => test(name, async () => { const x = await desk_(o); try { await fn(x); } finally { x.end(); } });
-// a result as from the Builder, by hand
-const give = (x, id, r, code) => putFolder(x.w.results, id, { "result.json": JSON.stringify({ id, ...r }), ...(code ? { "make.py": code } : {}) });
 
 run("71-C1 one sentence, the draft with checked numbers and a link, yes keeps it, a save makes it again", async (x) => {
   assert.equal((await x.say("build me a dashboard of my spending")).answer, "I'm on it."); await x.go(); assert.equal(x.posts.length, 1); assert.match(x.last(), /^It shows what you spent\. A return counts in its own month\. Checked against your records: 1 number, the same\.\nhttp:\/\/localhost:8471\/[\w-]{32}\/spending-draft\nSay "yes"/); assert.equal(x.posts[0].wide, true); assert.equal(x.posts[0].thread_ts, x.root());

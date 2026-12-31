@@ -1,0 +1,13 @@
+# the new tests on the code of 71: these failed first
+✖ 72-A1 a change in the channel without a name goes to the newest page of the last day, also when the model calls it an order; the answer names it (
+✖ 72-A1b the same when the model says change, and a complaint that it takes for a remark (1179.449188ms)
+✖ 72-A2 two pages: the newest within 30 minutes, else he is asked, and his answer goes on with it; nothing starts before (2429.761372ms)
+✖ 72-A2b a name in the message wins, also over the newest; a number answers the question; never mind ends it (2129.087012ms)
+✖ 72-A3 no page, or only an old one: no new page starts from 'the graph'; a real order always does (185.444316ms)
+✖ 72-A4 'no' alone stops an open question that has no yes or no; else it is the answer (971.631067ms)
+✖ 72-A5 the number of a new page is above every number in orders and in results: an old result never answers (906.527423ms)
+✖ 72-B1 the rules, the style and the example travel with each order; the page has the style unchanged (1063.854342ms)
+✖ 72-B2 a page without the style goes back once, by kind; the Builder's own test finds it too (1174.5384ms)
+✖ 72-B3 own lines: 15 at most, no new colors and letters, no cut words; all of it is his when he asked for another look (2.000772ms)
+✖ 72-B4 he asks for another look: the order says so and the page may have it; 'use the house style' ends that (181.414053ms)
+✖ 72-B5 a page with the old look stays as it is and is made again; he is told in one line that he can change it (1194.581591ms)

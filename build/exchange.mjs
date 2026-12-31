@@ -9,6 +9,8 @@ export function readPlain(file, max = 2e6) {   // text of a plain file, or null
 export const readJson = (file, max) => { try { return JSON.parse(readPlain(file, max) ?? ""); } catch { return null; } };
 const realDir = (p) => { try { return fs.lstatSync(p).isDirectory(); } catch { return false; } };
 export const ids = (dir) => { try { return fs.readdirSync(dir).filter((n) => ID.test(n) && realDir(path.join(dir, n))).sort(); } catch { return []; } };
+// the highest page number that any name in a folder holds, also of a note or a half-written folder (handover 72)
+export const highest = (dir) => { try { return Math.max(0, ...fs.readdirSync(dir).map((n) => Number(/^\.?p(\d{4,})-/.exec(n)?.[1] ?? 0))); } catch { return 0; } };
 // files: { "order.json": text, "sample-a/today.txt": text }. The other user may read them (group), nobody else.
 export function putFolder(dir, id, files) {
   const to = path.join(dir, id); if (fs.existsSync(to)) return false; const tmp = path.join(dir, `.${id}.${process.pid}.tmp`), old = process.umask(0o027);

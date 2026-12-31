@@ -50,12 +50,13 @@ export function outside(s) {
 const counted = () => readJson(path.join(BASE, "days.json")) ?? {};
 const count = (id, kind) => { const c = counted(), d = day(); if (["new", "change"].includes(kind) && !(c[d] ?? []).includes(id)) save(path.join(BASE, "days.json"), { [d]: [...(c[d] ?? []), id] }); };
 const readSample = (id, s) => { const dir = path.join(ORDERS, id, "sample-" + s), out = {}; try { for (const n of fs.readdirSync(dir)) if (/^[a-z0-9][a-z0-9-]*\.(csv|txt)$/.test(n)) { const t = readPlain(path.join(dir, n)); if (t !== null) out[n] = t; } } catch { /* not there */ } return out; };
+const kit = (id, name) => readPlain(path.join(ORDERS, id, "kit", name), 60000);   // role, rules, style and example travel with the order (handover 72)
 const notice = (id, x) => putFile(path.join(RESULTS, id + ".note.json"), JSON.stringify({ id, at: new Date().toISOString(), ...x }));
 const finish = (id, x, code = null) => { putFolder(RESULTS, id, { "result.json": JSON.stringify({ id, at: new Date().toISOString(), ...x }, null, 1), ...(code ? { "make.py": code } : {}) }); fs.rmSync(path.join(RESULTS, id + ".note.json"), { force: true }); log(`${id}: ${x.state}`); };
 const FACTS_NOTE = "These numbers of facts.json are not the ones of the data, after the rules of the guide:";
-async function test(code, id) {   // what is wrong with the program, in words for the CIO; the samples are invented, so everything may be said about the first one
+async function test(code, id, look) {   // what is wrong with the program, in words for the CIO; the samples are invented, so everything may be said about the first one
   const bad = []; for (const s of ["a", "b", "c"]) {
-    const files = readSample(id, s); if (!files["today.txt"]) continue; const r = await tryProgram(code, files), where = s === "a" ? "On the data in data/" : s === "b" ? "On another data folder of the same form" : "On a data folder where most files have only their first line"; if (r.own) throw Object.assign(new Error("box"), { code: "BOX" });
+    const files = readSample(id, s); if (!files["today.txt"]) continue; const r = await tryProgram(code, files, look), where = s === "a" ? "On the data in data/" : s === "b" ? "On another data folder of the same form" : "On a data folder where most files have only their first line"; if (r.own) throw Object.assign(new Error("box"), { code: "BOX" });
     if (r.err) bad.push(`${where}: make.py stopped: ${r.err.split("\n").slice(-6).join("\n").slice(-900)}`); else if (r.problems.length) bad.push(`${where}: ${r.problems.join("; ")}.`);
     if (r.wrong.length) bad.push(`${where}: ${FACTS_NOTE} ${r.wrong.slice(0, 12).map((w) => `${w.measure} ${w.period} ${w.group}: you wrote ${w.value}, it is ${w.right}`).join("; ")}.`);
     if (r.html && s === "a") { const n = notOnPage(r.facts, r.html); if (n.length) bad.push(`${where}: numbers of facts.json that cannot be read as text on the page: ${n.slice(0, 8).map((f) => `${f.measure} ${f.period} ${f.group}`).join("; ")}.`); }
@@ -80,12 +81,12 @@ export async function work(id) {
   for (let again = 0; ; ) {
     copy(before, dir); const st = readJson(sf) ?? { session: randomUUID(), versions: 0, asked: false, begun: false };
     for (const d of ["work/data", "work/result", "config", "run"]) fs.mkdirSync(path.join(dir, d), { recursive: true });
-    fs.rmSync(path.join(W, "data"), { recursive: true, force: true }); fs.mkdirSync(path.join(W, "data")); for (const [f, t] of Object.entries(readSample(id, "a"))) fs.writeFileSync(path.join(W, "data", f), t); fs.writeFileSync(path.join(W, "data/data-guide.md"), readPlain(path.join(ORDERS, id, "data-guide.md")) ?? ""); fs.copyFileSync(path.join(HERE, "roles/house-rules.md"), path.join(W, "house-rules.md")); fs.writeFileSync(path.join(dir, "run/system.md"), read(HERE, "roles/cio.md"));
+    fs.rmSync(path.join(W, "data"), { recursive: true, force: true }); fs.mkdirSync(path.join(W, "data")); for (const [f, t] of Object.entries(readSample(id, "a"))) fs.writeFileSync(path.join(W, "data", f), t); fs.writeFileSync(path.join(W, "data/data-guide.md"), readPlain(path.join(ORDERS, id, "data-guide.md")) ?? ""); fs.writeFileSync(path.join(W, "house-rules.md"), kit(id, "house-rules.md") ?? read(HERE, "roles/house-rules.md")); fs.writeFileSync(path.join(dir, "run/system.md"), kit(id, "cio.md") ?? read(HERE, "roles/cio.md")); for (const f of ["style.css", "example.html"]) { const t = kit(id, f); if (t) fs.writeFileSync(path.join(W, f), t); }
     for (const f of ["questions.md", "cannot.md", "result/summary.txt"]) fs.rmSync(path.join(W, f), { recursive: true, force: true });
     const make = path.join(W, "result/make.py"); if (Number.isInteger(o.base) && fs.existsSync(path.join(dir, `v${o.base}.py`))) fs.copyFileSync(path.join(dir, `v${o.base}.py`), make);
     const door = await openDoor(path.join(dir, "run/proxy.sock")), file = path.join(dir, `transcript-${id}.jsonl`); let why = null, limit = null, late = false;
     const run = async (prompt) => { const a = now(), s = await session(dir, prompt, st.session, st.begun, LIMIT - used, file); used += now() - a; runs += 1; use.push(...s.use); st.begun = st.begun || !!s.result; why = outside(s); limit = s.limit; late = s.timeout; save(sf, st); return !why && !late; };
-    const P = { new: () => o.text, answer: () => (o.auto ? "He did not answer. Decide yourself and build it now. Say on the page and in summary.txt what you assumed." : o.text), change: () => `${o.text}${Number.isInteger(o.base) && o.base !== st.versions ? `\n\n(result/make.py is version ${o.base} again. Go on from there.)` : ""}`,
+    const P = { new: () => o.text, answer: () => (o.auto ? "He did not answer. Decide yourself and build it now. Say on the page and in summary.txt what you assumed." : o.text), change: () => `${o.text}${Number.isInteger(o.base) && o.base !== st.versions ? `\n\n(result/make.py is version ${o.base} again. Go on from there.)` : ""}${kit(id, "change.md") ? "\n\n" + kit(id, "change.md").trim() : ""}`,
       fix: () => `The program ran on his real data, which you cannot see. It is not right yet: ${(o.problems ?? []).filter((x) => FIX.test(x)).slice(0, 12).join("; ")}. Look at the guide again, find out which form of data your program treats wrongly (empty files, returns, two currencies, a line without a date, names with commas or accents), repair it, and test it with data of your own.` };
     let end = null;
     try {
@@ -94,8 +95,8 @@ export async function work(id) {
       if (ok && !end && !fs.existsSync(make) && q()) { fs.rmSync(path.join(W, "questions.md")); ok = await run("No more questions. Decide yourself and build it now."); }
       if (ok && !end && no()) end = { state: "cannot", text: plainSummary(no(), 4) || "Your records do not hold what this needs." };
       if (ok && !end) {
-        const src = () => readPlain(make, 1e6); let bad = src() ? await test(src(), id) : ["There is no result/make.py."];
-        if (bad.length) { ok = await run(`I tested result/make.py and it is not right yet.\n${bad.join("\n")}\nRepair it and test everything again.`); if (ok) bad = src() ? await test(src(), id) : ["There is no result/make.py."]; }
+        const src = () => readPlain(make, 1e6); const look = { css: kit(id, "style.css"), free: o.free === true }; let bad = src() ? await test(src(), id, look) : ["There is no result/make.py."];
+        if (bad.length) { ok = await run(`I tested result/make.py and it is not right yet.\n${bad.join("\n")}\nRepair it and test everything again.`); if (ok) bad = src() ? await test(src(), id, look) : ["There is no result/make.py."]; }
         if (ok && bad.length) end = { state: "failed", why: /stopped:|it ended|did not end|too much/.test(bad.join()) ? "the program stops with an error" : /not the ones/.test(bad.join()) ? "the numbers are not right" : "the page is not right" };
         if (ok && !bad.length) { const code = src(); if (code.includes(read(TOKEN).trim())) end = { state: "failed", why: "the program held something secret" }; else { st.versions += 1; fs.writeFileSync(path.join(dir, `v${st.versions}.py`), code); save(sf, st); end = { state: "done", version: st.versions, summary: plainSummary(words(path.join(W, "result/summary.txt"), 1000)), code }; } }
       }

@@ -54,6 +54,15 @@ export function pageProblems(html) {
   if (/(?:src|href|action|srcset|poster|data)\s*=\s*["']?\s*(?!#|data:|["'>\s])[^"'>\s]/i.test(s.replace(/\s(?:data-[\w-]+)\s*=/g, " x=")) || /url\(\s*["']?\s*(?!data:|#)[^)"'\s]/i.test(s) || /@import/i.test(s)) out.push("the page loads or links something from outside");
   return out;
 }
+// The one style (handover 72). The program writes the mark; code puts the style there, so it is always the same text. free: he asked for another look
+export const STYLE_MARK = "/*STYLE*/", fillStyle = (html, css) => (css ? String(html).replace(STYLE_MARK, () => css.trim()) : html);
+export function styleProblems(html, css, free = false) {
+  if (!css) return []; const s = String(html).replace(/\r\n/g, "\n"), all = [...s.matchAll(/<style[^>]*>([\s\S]*?)<\/style\s*>/gi)].map((m) => m[1]).join("\n"); if (!all.includes(css.trim())) return ["the house style is not in the page unchanged"]; if (free) return [];
+  const own = all.replace(css.trim(), "").replace(/\/\*[\s\S]*?\*\//g, ""), body = s.replace(/<style[\s\S]*?<\/style\s*>/gi, ""), out = [], color = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(|\b(?:color|background(?:-color)?|fill|stroke|border(?:-\w+)*)\s*[:=]\s*["']?[^;"'}]*\b(?:red|green|blue|orange|yellow|purple|pink|black|white|gr[ae]y|brown|teal|navy|gold|silver|crimson|tomato)\b/i, letters = /\bfont(?:-family)?\s*:/i;
+  if (Math.max(own.split("\n").filter((l) => l.trim()).length, (own.match(/\}/g) ?? []).length) > 15) out.push("the page has more than 15 lines of its own style");
+  const inline = [...body.matchAll(/\s(?:style|fill|stroke|color|bgcolor)\s*=\s*("[^"]*"|'[^']*')/gi)].map((m) => m[0]).join("\n"); if (color.test(own) || color.test(inline)) out.push("the page has colors of its own"); if (letters.test(own) || letters.test(inline)) out.push("the page has letters of its own"); if (/word-break\s*:\s*break-all|text-overflow\s*:/i.test(own + inline)) out.push("the page cuts words"); return out;
+}
+export const partsOf = (html) => [...String(html).matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
 export const titleOfPage = (html) => (/<title[^>]*>([^<]{1,200})/i.exec(html)?.[1] ?? "").replace(/&amp;/g, "&").replace(/&#?\w+;/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
 // every number of facts.json must be readable in the page (rounded is fine)
 export function notOnPage(facts, html) {

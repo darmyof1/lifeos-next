@@ -1,0 +1,4 @@
+# 40 own wordings in the channel with the real model, each twice, with no page, one page, two pages (newest 10 minutes old) and two pages (newest 2 hours old)
+right 159 of 160 USD 0.0119
+1x none | change | only this year please -> (Records)
+const CH=["make the graph bigger","add last year","it is too long","can you put the newest month at the top","sort it by amount","I don't need the budgets, take them out","show the dollars too","the bars are too thin","only this year please","make the numbers larger"], NEW=["build me a page about my sleep","a dashboard of my workouts","where does my money go?","show me my weight over time","another page, about my plants","compare my sleep and my training","I want to see all my appointments of January","something for my Sundays","make me a list of the tv shows I watch","how did my body weight change this year? as a graph"];

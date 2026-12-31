@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { compare, pageProblems } from "./facts.mjs";
+import { compare, fillStyle, pageProblems, styleProblems } from "./facts.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FALSE_ENV = { PATH: "/usr/bin:/bin", HOME: "/tmp", LANG: "C.UTF-8", TZ: "UTC", PYTHONDONTWRITEBYTECODE: "1" };
@@ -52,8 +52,8 @@ export async function runProgram(code, files, { time = TIME, memory = MEMORY } =
 }
 // Runs it, looks at the page and at every number. problems: kinds and names of facts only
 export async function tryProgram(code, files, o) {
-  const r = await runProgram(code, files, o); if (!r.ok) return { ...r, problems: [r.problem], wrong: [], checked: 0 };
-  const c = compare(r.facts, files); return { ...r, ok: !c.wrong.length && !c.problems.length && !pageProblems(r.html).length, problems: [...pageProblems(r.html), ...c.problems], wrong: c.wrong, checked: c.checked, not_checked: c.own };
+  const r = await runProgram(code, files, o); if (!r.ok) return { ...r, problems: [r.problem], wrong: [], checked: 0 }; r.html = fillStyle(r.html, o?.css);
+  const c = compare(r.facts, files), look = [...pageProblems(r.html), ...(o?.styled === false ? [] : styleProblems(r.html, o?.css, o?.free))]; return { ...r, ok: !c.wrong.length && !c.problems.length && !look.length, problems: [...look, ...c.problems], wrong: c.wrong, checked: c.checked, not_checked: c.own };
 }
 
 // ---- Claude Code at work: work/ and config/ are its only places to write; run/ holds the door and the role

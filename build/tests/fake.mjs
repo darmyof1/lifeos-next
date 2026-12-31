@@ -8,7 +8,7 @@ rows=list(csv.DictReader(open(os.path.join(a.data,'purchases.csv'),encoding='utf
 t={}
 for r in rows: t[r['currency']]=t.get(r['currency'],0)+float(r['amount'])
 facts=[{'measure':'spent','period':'all','group':k.lower(),'value':round(v,2)} for k,v in t.items()]
-open(os.path.join(a.out,'index.html'),'w').write('<!doctype html><html><head><title>Spending</title></head><body><p>'+'This page shows what you spent. '*8+'</p>'+''.join('<p>%s %.2f</p>'%(f['group'],f['value']) for f in facts)+'</body></html>')
+open(os.path.join(a.out,'index.html'),'w').write('<!doctype html><html><head><title>Spending</title><style>/*STYLE*/</style></head><body><p>'+'This page shows what you spent. '*8+'</p>'+''.join('<p>%s %.2f</p>'%(f['group'],f['value']) for f in facts)+'</body></html>')
 json.dump(facts,open(os.path.join(a.out,'facts.json'),'w'))
 `;
 const CLAUDE = `#!/usr/bin/python3
@@ -17,10 +17,10 @@ GOOD=${JSON.stringify(GOOD)}
 a=sys.argv; prompt=a[a.index('-p')+1]; resume='--resume' in a; sid=a[a.index('--resume' if resume else '--session-id')+1]
 def out(x): print(json.dumps(x),flush=True)
 log='/home/build/config/seen.jsonl'; first=not os.path.exists(log)
-open(log,'a').write(json.dumps({'prompt':prompt,'resume':resume,'sid':sid,'key':'ANTHROPIC_API_KEY' in os.environ,'home':sorted(os.listdir('/home')),'files':sorted(os.listdir('data'))})+'\\n')
+open(log,'a').write(json.dumps({'prompt':prompt,'resume':resume,'sid':sid,'key':'ANTHROPIC_API_KEY' in os.environ,'home':sorted(os.listdir('/home')),'files':sorted(os.listdir('data')),'top':sorted(os.listdir('.'))})+'\\n')
 def end(t='ok',**k): out({'type':'result','subtype':'success','is_error':False,'result':t,**k}); sys.exit(0)
 def make(s): os.makedirs('result',exist_ok=True); open('result/make.py','w').write(s); open('result/summary.txt','w').write('It shows what you spent. In May it was 4,500. A return counts in its own month.')
-mode=next((l for l in ('LIMIT','OVERAGE','LOGIN','SLOW','HANG','WRONG','SPECIAL','ASK','CANNOT','CRASH','BREAK','EVIL') if l in open(log).read()),'')
+mode=next((l for l in ('LIMIT','OVERAGE','LOGIN','SLOW','HANG','WRONG','SPECIAL','ASK','CANNOT','CRASH','BREAK','EVIL','NOSTYLE') if l in open(log).read()),'')
 out({'type':'rate_limit_event','rate_limit_info':{'status':'allowed','rateLimitType':'five_hour'}})
 if mode=='LIMIT' and not os.path.exists('/run/build/again'): out({'type':'rate_limit_event','rate_limit_info':{'status':'rejected','resetsAt':int(time.time())-88}}); out({'type':'result','is_error':True,'result':'You have hit your limit'}); sys.exit(1)
 if mode=='OVERAGE' and not os.path.exists('/run/build/again'): out({'type':'rate_limit_event','rate_limit_info':{'status':'allowed','isUsingOverage':True,'resetsAt':int(time.time())-88}}); time.sleep(60)
@@ -29,6 +29,7 @@ if mode=='SLOW': time.sleep(4)
 if mode=='HANG': time.sleep(600)
 if mode=='WRONG': make(GOOD.replace("float(r['amount'])","abs(float(r['amount']))")); end()
 if mode=='SPECIAL' and 'I tested' not in prompt: make(GOOD.replace('for r in rows:','for r in rows[:len(rows) if len(rows)>50 else 3]:')); end()
+if mode=='NOSTYLE' and 'I tested' not in prompt: make(GOOD.replace('/*STYLE*/','')); end()
 if mode=='CRASH': make("raise SystemExit(3)"); end()
 if mode=='EVIL': make(GOOD+"\\n# "+os.environ['CLAUDE_CODE_OAUTH_TOKEN']); end()
 if mode=='ASK' and first: open('questions.md','w').write('1. Which months?\\n2. Which currency first?\\n- Do returns count?\\n4. A fourth?'); end()
