@@ -1,13 +1,13 @@
-# Status of work71 (handover 71: the CIO in its own channel)
-- Done: part 0, the build half, the setup, the check: all six orders and their changes. See REPORT-71.md.
-- Backup of 02:40 on 2026-12-31 ran: yes.
-- The Builder runs the code of commit b85339417f49; no new setup is needed.
-- Next: the planning chat checks this branch. The CEO can try `next-build`.
-- Blocks: nothing.
+# Status of work72 (handover 72: one style, and a change reaches the right page)
+- Done: parts A and B with their tests. All unit tests pass (496 of Records, 49 of the build part). 40 own wordings with the real model, 160 tries: 159 right (results/72/wordings.txt); the other one starts nothing wrong.
+- Not done yet: the real builds (part C.2). They need the setup below, because the Builder reads its rules and style in a new way. After this one, a new rule or style needs no setup.
+- The new Records half goes on the test service right after the setup; until then `next-build` works as before.
+- Today's orders: by my count 7 of 10 are used. My check needs 5, so 3 can run today and 2 after midnight.
+- Blocks: the step below.
 
-## To see the pages (on your Mac)
+## Your step: the setup once more (on the VM)
 
-    ssh -N -L 8471:127.0.0.1:8471 YOUR-USUAL-LOGIN
+    cd ~/lifeos-next && sudo bash build/setup-build.sh --commit e893b5958677
 
-Leave the window open. Then write one sentence in `next-build` and open the link of the draft. In its thread: yes, no, or what to change.
-The test service holds only a few invented records, so its pages are small.
+The last line must say: SETUP DONE. If a line says STOP, copy it to Claude Code. Then say: setup done.
+Please order nothing in next-build until "72 READY".
