@@ -89,7 +89,7 @@ TO BUILD for rule 7: today the log is written after the database, and a failed l
 - Real data is never in GitHub, in a test, in a report or in a chat.
 
 ## 9. Where everything lives
-- GitHub: `lifeos-next` (Records) and `lifeos-builder` (Builder). Design, code and invented data only. `lifeos` is the old system and becomes a read-only archive after stage 5.
+- GitHub: `lifeos-next` (Records) and `lifeos-builder` (Builder). Design, code and invented data only. `lifeos` is the old system and becomes a read-only archive when the final product runs.
 - VM, my normal user: the running Records system, my data and its backups.
 - VM, user `builder`: the Builder, with no access to my home folder.
 - From Records to the Builder, one way: the data guide, made from the topic definitions, and invented data of the same shape.
@@ -97,22 +97,23 @@ TO BUILD for rule 7: today the log is written after the database, and a failed l
 - Where I open finished pages that show my real numbers: to be decided before the first one. They are private and never on GitHub.
 
 ## 10. The path
-| Stage | What | Real data | Done when |
-|---|---|---|---|
-| 0 | I approve this manifest | no | done, 2026-12-29 |
-| 1 | Records, safety: filter, log rule 7, daily encrypted backup outside the VM, import program, going-back program | no | tests green; the restart case that once failed right 50 of 50 |
-| 2 | Records, daily use: missing topics, channels, voices | no | 20 new Slack messages, no wrong record; the voices make nothing worse |
-| 3 | Restore on another machine from the backup alone, and rebuild from the log alone | no | both equal to the original |
-| 4 | Rehearsal with a private copy of my data, deleted afterwards | a copy | no line missing, totals equal, 10 of 10 questions right or explained |
-| 5 | Switch on one day; the five agents stopped but ready for 30 days | yes | five real messages right |
-| 6 | Trial, then commitment after 14 good days | yes | 18 of the last 20 requests right; nothing lost, doubled or wrongly deleted; database equal to the log |
-| 7 | First real page by the CIO, then the build channel | yes, read only | I use it for two weeks |
-| 8 | 30 clean days, then one new thing at a time | yes | |
+Changed by the CEO on 2026-12-30: there is no production product yet. We prove and test, with invented data only. When he says that the design is final, the product is built and started from zero, with what we learned.
 
-- Going back during the trial: the new records are carried into the old files by a program. This is practised in stage 1 with invented data that differs between the two systems.
-- I judge the 18 of 20, not the AI that built it.
-- One lost record or one wrong delete stops the trial until the cause is found.
-- Decision date: 28 February 2027. If stage 5 has not started by 31 January, we cut scope, never a safety test.
+| Stage | What | State |
+|---|---|---|
+| 0 | I approve this manifest | done, 2026-12-29 |
+| 1 | Records, safety: filter, log, backup, import, way back | passed, 2026-12-30 |
+| 2 | Records, daily use: channels, voices, topics | passed, 2026-12-30 |
+| 3 | Restore from the backup alone, on my Mac with my key | passed, 2026-12-30 |
+| 4 | Rehearsal with a private copy | done: import and totals right; it showed that the old files hold mostly tests. The copy is deleted |
+| 5 | Proving with invented data: the right AI model, daily use of Records, the Builder working from the data of Records | now |
+| 6 | My decision: this is the final design, or not | |
+| 7 | The final product, from zero: empty data, a clean repo, only the parts that proved themselves, a new manifest | |
+| 8 | Real data, entered by me. Old lists only when I ask for one by name | |
+
+- Real data needs my own yes again. Until then the five old agents stay as they are.
+- What is kept from the tests: the rules, the tests, the evidence, and the list of what worked and what did not (`LESSONS.md`).
+- Check date: 28 February 2027.
 
 ## 11. How we work
 - Small handovers with one goal and one end time. Handovers and reports go through GitHub, so I do not carry long messages.
@@ -121,10 +122,10 @@ TO BUILD for rule 7: today the log is written after the database, and a failed l
 - The one who builds does not write the final test. Failure evidence is always kept.
 
 ## 12. The rule against changing course
-After my yes, the direction and the scope are frozen until commitment (stage 6). Allowed before that: repairs, safety and privacy, a failed restore, or an assumption that a test proves wrong. New ideas, tools and articles go on a list. No new life areas and no more outside reviews until then.
+After my yes, the direction and the scope are frozen until my decision in stage 6. Allowed before that: repairs, safety and privacy, a failed restore, or an assumption that a test proves wrong. New ideas, tools and articles go on a list. No new life areas and no more outside reviews until then.
 
 ## 13. Still open for me
 1. Anything else that may never reach the AI?
-2. One switch day for all areas (proposed).
+2. (no longer needed: there is no switch, the product starts from zero)
 3. The real Google calendar: after commitment (proposed).
-4. `lifeos-next` private before stage 4 (proposed).
+4. The final product gets a private repo from its first day (proposed).

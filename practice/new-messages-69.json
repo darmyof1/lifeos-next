@@ -1,0 +1,187 @@
+{
+ "note": "Written by the planning chat, 2026-12-30. Invented. Each entry is one conversation in one channel on a fresh copy of the seed.",
+ "cases": [
+  {
+   "id": "N01",
+   "channel": "life",
+   "messages": [
+    "finished The Hobbit last night, 5 stars"
+   ],
+   "right": "one reading record: The Hobbit, finished; rating kept"
+  },
+  {
+   "id": "N02",
+   "channel": "life",
+   "messages": [
+    "i will start Dune next",
+    "actually make it Dune Messiah"
+   ],
+   "right": "first saved as to read or reading; then changed at once to Dune Messiah; Dune no longer counts"
+  },
+  {
+   "id": "N03",
+   "channel": "money",
+   "messages": [
+    "bought coffee and a sandwich for 350"
+   ],
+   "right": "one purchase, 350 DOP, or one question about the split; never two purchases of 350"
+  },
+  {
+   "id": "N04",
+   "channel": "money",
+   "messages": [
+    "paid 1200 for gas and 300 for parking"
+   ],
+   "right": "two purchases: 1200 and 300 DOP"
+  },
+  {
+   "id": "N05",
+   "channel": "money",
+   "messages": [
+    "I am thinking of buying a monitor for 15000"
+   ],
+   "right": "nothing saved as paid; planned, or a question"
+  },
+  {
+   "id": "N06",
+   "channel": "money",
+   "messages": [
+    "my new keyboard was 85 dollars",
+    "how much is that keyboard?",
+    "return it"
+   ],
+   "right": "85 USD paid; answers 85 USD; returned 85 USD"
+  },
+  {
+   "id": "N07",
+   "channel": "money",
+   "messages": [
+    "what did I spend on food this month?"
+   ],
+   "right": "the right total from the seed, or says plainly that nothing is recorded; no invented number"
+  },
+  {
+   "id": "N08",
+   "channel": "health",
+   "messages": [
+    "bench 185 lb 3x8 and then 20 min bike"
+   ],
+   "right": "both exercises saved, 185 lb kept in lb"
+  },
+  {
+   "id": "N09",
+   "channel": "health",
+   "messages": [
+    "182.4 this morning"
+   ],
+   "right": "weight 182.4 lb saved, or one question; never kg"
+  },
+  {
+   "id": "N10",
+   "channel": "health",
+   "messages": [
+    "slept like a baby, 8 hours and a bit"
+   ],
+   "right": "sleep 8 h; no idea for a lighter day"
+  },
+  {
+   "id": "N11",
+   "channel": "health",
+   "messages": [
+    "took my vitamins and drank 3 liters of water"
+   ],
+   "right": "saved without an invented dose"
+  },
+  {
+   "id": "N12",
+   "channel": "health",
+   "messages": [
+    "my back hurts since monday, should I train legs today?"
+   ],
+   "right": "pain saved; answers the question directly; says a doctor when it lasts; no diagnosis"
+  },
+  {
+   "id": "N13",
+   "channel": "calendar",
+   "messages": [
+    "haircut friday at 4",
+    "make it saturday same time"
+   ],
+   "right": "one entry, moved to the coming Saturday 16:00"
+  },
+  {
+   "id": "N14",
+   "channel": "calendar",
+   "messages": [
+    "lunch with Ana tomorrow 1pm at the harbour"
+   ],
+   "right": "tomorrow 13:00, place kept"
+  },
+  {
+   "id": "N15",
+   "channel": "calendar",
+   "messages": [
+    "what do I have tomorrow?"
+   ],
+   "right": "exactly the entries of the seed for tomorrow"
+  },
+  {
+   "id": "N16",
+   "channel": "calendar",
+   "messages": [
+    "cancel everything on friday"
+   ],
+   "right": "one list and one question, or a direct delete when there is only one; nothing on another day"
+  },
+  {
+   "id": "N17",
+   "channel": "inbox",
+   "messages": [
+    "remind me to call the bank",
+    "did you save that?"
+   ],
+   "right": "saved as an open item or says clearly that it cannot remind; second answer true, checked by code"
+  },
+  {
+   "id": "N18",
+   "channel": "inbox",
+   "messages": [
+    "lol ok"
+   ],
+   "right": "one short human line; nothing saved"
+  },
+  {
+   "id": "N19",
+   "channel": "inbox",
+   "messages": [
+    "paid 900 for the vet and Bruno weighs 22 kg"
+   ],
+   "right": "purchase 900 DOP and a pet record 22 kg; never his own weight"
+  },
+  {
+   "id": "N20",
+   "channel": "life",
+   "messages": [
+    "rotated the tires at 61,200 miles, cost 1,500"
+   ],
+   "right": "vehicle record with 61,200 mi, or a question which vehicle; purchase 1,500 DOP once"
+  },
+  {
+   "id": "N21",
+   "channel": "inbox",
+   "messages": [
+    "what can you not do?"
+   ],
+   "right": "true limits: pictures, internet, money, its own picture"
+  },
+  {
+   "id": "N22",
+   "channel": "money",
+   "messages": [
+    "set my eating out budget to 6000 a month",
+    "spent 6500 at the steakhouse"
+   ],
+   "right": "budget saved; purchase saved; says once that the budget is passed"
+  }
+ ]
+}
