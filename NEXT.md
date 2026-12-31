@@ -1,12 +1,9 @@
 # Next
-**Now: `HANDOVER-71.md`**: the CIO in its own channel, `next-build`. Part 0 first (small leftovers of 70).
+**Now: nothing for Claude Code.** Handover 71 is checked and in `main`. The CEO tries `next-build` in the real Slack and opens his pages through the tunnel. The planning chat writes handover 72 from what he says.
 
-- Branch: `work71`, from `main`
-- Model for Claude Code: Opus
-- Model of Records: stays `gpt-6-luna` with the effort of today
-- The Builder: the CEO's Claude subscription only, no API key, no paid extra usage
-- Invented data only. Open no port. No sudo: the CEO runs the setup script once
-- When the setup is ready for him: push, write his steps in `STATUS.md`, say "71 SETUP". Go on after he says "setup done"
-- When finished: "71 READY"
+Small things already noted for 72:
+- The number of a new page must also be higher than every number in `results/`, not only in `orders/` (`build/records.mjs`): an old result must never answer a new order.
+- On a phone a long word in the week table of the Monday page breaks in the middle ("appointme-nt"). House rule: no word is cut, a narrow table becomes a list.
 
-Handover 70 is checked and in `main`.
+- Model of Records: stays `gpt-6-luna`. The Builder: the CEO's Claude subscription only
+- Invented data only. Open no port
