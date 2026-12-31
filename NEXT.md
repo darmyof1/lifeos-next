@@ -1,9 +1,9 @@
 # Next
-**Now: `HANDOVER-67.md`**: stage 4 of the manifest, the rehearsal with a COPY of the CEO's real data.
+**Now: `HANDOVER-68.md`**: what the CEO's questions showed in the rehearsal (stage 4 goes on).
 
-- Branch: `work67`, from `main`
+- Branch: `work68`, from `main`
 - Model for Claude Code: Opus
-- **Part B and later need the CEO's own yes for real data, typed to you.** Without it do part A only (invented data) and tell him.
-- When the rehearsal is ready for his questions: tell him "67 READY".
+- The rules for real data in `HANDOVER-67.md` stay in force, all seven. The CEO's yes for the copy covers this handover too.
+- When the rehearsal runs again with the repairs: tell him "68 READY".
 
-Stage 5 (the switch) needs its own yes. Do not start it.
+Do not delete the rehearsal, and do not start stage 5.
