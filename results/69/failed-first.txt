@@ -13,8 +13,8 @@
 test at app/tests/agent.test.js:79:1
 ✖ 69-1 the price follows the model, also what is written to the cache; the model and its effort can be set; a model without a price is refused before any call (310.911878ms)
   AssertionError [ERR_ASSERTION]: 0.000105 is not 0.00011
-      at near (file:///home/ubuntu/lifeos-next/app/tests/agent.test.js:81:106)
-      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/agent.test.js:82:118)
+      at near (file://~/lifeos-next/app/tests/agent.test.js:81:106)
+      at TestContext.<anonymous> (file://~/lifeos-next/app/tests/agent.test.js:82:118)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {

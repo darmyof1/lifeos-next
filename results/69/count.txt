@@ -1,0 +1,4 @@
+L   131 messages; serious 6, annoying 7, style 4; serious+annoying per 100: 9.9; middle 4.0 s, slowest 11.6 s; per message 0.00042 USD, month (1500) 0.63 USD; by set (n, serious, annoying, style) {'new': [56, 5, 6, 2], 'his': [75, 1, 1, 2]}
+L+  131 messages; serious 4, annoying 7, style 6; serious+annoying per 100: 8.4; middle 4.5 s, slowest 19.7 s; per message 0.00049 USD, month (1500) 0.73 USD; by set (n, serious, annoying, style) {'new': [56, 2, 7, 3], 'his': [75, 2, 0, 3]}
+S   45 messages; serious 3, annoying 4, style 2; serious+annoying per 100: 15.6; middle 5.6 s, slowest 8.7 s; per message 0.02530 USD, month (1500) 37.95 USD; by set (n, serious, annoying, style) {'new': [45, 3, 4, 2]}
+T   131 messages; serious 7, annoying 6, style 2; serious+annoying per 100: 9.9; middle 4.7 s, slowest 10.5 s; per message 0.00254 USD, month (1500) 3.81 USD; by set (n, serious, annoying, style) {'new': [56, 2, 6, 2], 'his': [75, 5, 0, 0]}
