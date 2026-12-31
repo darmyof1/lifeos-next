@@ -2,14 +2,15 @@
 - Done: part 0 (the small leftovers of 70).
 - Backup of 02:40 on 2026-12-31 ran: yes.
 - Done: the build half: data guide, copy, invented samples, Builder service, closed box, second check of the numbers, drafts, page server, setup script. All unit tests pass (496 of Records, 34 of the build part).
+- Done: the new code runs on the test service (safety copy kept; log and database are the same).
 - Not tested yet: a real build. It needs the setup below.
 - Next, after "setup done": the six real orders and the changes, then REPORT-71.md.
-- Blocks: your three steps below.
+- Blocks: steps 2 and 3 below.
 
 ## Your steps (about 5 minutes)
 
 **1. The channel (Slack)**
-Make a private channel with the name `next-build`. Then write in it: `/invite @` and choose the app of the test service (the same app as in next-inbox).
+Done already: `next-build` is there and the app is in it.
 
 **2. The setup (on the VM, one time)**
 
