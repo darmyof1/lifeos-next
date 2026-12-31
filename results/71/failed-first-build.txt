@@ -4,3 +4,9 @@
   
   
   1 !== 0
+
+# failed first, 71-F1: the setup with the short path of STATUS.md (found by the CEO)
+✖ 71-F1 the setup works from the folder of the repo with the short path, from build/, and with the full path; again; and --remove (136.224245ms)
+✖ failing tests:
+  AssertionError [ERR_ASSERTION]: /home/me/repo build/setup-build.sh: 1. What must be there
+     STOP: this commit is not there.

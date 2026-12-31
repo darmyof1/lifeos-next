@@ -3,6 +3,7 @@
 # It makes the exchange folder and starts the Builder service of the user "builder". It opens no port and touches none of the five agents.
 # Safe to run again (also to give the Builder newer code).   --commit <id>: this commit and no other.   --remove: takes all of it away.
 set -euo pipefail
+REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"   # before cd /: the path he typed can be a short one
 cd /
 B=builder; EX=/srv/lifeos-build; LIB=/usr/local/lib/lifeos-build; UNIT=lifeos-builder.service; MARK=$LIB/linger-by-setup
 stop() { echo "   STOP: $1"; exit 1; }
@@ -10,7 +11,6 @@ stop() { echo "   STOP: $1"; exit 1; }
 ME="${SUDO_USER:-}"; [ -n "$ME" ] && [ "$ME" != root ] && [ "$ME" != "$B" ] || { echo "Run it with sudo from your normal user, not as root."; exit 1; }
 REMOVE=0; COMMIT=HEAD
 while [ $# -gt 0 ]; do case "$1" in --remove) REMOVE=1;; --commit) COMMIT="${2:?a commit id is missing}"; shift;; *) echo "Unknown word: $1"; exit 1;; esac; shift; done
-REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 id "$B" >/dev/null 2>&1 || stop "there is no user $B. The setup of the pilot must run first."
 BU="$(id -u "$B")"; BH="$(getent passwd "$B" | cut -d: -f6)"; BG="$(id -gn "$B")"; MG="$(id -gn "$ME")"
 me() { sudo -u "$ME" -H "$@"; }
