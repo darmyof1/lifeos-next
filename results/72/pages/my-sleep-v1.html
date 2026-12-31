@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My sleep</title>
+<style>/* The one style of every page (the CEO, 2026-12-31). Put this text unchanged into <style>. Colors, letters and bars come only from here. */
+:root{--bg:#f4f5f3;--card:#fff;--ink:#1d2521;--soft:#56615b;--line:#dde2de;--track:#edf0ee;--main:#24775a;--light:#e3efe9;--second:#4577b5;--warn:#c98a1b;--bad:#b3402e;--warntext:#7d530a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:1.8rem;line-height:1.2;margin:0}
+h2{font-size:1.25rem;margin:0 0 12px}
+h3{font-size:1rem;margin:0 0 4px}
+p{margin:4px 0}
+.soft{color:var(--soft);font-size:.875rem}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bad{color:var(--bad);font-weight:650}
+.near{color:var(--warntext);font-weight:650}
+/* a white card for each part of the page */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 16px;margin:16px 0;min-width:0}
+/* the most important number, large and first; then the small ones */
+.top{background:var(--light);border-radius:8px;padding:14px 16px}
+.top .num{font-size:2rem;font-weight:700;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.tile{background:var(--bg);border-radius:8px;padding:12px 14px}
+.tile .num{font-size:1.3rem;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.two>.card{margin:0}
+/* THE graph: lying bars, one line each: name on the left, number on the right, the bar under them */
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0}
+.row .num{font-weight:650}
+.bar{grid-column:1/-1;position:relative;height:22px;background:var(--track);border-radius:4px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--main)}
+.bar i.second{background:var(--second)}
+.bar i.warn{background:var(--warn)}
+.bar i.over{background:var(--bad)}
+.bar i.open{background:repeating-linear-gradient(45deg,var(--main) 0 5px,#7fb39f 5px 10px)}
+.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.bar~.soft{grid-column:1/-1}
+.large .bar{height:40px}
+.large .row{font-size:1.1rem}
+/* a list of short lines */
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{padding:8px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0;color:var(--main);font-weight:600}</style>
+<style>.two+.two{margin-top:16px}</style></head>
+<body><main>
+<h1>My sleep</h1>
+<p class="soft">As of 31 December 2026</p>
+<section class="card"><h2>Hours of sleep</h2>
+<div class="top"><h3>Average night in December 2026 so far</h3><div class="num">6.56 hours</div><p class="soft">16 nights recorded, 3 short. This month is not finished. 0.17 hours more a night than in November 2026.</p></div>
+<div class="tiles"><div class="tile"><h3>Last recorded night</h3><div class="num">3.00 hours</div><p class="soft">recorded on 30 December 2026, a short night</p></div><div class="tile"><h3>November 2026</h3><div class="num">6.39 hours</div><p class="soft">last finished month with records: 14 nights recorded, 3 short</p></div><div class="tile"><h3>2026 so far</h3><div class="num">6.39 hours</div><p class="soft">134 nights recorded, 47 short</p></div><div class="tile"><h3>All time</h3><div class="num">6.39 hours</div><p class="soft">143 nights recorded, 50 short</p></div></div>
+<p class="soft">A short night has less than 6 hours.</p>
+</section>
+
+<section class="card"><h2>Last 14 days</h2>
+<p class="soft">Newest day first. The day is the morning after the night. A yellow bar is a short night.</p>
+<div class="row"><span>Thursday, 31 December</span><span class="soft">not recorded</span></div>
+<div class="row"><span>Wednesday, 30 December <span class="soft">short</span></span><span class="num near">3.00 hours</span><span class="bar"><i class="warn" style="width:35.3%"></i></span></div>
+<div class="row"><span>Tuesday, 29 December</span><span class="soft">not recorded</span></div>
+<div class="row"><span>Monday, 28 December</span><span class="num">8.00 hours</span><span class="bar"><i style="width:94.1%"></i></span></div>
+<div class="row"><span>Sunday, 27 December <span class="soft">short</span></span><span class="num near">4.50 hours</span><span class="bar"><i class="warn" style="width:52.9%"></i></span></div>
+<div class="row"><span>Saturday, 26 December</span><span class="soft">not recorded</span></div>
+<div class="row"><span>Friday, 25 December</span><span class="soft">not recorded</span></div>
+<div class="row"><span>Thursday, 24 December</span><span class="num">8.00 hours</span><span class="bar"><i style="width:94.1%"></i></span></div>
+<div class="row"><span>Wednesday, 23 December</span><span class="soft">not recorded</span></div>
+<div class="row"><span>Tuesday, 22 December</span><span class="num">7.50 hours</span><span class="bar"><i style="width:88.2%"></i></span></div>
+<div class="row"><span>Monday, 21 December</span><span class="num">6.50 hours</span><span class="bar"><i style="width:76.5%"></i></span></div>
+<div class="row"><span>Sunday, 20 December</span><span class="soft">not recorded</span></div>
+<div class="row"><span>Saturday, 19 December</span><span class="num">8.50 hours</span><span class="bar"><i style="width:100.0%"></i></span></div>
+<div class="row"><span>Friday, 18 December</span><span class="soft">not recorded</span></div>
+</section>
+
+<section class="card"><h2>Month by month</h2>
+<p class="soft">Average night, newest month first. A month without records is not in the list. A striped bar: the month is not finished.</p>
+<div class="row"><span>December 2026 <span class="soft">so far</span></span><span class="num">6.56 hours</span><span class="bar"><i class="open" style="width:96.0%"></i></span><span class="soft">16 nights recorded, 3 short</span></div>
+<div class="row"><span>November 2026</span><span class="num">6.39 hours</span><span class="bar"><i style="width:93.6%"></i></span><span class="soft">14 nights recorded, 3 short</span></div>
+<div class="row"><span>October 2026</span><span class="num">6.33 hours</span><span class="bar"><i style="width:92.7%"></i></span><span class="soft">20 nights recorded, 8 short</span></div>
+<div class="row"><span>September 2026</span><span class="num">6.20 hours</span><span class="bar"><i style="width:90.8%"></i></span><span class="soft">15 nights recorded, 7 short</span></div>
+<div class="row"><span>August 2026</span><span class="num">6.12 hours</span><span class="bar"><i style="width:89.6%"></i></span><span class="soft">17 nights recorded, 8 short</span></div>
+<div class="row"><span>July 2026</span><span class="num">6.50 hours</span><span class="bar"><i style="width:95.2%"></i></span><span class="soft">20 nights recorded, 8 short</span></div>
+<div class="row"><span>June 2026</span><span class="num">6.41 hours</span><span class="bar"><i style="width:93.9%"></i></span><span class="soft">16 nights recorded, 4 short</span></div>
+<div class="row"><span>May 2026</span><span class="num">6.43 hours</span><span class="bar"><i style="width:94.1%"></i></span><span class="soft">7 nights recorded, 3 short</span></div>
+<div class="row"><span>April 2026</span><span class="num">6.83 hours</span><span class="bar"><i style="width:100.0%"></i></span><span class="soft">3 nights recorded, 1 short</span></div>
+<div class="row"><span>March 2026</span><span class="num">6.75 hours</span><span class="bar"><i style="width:98.8%"></i></span><span class="soft">2 nights recorded, 1 short</span></div>
+<div class="row"><span>February 2026</span><span class="num">6.50 hours</span><span class="bar"><i style="width:95.2%"></i></span><span class="soft">2 nights recorded, 0 short</span></div>
+<div class="row"><span>January 2026</span><span class="num">6.75 hours</span><span class="bar"><i style="width:98.8%"></i></span><span class="soft">2 nights recorded, 1 short</span></div>
+<details><summary>Older months</summary><div class="row"><span>December 2025</span><span class="num">6.50 hours</span><span class="bar"><i style="width:95.2%"></i></span><span class="soft">7 nights recorded, 2 short</span></div>
+<div class="row"><span>November 2025</span><span class="num">6.25 hours</span><span class="bar"><i style="width:91.5%"></i></span><span class="soft">2 nights recorded, 1 short</span></div></details>
+</section>
+
+<div class="two">
+<section class="card"><h2>Year by year</h2>
+<p class="soft">Average night. A striped bar: the year is not finished.</p>
+<div class="row"><span>2026 <span class="soft">so far</span></span><span class="num">6.39 hours</span><span class="bar"><i class="open" style="width:99.2%"></i></span><span class="soft">134 nights recorded, 47 short</span></div>
+<div class="row"><span>2025</span><span class="num">6.44 hours</span><span class="bar"><i style="width:100.0%"></i></span><span class="soft">9 nights recorded, 3 short</span></div>
+</section>
+<section class="card"><h2>Sleep and training</h2>
+<p class="soft">How often you trained on the day after the night, all time. A difference does not prove that sleep is the reason.</p>
+<div class="row"><span>After a short night</span><span class="num">28.00%</span><span class="bar"><i class="second" style="width:28.0%"></i></span><span class="soft">trained on 14 of 50 days</span></div>
+<div class="row"><span>After another night</span><span class="num">30.11%</span><span class="bar"><i class="second" style="width:30.1%"></i></span><span class="soft">trained on 28 of 93 days</span></div>
+</section>
+</div>
+
+<div class="two">
+<section class="card"><h2>How long the nights are</h2>
+<p class="soft">All recorded nights. Yellow bars are short nights.</p>
+<div class="row"><span>Less than 5 hours</span><span class="num">12 nights</span><span class="bar"><i class="warn" style="width:8.4%"></i></span><span class="soft">8.39% of all nights</span></div>
+<div class="row"><span>5 to less than 6 hours</span><span class="num">38 nights</span><span class="bar"><i class="warn" style="width:26.6%"></i></span><span class="soft">26.57% of all nights</span></div>
+<div class="row"><span>6 to less than 7 hours</span><span class="num">38 nights</span><span class="bar"><i style="width:26.6%"></i></span><span class="soft">26.57% of all nights</span></div>
+<div class="row"><span>7 to less than 8 hours</span><span class="num">27 nights</span><span class="bar"><i style="width:18.9%"></i></span><span class="soft">18.88% of all nights</span></div>
+<div class="row"><span>8 hours or more</span><span class="num">28 nights</span><span class="bar"><i style="width:19.6%"></i></span><span class="soft">19.58% of all nights</span></div>
+</section>
+<section class="card"><h2>By day of the week</h2>
+<p class="soft">Average night of all time.</p>
+<div class="row"><span>Sunday to Monday</span><span class="num">6.60 hours</span><span class="bar"><i style="width:98.2%"></i></span><span class="soft">20 nights recorded, 5 short</span></div>
+<div class="row"><span>Monday to Tuesday</span><span class="num">6.72 hours</span><span class="bar"><i style="width:100.0%"></i></span><span class="soft">16 nights recorded, 3 short</span></div>
+<div class="row"><span>Tuesday to Wednesday</span><span class="num">6.17 hours</span><span class="bar"><i style="width:91.8%"></i></span><span class="soft">21 nights recorded, 8 short</span></div>
+<div class="row"><span>Wednesday to Thursday</span><span class="num">6.58 hours</span><span class="bar"><i style="width:97.9%"></i></span><span class="soft">26 nights recorded, 9 short</span></div>
+<div class="row"><span>Thursday to Friday</span><span class="num">6.30 hours</span><span class="bar"><i style="width:93.8%"></i></span><span class="soft">25 nights recorded, 10 short</span></div>
+<div class="row"><span>Friday to Saturday</span><span class="num">6.07 hours</span><span class="bar"><i style="width:90.3%"></i></span><span class="soft">22 nights recorded, 11 short</span></div>
+<div class="row"><span>Saturday to Sunday</span><span class="num">6.38 hours</span><span class="bar"><i style="width:94.9%"></i></span><span class="soft">13 nights recorded, 4 short</span></div>
+</section>
+</div>
+
+<section class="card"><h2>What I assumed</h2>
+<ul class="list"><li class="soft">Only nights that you recorded count. A missing night is not guessed and not counted as zero.</li><li class="soft">A night belongs to the morning after. So the night into the first day of a month counts in that month.</li><li class="soft">A day without a recorded workout counts as a day without training.</li></ul>
+</section>
+</main></body></html>

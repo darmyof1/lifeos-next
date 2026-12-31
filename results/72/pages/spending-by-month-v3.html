@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spending by month</title>
+<style>/* The one style of every page (the CEO, 2026-12-31). Put this text unchanged into <style>. Colors, letters and bars come only from here. */
+:root{--bg:#f4f5f3;--card:#fff;--ink:#1d2521;--soft:#56615b;--line:#dde2de;--track:#edf0ee;--main:#24775a;--light:#e3efe9;--second:#4577b5;--warn:#c98a1b;--bad:#b3402e;--warntext:#7d530a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:1.8rem;line-height:1.2;margin:0}
+h2{font-size:1.25rem;margin:0 0 12px}
+h3{font-size:1rem;margin:0 0 4px}
+p{margin:4px 0}
+.soft{color:var(--soft);font-size:.875rem}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bad{color:var(--bad);font-weight:650}
+.near{color:var(--warntext);font-weight:650}
+/* a white card for each part of the page */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 16px;margin:16px 0;min-width:0}
+/* the most important number, large and first; then the small ones */
+.top{background:var(--light);border-radius:8px;padding:14px 16px}
+.top .num{font-size:2rem;font-weight:700;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.tile{background:var(--bg);border-radius:8px;padding:12px 14px}
+.tile .num{font-size:1.3rem;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.two>.card{margin:0}
+/* THE graph: lying bars, one line each: name on the left, number on the right, the bar under them */
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0}
+.row .num{font-weight:650}
+.bar{grid-column:1/-1;position:relative;height:22px;background:var(--track);border-radius:4px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--main)}
+.bar i.second{background:var(--second)}
+.bar i.warn{background:var(--warn)}
+.bar i.over{background:var(--bad)}
+.bar i.open{background:repeating-linear-gradient(45deg,var(--main) 0 5px,#7fb39f 5px 10px)}
+.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.bar~.soft{grid-column:1/-1}
+.large .bar{height:40px}
+.large .row{font-size:1.1rem}
+/* a list of short lines */
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{padding:8px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0;color:var(--main);font-weight:600}</style>
+<style>.row>span,li,p,h2,h3,summary{overflow-wrap:break-word;min-width:0}</style></head>
+<body><main>
+<h1>Spending by month</h1>
+<p class="soft">As of 31 December 2026</p>
+<section class="card"><h2>Pesos</h2>
+<div class="top"><h3>December 2026 so far</h3><div class="num">15,615.00 DOP</div><p class="soft">15 purchases. This month is not finished. By the same day of November 2026 it was <span class="num">7,470.00 DOP</span>.</p></div>
+<div class="tiles"><div class="tile"><h3>November 2026</h3><div class="num">7,470.00 DOP</div><p class="soft">The last finished month. 7 purchases.</p></div><div class="tile"><h3>Average month</h3><div class="num">5,533.25 DOP</div><p class="soft">From 12 finished months, without the first month on record.</p></div><div class="tile"><h3>2026 so far</h3><div class="num">78,388.00 DOP</div><p class="soft">88 purchases, 1 return. This year is not finished.</p></div></div>
+</section>
+<section class="card large"><h2>Month by month</h2>
+<p class="soft">Newest month first. A striped bar: the month is not finished. The dark line is the average month.</p>
+<div class="row"><span>December 2026 <span class="soft">so far</span></span><span class="num">15,615.00 DOP</span><span class="bar"><i class="open" style="width:100.0%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>November 2026</span><span class="num">7,470.00 DOP</span><span class="bar"><i style="width:47.8%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>October 2026</span><span class="num">6,261.00 DOP</span><span class="bar"><i style="width:40.1%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>September 2026</span><span class="num">9,672.00 DOP</span><span class="bar"><i style="width:61.9%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>August 2026</span><span class="num">6,212.00 DOP</span><span class="bar"><i style="width:39.8%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>July 2026</span><span class="num">9,564.00 DOP</span><span class="bar"><i style="width:61.2%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>June 2026</span><span class="num">9,301.00 DOP</span><span class="bar"><i style="width:59.6%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>May 2026</span><span class="num">5,409.00 DOP</span><span class="bar"><i style="width:34.6%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>April 2026</span><span class="num">2,621.00 DOP</span><span class="bar"><i style="width:16.8%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>March 2026</span><span class="num">2,697.00 DOP</span><span class="bar"><i style="width:17.3%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>February 2026</span><span class="num">3,096.00 DOP</span><span class="bar"><i style="width:19.8%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>January 2026</span><span class="num">470.00 DOP</span><span class="bar"><i style="width:3.0%"></i><b style="left:35.4%"></b></span></div>
+<details><summary>Earlier months</summary>
+<div class="row"><span>December 2025</span><span class="num">3,626.00 DOP</span><span class="bar"><i style="width:23.2%"></i><b style="left:35.4%"></b></span></div>
+<div class="row"><span>November 2025</span><span class="num">2,053.00 DOP</span><span class="bar"><i style="width:13.1%"></i><b style="left:35.4%"></b></span></div></details>
+</section>
+<section class="card"><h2>Last year: 2025</h2>
+<p class="soft">Your purchases start on 4 November 2025, so 2025 is not a whole year here.</p>
+<h3 style="margin-top:16px">Pesos</h3><div class="tiles"><div class="tile"><h3>All of 2025</h3><div class="num">5,679.00 DOP</div><p class="soft">10 purchases.</p></div></div>
+<div class="row"><span>December 2025</span><span class="num">3,626.00 DOP</span><span class="bar"><i style="width:100.0%"></i></span></div>
+<div class="row"><span>November 2025</span><span class="num">2,053.00 DOP</span><span class="bar"><i style="width:56.6%"></i></span></div>
+<p class="soft">October 2025: nothing recorded in DOP.</p><p class="soft">September 2025: nothing recorded in DOP.</p><p class="soft">August 2025: nothing recorded in DOP.</p><p class="soft">July 2025: nothing recorded in DOP.</p><p class="soft">June 2025: nothing recorded in DOP.</p><p class="soft">May 2025: nothing recorded in DOP.</p><p class="soft">April 2025: nothing recorded in DOP.</p><p class="soft">March 2025: nothing recorded in DOP.</p><p class="soft">February 2025: nothing recorded in DOP.</p><p class="soft">January 2025: nothing recorded in DOP.</p>
+<h3 style="margin-top:16px">US dollars</h3><div class="tiles"><div class="tile"><h3>All of 2025</h3><div class="num">72.00 USD</div><p class="soft">2 purchases.</p></div></div>
+<details><summary>Months of 2025</summary>
+<p class="soft">December 2025: nothing recorded in USD.</p><div class="row"><span>November 2025</span><span class="num">72.00 USD</span><span class="bar"><i class="second" style="width:100.0%"></i></span></div>
+<p class="soft">October 2025: nothing recorded in USD.</p><p class="soft">September 2025: nothing recorded in USD.</p><p class="soft">August 2025: nothing recorded in USD.</p><p class="soft">July 2025: nothing recorded in USD.</p><p class="soft">June 2025: nothing recorded in USD.</p><p class="soft">May 2025: nothing recorded in USD.</p><p class="soft">April 2025: nothing recorded in USD.</p><p class="soft">March 2025: nothing recorded in USD.</p><p class="soft">February 2025: nothing recorded in USD.</p><p class="soft">January 2025: nothing recorded in USD.</p></details>
+</section>
+<div class="two"><section class="card"><h2>By budget: December 2026 <span class="soft">so far</span></h2>
+<div class="row"><span>No budget</span><span class="num">11,529.00 DOP</span><span class="bar"><i class="open" style="width:100.0%"></i></span></div>
+<div class="row"><span>monthly fun budget</span><span class="num">2,304.00 DOP</span><span class="bar"><i class="open" style="width:20.0%"></i></span></div>
+<div class="row"><span>monthly eating-out budget</span><span class="num">1,782.00 DOP</span><span class="bar"><i class="open" style="width:15.5%"></i></span></div>
+</section><section class="card"><h2>By budget: November 2026</h2>
+<div class="row"><span>monthly fun budget</span><span class="num">3,925.00 DOP</span><span class="bar"><i style="width:100.0%"></i></span></div>
+<div class="row"><span>monthly eating-out budget</span><span class="num">3,232.00 DOP</span><span class="bar"><i style="width:82.3%"></i></span></div>
+<div class="row"><span>No budget</span><span class="num">313.00 DOP</span><span class="bar"><i style="width:8.0%"></i></span></div>
+</section></div>
+<section class="card"><h2>Budgets now</h2>
+<div class="row"><span>monthly fun budget <span class="soft">per month</span></span><span class="num near">196.00 DOP left</span><span class="bar"><i class="warn" style="width:92.2%"></i></span><span class="soft">spent 2,304.00 DOP of 2,500.00 DOP, 1 December 2026 to 31 December 2026</span></div>
+<div class="row"><span>monthly eating-out budget <span class="soft">per month</span></span><span class="num">1,718.00 DOP left</span><span class="bar"><i style="width:50.9%"></i></span><span class="soft">spent 1,782.00 DOP of 3,500.00 DOP, 1 December 2026 to 31 December 2026</span></div>
+<div class="row"><span>weekly grocery budget <span class="soft">per week</span></span><span class="num">150.00 DOP left</span><span class="bar"><i style="width:0.0%"></i></span><span class="soft">spent 0.00 DOP of 150.00 DOP, 25 December 2026 to 31 December 2026</span></div>
+</section>
+<section class="card"><h2>US dollars</h2>
+<div class="top"><h3>December 2026 so far</h3><div class="num">1,758.00 USD</div><p class="soft">5 purchases. This month is not finished. By the same day of November 2026 it was <span class="num">141.00 USD</span>.</p></div>
+<div class="tiles"><div class="tile"><h3>November 2026</h3><div class="num">141.00 USD</div><p class="soft">The last finished month. 4 purchases.</p></div><div class="tile"><h3>Average month</h3><div class="num">61.00 USD</div><p class="soft">From 12 finished months, without the first month on record.</p></div><div class="tile"><h3>2026 so far</h3><div class="num">2,490.00 USD</div><p class="soft">27 purchases. This year is not finished.</p></div></div>
+<h3 style="margin-top:16px">Month by month</h3><p class="soft">Newest month first. A striped bar: the month is not finished. The dark line is the average month.</p>
+<div class="row"><span>December 2026 <span class="soft">so far</span></span><span class="num">1,758.00 USD</span><span class="bar"><i class="open" style="width:100.0%"></i><b style="left:3.5%"></b></span></div>
+<div class="row"><span>November 2026</span><span class="num">141.00 USD</span><span class="bar"><i class="second" style="width:8.0%"></i><b style="left:3.5%"></b></span></div>
+<div class="row"><span>October 2026</span><span class="num">118.00 USD</span><span class="bar"><i class="second" style="width:6.7%"></i><b style="left:3.5%"></b></span></div>
+<div class="row"><span>September 2026</span><span class="num">155.00 USD</span><span class="bar"><i class="second" style="width:8.8%"></i><b style="left:3.5%"></b></span></div>
+<div class="row"><span>August 2026</span><span class="num">57.00 USD</span><span class="bar"><i class="second" style="width:3.2%"></i><b style="left:3.5%"></b></span></div>
+<div class="row"><span>July 2026</span><span class="num">70.00 USD</span><span class="bar"><i class="second" style="width:4.0%"></i><b style="left:3.5%"></b></span></div>
+<details><summary>Earlier months</summary>
+<div class="row"><span>June 2026</span><span class="num">58.00 USD</span><span class="bar"><i class="second" style="width:3.3%"></i><b style="left:3.5%"></b></span></div>
+<div class="row"><span>May 2026</span><span class="num">108.00 USD</span><span class="bar"><i class="second" style="width:6.1%"></i><b style="left:3.5%"></b></span></div>
+<p class="soft">March 2026 to April 2026: nothing recorded in USD.</p>
+<div class="row"><span>February 2026</span><span class="num">25.00 USD</span><span class="bar"><i class="second" style="width:1.4%"></i><b style="left:3.5%"></b></span></div>
+<p class="soft">December 2025 to January 2026: nothing recorded in USD.</p>
+<div class="row"><span>November 2025</span><span class="num">72.00 USD</span><span class="bar"><i class="second" style="width:4.1%"></i><b style="left:3.5%"></b></span></div></details>
+</section>
+<section class="card"><h2>Inside each month</h2>
+<p class="soft">Open a month to see its budgets and its biggest purchases.</p><details><summary>December 2026 <span class="soft">so far</span></summary><h3><span class="num">15,615.00 DOP</span></h3><p class="soft">15 purchases</p><ul class="list"><li>No budget: <span class="num">11,529.00 DOP</span></li><li>monthly fun budget: <span class="num">2,304.00 DOP</span></li><li>monthly eating-out budget: <span class="num">1,782.00 DOP</span></li></ul><p class="soft">Biggest purchases: camping tent <span class="num">5,400.00 DOP</span>; duvet <span class="num">2,100.00 DOP</span>; board game <span class="num">1,733.00 DOP</span>.</p><h3><span class="num">1,758.00 USD</span></h3><p class="soft">5 purchases</p><ul class="list"><li>No budget: <span class="num">1,758.00 USD</span></li></ul><p class="soft">Biggest purchases: iPhone 18 Pro Max <span class="num">860.00 USD</span>; iPhone 18 Pro Max <span class="num">754.00 USD</span>; whey protein <span class="num">56.00 USD</span>.</p></details>
+<details><summary>November 2026</summary><h3><span class="num">7,470.00 DOP</span></h3><p class="soft">7 purchases</p><ul class="list"><li>monthly fun budget: <span class="num">3,925.00 DOP</span></li><li>monthly eating-out budget: <span class="num">3,232.00 DOP</span></li><li>No budget: <span class="num">313.00 DOP</span></li></ul><p class="soft">Biggest purchases: board game <span class="num">2,183.00 DOP</span>; board game <span class="num">1,742.00 DOP</span>; pizza dinner <span class="num">1,024.00 DOP</span>.</p><h3><span class="num">141.00 USD</span></h3><p class="soft">4 purchases</p><ul class="list"><li>No budget: <span class="num">141.00 USD</span></li></ul><p class="soft">Biggest purchases: whey protein <span class="num">49.00 USD</span>; whey protein <span class="num">44.00 USD</span>; phone case <span class="num">25.00 USD</span>.</p></details>
+<details><summary>October 2026</summary><h3><span class="num">6,261.00 DOP</span></h3><p class="soft">9 purchases</p><ul class="list"><li>monthly fun budget: <span class="num">2,749.00 DOP</span></li><li>No budget: <span class="num">2,320.00 DOP</span></li><li>monthly eating-out budget: <span class="num">1,192.00 DOP</span></li></ul><p class="soft">Biggest purchases: board game <span class="num">1,836.00 DOP</span>; board game <span class="num">913.00 DOP</span>; house plant <span class="num">767.00 DOP</span>.</p><h3><span class="num">118.00 USD</span></h3><p class="soft">4 purchases</p><ul class="list"><li>No budget: <span class="num">118.00 USD</span></li></ul><p class="soft">Biggest purchases: whey protein <span class="num">58.00 USD</span>; phone case <span class="num">24.00 USD</span>; phone case <span class="num">23.00 USD</span>.</p></details>
+<details><summary>September 2026</summary><h3><span class="num">9,672.00 DOP</span></h3><p class="soft">10 purchases</p><ul class="list"><li>monthly fun budget: <span class="num">7,571.00 DOP</span></li><li>monthly eating-out budget: <span class="num">1,453.00 DOP</span></li><li>No budget: <span class="num">648.00 DOP</span></li></ul><p class="soft">Biggest purchases: board game <span class="num">2,275.00 DOP</span>; board game <span class="num">1,849.00 DOP</span>; board game <span class="num">1,528.00 DOP</span>.</p><h3><span class="num">155.00 USD</span></h3><p class="soft">4 purchases</p><ul class="list"><li>No budget: <span class="num">155.00 USD</span></li></ul><p class="soft">Biggest purchases: whey protein <span class="num">60.00 USD</span>; whey protein <span class="num">47.00 USD</span>; phone case <span class="num">25.00 USD</span>.</p></details>
+<details><summary>August 2026</summary><h3><span class="num">6,212.00 DOP</span></h3><p class="soft">7 purchases</p><ul class="list"><li>monthly fun budget: <span class="num">3,859.00 DOP</span></li><li>monthly eating-out budget: <span class="num">1,356.00 DOP</span></li><li>No budget: <span class="num">997.00 DOP</span></li></ul><p class="soft">Biggest purchases: board game <span class="num">1,634.00 DOP</span>; pizza dinner <span class="num">1,356.00 DOP</span>; board game <span class="num">1,004.00 DOP</span>.</p><h3><span class="num">57.00 USD</span></h3><p class="soft">1 purchase</p><ul class="list"><li>No budget: <span class="num">57.00 USD</span></li></ul><p class="soft">Biggest purchases: whey protein <span class="num">57.00 USD</span>.</p></details>
+<details><summary>July 2026</summary><h3><span class="num">9,564.00 DOP</span></h3><p class="soft">9 purchases</p><ul class="list"><li>monthly fun budget: <span class="num">5,070.00 DOP</span></li><li>monthly eating-out budget: <span class="num">4,044.00 DOP</span></li><li>No budget: <span class="num">450.00 DOP</span></li></ul><p class="soft">Biggest purchases: board game <span class="num">1,991.00 DOP</span>; board game <span class="num">1,463.00 DOP</span>; pizza dinner <span class="num">1,399.00 DOP</span>.</p><h3><span class="num">70.00 USD</span></h3><p class="soft">3 purchases</p><ul class="list"><li>No budget: <span class="num">70.00 USD</span></li></ul><p class="soft">Biggest purchases: whey protein <span class="num">45.00 USD</span>; phone case <span class="num">14.00 USD</span>; phone case <span class="num">11.00 USD</span>.</p></details>
+<details><summary>June 2026</summary><h3><span class="num">9,301.00 DOP</span></h3><p class="soft">12 purchases</p><ul class="list"><li>monthly fun budget: <span class="num">3,582.00 DOP</span></li><li>monthly eating-out budget: <span class="num">3,096.00 DOP</span></li><li>No budget: <span class="num">2,623.00 DOP</span></li></ul><p class="soft">Biggest purchases: board game <span class="num">1,777.00 DOP</span>; board game <span class="num">1,334.00 DOP</span>; pizza dinner <span class="num">916.00 DOP</span>.</p><h3><span class="num">58.00 USD</span></h3><p class="soft">1 purchase</p><ul class="list"><li>No budget: <span class="num">58.00 USD</span></li></ul><p class="soft">Biggest purchases: whey protein <span class="num">58.00 USD</span>.</p></details>
+<details><summary>May 2026</summary><h3><span class="num">5,409.00 DOP</span></h3><p class="soft">5 purchases</p><ul class="list"><li>monthly fun budget: <span class="num">2,843.00 DOP</span></li><li>monthly eating-out budget: <span class="num">2,080.00 DOP</span></li><li>No budget: <span class="num">486.00 DOP</span></li></ul><p class="soft">Biggest purchases: board game <span class="num">1,520.00 DOP</span>; board game <span class="num">1,323.00 DOP</span>; pizza dinner <span class="num">1,321.00 DOP</span>.</p><h3><span class="num">108.00 USD</span></h3><p class="soft">4 purchases</p><ul class="list"><li>No budget: <span class="num">108.00 USD</span></li></ul><p class="soft">Biggest purchases: whey protein <span class="num">49.00 USD</span>; phone case <span class="num">24.00 USD</span>; phone case <span class="num">20.00 USD</span>.</p></details>
+<details><summary>April 2026</summary><h3><span class="num">2,621.00 DOP</span></h3><p class="soft">4 purchases</p><ul class="list"><li>No budget: <span class="num">1,254.00 DOP</span></li><li>monthly eating-out budget: <span class="num">765.00 DOP</span></li><li>monthly fun budget: <span class="num">602.00 DOP</span></li></ul><p class="soft">Biggest purchases: lunch at the corner cafe <span class="num">765.00 DOP</span>; house plant <span class="num">755.00 DOP</span>; cinema ticket <span class="num">602.00 DOP</span>.</p></details>
+<details><summary>March 2026</summary><h3><span class="num">2,697.00 DOP</span></h3><p class="soft">3 purchases</p><ul class="list"><li>monthly eating-out budget: <span class="num">1,324.00 DOP</span></li><li>No budget: <span class="num">834.00 DOP</span></li><li>monthly fun budget: <span class="num">539.00 DOP</span></li></ul><p class="soft">Biggest purchases: pizza dinner <span class="num">1,324.00 DOP</span>; house plant <span class="num">834.00 DOP</span>; cinema ticket <span class="num">539.00 DOP</span>.</p></details>
+<details><summary>February 2026</summary><h3><span class="num">3,096.00 DOP</span></h3><p class="soft">6 purchases, 1 return</p><ul class="list"><li>No budget: <span class="num">1,821.00 DOP</span></li><li>monthly eating-out budget: <span class="num">752.00 DOP</span></li><li>monthly fun budget: <span class="num">523.00 DOP</span></li></ul><p class="soft">Biggest purchases: board game <span class="num">2,176.00 DOP</span>; house plant <span class="num">790.00 DOP</span>; lunch at the corner cafe <span class="num">752.00 DOP</span>.</p><p class="soft">Money that came back: <span class="num">2,176.00 DOP</span>.</p><h3><span class="num">25.00 USD</span></h3><p class="soft">1 purchase</p><ul class="list"><li>No budget: <span class="num">25.00 USD</span></li></ul><p class="soft">Biggest purchases: phone case <span class="num">25.00 USD</span>.</p></details>
+<details><summary>January 2026</summary><h3><span class="num">470.00 DOP</span></h3><p class="soft">1 purchase</p><ul class="list"><li>No budget: <span class="num">470.00 DOP</span></li></ul><p class="soft">Biggest purchases: house plant <span class="num">470.00 DOP</span>.</p></details>
+<details><summary>Earlier months</summary><details><summary>December 2025</summary><h3><span class="num">3,626.00 DOP</span></h3><p class="soft">6 purchases</p><ul class="list"><li>monthly eating-out budget: <span class="num">2,290.00 DOP</span></li><li>No budget: <span class="num">1,336.00 DOP</span></li></ul><p class="soft">Biggest purchases: pizza dinner <span class="num">870.00 DOP</span>; pizza dinner <span class="num">764.00 DOP</span>; pizza dinner <span class="num">656.00 DOP</span>.</p></details>
+<details><summary>November 2025</summary><h3><span class="num">2,053.00 DOP</span></h3><p class="soft">4 purchases</p><ul class="list"><li>monthly eating-out budget: <span class="num">1,196.00 DOP</span></li><li>monthly fun budget: <span class="num">525.00 DOP</span></li><li>No budget: <span class="num">332.00 DOP</span></li></ul><p class="soft">Biggest purchases: lunch at the corner cafe <span class="num">718.00 DOP</span>; cinema ticket <span class="num">525.00 DOP</span>; lunch at the corner cafe <span class="num">478.00 DOP</span>.</p><h3><span class="num">72.00 USD</span></h3><p class="soft">2 purchases</p><ul class="list"><li>No budget: <span class="num">72.00 USD</span></li></ul><p class="soft">Biggest purchases: whey protein <span class="num">56.00 USD</span>; phone case <span class="num">16.00 USD</span>.</p></details></details>
+</section>
+<section class="card"><h2>Year by year</h2>
+<h3>Pesos</h3><div class="row"><span>2026 <span class="soft">so far</span></span><span class="num">78,388.00 DOP</span><span class="bar"><i class="open" style="width:100.0%"></i></span></div><div class="row"><span>2025</span><span class="num">5,679.00 DOP</span><span class="bar"><i style="width:7.2%"></i></span></div><div class="row"><span>All time</span><span class="num">84,067.00 DOP</span></div><h3>US dollars</h3><div class="row"><span>2026 <span class="soft">so far</span></span><span class="num">2,490.00 USD</span><span class="bar"><i class="open" style="width:100.0%"></i></span></div><div class="row"><span>2025</span><span class="num">72.00 USD</span><span class="bar"><i class="second" style="width:2.9%"></i></span></div><div class="row"><span>All time</span><span class="num">2,562.00 USD</span></div>
+</section>
+<section class="card"><h2>What I assumed</h2>
+<ul class="list"><li class="soft">Spending is what stands in your purchases, less the money that came back. A return counts in the month the money came back.</li><li class="soft">Each currency stays apart, because no exchange rate is recorded.</li><li class="soft">Things you only plan to buy are not counted.</li><li class="soft">Costs in your vehicle, online shopping and investment lists are not added: they could be in your purchases already.</li><li class="soft">The average month uses at most the last 12 finished months with any purchase or return. The first month on record is left out, because it may have started halfway.</li></ul>
+</section>
+</main></body></html>

@@ -11,3 +11,6 @@
 ✖ 72-B3 own lines: 15 at most, no new colors and letters, no cut words; all of it is his when he asked for another look (2.000772ms)
 ✖ 72-B4 he asks for another look: the order says so and the page may have it; 'use the house style' ends that (181.414053ms)
 ✖ 72-B5 a page with the old look stays as it is and is made again; he is told in one line that he can change it (1194.581591ms)
+
+# failed first, real build: 'make the graph bigger' changed almost nothing, because the first page used the class large already
+3.0 CIO: The graph by month now has the large bars for every currency; the one in pesos already had them. Nothing else on the page is different. Checked against your records: 109 numbers, all the same. / LINK/spending-by

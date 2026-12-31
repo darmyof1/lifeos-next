@@ -1,0 +1,27 @@
+# First pair (before the rule about the large bars)
+0.0 HE: build me a dashboard of my spending by month => I'm on it.
+2.4 CIO: The page shows what you spent in each month, with your budgets now and every purchase behind each month. I counted only your list of purchases, took returns off in the month the money came back, and kept each currency apart. Checked against your records: 109 numbers, all the same. / LINK/spending-by-month-draft / Say "yes" to keep it, "no" to put it away, or what to change.
+2.4 == state draft min 2.4 steps 1 parts ["Pesos","Month by month","Where it went in December 2026 so far","Where it went in November 2026","US dollars by month","Budgets now","Years and all time","Look into a month","What I assumed"]
+2.4 HE: make the graph bigger => I'm on it: Spending by month.
+3.0 CIO: The graph by month now has the large bars for every currency; the one in pesos already had them. Nothing else on the page is different. Checked against your records: 109 numbers, all the same. / LINK/spending-by-month-draft
+3.0 == state draft min 0.6 steps 2 parts ["Pesos","Month by month","Where it went in December 2026 so far","Where it went in November 2026","US dollars by month","Budgets now","Years and all time","Look into a month","What I assumed"]
+3.0 USD 0.0001
+
+# The rest
+0.0 HE: build me a dashboard of my spending by month => I'm on it.
+2.5 CIO: The page shows what you spent each month, how this month compares with the last one and an average month, and what each budget has left. I count returns in the month the money came back and keep each currency apart. Checked against your records: 111 numbers, all the same. / LINK/spending-by-month-draft / Say "yes" to keep it, "no" to put it away, or what to change.
+2.5 == state draft min 2.5 steps 1 parts ["Pesos","Month by month","By budget: December 2026 so far","By budget: November 2026","Budgets now","US dollars","Inside each month","Year by year","What I assumed"]
+2.6 HE: make the graph bigger => I'm on it: Spending by month.
+3.1 CIO: The bars and the text of the month by month graph are bigger now. Everything else is the same. Checked against your records: 111 numbers, all the same. / LINK/spending-by-month-draft
+3.1 == state draft min 0.6 steps 2 parts ["Pesos","Month by month","By budget: December 2026 so far","By budget: November 2026","Budgets now","US dollars","Inside each month","Year by year","What I assumed"]
+3.1 HE: add last year => I'm on it: Spending by month.
+4.1 CIO: There is a new part about last year under the month by month graph: the whole year, the same part of it as this year so far, and each month. Everything else is the same. Checked against your records: 113 numbers, all the same. / LINK/spending-by-month-draft
+4.1 == state draft min 1.0 steps 3 parts ["Pesos","Month by month","Last year: 2025","By budget: December 2026 so far","By budget: November 2026","Budgets now","US dollars","Inside each month","Year by year","What I assumed"]
+4.1 USD 0.0002
+0.0 HE: build me a page about my sleep => I'm on it.
+2.6 CIO: Your sleep page shows your average night this month, the last days, every month and year, your short nights, and how often you train after a short night. I counted only the nights you recorded, each on the morning after, and guessed nothing for the missing ones. Checked against your records: 53 numbers, all the same. / LINK/my-sleep-draft / Say "yes" to keep it, "no" to put it away, or what to change.
+2.6 == state draft min 2.6 steps 1 parts ["Hours of sleep","Last 14 days","Month by month","Year by year","Sleep and training","How long the nights are","By day of the week","What I assumed"]
+2.6 HE: a page about my books => I'm on it.
+4.8 CIO: This page shows which books you are reading and for how long, what waits on your list, what you finished each year and your stars. I assumed that a book is started or finished on the day you recorded it, and that a book you read again counts again. Checked against your records: 4 numbers, all the same. / LINK/my-books-draft / Say "yes" to keep it, "no" to put it away, or what to change.
+4.8 == state draft min 2.3 steps 1 parts ["Where your books stand","The books you are reading","Finished by year","To read next","Your stars","All books","What I assumed"]
+4.8 USD 0.0001

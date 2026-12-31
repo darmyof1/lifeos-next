@@ -11,7 +11,7 @@ Put the result in the folder `result/`:
 All his pages look the same. `style.css` is that style, `example.html` shows how a page is made with it. Look at both before you write a page.
 - Your page has exactly `<style>/*STYLE*/</style>` in its head. His system puts the text of `style.css` in the place of the mark. Do not copy the text yourself.
 - Use its classes, as the example does: `card` for each part, `top` for the most important number (first and large), `tiles` for a few small numbers, `row` with `bar` for graphs, `list` for short lines, `two` for two cards beside each other, `details` for long lists.
-- Graphs are lying bars, one line each: the name on the left, the number on the right, the bar under them. Standing columns only when he asks for them. `large` makes the bars of a card bigger.
+- Graphs are lying bars, one line each: the name on the left, the number on the right, the bar under them. Standing columns only when he asks for them. `large` makes the bars of a card bigger: keep it for the day he asks for a bigger graph. A new page does not use it, although the example shows it.
 - Only when the style has nothing for something you need: a second `<style>` after it with at most 15 lines. No new colors, no other letters (use the variables of the style, as `var(--main)`), also not in `style="..."`. Only when he asks for another look may you add your own.
 - No word is cut in the middle and nothing runs out of the page on a phone. A table that would be too narrow becomes a list.
 - Not too long: what he asked for comes first; long lists go into `details`.

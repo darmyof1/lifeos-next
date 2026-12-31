@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My books</title>
+<style>/* The one style of every page (the CEO, 2026-12-31). Put this text unchanged into <style>. Colors, letters and bars come only from here. */
+:root{--bg:#f4f5f3;--card:#fff;--ink:#1d2521;--soft:#56615b;--line:#dde2de;--track:#edf0ee;--main:#24775a;--light:#e3efe9;--second:#4577b5;--warn:#c98a1b;--bad:#b3402e;--warntext:#7d530a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:1.8rem;line-height:1.2;margin:0}
+h2{font-size:1.25rem;margin:0 0 12px}
+h3{font-size:1rem;margin:0 0 4px}
+p{margin:4px 0}
+.soft{color:var(--soft);font-size:.875rem}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bad{color:var(--bad);font-weight:650}
+.near{color:var(--warntext);font-weight:650}
+/* a white card for each part of the page */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 16px;margin:16px 0;min-width:0}
+/* the most important number, large and first; then the small ones */
+.top{background:var(--light);border-radius:8px;padding:14px 16px}
+.top .num{font-size:2rem;font-weight:700;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.tile{background:var(--bg);border-radius:8px;padding:12px 14px}
+.tile .num{font-size:1.3rem;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.two>.card{margin:0}
+/* THE graph: lying bars, one line each: name on the left, number on the right, the bar under them */
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0}
+.row .num{font-weight:650}
+.bar{grid-column:1/-1;position:relative;height:22px;background:var(--track);border-radius:4px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--main)}
+.bar i.second{background:var(--second)}
+.bar i.warn{background:var(--warn)}
+.bar i.over{background:var(--bad)}
+.bar i.open{background:repeating-linear-gradient(45deg,var(--main) 0 5px,#7fb39f 5px 10px)}
+.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.bar~.soft{grid-column:1/-1}
+.large .bar{height:40px}
+.large .row{font-size:1.1rem}
+/* a list of short lines */
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{padding:8px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0;color:var(--main);font-weight:600}</style>
+<style>.row>span,li,p{overflow-wrap:break-word;min-width:0}</style></head>
+<body><main>
+<h1>My books</h1>
+
+<p class="soft">As of 31 December 2026</p>
+
+<section class="card"><h2>Where your books stand</h2>
+<div class="top"><h3>Reading now</h3><div class="num">3 books</div></div>
+<div class="tiles"><div class="tile"><h3>To read</h3><div class="num">3 books</div><p class="soft">waiting on your list</p></div><div class="tile"><h3>Finished</h3><div class="num">2 books</div><p class="soft">as they stand now</p></div></div>
+</section>
+
+<section class="card"><h2>The books you are reading</h2>
+<p class="soft">The book you have had open the longest is first.</p>
+<div class="row"><span>Salt Roads <span class="soft">by Ines Calder</span></span><span class="num">353 days</span><span class="bar"><i style="width:100.0%"></i></span><span class="soft">since 12 January 2026</span></div><div class="row"><span>Glass Harbor <span class="soft">by Ines Calder</span></span><span class="num">273 days</span><span class="bar"><i style="width:77.3%"></i></span><span class="soft">since 2 April 2026</span></div><div class="row"><span>The Overstory <span class="soft">by Richard Powers</span></span><span class="num">41 days</span><span class="bar"><i style="width:11.6%"></i></span><span class="soft">since 20 November 2026</span></div>
+</section>
+
+<div class="two">
+<section class="card"><h2>Finished by year</h2>
+<p class="soft">How often you finished a book, newest year first. A striped bar: the year is not finished.</p>
+<div class="row"><span>2026 <span class="soft">so far</span></span><span class="num">1</span><span class="bar"><i class="open" style="width:100.0%"></i></span></div><div class="row"><span>2025</span><span class="num">1</span><span class="bar"><i style="width:100.0%"></i></span></div>
+<p class="soft">By this day last year: 1.</p>
+<details><summary>Finished in 2026</summary><ul class="list"><li>Night Trains <span class="soft">by Tomas Reyl</span><br><span class="soft">21 February 2026</span></li></ul></details>
+<details><summary>Finished in 2025</summary><ul class="list"><li>The Paper Boat <span class="soft">by Ines Calder</span><br><span class="soft">3 December 2025</span></li></ul></details>
+</section>
+<section class="card"><h2>To read next</h2>
+<p class="soft">The book that has waited the longest is first.</p>
+<ul class="list"><li>The Ninth Lamp <span class="soft">by Tomas Reyl</span><br><span class="soft">on the list since 17 April 2026</span></li><li>Crime and Punishment<br><span class="soft">on the list since 30 December 2026</span></li><li>The Trial <span class="soft">by Franz Kafka</span><br><span class="soft">on the list since 30 December 2026</span></li></ul>
+</section>
+</div>
+
+<section class="card"><h2>Your stars</h2>
+<p>Average: <strong class="num">4.00 stars</strong> <span class="soft">from 2 ratings</span></p>
+<p class="soft">The best book is first. A full bar is the most stars in this list.</p>
+<div class="row"><span>Night Trains <span class="soft">by Tomas Reyl</span></span><span class="num">4 stars</span><span class="bar"><i class="second" style="width:100.0%"></i></span></div><div class="row"><span>The Paper Boat <span class="soft">by Ines Calder</span></span><span class="num">4 stars</span><span class="bar"><i class="second" style="width:100.0%"></i></span></div>
+</section>
+
+<section class="card"><h2>All books</h2>
+<details><summary>Every book with its steps, A to Z</summary><ul class="list"><li>Crime and Punishment: To read<br><span class="soft">30 December 2026: to read</span></li><li>Glass Harbor <span class="soft">by Ines Calder</span>: Reading<br><span class="soft">2 April 2026: reading</span><br><span class="soft">8 March 2026: to read</span></li><li>Night Trains <span class="soft">by Tomas Reyl</span>: Finished<br><span class="soft">21 February 2026: finished, 4 stars</span><br><span class="soft">27 January 2026: to read</span></li><li>Salt Roads <span class="soft">by Ines Calder</span>: Reading<br><span class="soft">12 January 2026: reading</span><br><span class="soft">18 December 2025: to read</span></li><li>The Ninth Lamp <span class="soft">by Tomas Reyl</span>: To read<br><span class="soft">17 April 2026: to read</span></li><li>The Overstory <span class="soft">by Richard Powers</span>: Reading<br><span class="soft">20 November 2026: reading</span></li><li>The Paper Boat <span class="soft">by Ines Calder</span>: Finished<br><span class="soft">3 December 2025: finished, 4 stars</span><br><span class="soft">8 November 2025: to read</span></li><li>The Trial <span class="soft">by Franz Kafka</span>: To read<br><span class="soft">30 December 2026: to read</span></li></ul></details>
+</section>
+
+<section class="card"><h2>What I assumed</h2>
+<p class="soft">This page uses only your reading list. A day is the day you recorded the step, so a book counts as started or finished on that day.</p>
+<p class="soft">A book that you read again counts again when you finish it again. Adding stars later does not count as finishing it twice.</p>
+<p class="soft">The same title is the same book. Where the newest line has no author, the author is from an earlier line of that title.</p>
+<p class="soft">The average counts every rating you gave, also two for the same book. The bars show your latest one.</p>
+</section>
+</main></body></html>
