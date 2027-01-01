@@ -8,3 +8,14 @@
 ✖ 74-7f a change at the limit, also one that waited its turn: he is told with the page; an answer and a repair need no place (11
 ✖ 74-7g the Builder: never above 50 whatever an order says; a higher number in the order that waits counts at once; a variable o
 ✖ 74-8 'which pages do I have?': a page whose change waits or is worked on, a question, an order without a page; the start page 
+
+# the new tests of step 2 (parts 1, 2, 3) on the code of 73
+✖ 74-1a his words about versions (0.571203ms)
+✖ 74-1b after a change one line says that the one before is kept; go back with the word, in the channel and from the thread of a
+✖ 74-1c the list: number, word, time, what he asked for, a link that changes nothing; 'go back' and 'the one from this morning' 
+✖ 74-1d a page that was put away comes back as it was; it is not there meanwhile; a page that is there is said (3962.128279ms)
+✖ 74-1e while it works, going back is not taken for a change; 'stop it' keeps the page that he had (5326.629871ms)
+✖ 74-1f the pages from before get their words, with what he had asked for; an old version has the style of today and the list sa
+✖ 74-2a the list of words: many, short, plain, each once; none is a word of his sentences or of the pages (2.361853ms)
+✖ 74-2b each version has a word in the message, on the page and in the list; never one that stands in his records; never twice, 
+✖ 74-3 the menu on every page: closed, all pages, this one marked, the versions; short links that keep the address; no JavaScrip

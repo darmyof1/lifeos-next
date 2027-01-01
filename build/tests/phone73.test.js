@@ -7,7 +7,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { parseAddress, readAddress } from "../address.mjs";
-import { servePages, startPage, madeLine } from "../pages.mjs";
+import { servePages, startPage, dress } from "../pages.mjs";
 import { styleProblems } from "../facts.mjs";
 import { createHash } from "node:crypto";
 import { exportSet } from "../data.mjs";
@@ -45,11 +45,11 @@ test("73-B1 the start page: the house style, the newest page first, the time; no
 });
 test("73-B2 a kept page says when it was made, by code, at the top, and again after the next making; the newest page is the first", async () => {
   const x = await desk_(); try {
-    await x.say("build me a page"); await x.desk.round(); give(x, "p0001-01", { state: "done", version: 1, summary: "x" }, GOOD); await x.desk.round(); await x.desk.round(); assert.doesNotMatch(x.desk.pages.html("spending-draft"), /Made from your records/); await x.say("yes", x.root()); const h = x.desk.pages.html("spending"); assert.match(h, /<body><p class="soft">Made from your records at 14:05 on 30 December<\/p>/); assert.equal(h.match(/Made from your records/g).length, 1);
+    await x.say("build me a page"); await x.desk.round(); give(x, "p0001-01", { state: "done", version: 1, summary: "x" }, GOOD); await x.desk.round(); await x.desk.round(); assert.doesNotMatch(x.desk.pages.html("spending-draft"), /Made from your records/); await x.say("yes", x.root()); const h = x.desk.pages.html("spending"); assert.match(h, /<p>Version [a-z]+\. Made from your records at 14:05 on 30 December<\/p>/); assert.equal(h.match(/Made from your records/g).length, 1);
     x.t = Date.parse("2027-01-01T04:30:00Z"); await new Promise((r) => setTimeout(r, 2100)); await x.desk.round(); assert.match(x.desk.pages.html("spending"), /Made from your records at 00:30 on 1 January</);
     await x.say("build me a second page"); await x.desk.round(); give(x, "p0002-01", { state: "done", version: 1, summary: "x" }, GOOD.replace("<title>Spending", "<title>Books")); await x.desk.round(); await x.desk.round(); await x.say("yes", x.root()); assert.deepEqual(x.desk.pages.kept().map((p) => p.title), ["Books", "Spending"]);
   } finally { x.end(); }
-  assert.equal(madeLine('<html><body class="a"><main id="x"><h1>a</h1>', "1").indexOf("<p "), 35); assert.equal(madeLine("nothing", "1"), "nothing");
+  const N = { pages: [], drafts: [], versions: [], here: "x", made: "1" }; assert.ok(dress('<html><body class="a"><main id="x"><h1>a</h1>', N).startsWith('<html><body class="a"><main id="x"><style>.lm')); assert.equal(dress("nothing", N), "nothing");
 });
 test("73-C1 a kept page gets a changed house style at once after a restart, without a save", async () => {
   const x = await desk_(); try { await x.say("build me a page"); await x.desk.round(); give(x, "p0001-01", { state: "done", version: 1, summary: "x" }, GOOD); await x.desk.round(); await x.desk.round(); await x.say("yes", x.root()); x.t += 5000; await x.desk.round(); const f = path.join(x.home, "build/p0001/page.html"); fs.writeFileSync(f, "old look"); x.desk.close(); x.open(); x.t += 5000; await x.desk.round(); assert.equal(fs.readFileSync(f, "utf8"), "old look"); const mark = x.db((d) => d.prepare("select v from kv where k = 'mark'").get().v), data = JSON.stringify(withBus(x.home, exportSet).files), sha = (t) => createHash("sha256").update(t).digest("hex"); assert.equal(mark, sha(data + CSS)); x.desk.close(); x.db((d) => d.prepare("update kv set v = ? where k = 'mark'").run(sha(data + CSS + "a style of before"))); x.open(); x.t += 5000; await x.desk.round(); assert.ok(fs.readFileSync(f, "utf8").includes(CSS.trim())); } finally { x.end(); }
