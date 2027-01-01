@@ -37,3 +37,5 @@ Short on purpose: one line per decision, newest last. Older history is in the re
 - 2026-12-31: Handover 71 is accepted: the CIO builds from one sentence in his own channel. 14 real builds on invented data; one wrong answer ("add last year") found and repaired. The planning chat read the setup script and the code, and looked at the pages in a browser, wide and narrow. Still open: the first order in the real Slack, by the CEO.
 - 2026-12-31: The CEO reset the count of ten orders a day once, for the check.
 - 2026-12-31: The CEO's first order in the real Slack gave a right page. He likes the look of the pages in `results/71/pages/` and not that every page looks different: one fixed style for all (`build/style/`, HANDOVER-72.md).
+- 2026-12-31: Handover 72 is accepted: one style for every page, and a change written in the channel reaches the right page. The planning chat looked at the five pages in a browser, wide and narrow.
+- 2026-12-31: The CEO wants the pages on his phone. Proposed: Tailscale, installed by himself, allowed only to reach the page server. Waits for his yes.
