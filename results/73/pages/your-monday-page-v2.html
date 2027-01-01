@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Your Monday page</title><style>/* The one style of every page (the CEO, 2026-12-31). Put this text unchanged into <style>. Colors, letters and bars come only from here. */
+:root{--bg:#f4f5f3;--card:#fff;--ink:#1d2521;--soft:#56615b;--line:#dde2de;--track:#edf0ee;--main:#24775a;--light:#e3efe9;--second:#4577b5;--warn:#c98a1b;--bad:#b3402e;--warntext:#7d530a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:1.8rem;line-height:1.2;margin:0}
+h2{font-size:1.25rem;margin:0 0 12px}
+h3{font-size:1rem;margin:0 0 4px}
+p{margin:4px 0}
+.soft{color:var(--soft);font-size:.875rem}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bad{color:var(--bad);font-weight:650}
+.near{color:var(--warntext);font-weight:650}
+/* a white card for each part of the page */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 16px;margin:16px 0;min-width:0}
+/* the most important number, large and first; then the small ones */
+.top{background:var(--light);border-radius:8px;padding:14px 16px}
+.top>.num{font-size:2rem;font-weight:700;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.tile{background:var(--bg);border-radius:8px;padding:12px 14px}
+.tile>.num{font-size:1.3rem;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.two>.card{margin:0}
+/* THE graph: lying bars, one line each: name on the left, number on the right, the bar under them */
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0}
+.row .num{font-weight:650}
+.bar{grid-column:1/-1;position:relative;height:22px;background:var(--track);border-radius:4px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--main)}
+.bar i.second{background:var(--second)}
+.bar i.warn{background:var(--warn)}
+.bar i.over{background:var(--bad)}
+.bar i.open{background:repeating-linear-gradient(45deg,var(--main) 0 5px,#7fb39f 5px 10px)}
+.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.bar~.soft{grid-column:1/-1}
+.large .bar{height:40px}
+.large .row{font-size:1.1rem}
+/* a list of short lines */
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{padding:8px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0;color:var(--main);font-weight:600}</style></head><body><main><h1>Your Monday</h1><p class='soft'>Week of 28 Dec 2026 – 3 Jan 2027. Today is Thursday, 31 Dec 2026.</p><section class='card'><div class='top'><h2>Look at this first</h2><ul class='list'><li><b class='near'>Budget nearly used:</b> monthly fun budget, 196.00 DOP left until 31 Dec.</li><li><b>Today:</b> Dentist appointment (15:00 – 16:00).</li><li>The rest of this week has nothing in the calendar.</li><li><b>Sleep last week:</b> 1 of 4 recorded nights was short.</li></ul></div><h2 style='margin-top:20px'>This week</h2><ul class='list'><li><b>Thu 31 Dec, today</b><br>15:00 – 16:00 Dentist appointment</li></ul><p class='soft'>Mon – Wed, Fri – Sun: nothing planned.</p><h3 style='margin-top:14px'>Next week, 4 – 10 Jan 2027</h3><ul class='list'><li><b>Mon 4 Jan</b><br>09:00 – 10:00 Team call</li><li><b>Mon 4 Jan</b><br>15:00 – 16:00 Dentist</li><li><b>Thu 7 Jan</b><br>11:00 – 12:00 Bank</li></ul></section><div class='two'><section class='card'><h2>Your budgets now</h2><div class='row'><span>monthly fun budget</span><span class='num near'>196.00 DOP left</span><span class='bar'><i class=warn style='width:92.2%'></i></span><span class='soft'>Spent 2,304.00 DOP of 2,500.00 DOP</span><span class='soft'>1 – 31 Dec 2026 · today is the last day</span></div><div class='row'><span>monthly eating-out budget</span><span class='num'>1,718.00 DOP left</span><span class='bar'><i style='width:50.9%'></i></span><span class='soft'>Spent 1,782.00 DOP of 3,500.00 DOP</span><span class='soft'>1 – 31 Dec 2026 · today is the last day</span></div><div class='row'><span>weekly grocery budget</span><span class='num'>150.00 DOP left</span><span class='bar'><i style='width:0.0%'></i></span><span class='soft'>Spent 0.00 DOP of 150.00 DOP</span><span class='soft'>25 – 31 Dec 2026 · today is the last day</span></div></section><section class='card'><h2>Still open</h2><h3>To do, longest waiting first</h3><p class='soft'>Nothing is recorded as open.</p><h3 style='margin-top:14px'>To buy later, not spent yet</h3><p class='soft'>Nothing is recorded to buy.</p><h3 style='margin-top:14px'>Dental check-ups</h3><p class='soft'>No dental care is recorded.</p></section></div><div class='two' style='margin-top:16px'><section class='card'><h2>Money last week</h2><div class='top'><div class='num'>3,690.00 DOP</div><p class='soft'>Nothing in DOP is recorded for the week before.</p></div><div class='row'><span>Mon</span><span class='num'>1,733.00 DOP</span><span class='bar'><i style='width:100.0%'></i></span></div><div class='row'><span>Wed</span><span class='num'>718.00 DOP</span><span class='bar'><i style='width:41.4%'></i></span></div><div class='row'><span>Thu</span><span class='num'>589.00 DOP</span><span class='bar'><i style='width:34.0%'></i></span></div><div class='row'><span>Sun</span><span class='num'>650.00 DOP</span><span class='bar'><i style='width:37.5%'></i></span></div><p class='soft'>Tue, Fri, Sat: nothing recorded.</p><h3 style='margin-top:14px'>Where it went, by budget</h3><ul class='list'><li>monthly fun budget: <span class='num'>1,733.00 DOP</span></li><li>monthly eating-out budget: <span class='num'>1,307.00 DOP</span></li><li>no budget: <span class='num'>650.00 DOP</span></li></ul><p>USD: nothing recorded last week. The week before: 99.00 USD.</p></section><section class='card'><h2>Sleep and training last week</h2><div class='top'><div class='num'>6.63 hours a night</div><p class='soft'>4 nights recorded, 1 short (less than 6 hours). The week before: 7.2 hours, 5 nights recorded.</p></div><div class='row'><span>Mon</span><span class='num'>6.5 hours</span><span class='bar'><i style='width:65.0%'></i><b style='left:60.0%'></b></span></div><div class='row'><span>Tue</span><span class='num'>7.5 hours</span><span class='bar'><i style='width:75.0%'></i><b style='left:60.0%'></b></span></div><div class='row'><span>Thu</span><span class='num'>8 hours</span><span class='bar'><i style='width:80.0%'></i><b style='left:60.0%'></b></span></div><div class='row'><span>Sun</span><span class='num'>4.5 hours</span><span class='bar'><i class=over style='width:45.0%'></i><b style='left:60.0%'></b></span></div><p class='soft'>Wed, Fri, Sat: nothing recorded.</p><p class='soft'>Hours, by the morning you woke up. The dark line is 6 hours; red bars are short nights.</p><h3 style='margin-top:14px'>Training</h3><p>You trained on <b>1 day</b>, 1 workout in all. The week before: 3 days, 3 workouts.</p><ul class='list'><li><b>Mon</b> bench press</li></ul></section></div><section class='card'><h2>How this is worked out</h2><ul class='list'><li class='soft'>“Something for my Mondays” is taken as a weekly start page: what is coming, and how last week went.</li><li class='soft'>A week runs from Monday to Sunday. Last week is 21 – 27 Dec 2026; it is compared with 14 – 20 Dec 2026. Both are finished. The present week is not, so it is not compared.</li><li class='soft'>Spent means purchases less money that came back, on the day it came back. Currencies are never added together.</li><li class='soft'>Budgets count their own days, which can differ from Monday to Sunday, and include this week so far. “Nearly used” means 80 % or more.</li><li class='soft'>A dental check-up counts as still open when the newest line of that kind of care names it.</li></ul></section></main></body></html>

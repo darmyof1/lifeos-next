@@ -11,6 +11,7 @@ import { WebClient } from "@slack/web-api";
 import { handle, check, openHistory, closeQuestions, smallCall } from "./agent.mjs";
 import { createDesk } from "../build/records.mjs";
 import { servePages } from "../build/pages.mjs";
+import { readAddress } from "../build/address.mjs";
 import { CHIEFS } from "./voice.mjs";
 import { check as filter, stoppedAnswer } from "./filter.mjs";
 
@@ -135,11 +136,12 @@ async function deliver(id) {
 }
 
 // ---- the CIO's desk (handover 71): it takes the orders of next-build, shows drafts and makes the kept pages again. A fault in it never stops the records.
-const desk = (() => { try { return createDesk({ home: HOME, log, word: (sys, text) => smallCall(sys, text, budget),
+const address = readAddress({ log });   // his own address for the links, when he has set one
+const desk = (() => { try { return createDesk({ home: HOME, address, log, word: (sys, text) => smallCall(sys, text, budget),
   post: ({ channel, thread_ts, text, wide, key }) => post(channel, { text: escape(text), thread_ts, unfurl_links: false, unfurl_media: false, ...(wide ? { reply_broadcast: true } : {}), metadata: { event_type: "lifeos_build", event_payload: { key } } }),
   findPost: async (p, key) => (await web.conversations.replies({ channel: p.channel, ts: p.root, limit: 200, include_all_metadata: true })).messages?.some((x) => x.metadata?.event_type === "lifeos_build" && x.metadata.event_payload?.key === key) }); } catch { log("the build desk cannot start; the rest goes on"); return null; } })();
 const BUILD_MS = Number(process.env.LIFEOS_BUILD_ROUND_MS || 3000);
-function startDesk() { if (!desk) return; servePages({ port: desk.port, secret: desk.secret, pages: desk.pages, log }); let on = false; setInterval(async () => { if (on || !connected) return; on = true; try { await desk.round(); } catch { log("the build desk failed; trying again"); } finally { on = false; } }, BUILD_MS); }
+function startDesk() { if (!desk) return; servePages({ port: desk.port, secret: desk.secret, pages: desk.pages, host: address?.host ?? null, log }); let on = false; setInterval(async () => { if (on || !connected) return; on = true; try { await desk.round(); } catch { log("the build desk failed; trying again"); } finally { on = false; } }, BUILD_MS); }
 async function atDesk(m, area) { if (!desk || area !== "build") return null; return desk.message({ channel: m.channel, ts: m.ts, thread: m.thread_ts, text: m.text, ack: m.ack_ts ?? row(m.id).ack_ts }); }
 
 // ---- one message at a time, in order; the 15-second check takes its turn between messages

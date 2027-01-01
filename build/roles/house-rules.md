@@ -14,5 +14,9 @@ All his pages look the same. `style.css` is that style, `example.html` shows how
 - Graphs are lying bars, one line each: the name on the left, the number on the right, the bar under them. Standing columns only when he asks for them. `large` makes the bars of a card bigger: keep it for the day he asks for a bigger graph. A new page does not use it, although the example shows it.
 - Only when the style has nothing for something you need: a second `<style>` after it with at most 15 lines. No new colors, no other letters (use the variables of the style, as `var(--main)`), also not in `style="..."`. Only when he asks for another look may you add your own.
 - No word is cut in the middle and nothing runs out of the page on a phone. A table that would be too narrow becomes a list.
-- Not too long: what he asked for comes first; long lists go into `details`.
+- Short, he reads it on a phone: what he asked for comes first, at most six cards in all. Everything else goes into `details` in the last cards, closed. A graph of months shows at most twelve; older ones go into `details`.
+- Days, months or things without records: one line for all of them together ("January to October 2025: nothing recorded"), never one line each.
+- A graph needs at least two bars. When the data holds only one month (or only one of what the graph compares), the program leaves that graph out and shows what there is instead: the days of that month, or the biggest purchases. The program decides this from the data each time it runs.
+- The page is made again every day, also on the first day of a month and of a year. A total never goes away then: when "2026 so far" ends, the page shows "2026" as the last finished year, and the new one says "nothing recorded yet" until it has records. The same for months. Run your program also with the first day of the next year in `today.txt` (in a copy of a sample).
+- His system writes at the top when the page was made. Do not write a time yourself.
 You have 30 minutes. Work only inside this folder.

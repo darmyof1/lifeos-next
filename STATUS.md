@@ -1,6 +1,15 @@
-# Status of work72 (handover 72: one style, and a change reaches the right page)
-- Done: parts A and B, the setup, the check with 7 real builds. See REPORT-72.md.
-- Done: the new code runs on the test service; log and database are the same, a safety copy is kept.
-- Next: the planning chat looks at `results/72/pages/` in a browser. The CEO can use `next-build` again.
-- For the CEO: his page of today still has the old look. "use the house style" in `next-build` makes it again.
-- Blocks: nothing. A new rule or style needs no setup any more.
+# Status of work73 (handover 73: his pages on the phone)
+- Done: parts A to D, 3 real builds. See REPORT-73.md. The new code runs on the test service.
+- Next: the planning chat looks at `results/73/pages/`; then the CEO installs Tailscale with the planning chat.
+- Blocks: nothing. No setup is needed.
+
+## For the CEO, after Tailscale is installed
+Set the address (put your own in place of the example):
+
+    bash ~/lifeos-next-service/code/build/address.sh http://pages:8471
+
+Take it back:
+
+    bash ~/lifeos-next-service/code/build/address.sh --remove
+
+Each one restarts only the test service and ends with "DONE". Do not write your real address in this repo or in a report.
