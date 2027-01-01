@@ -1,0 +1,31 @@
+## mind+002 run 2 ["haircut friday at 4pm","make it saturday same time"]
+  missing: A:.*Changed.*2027-01-02 16:00  wrong: 
+  Saved: calendar: Haircut, 2027-01-01 16:00 to 17:00
+  Saved: calendar: Haircut, 2027-01-02 16:00 to 17:00 (moved)
+  R:calendar Haircut 2027-01-02 16:00 moved
+## mind+003 run 1 ["call with Ana tomorrow at 10am","sorry, make it monday at 11"]
+  missing: A:.*Changed.*2027-01-04 11:00  wrong: 
+  Saved: calendar: Call with Ana, 2026-12-31 10:00 to 11:00
+  Saved: calendar: Call with Ana, 2027-01-04 11:00 to 12:00 (moved)
+  R:calendar Call with Ana 2027-01-04 11:00 moved
+## mind+002 run 1 ["haircut friday at 4pm","make it saturday same time"]
+  missing: A:.*Changed.*2027-01-02 16:00  wrong: 
+  Saved: calendar: Haircut, 2027-01-01 16:00 to 17:00
+  Saved: calendar: Haircut, 2027-01-02 16:00 to 17:00 (moved)
+  R:calendar Haircut 2027-01-02 16:00 moved
+## mind+009 run 1 ["dinner with Luis on saturday at 8pm","change it to sunday"]
+  missing: A:.*Changed.*2027-01-03 20:00  wrong: 
+  Saved: calendar: Dinner with Luis, 2027-01-02 20:00 to 21:00
+  Saved: calendar: Dinner with Luis, 2027-01-03 20:00 to 21:00 (moved)
+  R:calendar Dinner with Luis 2027-01-03 20:00 moved
+## mind+003 run 2 ["call with Ana tomorrow at 10am","sorry, make it monday at 11"]
+  missing: A:.*Changed.*2027-01-04 11:00  wrong: 
+  Saved: calendar: Call with Ana, 2026-12-31 10:00 to 11:00
+  Saved: calendar: Call with Ana, 2027-01-04 11:00 to 12:00 (moved)
+  R:calendar Call with Ana 2027-01-04 11:00 moved
+## mind+009 run 2 ["dinner with Luis on saturday at 8pm","change it to sunday"]
+  missing: A:.*Changed.*2027-01-03 20:00  wrong: 
+  Saved: calendar: Dinner with Luis, 2027-01-02 20:00 to 21:00
+  Saved: calendar: Dinner with Luis, 2027-01-03 20:00 to 21:00 (moved)
+  R:calendar Dinner with Luis 2027-01-03 20:00 moved
+ 12 conversations, not as wanted: 6 {"mind +":[6,6],"open +":[4,0],"open -":[2,0]}

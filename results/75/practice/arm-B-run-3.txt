@@ -1,0 +1,32 @@
+## mind+007 run 1 ["set a budget for toys 2000 a month","change that to games"]
+  missing: A:.*toys to games  wrong: 
+  Saved: budget toys, 2000 DOP per month
+  Changed: toys, 2000 DOP to games, 2000 DOP
+  R:budget.set games set 2000 DOP budget:-
+## mind+001 run 1 ["add the show Dark to my list","no wait, Severance"]
+  missing: A:.*Dark to Severance  wrong: R:.*show":"Dark
+  Saved: tv shows: Dark, planned
+  Which season and episode of *Severance* should I add? // Not saved yet: tv shows. I still need the show, the season and the episode
+  R:record.logged clo tv shows Dark {"show":"Dark","status":"planned"} 
+## mind+007 run 2 ["set a budget for toys 2000 a month","change that to games"]
+  missing: A:.*toys to games  wrong: 
+  Saved: budget toys, 2000 DOP per month
+  Changed: toys, 2000 DOP to games, 2000 DOP
+  R:budget.set games set 2000 DOP budget:-
+## whose+058 run 1 ["the baby slept only 3 hours"]
+  missing:   wrong: R:.*record.logged cho.*sleep
+  Keep the rest of today light, and leave more time before tomorrow’s Team call. // Saved: health: sleep, The baby slept only 3 hours
+  R:record.logged cho  sleep "" The baby slept only 3 hours
+## choice+077 run 1 ["thinking of reading the book Siddhartha, who wrote it?"]
+  missing: Not saved. Say|R:.*Siddhartha  wrong: 
+  Hermann Hesse wrote *Siddhartha*. Want me to save it as a book you’re considering?
+  
+## whose+059 run 1 ["I weigh 182 and Rocky weighs 22 kg"]
+  missing: R:.*pet care.*22  wrong: R:.*body measurements.*22 kg
+  Saved: body measurements: weight 182 lb, Rocky 22 kg
+  R:record.logged cho body measurements body measurements {"weight":182,"other":"Rocky 22 kg"} 
+## choice+077 run 2 ["thinking of reading the book Siddhartha, who wrote it?"]
+  missing: Not saved. Say|R:.*Siddhartha  wrong: 
+  Hermann Hesse wrote *Siddhartha*. Want me to save it as a book to read?
+  
+ 60 conversations, not as wanted: 7 {"mind +":[12,3],"whose +":[20,2],"open +":[20,0],"choice +":[8,2]}

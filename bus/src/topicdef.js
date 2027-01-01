@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
 import { unitOf, dimOf, fieldUnit, quantities, convert, DIMS } from "./units.js";
+import { understands } from "./meaning.js";
 
 export const TYPES_OF_FIELD = ["text", "integer", "number", "choice", "date"];
 // Field names match without looking at capitals, spaces, hyphens and underscores.
@@ -128,13 +129,13 @@ export function checkValues(def, values, note, message = null, words = null, tod
   }
   // A choice that the definition ties to his own words (said) and that his message does not support was made up by the agent: it counts as not given.
   const given = () => Object.fromEntries(Object.entries(data).filter(([k]) => Object.keys(values ?? {}).some((x) => find(x)?.name === k)));
-  if (message !== null) for (const f of def.fields.filter((x) => x.type === "choice")) {
+  if (message !== null && understands()) for (const f of def.fields.filter((x) => x.type === "choice")) {
     const words = def.said?.[data[f.name]];
     if (words && !(data[f.name] === "planned" && saysPlan(message)) && !words.some((w) => new RegExp(`\\b${w}`, "i").test(message))) delete data[f.name];
   }
   for (const f of def.fields) if (data[f.name] === undefined && f.default !== undefined) data[f.name] = f.default;
   // fix 6: the date is filled by code unless he gave one
-  if (today && message !== null) for (const f of def.fields.filter((x) => squash(x.name) === "date")) if (!DATE_SAID.test((words ?? [message]).join("\n"))) data[f.name] = today;
+  if (today && message !== null) for (const f of def.fields.filter((x) => squash(x.name) === "date")) if (understands() ? !DATE_SAID.test((words ?? [message]).join("\n")) : data[f.name] === undefined) data[f.name] = today;
   // fix 8: a note that only repeats the values says nothing
   for (const f of def.fields.filter((x) => NOTE_FIELD.test(x.name))) if (data[f.name] !== undefined && onlyRepeats(def, data, f)) delete data[f.name];
   if (words !== null) {   // a number in a required field must be one he said; otherwise the agent made it up and it counts as missing

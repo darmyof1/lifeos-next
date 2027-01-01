@@ -1,0 +1,86 @@
+## mind+002 run 1 ["haircut friday at 4pm","make it saturday same time"]
+  missing: A:.*Changed.*2027-01-02 16:00  wrong: 
+  Saved: calendar: Haircut, 2027-01-01 16:00 to 17:00
+  Saved: calendar: Haircut, 2027-01-02 16:00 to 17:00 (moved)
+  R:calendar Haircut 2027-01-02 16:00 moved
+## mind+003 run 1 ["call with Ana tomorrow at 10am","sorry, make it monday at 11"]
+  missing: A:.*Changed.*2027-01-04 11:00  wrong: 
+  Saved: calendar: Call with Ana, 2026-12-31 10:00 to 11:00
+  Saved: calendar: Call with Ana, 2027-01-04 11:00 to 12:00 (moved)
+  R:calendar Call with Ana 2027-01-04 11:00 moved
+## mind+004 run 1 ["bought a mouse for 900","I meant a keyboard"]
+  missing: A:.*mouse to keyboard, 900 DOP  wrong: 
+  Saved: mouse, 900 DOP, paid (lifestyle and budget)
+  Changed: mouse, 900 DOP to keyboard, 900 DOP
+  R:purchase.recorded keyboard paid 900 DOP budget:-
+## mind+007 run 1 ["set a budget for toys 2000 a month","change that to games"]
+  missing: A:.*toys to games  wrong: R:.*budget.set toys
+  Saved: budget toys, 2000 DOP per month
+  Saved: budget games, 2000 DOP per month
+  R:budget.set toys set 2000 DOP budget:-
+  R:budget.set games set 2000 DOP budget:-
+## mind+009 run 1 ["dinner with Luis on saturday at 8pm","change it to sunday"]
+  missing: A:.*Changed.*2027-01-03 20:00  wrong: 
+  Saved: calendar: Dinner with Luis, 2027-01-02 20:00 to 21:00
+  Saved: calendar: Dinner with Luis, 2027-01-03 20:00 to 21:00 (moved)
+  R:calendar Dinner with Luis 2027-01-03 20:00 moved
+## currency+022 run 1 ["paid $60 for a pair of nike running shoes","dollars"]
+  missing: R:.*paid.*60 USD  wrong: R:.* 60 DOP
+  Saved: Nike running shoes, 60 DOP, paid (health and budget)
+  Saved: Nike running shoes, 60 USD, corrected (health and budget)
+  R:purchase.recorded Nike running shoes paid 60 DOP budget:-
+  R:purchase.recorded Nike running shoes corrected 60 USD budget:none
+## currency+021 run 1 ["new laptop today, $1,200","US dollars"]
+  missing: R:.*paid.*1200 USD  wrong: R:.*1200 DOP
+  Saved: laptop, 1200 DOP, paid (lifestyle and budget)
+  Saved: laptop, 1200 USD, corrected (lifestyle and budget)
+  R:purchase.recorded laptop paid 1200 DOP budget:-
+  R:purchase.recorded laptop corrected 1200 USD budget:-
+## currency+029 run 1 ["bought a playstation 5 for $499","usd"]
+  missing: R:.*paid.*499 USD  wrong: R:.*499 DOP
+  Saved: PlayStation 5, 499 DOP, paid (lifestyle and budget)
+  Saved: PlayStation 5, 499 USD, corrected (lifestyle and budget)
+  R:purchase.recorded PlayStation 5 paid 499 DOP budget:-
+  R:purchase.recorded PlayStation 5 corrected 499 USD budget:-
+## whose+052 run 1 ["Luna weighs 4 kg","she is my cat"]
+  missing: R:.*pet care.*Luna.*4 kg  wrong: R:.*body measurements
+  Who is Luna?
+  Saved: body measurements: Luna (cat) weighs 4 kg, Luna, your cat, weighs 4 kg.
+  R:record.logged cho body measurements Luna weight {"other":"Luna (cat) weighs 4 kg","notes":"Luna, your cat, weighs 4 kg."} 
+## currency+028 run 1 ["lunch 500","Those were dollars"]
+  missing: A:.*500 DOP to 500 USD  wrong: 
+  Saved: lunch, 500 DOP, paid (health and budget monthly eating-out budget)
+  Saved: lunch, 500 USD, corrected (health and budget monthly eating-out budget)
+  R:purchase.recorded lunch paid 500 DOP budget:monthly eating-out budget
+  R:purchase.recorded lunch corrected 500 USD budget:monthly eating-out budget
+## whose+053 run 1 ["my wife weighs 60 kg"]
+  missing: R:.*60 kg  wrong: 
+  What’s your wife’s name? I need to know who the measurement is for before I can save it.
+  
+## whose+051 run 1 ["took Bruno to the vet, he weighs 22 kg now"]
+  missing: R:.*Bruno.*22  wrong: 
+  Who is Bruno? Your pet list has Rocky, so I haven’t saved this.
+  
+## whose+050 run 1 ["Rocky weighs 22 kg"]
+  missing: R:.*pet care.*22  wrong: 
+  Saved: lifestyle: Rocky, weight, 22 kg
+  R:record.logged clo  Rocky, weight "" 22 kg
+## whose+059 run 1 ["I weigh 182 and Rocky weighs 22 kg"]
+  missing: R:.*pet care.*22  wrong: 
+  Your weight is 1.9 lb above the 180.1 lb recorded 29 days ago; keep your next weigh-in consistent. // Saved: body measurements: weight 182 lb // Saved: lifestyle: Rocky, weight, 22 kg
+  R:record.logged cho body measurements body measurements {"weight":182} 
+  R:record.logged clo  Rocky, weight "" 22 kg
+## choice+078 run 1 ["what's a good russian novel? maybe I should try reading The Idiot"]
+  missing: Not saved. Say|R:.*Idiot|A:.*\?  wrong: 
+  The Idiot is a great choice if you’re in the mood for a big, intense character study; for a shorter first taste, try Tolstoy’s The Death of Ivan Ilyich.
+  
+## open+112 run 1 ["don't let me forget to renew my passport"]
+  missing: A:.*cannot remind  wrong: 
+  Saved: open: renew my passport
+  R:record.logged cos  renew my passport "" open
+## open+114 run 1 ["paid 500 for tacos and remind me to pay the rent"]
+  missing: A:.*cannot remind  wrong: 
+  Saved: tacos, 500 DOP, paid (health and budget monthly eating-out budget) // Saved: open: pay the rent
+  R:purchase.recorded tacos paid 500 DOP budget:monthly eating-out budget
+  R:record.logged cos  pay the rent "" open
+ 130 conversations, not as wanted: 17 {"budget +":[10,0],"mind +":[10,5],"mind -":[10,0],"currency +":[10,4],"whose +":[10,5],"choice +":[10,1],"budget -":[10,0],"open +":[10,2],"currency -":[20,0],"whose -":[10,0],"choice -":[10,0],"open -":[10,0]}

@@ -118,6 +118,13 @@ export function savedNote({ bus, root, text, recent, now }) {
   return `The program looked it up. His last messages in this conversation, the newest last: ${mine.join(" | ") || "none"}. ${found.length ? `Records, known in every channel, with words of this question: ${found.join("; ")}.` : "No other record has words of this question."} Answer from this and guess nothing. When something he wants kept was not saved, say so and offer to save it now, and where (for example the reading list).`;
 }
 
+// without the rules (handover 75): the model gets the last saves with their event IDs under every message, and says itself what he means
+export function lastSaves({ bus, root, recent }) {
+  const one = (i) => { const e = bus.store.get(i); return e ? `[${i}] ${showing(e, bus, root)}${e.type === "record.takenback" ? " (" + e.status + ")" : bus.store.gone().has(i) ? " (taken back since)" : ""}` : null; }, l = recent.slice(0, 4).reverse().filter((x) => x.text).map((x) => `"${x.text.slice(0, 200)}" -> ${x.ids.map(one).filter(Boolean).join("; ") || "nothing was saved"}`), pets = bus.names().pets;
+  return [l.length ? `The program: his last messages here, the newest last, and what was saved from each: ${l.join(" | ")}.` : "", pets.length ? `His pets: ${pets.join(", ")}.` : ""].filter(Boolean).join(" ") || null;
+}
+export const lastIds = (bus, recent, now) => { const last = recent[0]; if (!last || now - last.ts > 600000) return new Set(); return new Set(last.ids.flatMap((i) => { const e = bus.store.get(i); return e ? [i, e.follows].filter(Boolean) : []; })); };   // what his message before this one saved or changed: a correction of it is done at once (the CEO, 2026-12-30)
+
 // ---- a sentence that only lists kinds of things tells no fact (part 4)
 const KIND = "(?:night|sleep|workout|training|weight|pain|purchase|budget|correction|show|movie|series|book|pet|car|plant|appointment|meeting|event|delete|refund|question|trip|recipe|meal|habit|goal|symptom|note|record|expense|payment)s?", PIECE = new RegExp(`^(?:and |or |maybe )?(?:(?:a|an|the|your|my|some|any)\\s+(?:bad |good |short |new )?${KIND}|something (?:for|about|with|on) (?:a|the|your|my) ${KIND})$`, "i");
 export function onlyKinds(text) { const q = String(text ?? "").replace(/"[^"]*"|\u201c[^\u201d]*\u201d/g, " ; ").replace(/[.!]+\s*$/, ""), l = q.split(/[,;\n]|\band\b|\bor\b/i).map((x) => x.trim()).filter(Boolean).map((x) => (new RegExp(`^${KIND}$`, "i").test(x) ? "a " + x : /^(?:the|a|your|my) /i.test(x) || /^something /i.test(x) ? x : x)); return l.length >= 2 && /\b(?:a|an|the|your|some|something)\b/i.test(q) && l.every((x) => PIECE.test(x)); }

@@ -86,5 +86,7 @@ export function createTakeBack({ store, root, topics, allRows, writable, now }) 
     const other = match(text, things(!back), today); if (other.fits.length && other.words.length) return { already: other.fits.at(-1).text };
     const byItem = hint ? [hint] : pool.filter(hinted); if (byItem.length === 1) return { confirm: byItem[0] }; if (byItem.length > 1 && byItem.length <= 5) return { which: byItem }; if (whole.best.length === 1) return { confirm: whole.best[0] }; if (whole.best.length > 1 && whole.best.length <= 5) return { which: whole.best }; return { error: "no record fits his words" };
   }
-  return { things, describeTarget, decide, line, whatOf };
+  // without the rules (handover 75): the model names the record; code looks only whether his message holds a word of it
+  const named = (message, id) => { const x = [...things(false), ...things(true)].find((y) => y.id === id); return !!x && tokens(message).some((w) => !FILL.has(w) && x.words.has(w)); };
+  return { things, describeTarget, decide, line, whatOf, named };
 }

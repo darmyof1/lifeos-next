@@ -1,0 +1,16 @@
+## mind+007 run 1 ["set a budget for toys 2000 a month","change that to games"]
+  missing: A:.*toys to games  wrong: 
+  Saved: budget toys, 2000 DOP per month
+  Changed: toys, 2000 DOP to games, 2000 DOP
+  R:budget.set games set 2000 DOP budget:-
+## mind+007 run 2 ["set a budget for toys 2000 a month","change that to games"]
+  missing: A:.*toys to games  wrong: 
+  Saved: budget toys, 2000 DOP per month
+  Changed: toys, 2000 DOP to games, 2000 DOP
+  R:budget.set games set 2000 DOP budget:-
+## whose+057 run 2 ["Marta weighs 58 kg","a friend"]
+  missing: R:.*Marta.*58 kg  wrong: 
+  Saved: lifestyle: Marta, weight, weight 58 kg
+  Changed: Marta, weight to a friend, weight
+  R:record.logged clo  a friend, weight "" 58 kg
+ 18 conversations, not as wanted: 3 {"mind +":[4,2],"whose +":[14,1]}
