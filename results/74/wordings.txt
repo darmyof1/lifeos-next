@@ -1,0 +1,16 @@
+# First 30 wordings, each twice, real model (two pages there)
+right 56 of 60 asked 2 USD 0.0032
+1x        system | give versions a name -> Spending by month has 2 versions: / 1. mango, 11:00 / http://localhost:8471/WORD
+1x        system | give versions a name -> Spending by month has 2 versions: / 1. mango, 11:00 / http://localhost:8471/WORD
+2x asked  taste | I don't like tables, use bars everywhere on my pages -> Do you mean one page, all your pages from now on, or the system itself?
+
+# The same after the repair
+right 60 of 60 asked 0 USD 0.0034
+
+# 30 other wordings, not used before
+right 57 of 60 asked 0 USD 0.0036
+1x        new | I want to see my books by year -> I'm on it: My books.
+2x        version | take the previous version again -> I'm on it: Spending by month.
+
+# The same after the repair
+right 60 of 60 asked 0 USD 0.0033

@@ -19,3 +19,10 @@
 ✖ 74-2a the list of words: many, short, plain, each once; none is a word of his sentences or of the pages (2.361853ms)
 ✖ 74-2b each version has a word in the message, on the page and in the list; never one that stands in his records; never twice, 
 ✖ 74-3 the menu on every page: closed, all pages, this one marked, the versions; short links that keep the address; no JavaScrip
+
+# the new tests of step 3 (parts 4, 9) on the code of 73
+✖ 74-4a his words about the two lists, read by code (3.628461ms)
+✖ 74-4b a rule for all pages: repeated, in every later order behind the house rules, in the list, forgotten; it starts nothing (
+✖ 74-4c a wish for the system: on the list in his words, never a build; shown, taken off, the numbers stay; the command prints i
+✖ 74-4d code has the last word: a change of one page never becomes a rule, a rule never a build; not sure: one question, and eac
+✖ 74-9 a new secret word: the old links end, the list gives the new ones, nothing prints it, only the test service restarts (143
