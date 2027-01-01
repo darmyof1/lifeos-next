@@ -58,3 +58,6 @@ He had one page, not kept yet, with a change that waited for the next day. The a
 - The list shows every page that can be opened, and says what is going on: "Spending by month, a draft. Your change starts at 00:01."
 - An order without any page yet is in the list too: "Being made now: ..." or "Waits until 00:01: ...".
 - The same look at every other place that asks "which pages are there" (away, change, the menu of part 3, the start page: drafts in a list of their own).
+
+## 9. A new secret word for the page addresses
+One command on the VM that makes a new secret word (`secret` in the desk's database) and restarts only the test service. Old links stop working at once; "which pages do I have?" gives the new ones. Nothing prints the word. It is run before real data comes, and whenever he wants.
