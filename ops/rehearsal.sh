@@ -80,7 +80,7 @@ Description=LifeOS rehearsal with a private copy, only until rehearsal.sh delete
 Conflicts=lifeos-next.service
 [Service]
 ExecStart=$(command -v node) --no-warnings %h/lifeos-rehearsal/code/app/service.mjs
-Environment=LIFEOS_HOME=%h/lifeos-rehearsal/home TMPDIR=%h/lifeos-rehearsal/tmp LIFEOS_REHEARSAL=1 LIFEOS_BUILD_EXCHANGE=%h/lifeos-rehearsal/no-builder LIFEOS_BUILD_PORT=0
+Environment=LIFEOS_HOME=%h/lifeos-rehearsal/home TMPDIR=%h/lifeos-rehearsal/tmp LIFEOS_REHEARSAL=1 LIFEOS_BUILD_EXCHANGE=%h/lifeos-rehearsal/no-builder LIFEOS_BUILD_PORT=0 LIFEOS_BUILD_ENV=%h/lifeos-rehearsal/no-address
 Restart=always
 RestartSec=10
 UMask=0077

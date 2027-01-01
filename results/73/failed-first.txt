@@ -1,0 +1,18 @@
+# failed first, 73-S1: an order as the very first message of a new home never went out
+the build desk: an order failed (ERR_SQLITE_ERROR)
+
+# the new tests on the code of 72 (address.mjs added so that they can start)
+✔ 73-A1 the setting: a plain address is taken, everything else is ignored with one line that does not hold it (6.83663
+✔ 73-C1 a kept page gets a changed house style at once after a restart, without a save (1979.161982ms)
+✖ 73-A2 the server takes exactly this host beside localhost; others, another port and the word of the address stay as 
+✖ 73-A3 every link of the CIO uses the setting; without it all is as before (1534.240967ms)
+✖ 73-A4 the two commands: set and take back, only the test service restarts, a wrong address changes nothing (5.545992
+✖ 73-B1 the start page: the house style, the newest page first, the time; nothing from elsewhere (1.497088ms)
+✖ 73-B2 a kept page says when it was made, by code, at the top, and again after the next making; the newest page is th
+
+# 73-C2 and the clock on 1 January 2027: the spending page of the first real build has "2026 so far" on 31 December and no total of 2026 on 1 January
+(results/73/pages/spending-more-data-*.html)
+✖ 73-C2 the rules that go with every order: short pages, one line for what is empty, no graph of one bar, a total stays when the year changes (2.212012ms)
+
+# 73-C1 in its final form (the first form was wrong and passed) on the code of 72
+✖ 73-C1 a kept page gets a changed house style at once after a restart, without a save (1904.778296ms)

@@ -1,0 +1,11 @@
+0.0 HE: build me a dashboard of my spending by month => I'm on it.
+2.6 CIO: This page shows what you spent each month, how this month compares with the one before, and what the money went to. I counted only what is recorded as a purchase, put returns in the month the money came back, and kept each currency apart. Checked against your records: 16 numbers, all the same. / LINK/spending-by-month-draft / Say "yes" to keep it, "no" to put it away, or what to change.
+2.6 == state draft min 2.6 steps 1 parts ["Pesos","December 2026 so far, day by day","Budgets now","US dollars","What the money went to","What I assumed"]
+2.6 HE: put the budgets first => I'm on it: Spending by month.
+3.1 CIO: Your budgets are now the first thing on the page. Everything else is the same as before and follows in the same order. Checked against your records: 16 numbers, all the same. / LINK/spending-by-month-draft
+3.1 == state draft min 0.5 steps 2 parts ["Budgets now","Pesos","December 2026 so far, day by day","US dollars","What the money went to","What I assumed"]
+3.1 USD 0.0002
+0.0 HE: use the house style for the Monday page => I'm on it: Your Monday page.
+2.3 CIO: Your Monday page now has the house style, with the same parts and the same numbers. The sleep graph now has lying bars, and days without records stand together in one line. Checked against your records: 10 numbers, all the same. / LINK/your-monday-page-draft
+2.3 == state draft min 2.3 steps 2 parts ["Look at this first","This week","Your budgets now","Still open","Money last week","Sleep and training last week","How this is worked out"]
+2.3 USD 0.0001
