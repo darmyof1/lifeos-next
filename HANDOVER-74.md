@@ -25,3 +25,12 @@ Today every version is kept and "go back to the first one" works, but he cannot 
 - Our code puts it there when it serves the page, so it is always up to date, also on old pages and versions. The program of the CIO knows nothing of it.
 - It only opens pages. To look at an old version changes nothing; on it stands: "You look at an old version. To use it again, write in Slack: go back to mango."
 - Easy to touch on a phone. The links keep the address he came by (localhost or the phone address).
+
+## 4. He tells his wishes to the CIO, not to the planning chat (the CEO, 2026-12-31)
+"I wonder if this is something I need to ask him directly, since you are not always going to be the changing agent."
+Three kinds of wishes, all said in `next-build`:
+- **About one page** ("make the graph bigger"): works today.
+- **About all pages, his taste** ("I always want the biggest purchases first", "never use orange"): the CIO keeps it as a standing wish and repeats it in one line. It travels with every later order, beside the house rules. "What are my page rules?" lists them, "forget the one about orange" removes one. Pages that are there change only when he says so. A standing wish never goes above safety, right numbers or reading well on a phone: then the CIO says so.
+- **About the system itself** ("put a menu on every page", "give versions a name"): the CIO cannot change the system that he runs in, and must not. He says so in one line and writes it on the wish list in the CEO's own words: "I can't change that myself. It is on your wish list, number 4." "Show my wish list" works, and "take number 4 off". Claude Code reads the list (only when he says so) and builds from it after his yes.
+- Not sure which kind: the CIO asks one short question.
+- The wishes go through the filter like every message.
