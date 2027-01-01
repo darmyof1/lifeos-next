@@ -1,0 +1,61 @@
+# The real builds (links hidden)
+0.0 HE: build me a dashboard of my spending by month => I'm on it.
+2.7 CIO: Spending by month, version mango. / This page shows what you spent each month, with your average month, the years, and which budgets the money went to. I counted a return in the month the money came back, kept each currency apart, and did not add vehicle costs or online orders, because they may repeat a purchase. Checked against your records: 75 numbers, all the same. / LINK/spending-by-month-draft / Say "yes" to keep it, "no" to put it away, or what to change.
+2.7 == Spending by month mango min 2.7 steps 1 ["Pesos","Month by month","Where it went: December 2026","Where it went: November 2026","US dollars","What I assumed"]
+2.7 HE: make the graph bigger => I'm on it: Spending by month.
+3.3 CIO: Spending by month, version river. / The bars of the graph "Month by month" are now almost twice as high, and its text is a little larger. Everything else is the same. Checked against your records: 75 numbers, all the same. / LINK/spending-by-month-draft / The version from before is kept. Say "go back" to have it again.
+3.3 == Spending by month river min 0.6 steps 2 ["Pesos","Month by month","Where it went: December 2026","Where it went: November 2026","US dollars","What I assumed"]
+3.3 HE: add last year => I'm on it: Spending by month.
+4.2 CIO: Spending by month, version piano. / The page now also shows last year: the whole year, the same days as this year so far, and its months when you tap. I took last year as the calendar year before this one, and each currency has its own. Checked against your records: 75 numbers, all the same. / LINK/spending-by-month-draft / The version from before is kept. Say "go back" to have it again.
+4.2 == Spending by month piano min 1.0 steps 3 ["Pesos","Month by month","Where it went: December 2026","Where it went: November 2026","US dollars","What I assumed"]
+4.2 USD 0.0002
+0.0 HE: go back to the first one => I'm on it: Spending by month, version mango.
+0.0 CIO: Spending by month, version mango. / This is version mango again, with your records of now. Checked against your records: 75 numbers, all the same. / LINK/spending-by-month-draft / The other one is kept too: say "go back to piano".
+0.1 == Spending by month mango min 0.1 steps 3 ["Pesos","Month by month","Where it went: December 2026","Where it went: November 2026","US dollars","What I assumed"]
+0.1 HE: I always want the biggest purchases first => From now on, for every new page, rule 1: "I always want the biggest purchases first" / The pages that are there stay as they are. Say it when I shall change one.
+0.1 == Spending by month mango min 0.0 steps 3 ["Pesos","Month by month","Where it went: December 2026","Where it went: November 2026","US dollars","What I assumed"]
+0.1 HE: build me a page about what I bought this winter => I'm on it.
+3.1 CIO: What you bought this winter, version falcon. / The page shows what you bought this winter, biggest purchases first, then what you spent, what took the most money and the full lists. I took winter as December to February and kept each currency apart; online orders and vehicle parts are listed but not added, because they can also be in your purchases. Checked against your records: 2 numbers, all the same. / LINK/what-you-bought-this-winter-draft / Say "yes" to keep it, "no" to put it away, or what to change.
+3.1 == What you bought this winter falcon min 3.0 steps 1 ["Biggest purchases, winter 2026–2027 so far","What you spent","What took the most money","Biggest in other currencies","Everything else","What I assumed"]
+3.1 USD 0.0001
+0.0 HE: yes, keep the spending page => I'm on it: Spending by month.
+0.5 CIO: Spending by month, version canyon. / The spending page stays as it was first built, without the bigger graph and without the part about last year. Nothing else is different. Checked against your records: 75 numbers, all the same. / LINK/spending-by-month-draft / The version from before is kept. Say "go back" to have it again.
+0.5 == Spending by month canyon min 0.5 steps 4 ["Pesos","Month by month","Where it went: December 2026","Where it went: November 2026","US dollars","What I assumed"]
+0.5 HE: use my page rules on the spending page => I'm on it: Spending by month.
+1.3 CIO: Spending by month, version violin. / Your biggest purchases now come first: those of the newest month with records open the page, and each other currency starts with its own. I counted them before returns, and everything else is the same. Checked against your records: 75 numbers, all the same. / LINK/spending-by-month-draft / The version from before is kept. Say "go back" to have it again.
+1.3 == Spending by month violin min 0.8 steps 5 ["Pesos","Month by month","Where it went: December 2026","Where it went: November 2026","US dollars","What I assumed"]
+1.3 USD 0.0002
+0.0 HE: yes, keep the spending page => Kept: Spending by month, version violin. I make it again after each save. / LINK/spending-by-month
+0.0 USD 0.0000
+
+# The lists after them
+HE: which pages do I have? 
+Spending by month, version violin, made at 00:58: LINK/spending-by-month
+What you bought this winter, version falcon, a draft: LINK/what-you-bought-this-winter-draft
+All your pages: LINK/
+
+HE: which versions do I have of the spending page? 
+Spending by month has 5 versions:
+1. mango, 00:52: "build me a dashboard of my spending by month"
+LINK/v-mango
+2. river, 00:52: "make the graph bigger"
+LINK/v-river
+3. piano, 00:53: "add last year"
+LINK/v-piano
+4. canyon, 00:58: "yes, keep the spending page"
+LINK/v-canyon
+5. violin, 00:58, the one you kept: "use my page rules on the spending page"
+LINK/v-violin
+A link only shows it. To use one again, write: go back to mango.
+
+HE: show me river 
+Spending by month, version river of 00:52: LINK/v-river
+This changes nothing. To use it again, write: go back to river.
+
+HE: what are my page rules? 
+Your rules for all pages:
+1. I always want the biggest purchases first
+
+mango true
+river true
+piano true

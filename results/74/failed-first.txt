@@ -26,3 +26,8 @@
 ✖ 74-4c a wish for the system: on the list in his words, never a build; shown, taken off, the numbers stay; the command prints i
 ✖ 74-4d code has the last word: a change of one page never becomes a rule, a rule never a build; not sure: one question, and eac
 ✖ 74-9 a new secret word: the old links end, the list gives the new ones, nothing prints it, only the test service restarts (143
+
+# 74-K, found by my own sentence in the real check: "yes, keep the spending page" started a build
+✖ 74-K 'yes, keep the spending page' keeps it and builds nothing; also with the word of the version; 'keep ... but' is a change (2286.137543ms)
+✖ 74-K 'yes, keep the spending page' keeps it and builds nothing; also with the word of the version; 'keep ... but' is a change (2286.137543ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Kept: Spending by month/. Input:

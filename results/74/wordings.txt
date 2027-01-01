@@ -14,3 +14,8 @@ right 57 of 60 asked 0 USD 0.0036
 
 # The same after the repair
 right 60 of 60 asked 0 USD 0.0033
+
+# All 60 again with the final code
+right 60 of 60 asked 0 USD 0.0033
+right 59 of 60 asked 0 USD 0.0036
+1x        new | I want to see my books by year -> I'm on it: My books.
