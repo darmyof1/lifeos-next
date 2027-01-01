@@ -1,5 +1,5 @@
-# Report 75: the secret test, part 1 (ready, frozen)
-Part 2 waits for the file from the CEO. I have not seen the test and did not ask about it.
+# Report 75: the secret test (part 1 frozen, part 2 run, not marked)
+Part 1 was written and frozen before the test file came. Part 2 is at the end.
 
 ## 1. The list
 `results/75/rules.md`, made from the code by `practice/rules75.mjs`. What could go if B wins:
@@ -47,3 +47,12 @@ The others have the right record and only another wording of the line. After the
 
 ## 7. Limits
 0.44 of 0.60 USD. The test service was not touched and nothing was installed.
+
+# Part 2: the run
+- The form of the file: 101 conversations, 173 messages. I looked at nothing else in it.
+- A and B twice, C once: 505 conversations, 865 answers. All are there, no empty answer, no failed call. The runner did not break. Program, instructions and runner are those of the frozen commit `e3a12c980851`.
+- The mixed answers are in `results/75/blind.json`, with the records before and after each message, without the arms. The messages of the test are not in it, because the test file must stay out of this public repo until the report is accepted. Put them beside the answers by `id` and `n`.
+- The same file with the messages is on the VM: `~/handover/h75/run/blind.json`.
+- The key is in `results/75/key.json`. Open it only after the marks.
+- I did not mark and have no opinion here.
+- Cost: 0.93 of 1.20 USD. Nothing was installed and the test service was not touched.

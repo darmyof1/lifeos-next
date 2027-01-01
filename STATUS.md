@@ -1,5 +1,6 @@
 # Status of work75 (handover 75: the secret test, and do our phrase rules help?)
-- Done: part 1. See REPORT-75.md and `results/75/rules.md`.
-- FROZEN commit: e3a12c980851. The program, the instructions and the runner do not change after it.
-- Next: the CEO puts the test file on the VM, outside the repo, and tells me where. Then part 2.
-- Blocks: I wait for the file.
+- Done: part 1 and part 2. See REPORT-75.md.
+- FROZEN commit: e3a12c980851. Program, instructions and runner did not change after it.
+- Mixed answers: `results/75/blind.json`. Key: `results/75/key.json`, to be opened only after the marks.
+- Next: the planning chat and an AI of another family mark the answers without the key. They need the messages of the test file, by `id` and `n`.
+- Blocks: nothing. I do not mark.
