@@ -34,3 +34,12 @@ Three kinds of wishes, all said in `next-build`:
 - **About the system itself** ("put a menu on every page", "give versions a name"): the CIO cannot change the system that he runs in, and must not. He says so in one line and writes it on the wish list in the CEO's own words: "I can't change that myself. It is on your wish list, number 4." "Show my wish list" works, and "take number 4 off". Claude Code reads the list (only when he says so) and builds from it after his yes.
 - Not sure which kind: the CIO asks one short question.
 - The wishes go through the filter like every message.
+
+## 5. Tests never use up his orders (found by the CEO on 2026-12-31)
+At 22:36 he wrote "use the house style on my spending by month page". The answer came at 22:45: "That is all for today: ten orders." Seven builds of check 72 and three of check 73 had used his ten, and his order waited nine minutes behind a test.
+- Orders of a check have a count of their own and never touch his ten a day. They keep the limit of their handover.
+- His order always goes before a waiting test order.
+- When an order has to wait, he is told at once, with the time it starts, not nine minutes later: "Ten orders are used for today. I start this one at 00:01."
+
+## 6. Left over from 73
+- On 1 January the spending page made before the new rule loses its total of 2026. Build one page with the new rule and look at it with a set clock on 31 December and on 1 January.

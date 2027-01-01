@@ -1,10 +1,7 @@
 # Next
-**`HANDOVER-73.md`**: his pages on the phone, our side of it. Start it when the CEO says "start 73" to you.
+**Now: nothing for Claude Code.** Handover 73 is checked and in `main`. The CEO installs Tailscale with the planning chat and tries his pages on his phone.
 
-- Branch: `work73`, from `main`
-- Install nothing, open no port, no sudo. Tailscale is installed by the CEO, later, with the planning chat
+`HANDOVER-74.md` collects his wishes. Do not start it before the CEO says "start 74" to you.
+
 - Model of Records: stays `gpt-6-luna`. The Builder: the CEO's Claude subscription only
-- Invented data only
-- When finished: "73 READY"
-
-Handover 72 is checked and in `main`.
+- Invented data only. Open no port
