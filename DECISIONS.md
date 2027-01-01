@@ -42,3 +42,6 @@ Short on purpose: one line per decision, newest last. Older history is in the re
 - 2026-12-31: The CEO is OK with Tailscale on the VM. He installs it himself, with the planning chat. Handover 73 (our side of it) is accepted.
 - 2026-12-31: The CEO: 30 orders a day for the CIO instead of 10, and he wants to change this number himself in Slack (HANDOVER-74.md, part 7).
 - 2026-12-31: The CEO opens his pages on Mac and phone through Tailscale; the old agents still answer. He started handover 74. Daily limit of the CIO: 30, at most 50 (the 50 in code); the CIO names the limit and the two files when it is reached.
+- 2027-01-01: Handover 74 is accepted. The planning chat looked at the menu, the versions and the year pages in a browser, wide and narrow.
+- 2027-01-01: The CEO writes in English (another language about 5% of the time): no tests in other languages.
+- 2027-01-01: Proposed by the planning chat after the second round of outside reviews: no new features until the secret test and a trial are done. The trial with real reading and workouts still waits for the CEO's yes. Until then invented data only.
