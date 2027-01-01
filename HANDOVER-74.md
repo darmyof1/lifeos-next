@@ -52,3 +52,9 @@ Ten was a guess of the planning chat, made before the first real build. Now:
 - The limit travels with the order; the Builder takes the smaller of it and 50.
 - The rules for paid extra usage and the 30 minutes for one order can NOT be changed from Slack.
 - Measure how much of his Claude limit a new page and a change use, as far as it can be seen, and write it in the report.
+
+## 8. "Which pages do I have?" must not forget a page (found by the CEO on 2026-12-31, 23:08)
+He had one page, not kept yet, with a change that waited for the next day. The answer was "You have no pages yet." The list takes only kept pages and pages in the state `draft`; a page in the states `building`, `check` or `questions` is missing, although its last draft can still be opened.
+- The list shows every page that can be opened, and says what is going on: "Spending by month, a draft. Your change starts at 00:01."
+- An order without any page yet is in the list too: "Being made now: ..." or "Waits until 00:01: ...".
+- The same look at every other place that asks "which pages are there" (away, change, the menu of part 3, the start page: drafts in a list of their own).
