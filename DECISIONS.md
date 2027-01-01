@@ -40,3 +40,4 @@ Short on purpose: one line per decision, newest last. Older history is in the re
 - 2026-12-31: Handover 72 is accepted: one style for every page, and a change written in the channel reaches the right page. The planning chat looked at the five pages in a browser, wide and narrow.
 - 2026-12-31: The CEO wants the pages on his phone. Proposed: Tailscale, installed by himself, allowed only to reach the page server. Waits for his yes.
 - 2026-12-31: The CEO is OK with Tailscale on the VM. He installs it himself, with the planning chat. Handover 73 (our side of it) is accepted.
+- 2026-12-31: The CEO: 30 orders a day for the CIO instead of 10, and he wants to change this number himself in Slack (HANDOVER-74.md, part 7).

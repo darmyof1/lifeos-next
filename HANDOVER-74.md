@@ -43,3 +43,12 @@ At 22:36 he wrote "use the house style on my spending by month page". The answer
 
 ## 6. Left over from 73
 - On 1 January the spending page made before the new rule loses its total of 2026. Build one page with the new rule and look at it with a set clock on 31 December and on 1 January.
+
+## 7. His limit of orders a day: 30, and he can change it in Slack (the CEO, 2026-12-31)
+Ten was a guess of the planning chat, made before the first real build. Now:
+- 30 orders a day for him. Tests have their own count (part 5).
+- In `next-build` he can write "set my daily limit to 40" and "what is my daily limit?" (answer: the limit, used today, left). It counts at once, also for an order that waits, and stays after a restart.
+- Code reads the number, not the model, from his own message only. Allowed: 1 to 50. Above that the CIO says: "50 is the most I can set from Slack." The 50 stands in the code of the Builder, so that no message and no mistake can take it away.
+- The limit travels with the order; the Builder takes the smaller of it and 50.
+- The rules for paid extra usage and the 30 minutes for one order can NOT be changed from Slack.
+- Measure how much of his Claude limit a new page and a change use, as far as it can be seen, and write it in the report.
