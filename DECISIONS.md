@@ -41,3 +41,4 @@ Short on purpose: one line per decision, newest last. Older history is in the re
 - 2026-12-31: The CEO wants the pages on his phone. Proposed: Tailscale, installed by himself, allowed only to reach the page server. Waits for his yes.
 - 2026-12-31: The CEO is OK with Tailscale on the VM. He installs it himself, with the planning chat. Handover 73 (our side of it) is accepted.
 - 2026-12-31: The CEO: 30 orders a day for the CIO instead of 10, and he wants to change this number himself in Slack (HANDOVER-74.md, part 7).
+- 2026-12-31: The CEO opens his pages on Mac and phone through Tailscale; the old agents still answer. He started handover 74. Daily limit of the CIO: 30, at most 50 (the 50 in code); the CIO names the limit and the two files when it is reached.

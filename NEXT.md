@@ -1,7 +1,9 @@
 # Next
-**Now: nothing for Claude Code.** Handover 73 is checked and in `main`. The CEO installs Tailscale with the planning chat and tries his pages on his phone.
+**Now: `HANDOVER-74.md`**: his wishes after the first day with the CIO.
 
-`HANDOVER-74.md` collects his wishes. Do not start it before the CEO says "start 74" to you.
+- Branch: `work74`, from `main`
+- Model of Records: stays `gpt-6-luna`. The Builder: the CEO's Claude subscription only, no API key, no paid extra usage
+- Invented data only. Install nothing, open no port, no sudo, do not touch Tailscale
+- "74 SETUP" when the setup is ready for him; "74 READY" when finished
 
-- Model of Records: stays `gpt-6-luna`. The Builder: the CEO's Claude subscription only
-- Invented data only. Open no port
+Done: Tailscale works. The CEO opens his pages on his Mac and his phone without a tunnel.
