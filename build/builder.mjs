@@ -12,10 +12,11 @@ import { buildBox, kill, tryProgram } from "./box.mjs";
 import { openDoor } from "./door.mjs";
 import { EXCHANGE, ids, putFile, putFolder, readJson, readPlain } from "./exchange.mjs";
 import { notOnPage } from "./facts.mjs";
+import { limitOf } from "./limits.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), H = os.homedir(), E = process.env, num = (n, d) => Number(E[n] || d);
 const BASE = E.BUILDER_BASE || path.join(H, "lifeos-build"), TOOLS_DIR = path.join(H, ".local/share/builder-claude"), CLAUDE = E.BUILDER_CLAUDE || path.join(TOOLS_DIR, "claude-2.1.358"), SOCAT = E.BUILDER_SOCAT || path.join(TOOLS_DIR, "socat"), TOKEN = E.BUILDER_TOKEN || path.join(H, ".config/builder/claude-token");
-const ORDERS = path.join(EXCHANGE, "orders"), RESULTS = path.join(EXCHANGE, "results"), MODEL = "claude-opus-5-6", EFFORT = "medium", LIMIT = num("BUILDER_LIMIT_MS", 30 * 60000), PER_DAY = num("BUILDER_PER_DAY", 10), POLL = num("BUILDER_POLL_MS", 3000), PAUSE = num("BUILDER_PAUSE_MS", 120000), TRIES = 3, SERVICE_TRIES = 8;
+const ORDERS = path.join(EXCHANGE, "orders"), RESULTS = path.join(EXCHANGE, "results"), MODEL = "claude-opus-5-6", EFFORT = "medium", LIMIT = num("BUILDER_LIMIT_MS", 30 * 60000), POLL = num("BUILDER_POLL_MS", 3000), PAUSE = num("BUILDER_PAUSE_MS", 120000), TRIES = 3, SERVICE_TRIES = 8;
 const TOOLS = ["Bash", "Read", "Write", "Edit", "Glob", "Grep"], KINDS = ["new", "answer", "change", "fix"];
 const now = () => Date.now(), day = (t = now()) => new Date(t - 4 * 3600000).toISOString().slice(0, 10), log = (...x) => console.log(...x), read = (...p) => fs.readFileSync(path.join(...p), "utf8"), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const save = (f, x) => putFile(f, JSON.stringify(x, null, 1)), cut = (s, n) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -29,11 +30,11 @@ const claudeArgs = (prompt, session, resume) => ["/opt/claude", "-p", prompt, "-
 // one run of Claude Code in the box. Every line of its output is kept in the folder of the project (invented data only)
 let running = null;
 async function session(dir, prompt, sid, resume, ms, file) {
-  const r = { timeout: false, overage: false, limit: null, wait: 0, api: null, result: null, use: [] }, cmd = buildBox({ dir, claude: CLAUDE, socat: SOCAT, args: claudeArgs(prompt, sid, resume) }), out = fs.createWriteStream(file, { flags: "a", mode: 0o600 });
+  const r = { timeout: false, overage: false, limit: null, wait: 0, api: null, result: null, use: [], tokens: null }, cmd = buildBox({ dir, claude: CLAUDE, socat: SOCAT, args: claudeArgs(prompt, sid, resume) }), out = fs.createWriteStream(file, { flags: "a", mode: 0o600 });
   const ef = fs.openSync(path.join(dir, "stderr.txt"), "a", 0o600), p = spawn(cmd[0], cmd.slice(1), { stdio: ["ignore", "pipe", ef], detached: true, env: environment() }); fs.closeSync(ef); running = p; const timer = setTimeout(() => { r.timeout = true; kill(p); }, Math.max(ms, 1000)); let rest = "";
   p.stdout.setEncoding("utf8"); p.stdout.on("data", (d) => { rest += d; let at; while ((at = rest.indexOf("\n")) >= 0) { const l = rest.slice(0, at); rest = rest.slice(at + 1); out.write(l + "\n"); let e; try { e = JSON.parse(l); } catch { continue; }
     if (e.type === "rate_limit_event") { const i = e.rate_limit_info ?? {}; r.use.push({ type: i.rateLimitType, status: i.status, utilization: i.utilization, resets: i.resetsAt }); if (i.status === "rejected") r.limit = i.resetsAt || 0; if (i.isUsingOverage) { r.overage = true; r.limit = i.resetsAt || 0; kill(p); } }
-    else if (e.type === "system" && e.subtype === "api_retry") r.wait += (e.retry_delay_ms ?? 0) / 1000; else if (e.type === "assistant" && e.error && !e.parent_tool_use_id) r.api = String(e.error); else if (e.type === "result") r.result = e; } });
+    else if (e.type === "system" && e.subtype === "api_retry") r.wait += (e.retry_delay_ms ?? 0) / 1000; else if (e.type === "assistant" && e.error && !e.parent_tool_use_id) r.api = String(e.error); else if (e.type === "result") { r.result = e; const u = e.usage ?? {}; r.tokens = { in: u.input_tokens ?? 0, made: u.cache_creation_input_tokens ?? 0, again: u.cache_read_input_tokens ?? 0, out: u.output_tokens ?? 0, usd: e.total_cost_usd ?? 0 }; } } });
   await new Promise((ok) => { p.on("error", ok); p.on("close", ok); }); clearTimeout(timer); running = null; await new Promise((ok) => out.end(ok)); return r;
 }
 // why it must be repeated and is no fault of the build: "limit", "login", "service". null: its end counts (from the pilot)
@@ -48,7 +49,9 @@ export function outside(s) {
 
 // ---- one order
 const counted = () => readJson(path.join(BASE, "days.json")) ?? {};
-const count = (id, kind) => { const c = counted(), d = day(); if (["new", "change"].includes(kind) && !(c[d] ?? []).includes(id)) save(path.join(BASE, "days.json"), { [d]: [...(c[d] ?? []), id] }); };
+// where an order counts (handover 74): the day on which Records let it go, so both count the same; the orders of a check have a count of their own, over all its days
+const CHECK = /^[a-z0-9-]{1,20}$/, spanOf = (o) => (CHECK.test(o?.check ?? "") ? `check ${o.check}` : [day(), day(now() - 86400000)].includes(o?.day) ? o.day : day());
+const count = (id, o) => { const c = counted(), d = spanOf(o); if (!["new", "change"].includes(o?.kind) || (c[d] ?? []).includes(id)) return; c[d] = [...(c[d] ?? []), id]; const first = day(now() - 86400000); save(path.join(BASE, "days.json"), Object.fromEntries(Object.entries(c).filter(([k]) => k.startsWith("check ") || k >= first))); };
 const readSample = (id, s) => { const dir = path.join(ORDERS, id, "sample-" + s), out = {}; try { for (const n of fs.readdirSync(dir)) if (/^[a-z0-9][a-z0-9-]*\.(csv|txt)$/.test(n)) { const t = readPlain(path.join(dir, n)); if (t !== null) out[n] = t; } } catch { /* not there */ } return out; };
 const kit = (id, name) => readPlain(path.join(ORDERS, id, "kit", name), 60000);   // role, rules, style and example travel with the order (handover 72)
 const notice = (id, x) => putFile(path.join(RESULTS, id + ".note.json"), JSON.stringify({ id, at: new Date().toISOString(), ...x }));
@@ -77,7 +80,7 @@ export async function work(id) {
   // the state before this order is kept whole, so a stop in the middle or the usage limit begins it again from there
   const parts = ["work", "config", "state.json"]; const copy = (from, to) => { for (const p of parts) { fs.rmSync(path.join(to, p), { recursive: true, force: true }); if (fs.existsSync(path.join(from, p))) fs.cpSync(path.join(from, p), path.join(to, p), { recursive: true, verbatimSymlinks: true }); } };
   if (!fs.existsSync(before)) { const tmp = before + ".tmp"; fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp); copy(dir, tmp); fs.renameSync(tmp, before); }
-  let t0 = now(), used = 0, runs = 0; const use = [];
+  let t0 = now(), used = 0, runs = 0; const use = [], tokens = { in: 0, made: 0, again: 0, out: 0, usd: 0 };
   for (let again = 0; ; ) {
     copy(before, dir); const st = readJson(sf) ?? { session: randomUUID(), versions: 0, asked: false, begun: false };
     for (const d of ["work/data", "work/result", "config", "run"]) fs.mkdirSync(path.join(dir, d), { recursive: true });
@@ -85,7 +88,7 @@ export async function work(id) {
     for (const f of ["questions.md", "cannot.md", "result/summary.txt"]) fs.rmSync(path.join(W, f), { recursive: true, force: true });
     const make = path.join(W, "result/make.py"); if (Number.isInteger(o.base) && fs.existsSync(path.join(dir, `v${o.base}.py`))) fs.copyFileSync(path.join(dir, `v${o.base}.py`), make);
     const door = await openDoor(path.join(dir, "run/proxy.sock")), file = path.join(dir, `transcript-${id}.jsonl`); let why = null, limit = null, late = false;
-    const run = async (prompt) => { const a = now(), s = await session(dir, prompt, st.session, st.begun, LIMIT - used, file); used += now() - a; runs += 1; use.push(...s.use); st.begun = st.begun || !!s.result; why = outside(s); limit = s.limit; late = s.timeout; save(sf, st); return !why && !late; };
+    const run = async (prompt) => { const a = now(), s = await session(dir, prompt, st.session, st.begun, LIMIT - used, file); used += now() - a; runs += 1; use.push(...s.use); for (const k of Object.keys(tokens)) tokens[k] += Number(s.tokens?.[k]) || 0; st.begun = st.begun || !!s.result; why = outside(s); limit = s.limit; late = s.timeout; save(sf, st); return !why && !late; };
     const P = { new: () => o.text, answer: () => (o.auto ? "He did not answer. Decide yourself and build it now. Say on the page and in summary.txt what you assumed." : o.text), change: () => `${o.text}${Number.isInteger(o.base) && o.base !== st.versions ? `\n\n(result/make.py is version ${o.base} again. Go on from there.)` : ""}${kit(id, "change.md") ? "\n\n" + kit(id, "change.md").trim() : ""}`,
       fix: () => `The program ran on his real data, which you cannot see. It is not right yet: ${(o.problems ?? []).filter((x) => FIX.test(x)).slice(0, 12).join("; ")}. Look at the guide again, find out which form of data your program treats wrongly (empty files, returns, two currencies, a line without a date, names with commas or accents), repair it, and test it with data of your own.` };
     let end = null;
@@ -103,19 +106,21 @@ export async function work(id) {
       if (!end && late && !why) end = { state: "failed", why: "it was not finished in 30 minutes" };
       if (stopping) { save(tries, { n: n - 1 }); throw Object.assign(new Error("stop"), { code: "STOP" }); }
     } catch (e) { if (!["BOX", "NOLIMIT"].includes(e?.code)) throw e; why = "service"; log(`${id}: the closed box does not start`); } finally { door.close(); }
-    if (end) { const { code, ...x } = end; save(path.join(dir, `record-${id}.json`), { id, kind: o.kind, state: x.state, minutes: Math.round(used / 6000) / 10, runs, tries: n, repeated: again, use, door: door.log }); finish(id, { ...x, minutes: Math.round(used / 6000) / 10, runs, use: use.filter((u) => typeof u.utilization === "number").slice(-2) }, code); fs.rmSync(before, { recursive: true, force: true }); fs.rmSync(tries, { force: true }); return; }
+    if (end) { const { code, ...x } = end; save(path.join(dir, `record-${id}.json`), { id, kind: o.kind, state: x.state, minutes: Math.round(used / 6000) / 10, runs, tokens, tries: n, repeated: again, use, door: door.log }); finish(id, { ...x, minutes: Math.round(used / 6000) / 10, runs, tokens, use: use.filter((u) => typeof u.utilization === "number").slice(-2) }, code); fs.rmSync(before, { recursive: true, force: true }); fs.rmSync(tries, { force: true }); return; }
     // not its fault: wait, then begin this order again from the state before it
     again += 1; if (why === "service" && again >= SERVICE_TRIES) { finish(id, { state: "failed", why: "Claude could not be reached" }); fs.rmSync(before, { recursive: true, force: true }); return; }
     const until = why === "limit" ? (limit ? limit * 1000 + 90000 : now() + 1800000) : why === "login" ? now() + 1800000 : now() + PAUSE * again; log(`${id}: ${why}; again later`); if (why !== "service") notice(id, { why, until: new Date(until).toISOString() }); used = 0; try { await wait(until - now()); } catch (e) { save(tries, { n: n - 1 }); throw e; }
   }
 }
 let stopping = false; async function wait(ms) { const end = now() + ms; while (now() < end && !stopping) await sleep(Math.min(1000, Math.max(5, end - now()))); if (stopping) throw Object.assign(new Error("stop"), { code: "STOP" }); }
-// the oldest order that has no result; more than ten a day wait for tomorrow
-export function next() { return ids(ORDERS).filter((id) => !fs.existsSync(path.join(RESULTS, id))).map((id) => ({ id, o: readJson(path.join(ORDERS, id, "order.json"), 100000) })).sort((a, b) => String(a.o?.at ?? "").localeCompare(String(b.o?.at ?? "")) || a.id.localeCompare(b.id))[0] ?? null; }
+// the orders that have no result: his own first, then those of a check; the oldest first
+export function queue() { return ids(ORDERS).filter((id) => !fs.existsSync(path.join(RESULTS, id))).map((id) => ({ id, o: readJson(path.join(ORDERS, id, "order.json"), 100000) })).sort((a, b) => Number(CHECK.test(a.o?.check ?? "")) - Number(CHECK.test(b.o?.check ?? "")) || String(a.o?.at ?? "").localeCompare(String(b.o?.at ?? "")) || a.id.localeCompare(b.id)); }
 export async function round() {
-  const x = next(); if (!x) return false; const today = counted()[day()] ?? [], id = x.id;
-  if (["new", "change"].includes(x.o?.kind) && !today.includes(id) && today.length >= PER_DAY) { const f = path.join(RESULTS, id + ".note.json"), t = `${day(now() + 86400000)}T04:01:00.000Z`; if (!fs.existsSync(f)) notice(id, { why: "day", until: t }); return false; }
-  count(id, x.o?.kind); await work(id); return true;
+  for (const { id, o } of queue()) {   // one that meets its limit waits and does not stop the others. Records holds his orders back itself; this is the second lock
+    const c = counted()[spanOf(o)] ?? []; if (["new", "change"].includes(o?.kind) && !c.includes(id) && c.length >= limitOf(o.limit)) { if (!fs.existsSync(path.join(RESULTS, id + ".note.json"))) notice(id, { why: "day", until: `${day(now() + 86400000)}T04:01:00.000Z` }); continue; }
+    count(id, o); await work(id); return true;
+  }
+  return false;
 }
 async function main() {
   if (E.ANTHROPIC_API_KEY || E.ANTHROPIC_AUTH_TOKEN) { console.error("an API key is set: stopped. Only the subscription may be used."); process.exit(1); }

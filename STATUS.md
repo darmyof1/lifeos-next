@@ -1,15 +1,4 @@
-# Status of work73 (handover 73: his pages on the phone)
-- Done: parts A to D, 3 real builds. See REPORT-73.md. The new code runs on the test service.
-- Next: the planning chat looks at `results/73/pages/`; then the CEO installs Tailscale with the planning chat.
-- Blocks: nothing. No setup is needed.
-
-## For the CEO, after Tailscale is installed
-Set the address (put your own in place of the example):
-
-    bash ~/lifeos-next-service/code/build/address.sh http://pages:8471
-
-Take it back:
-
-    bash ~/lifeos-next-service/code/build/address.sh --remove
-
-Each one restarts only the test service and ends with "DONE". Do not write your real address in this repo or in a report.
+# Status of work74 (handover 74: the wishes of the CEO after his first day with the CIO)
+- Done: step 1: his limit in Slack (part 7), the list that forgot a page (part 8), tests that no longer use up his orders (part 5). The Records half runs on the test service.
+- Next: step 2 (versions, their words, the menu), step 3 (his wishes, the new secret word, the year page), then "74 SETUP".
+- Blocks: nothing now. The Builder half of parts 5 and 7 comes with the setup.

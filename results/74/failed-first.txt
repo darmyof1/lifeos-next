@@ -1,0 +1,10 @@
+# the new tests of step 1 (parts 7, 5, 8) on the code of 73
+✖ 74-5 a desk for a check: its orders carry its name and limit, have numbers of their own, and his count stays (2458.750844ms)
+✖ 74-7a his words about the limit, read by code; words about something else are not (1.921851ms)
+✖ 74-7b the file: a number from 1 to 50 counts at once; anything else is 30 and one line in the log; a missing file is made (0.6
+✖ 74-7c at the limit he is told at once with the two files, later without them; the order waits here and starts when he sets mor
+✖ 74-7d the next day at 00:01 the order that waits starts by itself; stopped before, it never starts and takes no place (237.770
+✖ 74-7e five orders left: one line, once in the day (259.415377ms)
+✖ 74-7f a change at the limit, also one that waited its turn: he is told with the page; an answer and a repair need no place (11
+✖ 74-7g the Builder: never above 50 whatever an order says; a higher number in the order that waits counts at once; a variable o
+✖ 74-8 'which pages do I have?': a page whose change waits or is worked on, a question, an order without a page; the start page 

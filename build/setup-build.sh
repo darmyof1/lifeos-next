@@ -18,7 +18,7 @@ as() { sudo -u "$B" -H env XDG_RUNTIME_DIR="/run/user/$BU" DBUS_SESSION_BUS_ADDR
 
 if [ "$REMOVE" = 1 ]; then
   as systemctl --user disable --now "$UNIT" >/dev/null 2>&1 || true
-  as rm -f "$BH/.config/systemd/user/$UNIT"; as systemctl --user daemon-reload >/dev/null 2>&1 || true
+  as rm -f "$BH/.config/systemd/user/$UNIT" "$BH/.config/systemd/user/$UNIT.d/limit.conf"; as rmdir "$BH/.config/systemd/user/$UNIT.d" 2>/dev/null || true; as systemctl --user daemon-reload >/dev/null 2>&1 || true
   echo "1. The Builder service is stopped and removed."
   if [ -e "$MARK" ]; then loginctl disable-linger "$B"; echo "2. $B no longer runs without a login."; else echo "2. Linger of $B was there before; it stays."; fi
   rm -rf "$LIB"; echo "3. Its copy of the code is removed."
@@ -60,6 +60,7 @@ echo "4. The service of $B"
 if [ ! -e "/var/lib/systemd/linger/$B" ]; then loginctl enable-linger "$B"; touch "$MARK"; fi
 for _ in $(seq 50); do [ -S "/run/user/$BU/bus" ] && break; sleep 0.2; done; [ -S "/run/user/$BU/bus" ] || stop "the services of $B do not start. Run this script again."
 as mkdir -p "$BH/.config/systemd/user"; as cp "$LIB/current/$UNIT" "$BH/.config/systemd/user/$UNIT"
+as rm -f "$BH/.config/systemd/user/$UNIT.d/limit.conf"; as rmdir "$BH/.config/systemd/user/$UNIT.d" 2>/dev/null || true   # the daily limit stands in one place now (handover 74)
 as rm -f "$EX/results/alive"; as systemctl --user daemon-reload; as systemctl --user enable --quiet "$UNIT"; as systemctl --user restart "$UNIT"
 as systemd-run --user --scope --quiet -p MemoryMax=100M -p TasksMax=50 true 2>/dev/null || stop "the memory limit does not work for $B."
 sleep 4; [ "$(as systemctl --user is-active "$UNIT")" = active ] && [ -f "$EX/results/alive" ] || stop "the Builder does not run. Send this line to the planning chat."
