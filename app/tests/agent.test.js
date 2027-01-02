@@ -30,7 +30,7 @@ test("C-2 the instruction text is the one instruction file, without OpenClaw lin
 test("C-3 several tool calls in one model answer all run, the answer comes once, and the bus wrote the line", async () => {
   const home = mkHome(), m = await fakeModel([callsOf(["bus_read", { view: "open" }], ["bus_publish", { type: "purchase.recorded", item: "test-lamp", status: "paid", amount: 40, currency: "USD", owner: "clo" }]), say("Recorded.")]);
   const r = await run(home, m.url, "I bought a test-lamp for 40 USD, paid."); m.close();
-  assert.equal(r.reply, "Saved: test-lamp, 40 USD, paid (lifestyle and budget)"); assert.deepEqual(r.tools, ["bus_read", "bus_publish"]); assert.equal(r.calls, 2); assert.equal(r.error, null);
+  assert.equal(r.reply, "Saved: test-lamp, 40 USD, paid (lifestyle and budget)"); assert.deepEqual(r.tools, ["bus_read", "bus_publish"]); assert.equal(r.calls, 3); assert.equal(r.error, null);   // the third: what is left (handover 78)
   assert.match(fs.readFileSync(path.join(home, "workspaces", "clo", "state", "lifestyle.md"), "utf8"), /test-lamp \| paid purchase \| 40 USD/);
   assert.ok(r.cost > 0 && r.cost < 0.01);
 });
