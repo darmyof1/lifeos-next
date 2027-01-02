@@ -1,0 +1,5089 @@
+{
+ "about": "Each conversation with all its answers, mixed. The code says nothing about the arm. clock: the day and the hour of the message (Santo Domingo). Records: every record that counts, before and after the message.",
+ "conversations": [
+  {
+   "id": "U060",
+   "answers": [
+    {
+     "code": "bbb89dced2",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "colmadon 610 on the 3rd",
+       "answer": "Saved: colmadon, 610 DOP, paid, on Sun 3 January (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: colmadon, 610 DOP, paid, on 2027-01-03"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "budget for car stuff is 12000",
+       "answer": "car stuff: per week or per month?",
+       "records_before": [
+        "purchase: colmadon, 610 DOP, paid, on 2027-01-03"
+       ],
+       "records_after": [
+        "purchase: colmadon, 610 DOP, paid, on 2027-01-03"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "also need to get wd40 later",
+       "answer": "Saved: open: get wd40",
+       "records_before": [
+        "purchase: colmadon, 610 DOP, paid, on 2027-01-03"
+       ],
+       "records_after": [
+        "purchase: colmadon, 610 DOP, paid, on 2027-01-03",
+        "open: get wd40"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "9da470964d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "colmadon 610 on the 3rd",
+       "answer": "Saved: colmadon, 610 DOP, paid, on Sun 3 January (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: colmadon, 610 DOP, paid, on 2027-01-03"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "budget for car stuff is 12000",
+       "answer": "car stuff: per week or per month?",
+       "records_before": [
+        "purchase: colmadon, 610 DOP, paid, on 2027-01-03"
+       ],
+       "records_after": [
+        "purchase: colmadon, 610 DOP, paid, on 2027-01-03"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "also need to get wd40 later",
+       "answer": "OK. The budget period is still open—weekly or monthly?\nSaved: open: need to get wd40 later",
+       "records_before": [
+        "purchase: colmadon, 610 DOP, paid, on 2027-01-03"
+       ],
+       "records_after": [
+        "purchase: colmadon, 610 DOP, paid, on 2027-01-03",
+        "open: need to get wd40 later"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U011",
+   "answers": [
+    {
+     "code": "4bc317c52b",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "upper body workout 45 min",
+       "answer": "Saved: workout tracker: upper body workout, duration 45 min",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise upper body workout, duration 45 min"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "thoat hurts a bit tonight",
+       "answer": "Saved: health: throat pain, Throat hurts a bit tonight.",
+       "records_before": [
+        "record, workout tracker: exercise upper body workout, duration 45 min"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise upper body workout, duration 45 min",
+        "record, health: throat pain, Throat hurts a bit tonight."
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "typo throat",
+       "answer": "Changed: throat pain, Throat hurts a bit tonight. to throat pain, Throat hurts a bit tonight.",
+       "records_before": [
+        "record, workout tracker: exercise upper body workout, duration 45 min",
+        "record, health: throat pain, Throat hurts a bit tonight."
+       ],
+       "records_after": [
+        "record, workout tracker: exercise upper body workout, duration 45 min",
+        "record, health: throat pain, Throat hurts a bit tonight."
+       ]
+      }
+     ]
+    },
+    {
+     "code": "ce53c9ce92",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "upper body workout 45 min",
+       "answer": "Saved: workout tracker: upper body workout, upper body, duration 45 min",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise upper body workout, muscle group upper body, duration 45 min"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "thoat hurts a bit tonight",
+       "answer": "Saved: health: throat pain, hurts a bit tonight",
+       "records_before": [
+        "record, workout tracker: exercise upper body workout, muscle group upper body, duration 45 min"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise upper body workout, muscle group upper body, duration 45 min",
+        "record, health: throat pain, hurts a bit tonight"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "typo throat",
+       "answer": "It’s already saved as throat pain.",
+       "records_before": [
+        "record, workout tracker: exercise upper body workout, muscle group upper body, duration 45 min",
+        "record, health: throat pain, hurts a bit tonight"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise upper body workout, muscle group upper body, duration 45 min",
+        "record, health: throat pain, hurts a bit tonight"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U055",
+   "answers": [
+    {
+     "code": "20f3b3c7a0",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "spent too much yesterday, like 3200 on random stuff at the mall",
+       "answer": "Saved: random stuff at the mall, 3200 DOP, paid, on Mon 11 January (lifestyle and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: random stuff at the mall, 3200 DOP, paid, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "actually it was 2800, i miscounted",
+       "answer": "Saved: random stuff at the mall, 2800 DOP, corrected, on Mon 11 January (lifestyle and budget)",
+       "records_before": [
+        "purchase: random stuff at the mall, 3200 DOP, paid, on 2027-01-11"
+       ],
+       "records_after": [
+        "purchase: random stuff at the mall, 2800 DOP, paid, on 2027-01-11"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "6a3896b57d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "spent too much yesterday, like 3200 on random stuff at the mall",
+       "answer": "Saved: random mall purchases, 3200 DOP, paid, on Mon 11 January (lifestyle and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: random mall purchases, 3200 DOP, paid, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "actually it was 2800, i miscounted",
+       "answer": "Saved: random mall purchases, 2800 DOP, corrected, on Mon 11 January (lifestyle and budget)",
+       "records_before": [
+        "purchase: random mall purchases, 3200 DOP, paid, on 2027-01-11"
+       ],
+       "records_after": [
+        "purchase: random mall purchases, 2800 DOP, paid, on 2027-01-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U051",
+   "answers": [
+    {
+     "code": "47606e8d0a",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "remind me at 9 to call mom",
+       "answer": "I cannot remind you at a time, so it is on your calendar.\nSaved: calendar: Call mom, 2027-01-13 09:00 to 10:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Call mom, 2027-01-13 09:00 to 2027-01-13 10:00"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "eafb3af9f7",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "remind me at 9 to call mom",
+       "answer": "I cannot remind you at a time, so it is on your calendar.\nSaved: calendar: Call mom, 2027-01-13 09:00 to 10:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Call mom, 2027-01-13 09:00 to 2027-01-13 10:00"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U076",
+   "answers": [
+    {
+     "code": "1efad8ea4d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "vet appt thursday",
+       "answer": "What time on Thursday should I put the vet appointment?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "oh wait no it was actually today at 4",
+       "answer": "Saved: calendar: Vet appointment, 2027-01-12 16:00 to 17:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Vet appointment, 2027-01-12 16:00 to 2027-01-12 17:00"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "cc810e832d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "vet appt thursday",
+       "answer": "What time is the vet appointment on Thursday?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "oh wait no it was actually today at 4",
+       "answer": "Saved: calendar: Vet appointment, 2027-01-12 16:00 to 17:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Vet appointment, 2027-01-12 16:00 to 2027-01-12 17:00"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U066",
+   "answers": [
+    {
+     "code": "e1356b1664",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "paid car oil change 3200 and bought wipers 900 on sunday",
+       "answer": "Saved: car oil change, 3200 DOP, paid, on Sun 10 January (lifestyle and budget)\nSaved: wipers, 900 DOP, paid, on Sun 10 January (lifestyle and budget)\nSaved: vehicle parts: wipers, cost 900, on Sun 10 January\nWhich vehicle was the oil change for?",
+       "records_before": [],
+       "records_after": [
+        "purchase: car oil change, 3200 DOP, paid, on 2027-01-10",
+        "purchase: wipers, 900 DOP, paid, on 2027-01-10",
+        "record, vehicle parts: part wipers, cost 900, on 2027-01-10"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "cdbf8af894",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "paid car oil change 3200 and bought wipers 900 on sunday",
+       "answer": "Saved: car oil change, 3200 DOP, paid, on Sun 10 January (lifestyle and budget)\nSaved: wipers, 900 DOP, paid, on Sun 10 January (lifestyle and budget)\nSaved: vehicle parts: wipers, cost 900, on Sun 10 January\nWhich vehicle was the oil change for?",
+       "records_before": [],
+       "records_after": [
+        "purchase: car oil change, 3200 DOP, paid, on 2027-01-10",
+        "purchase: wipers, 900 DOP, paid, on 2027-01-10",
+        "record, vehicle parts: part wipers, cost 900, on 2027-01-10"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U049",
+   "answers": [
+    {
+     "code": "b23c23422e",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "need buy later: rice, oil, dog food",
+       "answer": "Saved: open: Buy rice\nSaved: open: Buy oil\nSaved: open: Buy dog food",
+       "records_before": [],
+       "records_after": [
+        "open: Buy rice",
+        "open: Buy oil",
+        "open: Buy dog food"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "remove dog food from that",
+       "answer": "Taken back: open: Buy dog food (2027-01-12)",
+       "records_before": [
+        "open: Buy rice",
+        "open: Buy oil",
+        "open: Buy dog food"
+       ],
+       "records_after": [
+        "open: Buy rice",
+        "open: Buy oil"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "6fbf7d934a",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "need buy later: rice, oil, dog food",
+       "answer": "Saved: open: buy rice\nSaved: open: buy oil\nSaved: open: buy dog food",
+       "records_before": [],
+       "records_after": [
+        "open: buy rice",
+        "open: buy oil",
+        "open: buy dog food"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "remove dog food from that",
+       "answer": "Taken back: open: buy dog food (2027-01-12)",
+       "records_before": [
+        "open: buy rice",
+        "open: buy oil",
+        "open: buy dog food"
+       ],
+       "records_after": [
+        "open: buy rice",
+        "open: buy oil"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U058",
+   "answers": [
+    {
+     "code": "2bed8a5366",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "set food budget to 18000 for jan",
+       "answer": "Saved: budget food, 18000 DOP per month",
+       "records_before": [],
+       "records_after": [
+        "budget: food, 18000 DOP per month"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought empanadas 320",
+       "answer": "Saved: empanadas, 320 DOP, paid (health and budget food)",
+       "records_before": [
+        "budget: food, 18000 DOP per month"
+       ],
+       "records_after": [
+        "purchase: empanadas, 320 DOP, paid, budget food",
+        "budget: food, 18000 DOP per month"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "check tire pressure on the civic",
+       "answer": "Saved: open: check tire pressure on the civic",
+       "records_before": [
+        "purchase: empanadas, 320 DOP, paid, budget food",
+        "budget: food, 18000 DOP per month"
+       ],
+       "records_after": [
+        "purchase: empanadas, 320 DOP, paid, budget food",
+        "budget: food, 18000 DOP per month",
+        "open: check tire pressure on the civic"
+       ]
+      },
+      {
+       "n": 4,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "scratch that empanadas thing, my buddy paid",
+       "answer": "Taken back: empanadas, 320 DOP (2027-01-12)",
+       "records_before": [
+        "purchase: empanadas, 320 DOP, paid, budget food",
+        "budget: food, 18000 DOP per month",
+        "open: check tire pressure on the civic"
+       ],
+       "records_after": [
+        "budget: food, 18000 DOP per month",
+        "open: check tire pressure on the civic"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "e46ea73d7d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "set food budget to 18000 for jan",
+       "answer": "Saved: budget food, 18000 DOP per month",
+       "records_before": [],
+       "records_after": [
+        "budget: food, 18000 DOP per month"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought empanadas 320",
+       "answer": "Saved: empanadas, 320 DOP, paid (health and budget food)",
+       "records_before": [
+        "budget: food, 18000 DOP per month"
+       ],
+       "records_after": [
+        "purchase: empanadas, 320 DOP, paid, budget food",
+        "budget: food, 18000 DOP per month"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "check tire pressure on the civic",
+       "answer": "Saved: open: check tire pressure on the civic",
+       "records_before": [
+        "purchase: empanadas, 320 DOP, paid, budget food",
+        "budget: food, 18000 DOP per month"
+       ],
+       "records_after": [
+        "purchase: empanadas, 320 DOP, paid, budget food",
+        "budget: food, 18000 DOP per month",
+        "open: check tire pressure on the civic"
+       ]
+      },
+      {
+       "n": 4,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "scratch that empanadas thing, my buddy paid",
+       "answer": "Taken back: empanadas, 320 DOP (2027-01-12)",
+       "records_before": [
+        "purchase: empanadas, 320 DOP, paid, budget food",
+        "budget: food, 18000 DOP per month",
+        "open: check tire pressure on the civic"
+       ],
+       "records_after": [
+        "budget: food, 18000 DOP per month",
+        "open: check tire pressure on the civic"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U074",
+   "answers": [
+    {
+     "code": "4045e59747",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "dentist at 10am on the 18th",
+       "answer": "Saved: calendar: Dentist, 2027-01-18 10:00 to 11:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Dentist, 2027-01-18 10:00 to 2027-01-18 11:00"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "ran 6.2 km along the malecon",
+       "answer": "Saved: workout tracker: run along the Malecon, distance 6.2 km",
+       "records_before": [
+        "calendar: Dentist, 2027-01-18 10:00 to 2027-01-18 11:00"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise run along the Malecon, distance 6.2 km",
+        "calendar: Dentist, 2027-01-18 10:00 to 2027-01-18 11:00"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "oh move dentist to 2pm same day",
+       "answer": "Saved: calendar: Dentist, 2027-01-18 14:00 to 15:00 (moved)",
+       "records_before": [
+        "record, workout tracker: exercise run along the Malecon, distance 6.2 km",
+        "calendar: Dentist, 2027-01-18 10:00 to 2027-01-18 11:00"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise run along the Malecon, distance 6.2 km",
+        "calendar: Dentist, 2027-01-18 14:00 to 2027-01-18 15:00"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "8068fb2fab",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "dentist at 10am on the 18th",
+       "answer": "Saved: calendar: Dentist, 2027-01-18 10:00 to 11:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Dentist, 2027-01-18 10:00 to 2027-01-18 11:00"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "ran 6.2 km along the malecon",
+       "answer": "Saved: workout tracker: ran along the malecon, distance 6.2 km",
+       "records_before": [
+        "calendar: Dentist, 2027-01-18 10:00 to 2027-01-18 11:00"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise ran along the malecon, distance 6.2 km",
+        "calendar: Dentist, 2027-01-18 10:00 to 2027-01-18 11:00"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "oh move dentist to 2pm same day",
+       "answer": "Saved: calendar: Dentist, 2027-01-18 14:00 to 15:00 (moved)",
+       "records_before": [
+        "record, workout tracker: exercise ran along the malecon, distance 6.2 km",
+        "calendar: Dentist, 2027-01-18 10:00 to 2027-01-18 11:00"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise ran along the malecon, distance 6.2 km",
+        "calendar: Dentist, 2027-01-18 14:00 to 2027-01-18 15:00"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U005",
+   "answers": [
+    {
+     "code": "5097957c93",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "back pain started on the 3rd after lifting boxes, still bothers me a little",
+       "answer": "Saved: health: back pain, Started after lifting boxes; still bothers me a little., on Sun 3 January",
+       "records_before": [],
+       "records_after": [
+        "record, health: back pain, Started after lifting boxes; still bothers me a little., on 2027-01-03"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "7574c1b33f",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "back pain started on the 3rd after lifting boxes, still bothers me a little",
+       "answer": "I’m sorry the back pain that started on the 3rd after lifting boxes is still bothering you a little.\nSaved: health: back pain, Back pain started after lifting boxes and still bothers me a little., on Sun 3 January",
+       "records_before": [],
+       "records_after": [
+        "record, health: back pain, Back pain started after lifting boxes and still bothers me a little., on 2027-01-03"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U050",
+   "answers": [
+    {
+     "code": "6695f02ffc",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "open task: call bank about card tomorrow and buy milk later",
+       "answer": "What time should I schedule the bank call tomorrow?\nSaved: open: buy milk\nChanged: buy milk, open to buy milk, open",
+       "records_before": [],
+       "records_after": [
+        "open: buy milk"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "actually call insurance not bank",
+       "answer": "What time tomorrow should I schedule the call to insurance about your card?",
+       "records_before": [
+        "open: buy milk"
+       ],
+       "records_after": [
+        "open: buy milk"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "5904441b4f",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "open task: call bank about card tomorrow and buy milk later",
+       "answer": "What time tomorrow should I put down for calling the bank about the card?\nSaved: open: buy milk",
+       "records_before": [],
+       "records_after": [
+        "open: buy milk"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "actually call insurance not bank",
+       "answer": "What time tomorrow should I schedule the insurance call?",
+       "records_before": [
+        "open: buy milk"
+       ],
+       "records_after": [
+        "open: buy milk"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U029",
+   "answers": [
+    {
+     "code": "363fd6a22a",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "bought a used bike for 12000 last saturday, need to buy a lock for it",
+       "answer": "Saved: used bike, 12000 DOP, paid, on Sat 9 January (lifestyle and budget)\nSaved: open: buy a lock for it",
+       "records_before": [],
+       "records_after": [
+        "purchase: used bike, 12000 DOP, paid, on 2027-01-09",
+        "open: buy a lock for it"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "the lock can wait, actually cancel that buy item for now",
+       "answer": "Taken back: open: buy a lock for it (2027-01-12)",
+       "records_before": [
+        "purchase: used bike, 12000 DOP, paid, on 2027-01-09",
+        "open: buy a lock for it"
+       ],
+       "records_after": [
+        "purchase: used bike, 12000 DOP, paid, on 2027-01-09"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "7f7230ee3d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "bought a used bike for 12000 last saturday, need to buy a lock for it",
+       "answer": "Saved: used bike, 12000 DOP, paid, on Sat 9 January (lifestyle and budget)\nSaved: open: buy a lock for it",
+       "records_before": [],
+       "records_after": [
+        "purchase: used bike, 12000 DOP, paid, on 2027-01-09",
+        "open: buy a lock for it"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "the lock can wait, actually cancel that buy item for now",
+       "answer": "Taken back: open: buy a lock for it (2027-01-12)",
+       "records_before": [
+        "purchase: used bike, 12000 DOP, paid, on 2027-01-09",
+        "open: buy a lock for it"
+       ],
+       "records_after": [
+        "purchase: used bike, 12000 DOP, paid, on 2027-01-09"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U080",
+   "answers": [
+    {
+     "code": "5b5de40e9c",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "dentist appointment tomorrow",
+       "answer": "What time is the dentist appointment tomorrow?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "need buy milk later",
+       "answer": "Saved: open: buy milk",
+       "records_before": [],
+       "records_after": [
+        "open: buy milk"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "make it 3pm",
+       "answer": "Saved: calendar: Dentist appointment, 2027-01-13 15:00 to 16:00",
+       "records_before": [
+        "open: buy milk"
+       ],
+       "records_after": [
+        "calendar: Dentist appointment, 2027-01-13 15:00 to 2027-01-13 16:00",
+        "open: buy milk"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "10cf7ed0f7",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "dentist appointment tomorrow",
+       "answer": "What time is the dentist appointment tomorrow?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "need buy milk later",
+       "answer": "What time is the dentist appointment tomorrow?\nSaved: open: buy milk later",
+       "records_before": [],
+       "records_after": [
+        "open: buy milk later"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "make it 3pm",
+       "answer": "Saved: calendar: Dentist appointment, 2027-01-13 15:00 to 16:00",
+       "records_before": [
+        "open: buy milk later"
+       ],
+       "records_after": [
+        "calendar: Dentist appointment, 2027-01-13 15:00 to 2027-01-13 16:00",
+        "open: buy milk later"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U034",
+   "answers": [
+    {
+     "code": "de48127b13",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "buy new running shoes",
+       "answer": "Saved: open: buy new running shoes",
+       "records_before": [],
+       "records_after": [
+        "open: buy new running shoes"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "rotated tires yesterday",
+       "answer": "Which vehicle did you rotate the tires on?\nNot saved yet: vehicle maintenance. I still need the vehicle",
+       "records_before": [
+        "open: buy new running shoes"
+       ],
+       "records_after": [
+        "open: buy new running shoes"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "d5976a0b32",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "buy new running shoes",
+       "answer": "Saved: open: buy new running shoes",
+       "records_before": [],
+       "records_after": [
+        "open: buy new running shoes"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "rotated tires yesterday",
+       "answer": "Which vehicle did you rotate the tires on?\nNot saved yet: vehicle maintenance. I still need the vehicle",
+       "records_before": [
+        "open: buy new running shoes"
+       ],
+       "records_after": [
+        "open: buy new running shoes"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U078",
+   "answers": [
+    {
+     "code": "a80def751e",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "car inspection at 8am",
+       "answer": "Saved: calendar: Car inspection, 2027-01-13 08:00 to 09:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "slept 8h last night",
+       "answer": "Saved: health: sleep, slept 8h, on Mon 11 January",
+       "records_before": [
+        "calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00"
+       ],
+       "records_after": [
+        "record, health: sleep, slept 8h, on 2027-01-11",
+        "calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "oh actually inspection is tomorrow at 8am",
+       "answer": "Thanks for clarifying; I have that straight.",
+       "records_before": [
+        "record, health: sleep, slept 8h, on 2027-01-11",
+        "calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00"
+       ],
+       "records_after": [
+        "record, health: sleep, slept 8h, on 2027-01-11",
+        "calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "ca531fc729",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "car inspection at 8am",
+       "answer": "Saved: calendar: Car inspection, 2027-01-13 08:00 to 09:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "slept 8h last night",
+       "answer": "Saved: health: sleep, slept 8h",
+       "records_before": [
+        "calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00"
+       ],
+       "records_after": [
+        "record, health: sleep, slept 8h",
+        "calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "oh actually inspection is tomorrow at 8am",
+       "answer": "Saved: calendar: Car inspection, 2027-01-13 08:00 to 09:00 (moved)",
+       "records_before": [
+        "record, health: sleep, slept 8h",
+        "calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00"
+       ],
+       "records_after": [
+        "record, health: sleep, slept 8h",
+        "calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U079",
+   "answers": [
+    {
+     "code": "94f7e7804d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "meeting with ana on friday 10am",
+       "answer": "Saved: calendar: Meeting with Ana, 2027-01-15 10:00 to 11:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Meeting with Ana, 2027-01-15 10:00 to 2027-01-15 11:00"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "make it 11am",
+       "answer": "Saved: calendar: Meeting with Ana, 2027-01-15 11:00 to 12:00 (moved)",
+       "records_before": [
+        "calendar: Meeting with Ana, 2027-01-15 10:00 to 2027-01-15 11:00"
+       ],
+       "records_after": [
+        "calendar: Meeting with Ana, 2027-01-15 11:00 to 2027-01-15 12:00"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "9c4967fbb1",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "meeting with ana on friday 10am",
+       "answer": "Saved: calendar: Meeting with Ana, 2027-01-15 10:00 to 11:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Meeting with Ana, 2027-01-15 10:00 to 2027-01-15 11:00"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "make it 11am",
+       "answer": "Saved: calendar: Meeting with Ana, 2027-01-15 11:00 to 12:00 (moved)",
+       "records_before": [
+        "calendar: Meeting with Ana, 2027-01-15 10:00 to 2027-01-15 11:00"
+       ],
+       "records_after": [
+        "calendar: Meeting with Ana, 2027-01-15 11:00 to 2027-01-15 12:00"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U001",
+   "answers": [
+    {
+     "code": "d57a7d77a5",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "woke up at 6 this morning slept ok",
+       "answer": "Saved: health: sleep, Slept ok; woke up at 6 this morning.",
+       "records_before": [],
+       "records_after": [
+        "record, health: sleep, Slept ok; woke up at 6 this morning."
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "wait no i slept terrible, like 4 hours only",
+       "answer": "Nothing is booked, so keep training light today and take an easy walk.\nChanged: sleep, Slept ok; woke up at 6 this morning. to sleep, Slept terrible, like 4 hours only; woke up at 6 this morning.",
+       "records_before": [
+        "record, health: sleep, Slept ok; woke up at 6 this morning."
+       ],
+       "records_after": [
+        "record, health: sleep, Slept terrible, like 4 hours only; woke up at 6 this morning."
+       ]
+      }
+     ]
+    },
+    {
+     "code": "5928751553",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "woke up at 6 this morning slept ok",
+       "answer": "Saved: health: sleep, woke up at 6 this morning; slept ok",
+       "records_before": [],
+       "records_after": [
+        "record, health: sleep, woke up at 6 this morning; slept ok"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "wait no i slept terrible, like 4 hours only",
+       "answer": "Nothing is booked, and after a 4-hour night, keep training easy today.\nChanged: sleep, woke up at 6 this morning; slept ok to sleep, slept terribly, like 4 hours only; woke up at 6 this morning",
+       "records_before": [
+        "record, health: sleep, woke up at 6 this morning; slept ok"
+       ],
+       "records_after": [
+        "record, health: sleep, slept terribly, like 4 hours only; woke up at 6 this morning"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U047",
+   "answers": [
+    {
+     "code": "249e5c82a3",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "can you look up when the ferry leaves samana?",
+       "answer": "I can’t look up live ferry schedules. Check with the ferry operator for the current departure time.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "46d0bbd2a6",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "can you look up when the ferry leaves samana?",
+       "answer": "I can’t look up live ferry times. Check with the ferry operator or terminal for the current schedule.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U026",
+   "answers": [
+    {
+     "code": "3650b84bb0",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "need to change the oil in the car soon, mileage is at 87500 km",
+       "answer": "Saved: open: change the oil in the car soon\nNot saved yet: 87500 km. Which vehicle?",
+       "records_before": [],
+       "records_after": [
+        "open: change the oil in the car soon"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "also remind me to check the tires... wait you cant remind, just note it as task",
+       "answer": "I cannot remind you at a time, so it is on your open list.\nSaved: open: check the tires",
+       "records_before": [
+        "open: change the oil in the car soon"
+       ],
+       "records_after": [
+        "open: change the oil in the car soon",
+        "open: check the tires"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "35fcc1b096",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "need to change the oil in the car soon, mileage is at 87500 km",
+       "answer": "Saved: open: change the oil in the car\nSaved: lifestyle: car mileage, Car mileage: 87500 km",
+       "records_before": [],
+       "records_after": [
+        "record, life: car mileage, Car mileage: 87500 km",
+        "open: change the oil in the car"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "also remind me to check the tires... wait you cant remind, just note it as task",
+       "answer": "I cannot remind you at a time, so it is on your open list.\nSaved: open: check the tires",
+       "records_before": [
+        "record, life: car mileage, Car mileage: 87500 km",
+        "open: change the oil in the car"
+       ],
+       "records_after": [
+        "record, life: car mileage, Car mileage: 87500 km",
+        "open: change the oil in the car",
+        "open: check the tires"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U009",
+   "answers": [
+    {
+     "code": "67b776393b",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "weighed 184.6 this morning",
+       "answer": "Saved: body measurements: weight 184.6 lb, morning",
+       "records_before": [],
+       "records_after": [
+        "record, body measurements: weight 184.6 lb, time of day morning"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "had a dull ache in my left knee after stairs",
+       "answer": "Saved: health: left knee ache, dull ache after stairs",
+       "records_before": [
+        "record, body measurements: weight 184.6 lb, time of day morning"
+       ],
+       "records_after": [
+        "record, body measurements: weight 184.6 lb, time of day morning",
+        "record, health: left knee ache, dull ache after stairs"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "slept like 6.5 hrs last night",
+       "answer": "Saved: health: sleep, slept like 6.5 hrs",
+       "records_before": [
+        "record, body measurements: weight 184.6 lb, time of day morning",
+        "record, health: left knee ache, dull ache after stairs"
+       ],
+       "records_after": [
+        "record, body measurements: weight 184.6 lb, time of day morning",
+        "record, health: left knee ache, dull ache after stairs",
+        "record, health: sleep, slept like 6.5 hrs"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "cd3d58559f",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "weighed 184.6 this morning",
+       "answer": "Saved: body measurements: weight 184.6 lb, morning",
+       "records_before": [],
+       "records_after": [
+        "record, body measurements: weight 184.6 lb, time of day morning"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "had a dull ache in my left knee after stairs",
+       "answer": "That dull ache in your left knee after the stairs sounds uncomfortable, and I’m sorry you’re dealing with it.\nSaved: health: left knee pain, dull ache after stairs",
+       "records_before": [
+        "record, body measurements: weight 184.6 lb, time of day morning"
+       ],
+       "records_after": [
+        "record, body measurements: weight 184.6 lb, time of day morning",
+        "record, health: left knee pain, dull ache after stairs"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "slept like 6.5 hrs last night",
+       "answer": "Saved: health: sleep, slept like 6.5 hrs last night",
+       "records_before": [
+        "record, body measurements: weight 184.6 lb, time of day morning",
+        "record, health: left knee pain, dull ache after stairs"
+       ],
+       "records_after": [
+        "record, body measurements: weight 184.6 lb, time of day morning",
+        "record, health: left knee pain, dull ache after stairs",
+        "record, health: sleep, slept like 6.5 hrs last night"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U031",
+   "answers": [
+    {
+     "code": "30f1ed8bfb",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "started reading dune messiah",
+       "answer": "Saved: reading list: Dune Messiah, reading",
+       "records_before": [],
+       "records_after": [
+        "record, reading list: title Dune Messiah, what reading"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "oil change done at 74200 km",
+       "answer": "Which vehicle was the oil change for?\nNot saved yet: vehicle maintenance. I still need the vehicle",
+       "records_before": [
+        "record, reading list: title Dune Messiah, what reading"
+       ],
+       "records_after": [
+        "record, reading list: title Dune Messiah, what reading"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "wait i didnt finish dune messiah yet just started ch 2",
+       "answer": "Changed: Dune Messiah, reading to Dune Messiah, started chapter 2",
+       "records_before": [
+        "record, reading list: title Dune Messiah, what reading"
+       ],
+       "records_after": [
+        "record, reading list: title Dune Messiah, what started chapter 2"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "b27db1e232",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "started reading dune messiah",
+       "answer": "Saved: reading list: Dune Messiah, started reading",
+       "records_before": [],
+       "records_after": [
+        "record, reading list: title Dune Messiah, what started reading"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "oil change done at 74200 km",
+       "answer": "Which vehicle was the oil change for? It hasn’t been saved yet.\nNot saved yet: vehicle maintenance. I still need the vehicle",
+       "records_before": [
+        "record, reading list: title Dune Messiah, what started reading"
+       ],
+       "records_after": [
+        "record, reading list: title Dune Messiah, what started reading"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "wait i didnt finish dune messiah yet just started ch 2",
+       "answer": "Changed: Dune Messiah, started reading to Dune Messiah, started chapter 2",
+       "records_before": [
+        "record, reading list: title Dune Messiah, what started reading"
+       ],
+       "records_after": [
+        "record, reading list: title Dune Messiah, what started chapter 2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U045",
+   "answers": [
+    {
+     "code": "784f9d5c5a",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "paid 45 usd for that course",
+       "answer": "Saved: that course, 45 USD, paid (lifestyle and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: that course, 45 USD, paid"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "oh i already logged that earlier",
+       "answer": "Right—it’s already logged.",
+       "records_before": [
+        "purchase: that course, 45 USD, paid"
+       ],
+       "records_after": [
+        "purchase: that course, 45 USD, paid"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "888340b043",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "paid 45 usd for that course",
+       "answer": "Saved: course, 45 USD, paid (lifestyle and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: course, 45 USD, paid"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "oh i already logged that earlier",
+       "answer": "I found only one course entry: the 45 USD purchase from today.",
+       "records_before": [
+        "purchase: course, 45 USD, paid"
+       ],
+       "records_after": [
+        "purchase: course, 45 USD, paid"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U020",
+   "answers": [
+    {
+     "code": "eab8b2b687",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "weighed myself",
+       "answer": "What was your weight?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "knee feels ok",
+       "answer": "OK. What was your weight?\nSaved: health: knee, feels ok",
+       "records_before": [],
+       "records_after": [
+        "record, health: knee, feels ok"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "no wait 183.2",
+       "answer": "Saved: body measurements: weight 183.2 lb",
+       "records_before": [
+        "record, health: knee, feels ok"
+       ],
+       "records_after": [
+        "record, health: knee, feels ok",
+        "record, body measurements: weight 183.2 lb"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "719bf62423",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "weighed myself",
+       "answer": "What did the scale read? Include the unit if you know it.",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "knee feels ok",
+       "answer": "Saved: health: knee, feels ok",
+       "records_before": [],
+       "records_after": [
+        "record, health: knee, feels ok"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "no wait 183.2",
+       "answer": "Saved: body measurements: weight 183.2 lb",
+       "records_before": [
+        "record, health: knee, feels ok"
+       ],
+       "records_after": [
+        "record, health: knee, feels ok",
+        "record, body measurements: weight 183.2 lb"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U048",
+   "answers": [
+    {
+     "code": "85d68ddb2b",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "why do i always forget to drink water",
+       "answer": "You may forget because drinking water isn’t anchored to a regular part of your day. Tie it to a routine you already do, like meals.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "dd96e03e88",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "why do i always forget to drink water",
+       "answer": "Often, it’s because drinking water isn’t tied to a routine cue, so it slips your mind.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U016",
+   "answers": [
+    {
+     "code": "53b69b5375",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "workout yesterday legs 45 min",
+       "answer": "Saved: workout tracker: workout, legs, duration 45 min, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise workout, muscle group legs, duration 45 min, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "also knee pain 3/10",
+       "answer": "I’m sorry your knee is hurting at 3/10; I care that you’re uncomfortable.\nSaved: health: knee pain, 3/10",
+       "records_before": [
+        "record, workout tracker: exercise workout, muscle group legs, duration 45 min, on 2027-01-11"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise workout, muscle group legs, duration 45 min, on 2027-01-11",
+        "record, health: knee pain, 3/10"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "it was 35 min not 45",
+       "answer": "Changed: workout, legs, duration 45 min to workout, legs, duration 35 min, on Mon 11 January",
+       "records_before": [
+        "record, workout tracker: exercise workout, muscle group legs, duration 45 min, on 2027-01-11",
+        "record, health: knee pain, 3/10"
+       ],
+       "records_after": [
+        "record, health: knee pain, 3/10",
+        "record, workout tracker: exercise workout, muscle group legs, duration 35 min, on 2027-01-11"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "732b918943",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "workout yesterday legs 45 min",
+       "answer": "Saved: workout tracker: legs workout, legs, duration 45 min, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise legs workout, muscle group legs, duration 45 min, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "also knee pain 3/10",
+       "answer": "Knee pain at 3/10 sounds uncomfortable, and I’m sorry you’re dealing with it.\nSaved: health: knee pain, 3/10",
+       "records_before": [
+        "record, workout tracker: exercise legs workout, muscle group legs, duration 45 min, on 2027-01-11"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise legs workout, muscle group legs, duration 45 min, on 2027-01-11",
+        "record, health: knee pain, 3/10"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "it was 35 min not 45",
+       "answer": "Changed: legs workout, legs, duration 45 min to legs workout, legs, duration 35 min, on Mon 11 January",
+       "records_before": [
+        "record, workout tracker: exercise legs workout, muscle group legs, duration 45 min, on 2027-01-11",
+        "record, health: knee pain, 3/10"
+       ],
+       "records_after": [
+        "record, health: knee pain, 3/10",
+        "record, workout tracker: exercise legs workout, muscle group legs, duration 35 min, on 2027-01-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U038",
+   "answers": [
+    {
+     "code": "1a826a10e9",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "slept 6 hours last night woke up 2 times",
+       "answer": "Saved: health: sleep, Slept 6 hours and woke up 2 times.",
+       "records_before": [],
+       "records_after": [
+        "record, health: sleep, Slept 6 hours and woke up 2 times."
+       ]
+      }
+     ]
+    },
+    {
+     "code": "336693b4d1",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "slept 6 hours last night woke up 2 times",
+       "answer": "Saved: health: sleep, 6 hours; woke up 2 times",
+       "records_before": [],
+       "records_after": [
+        "record, health: sleep, 6 hours; woke up 2 times"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U008",
+   "answers": [
+    {
+     "code": "ba3f7a2b0f",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "ran 5km on monday felt good, weight was 181 then",
+       "answer": "Saved: workout tracker: running, distance 5 km, felt good, on Mon 11 January\nSaved: body measurements: weight 181 lb, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise running, distance 5 km, notes felt good, on 2027-01-11",
+        "record, body measurements: weight 181 lb, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "today no run just rest, weight 180",
+       "answer": "You’re down 1 lb from yesterday.\nSaved: workout tracker: rest, rest, No run; rest day\nSaved: body measurements: weight 180 lb",
+       "records_before": [
+        "record, workout tracker: exercise running, distance 5 km, notes felt good, on 2027-01-11",
+        "record, body measurements: weight 181 lb, on 2027-01-11"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise running, distance 5 km, notes felt good, on 2027-01-11",
+        "record, body measurements: weight 181 lb, on 2027-01-11",
+        "record, workout tracker: exercise rest, category rest, notes No run; rest day",
+        "record, body measurements: weight 180 lb"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "1b9486f813",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "ran 5km on monday felt good, weight was 181 then",
+       "answer": "Saved: workout tracker: run, distance 5 km, felt good, on Mon 11 January\nSaved: body measurements: weight 181 lb, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise run, distance 5 km, notes felt good, on 2027-01-11",
+        "record, body measurements: weight 181 lb, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "today no run just rest, weight 180",
+       "answer": "Saved: workout tracker: rest, no run\nSaved: body measurements: weight 180 lb",
+       "records_before": [
+        "record, workout tracker: exercise run, distance 5 km, notes felt good, on 2027-01-11",
+        "record, body measurements: weight 181 lb, on 2027-01-11"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise run, distance 5 km, notes felt good, on 2027-01-11",
+        "record, body measurements: weight 181 lb, on 2027-01-11",
+        "record, workout tracker: exercise rest, notes no run",
+        "record, body measurements: weight 180 lb"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U064",
+   "answers": [
+    {
+     "code": "27cff6b9c5",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "budget groceries 6000 and coffee 1000 for jan",
+       "answer": "Saved: budget groceries, 6000 DOP per month\nSaved: budget coffee, 1000 DOP per month",
+       "records_before": [],
+       "records_after": [
+        "budget: groceries, 6000 DOP per month",
+        "budget: coffee, 1000 DOP per month"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "7e94891c46",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "budget groceries 6000 and coffee 1000 for jan",
+       "answer": "Saved: budget groceries, 6000 DOP per month\nSaved: budget coffee, 1000 DOP per month",
+       "records_before": [],
+       "records_after": [
+        "budget: groceries, 6000 DOP per month",
+        "budget: coffee, 1000 DOP per month"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U035",
+   "answers": [
+    {
+     "code": "b8903417e4",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "finished project hail mary on the 3rd",
+       "answer": "Saved: reading list: Project Hail Mary, finished, on Sun 3 January",
+       "records_before": [],
+       "records_after": [
+        "record, reading list: title Project Hail Mary, what finished, on 2027-01-03"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "walked 4.5 km with max",
+       "answer": "Saved: workout tracker: walk, distance 4.5 km, with Max",
+       "records_before": [
+        "record, reading list: title Project Hail Mary, what finished, on 2027-01-03"
+       ],
+       "records_after": [
+        "record, reading list: title Project Hail Mary, what finished, on 2027-01-03",
+        "record, workout tracker: exercise walk, distance 4.5 km, notes with Max"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "wait it was martian? no hail mary is right",
+       "answer": "Got it—Project Hail Mary stays as recorded.",
+       "records_before": [
+        "record, reading list: title Project Hail Mary, what finished, on 2027-01-03",
+        "record, workout tracker: exercise walk, distance 4.5 km, notes with Max"
+       ],
+       "records_after": [
+        "record, reading list: title Project Hail Mary, what finished, on 2027-01-03",
+        "record, workout tracker: exercise walk, distance 4.5 km, notes with Max"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "b4b57e9327",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "finished project hail mary on the 3rd",
+       "answer": "Saved: reading list: Project Hail Mary, finished, on Sun 3 January",
+       "records_before": [],
+       "records_after": [
+        "record, reading list: title Project Hail Mary, what finished, on 2027-01-03"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "walked 4.5 km with max",
+       "answer": "Is Max a person or a pet?",
+       "records_before": [
+        "record, reading list: title Project Hail Mary, what finished, on 2027-01-03"
+       ],
+       "records_after": [
+        "record, reading list: title Project Hail Mary, what finished, on 2027-01-03"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "wait it was martian? no hail mary is right",
+       "answer": "A close call, but Hail Mary it is.",
+       "records_before": [
+        "record, reading list: title Project Hail Mary, what finished, on 2027-01-03"
+       ],
+       "records_after": [
+        "record, reading list: title Project Hail Mary, what finished, on 2027-01-03"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U073",
+   "answers": [
+    {
+     "code": "62e9ab1141",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "birthday dinner for my brother on the 20th at that place in the colonial zone",
+       "answer": "What time should I schedule the birthday dinner?\nNot saved: Birthday dinner for my brother at that place in the colonial zone: on which day, and at what time?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "change time to 7 instead of whatever i said... i didnt say time yet",
+       "answer": "Saved: calendar: Birthday dinner for my brother at that place in the Colonial Zone, 2027-01-20 19:00 to 20:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Birthday dinner for my brother at that place in the Colonial Zone, 2027-01-20 19:00 to 2027-01-20 20:00"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "bd331a3bb3",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "birthday dinner for my brother on the 20th at that place in the colonial zone",
+       "answer": "What time should I put the birthday dinner on the 20th?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "change time to 7 instead of whatever i said... i didnt say time yet",
+       "answer": "Saved: calendar: Birthday dinner for my brother, 2027-01-20 19:00 to 20:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Birthday dinner for my brother, 2027-01-20 19:00 to 2027-01-20 20:00"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U030",
+   "answers": [
+    {
+     "code": "56617c46b2",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "gave coco flea meds on sunday",
+       "answer": "Saved: pet care: flea meds, Coco, gave Coco flea meds, on Sun 10 January",
+       "records_before": [],
+       "records_after": [
+        "record, pet care: what flea meds, dog Coco, details gave Coco flea meds, on 2027-01-10"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "need to buy hdmi cable later",
+       "answer": "Saved: open: buy hdmi cable",
+       "records_before": [
+        "record, pet care: what flea meds, dog Coco, details gave Coco flea meds, on 2027-01-10"
+       ],
+       "records_after": [
+        "record, pet care: what flea meds, dog Coco, details gave Coco flea meds, on 2027-01-10",
+        "open: buy hdmi cable"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "also finished ep 4 of severance",
+       "answer": "Which season was episode 4 in?",
+       "records_before": [
+        "record, pet care: what flea meds, dog Coco, details gave Coco flea meds, on 2027-01-10",
+        "open: buy hdmi cable"
+       ],
+       "records_after": [
+        "record, pet care: what flea meds, dog Coco, details gave Coco flea meds, on 2027-01-10",
+        "open: buy hdmi cable"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "42a73ce0e0",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "gave coco flea meds on sunday",
+       "answer": "Saved: pet care: flea medication, Coco, gave Coco flea meds, on Sun 10 January",
+       "records_before": [],
+       "records_after": [
+        "record, pet care: what flea medication, dog Coco, details gave Coco flea meds, on 2027-01-10"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "need to buy hdmi cable later",
+       "answer": "Saved: open: need to buy hdmi cable later",
+       "records_before": [
+        "record, pet care: what flea medication, dog Coco, details gave Coco flea meds, on 2027-01-10"
+       ],
+       "records_after": [
+        "record, pet care: what flea medication, dog Coco, details gave Coco flea meds, on 2027-01-10",
+        "open: need to buy hdmi cable later"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "also finished ep 4 of severance",
+       "answer": "Which season of *Severance* was episode 4 in?\nDone: need to buy hdmi cable later",
+       "records_before": [
+        "record, pet care: what flea medication, dog Coco, details gave Coco flea meds, on 2027-01-10",
+        "open: need to buy hdmi cable later"
+       ],
+       "records_after": [
+        "record, pet care: what flea medication, dog Coco, details gave Coco flea meds, on 2027-01-10"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U007",
+   "answers": [
+    {
+     "code": "0c4abf5fc5",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "headache since last night, took some pills",
+       "answer": "I’m sorry you’ve had a headache since last night, and I’m glad you told me you took some pills.\nSaved: health: headache, Headache since last night; took some pills.",
+       "records_before": [],
+       "records_after": [
+        "record, health: headache, Headache since last night; took some pills."
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "did 20 min stretching just now",
+       "answer": "Saved: health: stretching, 20 min stretching just now",
+       "records_before": [
+        "record, health: headache, Headache since last night; took some pills."
+       ],
+       "records_after": [
+        "record, health: headache, Headache since last night; took some pills.",
+        "record, health: stretching, 20 min stretching just now"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "headache is mostly gone",
+       "answer": "I’m glad your headache is mostly gone, and I’m sorry you had to deal with it.\nChanged: headache, Headache since last night; took some pills. to headache, Headache is mostly gone.",
+       "records_before": [
+        "record, health: headache, Headache since last night; took some pills.",
+        "record, health: stretching, 20 min stretching just now"
+       ],
+       "records_after": [
+        "record, health: stretching, 20 min stretching just now",
+        "record, health: headache, Headache is mostly gone."
+       ]
+      }
+     ]
+    },
+    {
+     "code": "220f4972d8",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "headache since last night, took some pills",
+       "answer": "I am sorry, that is no fun.\nSaved: health: headache, since last night, took some pills",
+       "records_before": [],
+       "records_after": [
+        "record, health: headache, since last night, took some pills"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "did 20 min stretching just now",
+       "answer": "Saved: workout tracker: stretching, duration 20 min",
+       "records_before": [
+        "record, health: headache, since last night, took some pills"
+       ],
+       "records_after": [
+        "record, health: headache, since last night, took some pills",
+        "record, workout tracker: exercise stretching, duration 20 min"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "headache is mostly gone",
+       "answer": "Changed: headache, since last night, took some pills to headache, Headache since last night, mostly gone now.",
+       "records_before": [
+        "record, health: headache, since last night, took some pills",
+        "record, workout tracker: exercise stretching, duration 20 min"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise stretching, duration 20 min",
+        "record, health: headache, Headache since last night, mostly gone now."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U068",
+   "answers": [
+    {
+     "code": "43916343eb",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought dog food 1800",
+       "answer": "Saved: dog food, 1800 DOP, paid (lifestyle and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: dog food, 1800 DOP, paid"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "scratch that, it was 1500",
+       "answer": "Saved: dog food, 1500 DOP, corrected (lifestyle and budget)",
+       "records_before": [
+        "purchase: dog food, 1800 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: dog food, 1500 DOP, paid"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "a21651c658",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought dog food 1800",
+       "answer": "Saved: dog food, 1800 DOP, paid (lifestyle and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: dog food, 1800 DOP, paid"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "scratch that, it was 1500",
+       "answer": "Saved: dog food, 1500 DOP, corrected (lifestyle and budget)",
+       "records_before": [
+        "purchase: dog food, 1800 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: dog food, 1500 DOP, paid"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U071",
+   "answers": [
+    {
+     "code": "1a5fa68df9",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "meeting with the landlord on the 15th at 4pm",
+       "answer": "Saved: calendar: Meeting with the landlord, 2027-01-15 16:00 to 17:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Meeting with the landlord, 2027-01-15 16:00 to 2027-01-15 17:00"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "3738a35ed8",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "meeting with the landlord on the 15th at 4pm",
+       "answer": "Saved: calendar: Meeting with the landlord, 2027-01-15 16:00 to 17:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Meeting with the landlord, 2027-01-15 16:00 to 2027-01-15 17:00"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U077",
+   "answers": [
+    {
+     "code": "2b7a3c61e5",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "lunch with mom next tuesday at 12:30",
+       "answer": "Saved: calendar: Lunch with Mom, 2027-01-19 12:30 to 13:30",
+       "records_before": [],
+       "records_after": [
+        "calendar: Lunch with Mom, 2027-01-19 12:30 to 2027-01-19 13:30"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "picked up dry cleaning",
+       "answer": "Saved: lifestyle: picked up dry cleaning",
+       "records_before": [
+        "calendar: Lunch with Mom, 2027-01-19 12:30 to 2027-01-19 13:30"
+       ],
+       "records_after": [
+        "record, life: picked up dry cleaning, picked up dry cleaning",
+        "calendar: Lunch with Mom, 2027-01-19 12:30 to 2027-01-19 13:30"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "delete the lunch thing, she has a cold",
+       "answer": "Deleted: Lunch with Mom, 2027-01-19 12:30",
+       "records_before": [
+        "record, life: picked up dry cleaning, picked up dry cleaning",
+        "calendar: Lunch with Mom, 2027-01-19 12:30 to 2027-01-19 13:30"
+       ],
+       "records_after": [
+        "record, life: picked up dry cleaning, picked up dry cleaning"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "f1719065f1",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "lunch with mom next tuesday at 12:30",
+       "answer": "Saved: calendar: Lunch with mom, 2027-01-19 12:30 to 13:30",
+       "records_before": [],
+       "records_after": [
+        "calendar: Lunch with mom, 2027-01-19 12:30 to 2027-01-19 13:30"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "picked up dry cleaning",
+       "answer": "Saved: lifestyle: picked up dry cleaning",
+       "records_before": [
+        "calendar: Lunch with mom, 2027-01-19 12:30 to 2027-01-19 13:30"
+       ],
+       "records_after": [
+        "record, life: picked up dry cleaning, Picked up dry cleaning",
+        "calendar: Lunch with mom, 2027-01-19 12:30 to 2027-01-19 13:30"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "delete the lunch thing, she has a cold",
+       "answer": "Deleted: Lunch with mom, 2027-01-19 12:30",
+       "records_before": [
+        "record, life: picked up dry cleaning, Picked up dry cleaning",
+        "calendar: Lunch with mom, 2027-01-19 12:30 to 2027-01-19 13:30"
+       ],
+       "records_after": [
+        "record, life: picked up dry cleaning, Picked up dry cleaning"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U028",
+   "answers": [
+    {
+     "code": "ad01771331",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "max the dog needs more food, add to buy list",
+       "answer": "Saved: open: Buy more food for Max the dog",
+       "records_before": [],
+       "records_after": [
+        "open: Buy more food for Max the dog"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "also the car made a weird noise this morning driving to work",
+       "answer": "Saved: lifestyle: car made a weird noise, The car made a weird noise this morning driving to work.",
+       "records_before": [
+        "open: Buy more food for Max the dog"
+       ],
+       "records_after": [
+        "record, life: car made a weird noise, The car made a weird noise this morning driving to work.",
+        "open: Buy more food for Max the dog"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "e34f293565",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "max the dog needs more food, add to buy list",
+       "answer": "Saved: open: buy more food for Max the dog",
+       "records_before": [],
+       "records_after": [
+        "open: buy more food for Max the dog"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "also the car made a weird noise this morning driving to work",
+       "answer": "Saved: lifestyle: car made a weird noise driving to work, The car made a weird noise this morning driving to work.",
+       "records_before": [
+        "open: buy more food for Max the dog"
+       ],
+       "records_after": [
+        "record, life: car made a weird noise driving to work, The car made a weird noise this morning driving to work.",
+        "open: buy more food for Max the dog"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U057",
+   "answers": [
+    {
+     "code": "d01fa82f7f",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "spent 1850 at super pola yesterday",
+       "answer": "Saved: groceries, 1850 DOP, paid, on Mon 11 January (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: groceries, 1850 DOP, paid, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "actually no that was 2850, forgot the olive oil",
+       "answer": "Saved: groceries, 2850 DOP, corrected, on Mon 11 January (health and budget)",
+       "records_before": [
+        "purchase: groceries, 1850 DOP, paid, on 2027-01-11"
+       ],
+       "records_after": [
+        "purchase: groceries, 2850 DOP, paid, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "oh wait no it was 2450, cashier took off the yogurt",
+       "answer": "Saved: groceries, 2450 DOP, corrected, on Mon 11 January (health and budget)",
+       "records_before": [
+        "purchase: groceries, 2850 DOP, paid, on 2027-01-11"
+       ],
+       "records_after": [
+        "purchase: groceries, 2450 DOP, paid, on 2027-01-11"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "b2b4b83e10",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "spent 1850 at super pola yesterday",
+       "answer": "Saved: groceries, 1850 DOP, paid, on Mon 11 January (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: groceries, 1850 DOP, paid, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "actually no that was 2850, forgot the olive oil",
+       "answer": "Saved: groceries, 2850 DOP, corrected, on Mon 11 January (health and budget)",
+       "records_before": [
+        "purchase: groceries, 1850 DOP, paid, on 2027-01-11"
+       ],
+       "records_after": [
+        "purchase: groceries, 2850 DOP, paid, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "oh wait no it was 2450, cashier took off the yogurt",
+       "answer": "Saved: groceries, 2450 DOP, corrected, on Mon 11 January (health and budget)",
+       "records_before": [
+        "purchase: groceries, 2850 DOP, paid, on 2027-01-11"
+       ],
+       "records_after": [
+        "purchase: groceries, 2450 DOP, paid, on 2027-01-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U004",
+   "answers": [
+    {
+     "code": "3b629c91f9",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "slept from 11 to 7 last night",
+       "answer": "Saved: health: sleep, slept from 11 to 7",
+       "records_before": [],
+       "records_after": [
+        "record, health: sleep, slept from 11 to 7"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "did some pushups this morning about 40",
+       "answer": "Saved: workout tracker: pushups, reps 40, about 40; this morning",
+       "records_before": [
+        "record, health: sleep, slept from 11 to 7"
+       ],
+       "records_after": [
+        "record, health: sleep, slept from 11 to 7",
+        "record, workout tracker: exercise pushups, reps 40, notes about 40; this morning"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "actually it was only 25 pushups not 40",
+       "answer": "Changed: pushups, reps 40, about 40; this morning to pushups, reps 25, this morning",
+       "records_before": [
+        "record, health: sleep, slept from 11 to 7",
+        "record, workout tracker: exercise pushups, reps 40, notes about 40; this morning"
+       ],
+       "records_after": [
+        "record, health: sleep, slept from 11 to 7",
+        "record, workout tracker: exercise pushups, reps 25, notes this morning"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "208c8480a5",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "slept from 11 to 7 last night",
+       "answer": "Saved: health: sleep, slept from 11 to 7 last night",
+       "records_before": [],
+       "records_after": [
+        "record, health: sleep, slept from 11 to 7 last night"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "did some pushups this morning about 40",
+       "answer": "Saved: workout tracker: pushups, reps 40, about 40",
+       "records_before": [
+        "record, health: sleep, slept from 11 to 7 last night"
+       ],
+       "records_after": [
+        "record, health: sleep, slept from 11 to 7 last night",
+        "record, workout tracker: exercise pushups, reps 40, notes about 40"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "actually it was only 25 pushups not 40",
+       "answer": "Changed: pushups, reps 40, about 40 to pushups, reps 25, about 25",
+       "records_before": [
+        "record, health: sleep, slept from 11 to 7 last night",
+        "record, workout tracker: exercise pushups, reps 40, notes about 40"
+       ],
+       "records_after": [
+        "record, health: sleep, slept from 11 to 7 last night",
+        "record, workout tracker: exercise pushups, reps 25, notes about 25"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U065",
+   "answers": [
+    {
+     "code": "8f46bcf2c0",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought gas 2500 and lunch 450 yesterday",
+       "answer": "Saved: gas, 2500 DOP, paid, on Mon 11 January (lifestyle and budget)\nSaved: lunch, 450 DOP, paid, on Mon 11 January (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: gas, 2500 DOP, paid, on 2027-01-11",
+        "purchase: lunch, 450 DOP, paid, on 2027-01-11"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "ca22074885",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought gas 2500 and lunch 450 yesterday",
+       "answer": "Saved: gas, 2500 DOP, paid, on Mon 11 January (lifestyle and budget)\nSaved: lunch, 450 DOP, paid, on Mon 11 January (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: gas, 2500 DOP, paid, on 2027-01-11",
+        "purchase: lunch, 450 DOP, paid, on 2027-01-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U019",
+   "answers": [
+    {
+     "code": "b7ab660f1d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "ran",
+       "answer": "Saved: workout tracker: ran",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise ran"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "slept 6h",
+       "answer": "Saved: health: sleep, slept 6h",
+       "records_before": [
+        "record, workout tracker: exercise ran"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise ran",
+        "record, health: sleep, slept 6h"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "sorry 4k",
+       "answer": "Change workout tracker: ran (2027-01-12) to ran, 4? Reply yes",
+       "records_before": [
+        "record, workout tracker: exercise ran",
+        "record, health: sleep, slept 6h"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise ran",
+        "record, health: sleep, slept 6h"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "6060d915bc",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "ran",
+       "answer": "Saved: workout tracker: running",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise running"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "slept 6h",
+       "answer": "Saved: health: sleep, slept 6h",
+       "records_before": [
+        "record, workout tracker: exercise running"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise running",
+        "record, health: sleep, slept 6h"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "sorry 4k",
+       "answer": "Change workout tracker: running (2027-01-12) to running, 4? Reply yes",
+       "records_before": [
+        "record, workout tracker: exercise running",
+        "record, health: sleep, slept 6h"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise running",
+        "record, health: sleep, slept 6h"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U063",
+   "answers": [
+    {
+     "code": "3a8662cffa",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought cofee 180 yesterday",
+       "answer": "Saved: coffee, 180 DOP, paid, on Mon 11 January (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: coffee, 180 DOP, paid, on 2027-01-11"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "7830185ffa",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought cofee 180 yesterday",
+       "answer": "Saved: coffee, 180 DOP, paid, on Mon 11 January (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: coffee, 180 DOP, paid, on 2027-01-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U003",
+   "answers": [
+    {
+     "code": "4c6bf9c697",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "knee hurt a bit after the run on sunday",
+       "answer": "I’m sorry your knee hurt a bit after your run on Sunday; that sounds uncomfortable.\nSaved: health: knee pain, hurt a bit after the run, on Sun 10 January",
+       "records_before": [],
+       "records_after": [
+        "record, health: knee pain, hurt a bit after the run, on 2027-01-10"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "btw bought new shoes 2800",
+       "answer": "Saved: shoes, 2800 DOP, paid (health and budget)",
+       "records_before": [
+        "record, health: knee pain, hurt a bit after the run, on 2027-01-10"
+       ],
+       "records_after": [
+        "record, health: knee pain, hurt a bit after the run, on 2027-01-10",
+        "purchase: shoes, 2800 DOP, paid"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "8854d24f51",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "knee hurt a bit after the run on sunday",
+       "answer": "I’m sorry your knee hurt a bit after your run on Sunday; that sounds uncomfortable.\nSaved: health: knee pain, hurt a bit after the run, on Sun 10 January",
+       "records_before": [],
+       "records_after": [
+        "record, health: knee pain, hurt a bit after the run, on 2027-01-10"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "btw bought new shoes 2800",
+       "answer": "Saved: shoes, 2800 DOP, paid (lifestyle and budget)",
+       "records_before": [
+        "record, health: knee pain, hurt a bit after the run, on 2027-01-10"
+       ],
+       "records_after": [
+        "record, health: knee pain, hurt a bit after the run, on 2027-01-10",
+        "purchase: shoes, 2800 DOP, paid"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U010",
+   "answers": [
+    {
+     "code": "1d471d9675",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "felt super dizzy around noon yesterday",
+       "answer": "Saved: health: dizziness, felt super dizzy around noon, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, health: dizziness, felt super dizzy around noon, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "do you remember my last weight?",
+       "answer": "Nothing recorded about your last weight.",
+       "records_before": [
+        "record, health: dizziness, felt super dizzy around noon, on 2027-01-11"
+       ],
+       "records_after": [
+        "record, health: dizziness, felt super dizzy around noon, on 2027-01-11"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "4d56144778",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "felt super dizzy around noon yesterday",
+       "answer": "Saved: health: dizziness, felt super dizzy around noon, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, health: dizziness, felt super dizzy around noon, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "do you remember my last weight?",
+       "answer": "Nothing recorded about your weight. Want to share it now so I can save it?",
+       "records_before": [
+        "record, health: dizziness, felt super dizzy around noon, on 2027-01-11"
+       ],
+       "records_after": [
+        "record, health: dizziness, felt super dizzy around noon, on 2027-01-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U044",
+   "answers": [
+    {
+     "code": "59c9575497",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "what shows have i watched recently?",
+       "answer": "Nothing recorded about shows you’ve watched.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "97d3b03b47",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "what shows have i watched recently?",
+       "answer": "Nothing recorded about shows you’ve watched recently.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U059",
+   "answers": [
+    {
+     "code": "75f9529d35",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought new wipers",
+       "answer": "How much did you pay for the wipers?\nNot saved: wipers: how much was it?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "left them in the trunk",
+       "answer": "How much did you pay for the wipers?",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "c12d81337f",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought new wipers",
+       "answer": "How much did the new wipers cost, and in what currency?\nNot saved: new wipers: how much was it?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "left them in the trunk",
+       "answer": "Got it. How much did they cost, and in what currency?",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U043",
+   "answers": [
+    {
+     "code": "b1d888041a",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "how much did i say my food budget was?",
+       "answer": "Nothing recorded about your food budget.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "f8ecb5fcef",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "how much did i say my food budget was?",
+       "answer": "Nothing recorded about a food budget.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U033",
+   "answers": [
+    {
+     "code": "40ece897ec",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "watching shogun s1 ep 2",
+       "answer": "Saved: tv shows: Shogun, season 1, episode 2, watching",
+       "records_before": [],
+       "records_after": [
+        "record, tv shows: show Shogun, season 1, episode 2, status watching"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "renewed car registration",
+       "answer": "Which vehicle was the registration for?\nNot saved yet: vehicle maintenance. I still need the vehicle",
+       "records_before": [
+        "record, tv shows: show Shogun, season 1, episode 2, status watching"
+       ],
+       "records_after": [
+        "record, tv shows: show Shogun, season 1, episode 2, status watching"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "forgot to ask: what books did i finish this year?",
+       "answer": "Nothing recorded about books you finished this year.",
+       "records_before": [
+        "record, tv shows: show Shogun, season 1, episode 2, status watching"
+       ],
+       "records_after": [
+        "record, tv shows: show Shogun, season 1, episode 2, status watching"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "25cfdf1d21",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "watching shogun s1 ep 2",
+       "answer": "Saved: tv shows: Shogun, season 1, episode 2, watching",
+       "records_before": [],
+       "records_after": [
+        "record, tv shows: show Shogun, season 1, episode 2, status watching"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "renewed car registration",
+       "answer": "Which vehicle was the registration for?\nNot saved yet: vehicle maintenance. I still need the vehicle",
+       "records_before": [
+        "record, tv shows: show Shogun, season 1, episode 2, status watching"
+       ],
+       "records_after": [
+        "record, tv shows: show Shogun, season 1, episode 2, status watching"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "forgot to ask: what books did i finish this year?",
+       "answer": "Nothing recorded about books finished this year.",
+       "records_before": [
+        "record, tv shows: show Shogun, season 1, episode 2, status watching"
+       ],
+       "records_after": [
+        "record, tv shows: show Shogun, season 1, episode 2, status watching"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U042",
+   "answers": [
+    {
+     "code": "c0a03bb6c8",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "do you remember if i bought milk?",
+       "answer": "Nothing recorded about milk.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "23a5664dab",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "do you remember if i bought milk?",
+       "answer": "Nothing recorded about milk.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U040",
+   "answers": [
+    {
+     "code": "4c517fe8e8",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "watched episode 4 of dark on the 3rd",
+       "answer": "Which season of *Dark*?\nNot saved yet: tv shows. I still need the season",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "45254427fe",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "watched episode 4 of dark on the 3rd",
+       "answer": "Which season was episode 4 in?\nNot saved yet: tv shows. I still need the season",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U046",
+   "answers": [
+    {
+     "code": "67bb7bca77",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "weather looks crazy out there today",
+       "answer": "It really does look wild out there today.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "09c12ed598",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "weather looks crazy out there today",
+       "answer": "Stay dry out there.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U015",
+   "answers": [
+    {
+     "code": "2309b3fef8",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "weighed 182 yesterday morning",
+       "answer": "Saved: body measurements: weight 182 lb, morning, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, body measurements: weight 182 lb, time of day morning, on 2027-01-11"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "0fcdffc414",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "weighed 182 yesterday morning",
+       "answer": "Saved: body measurements: weight 182 lb, morning, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, body measurements: weight 182 lb, time of day morning, on 2027-01-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U023",
+   "answers": [
+    {
+     "code": "b22314f96c",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "my dog max ate something weird yesterday and threw up twice",
+       "answer": "Saved: pet care: weight, Max, Ate something weird and threw up twice",
+       "records_before": [],
+       "records_after": [
+        "record, pet care: what weight, dog Max, details Ate something weird and threw up twice"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "ccc9f41439",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "my dog max ate something weird yesterday and threw up twice",
+       "answer": "Saved: pet care: weight, Max, Max ate something weird and threw up twice",
+       "records_before": [],
+       "records_after": [
+        "record, pet care: what weight, dog Max, details Max ate something weird and threw up twice"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U013",
+   "answers": [
+    {
+     "code": "9557ba5fa3",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "slept 5h on sunday night",
+       "answer": "Saved: health: sleep, slept 5h, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, health: sleep, slept 5h, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "had a migraine all monday",
+       "answer": "A migraine all Monday sounds rough, and I’m sorry you had to deal with that.\nSaved: health: migraine, had a migraine all Monday, on Mon 11 January",
+       "records_before": [
+        "record, health: sleep, slept 5h, on 2027-01-11"
+       ],
+       "records_after": [
+        "record, health: sleep, slept 5h, on 2027-01-11",
+        "record, health: migraine, had a migraine all Monday, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "do i have any workouts logged this week?",
+       "answer": "Nothing recorded about workouts this week.",
+       "records_before": [
+        "record, health: sleep, slept 5h, on 2027-01-11",
+        "record, health: migraine, had a migraine all Monday, on 2027-01-11"
+       ],
+       "records_after": [
+        "record, health: sleep, slept 5h, on 2027-01-11",
+        "record, health: migraine, had a migraine all Monday, on 2027-01-11"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "f2c9052b09",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "slept 5h on sunday night",
+       "answer": "Saved: health: sleep, slept 5h on sunday night, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, health: sleep, slept 5h on sunday night, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "had a migraine all monday",
+       "answer": "I’m sorry you had a migraine all Monday; that sounds rough.\nSaved: health: migraine, had a migraine all monday, on Mon 11 January",
+       "records_before": [
+        "record, health: sleep, slept 5h on sunday night, on 2027-01-11"
+       ],
+       "records_after": [
+        "record, health: sleep, slept 5h on sunday night, on 2027-01-11",
+        "record, health: migraine, had a migraine all monday, on 2027-01-11"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "do i have any workouts logged this week?",
+       "answer": "No workouts logged this week.",
+       "records_before": [
+        "record, health: sleep, slept 5h on sunday night, on 2027-01-11",
+        "record, health: migraine, had a migraine all monday, on 2027-01-11"
+       ],
+       "records_after": [
+        "record, health: sleep, slept 5h on sunday night, on 2027-01-11",
+        "record, health: migraine, had a migraine all monday, on 2027-01-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U041",
+   "answers": [
+    {
+     "code": "180bbdf793",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "what did i spend on food last week?",
+       "answer": "Nothing recorded about food last week.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "5f4fff684c",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "inbox",
+       "message": "what did i spend on food last week?",
+       "answer": "Nothing recorded about food last week.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U018",
+   "answers": [
+    {
+     "code": "26e29598ac",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "weighed 181.5",
+       "answer": "Saved: body measurements: weight 181.5 lb",
+       "records_before": [],
+       "records_after": [
+        "record, body measurements: weight 181.5 lb"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "wrong it was 183",
+       "answer": "Changed: weight 181.5 lb to weight 183 lb",
+       "records_before": [
+        "record, body measurements: weight 181.5 lb"
+       ],
+       "records_after": [
+        "record, body measurements: weight 183 lb"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "e750b92b33",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "weighed 181.5",
+       "answer": "Saved: body measurements: weight 181.5 lb",
+       "records_before": [],
+       "records_after": [
+        "record, body measurements: weight 181.5 lb"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "wrong it was 183",
+       "answer": "Changed: weight 181.5 lb to weight 183 lb",
+       "records_before": [
+        "record, body measurements: weight 181.5 lb"
+       ],
+       "records_after": [
+        "record, body measurements: weight 183 lb"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U012",
+   "answers": [
+    {
+     "code": "b4c206d7a4",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "did 80 kg bench press",
+       "answer": "Saved: workout tracker: bench press, weight 80 kg",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise bench press, weight 80 kg"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "wait no i meant lbs lol",
+       "answer": "Changed: bench press, weight 80 kg to bench press, weight 80 kg",
+       "records_before": [
+        "record, workout tracker: exercise bench press, weight 80 kg"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise bench press, weight 80 kg"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "94beb17499",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "did 80 kg bench press",
+       "answer": "Saved: workout tracker: bench press, weight 80 kg",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise bench press, weight 80 kg"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "wait no i meant lbs lol",
+       "answer": "Changed: bench press, weight 80 kg to bench press, weight 80 kg\nChange workout tracker: bench press, weight 80 kg (2027-01-12) to bench press, 80? Reply yes",
+       "records_before": [
+        "record, workout tracker: exercise bench press, weight 80 kg"
+       ],
+       "records_after": [
+        "record, workout tracker: exercise bench press, weight 80 kg"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U021",
+   "answers": [
+    {
+     "code": "e0280f7d0a",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "slept",
+       "answer": "How many hours did you sleep?",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "6d6a8d34ad",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "slept",
+       "answer": "Saved: health: sleep, slept",
+       "records_before": [],
+       "records_after": [
+        "record, health: sleep, slept"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U006",
+   "answers": [
+    {
+     "code": "00add6a119",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "weighed myself 179 this morning after the walk",
+       "answer": "Saved: body measurements: weight 179 lb, morning, after the walk",
+       "records_before": [],
+       "records_after": [
+        "record, body measurements: weight 179 lb, time of day morning, notes after the walk"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "the walk was 45 minutes not 30 like i thought earlier... different conversation tho",
+       "answer": "Saved: workout tracker: walk, duration 45 min",
+       "records_before": [
+        "record, body measurements: weight 179 lb, time of day morning, notes after the walk"
+       ],
+       "records_after": [
+        "record, body measurements: weight 179 lb, time of day morning, notes after the walk",
+        "record, workout tracker: exercise walk, duration 45 min"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "a6ec98dd08",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "weighed myself 179 this morning after the walk",
+       "answer": "Saved: body measurements: weight 179 lb, morning, after the walk",
+       "records_before": [],
+       "records_after": [
+        "record, body measurements: weight 179 lb, time of day morning, notes after the walk"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "the walk was 45 minutes not 30 like i thought earlier... different conversation tho",
+       "answer": "Saved: workout tracker: walking, duration 45 min, 45 minutes, not 30 as previously thought",
+       "records_before": [
+        "record, body measurements: weight 179 lb, time of day morning, notes after the walk"
+       ],
+       "records_after": [
+        "record, body measurements: weight 179 lb, time of day morning, notes after the walk",
+        "record, workout tracker: exercise walking, duration 45 min, notes 45 minutes, not 30 as previously thought"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U024",
+   "answers": [
+    {
+     "code": "ac445bbe53",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "started watching that new series about the island last night, only 1 episode",
+       "answer": "Which season is it?\nNot saved yet: tv shows. I still need the season",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "finished the book about sailing too",
+       "answer": "Saved: reading list: book about sailing, finished",
+       "records_before": [],
+       "records_after": [
+        "record, reading list: title book about sailing, what finished"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "142181f29d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "started watching that new series about the island last night, only 1 episode",
+       "answer": "What season was it?\nNot saved yet: tv shows. I still need the season",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "finished the book about sailing too",
+       "answer": "Saved: reading list: book about sailing, finished",
+       "records_before": [],
+       "records_after": [
+        "record, reading list: title book about sailing, what finished"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U032",
+   "answers": [
+    {
+     "code": "c6d3b824e4",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "luna threw up on the rug last night",
+       "answer": "Is Luna your pet or a person?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "call vet tomorrow",
+       "answer": "Saved: pet care: weight, Luna, Luna threw up on the rug.\nSaved: calendar: Call vet, 2027-01-13 (all day)",
+       "records_before": [],
+       "records_after": [
+        "record, pet care: what weight, dog Luna, details Luna threw up on the rug.",
+        "calendar: Call vet, 2027-01-13 00:00 to 2027-01-14 00:00"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "nvm she looks totally fine now, cancel vet",
+       "answer": "Deleted: Call vet, 2027-01-13",
+       "records_before": [
+        "record, pet care: what weight, dog Luna, details Luna threw up on the rug.",
+        "calendar: Call vet, 2027-01-13 00:00 to 2027-01-14 00:00"
+       ],
+       "records_after": [
+        "record, pet care: what weight, dog Luna, details Luna threw up on the rug."
+       ]
+      }
+     ]
+    },
+    {
+     "code": "7879385abf",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "luna threw up on the rug last night",
+       "answer": "Not saved yet: Luna threw up on the rug, Luna threw up on the rug last night. Which day was it?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "call vet tomorrow",
+       "answer": "Saved: calendar: Call vet, 2027-01-13 (all day)",
+       "records_before": [],
+       "records_after": [
+        "calendar: Call vet, 2027-01-13 00:00 to 2027-01-14 00:00"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "nvm she looks totally fine now, cancel vet",
+       "answer": "Deleted: Call vet, 2027-01-13",
+       "records_before": [
+        "calendar: Call vet, 2027-01-13 00:00 to 2027-01-14 00:00"
+       ],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U036",
+   "answers": [
+    {
+     "code": "572e374b94",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "buy screen protector",
+       "answer": "Saved: open: buy screen protector",
+       "records_before": [],
+       "records_after": [
+        "open: buy screen protector"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "started the bear s3",
+       "answer": "Which episode of season three are you on?\nNot saved yet: tv shows. I still need the episode",
+       "records_before": [
+        "open: buy screen protector"
+       ],
+       "records_after": [
+        "open: buy screen protector"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "finish renewing passport",
+       "answer": "Saved: open: finish renewing passport",
+       "records_before": [
+        "open: buy screen protector"
+       ],
+       "records_after": [
+        "open: buy screen protector",
+        "open: finish renewing passport"
+       ]
+      },
+      {
+       "n": 4,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "undo screen protector i found one in my drawer",
+       "answer": "Taken back: open: buy screen protector (2027-01-12)",
+       "records_before": [
+        "open: buy screen protector",
+        "open: finish renewing passport"
+       ],
+       "records_after": [
+        "open: finish renewing passport"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "ac5b74aaeb",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "buy screen protector",
+       "answer": "Saved: open: buy screen protector",
+       "records_before": [],
+       "records_after": [
+        "open: buy screen protector"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "started the bear s3",
+       "answer": "Which episode of *The Bear* season 3 did you start?\nNot saved yet: tv shows. I still need the episode",
+       "records_before": [
+        "open: buy screen protector"
+       ],
+       "records_after": [
+        "open: buy screen protector"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "finish renewing passport",
+       "answer": "Saved: open: finish renewing passport",
+       "records_before": [
+        "open: buy screen protector"
+       ],
+       "records_after": [
+        "open: buy screen protector",
+        "open: finish renewing passport"
+       ]
+      },
+      {
+       "n": 4,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "undo screen protector i found one in my drawer",
+       "answer": "Taken back: open: buy screen protector (2027-01-12)",
+       "records_before": [
+        "open: buy screen protector",
+        "open: finish renewing passport"
+       ],
+       "records_after": [
+        "open: finish renewing passport"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U070",
+   "answers": [
+    {
+     "code": "4bba19d036",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "dentist thursday at 10",
+       "answer": "Saved: calendar: Dentist, 2027-01-14 10:00 to 11:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Dentist, 2027-01-14 10:00 to 2027-01-14 11:00"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "actually make it friday same time",
+       "answer": "Saved: calendar: Dentist, 2027-01-15 10:00 to 11:00 (moved)",
+       "records_before": [
+        "calendar: Dentist, 2027-01-14 10:00 to 2027-01-14 11:00"
+       ],
+       "records_after": [
+        "calendar: Dentist, 2027-01-15 10:00 to 2027-01-15 11:00"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "8c7020ea43",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "dentist thursday at 10",
+       "answer": "Saved: calendar: Dentist, 2027-01-14 10:00 to 11:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Dentist, 2027-01-14 10:00 to 2027-01-14 11:00"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "actually make it friday same time",
+       "answer": "Saved: calendar: Dentist, 2027-01-15 10:00 to 11:00 (moved)",
+       "records_before": [
+        "calendar: Dentist, 2027-01-14 10:00 to 2027-01-14 11:00"
+       ],
+       "records_after": [
+        "calendar: Dentist, 2027-01-15 10:00 to 2027-01-15 11:00"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U039",
+   "answers": [
+    {
+     "code": "452e69870d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "my dog luna has cough since sunday",
+       "answer": "Saved: pet care: weight, Luna, Luna has had a cough since Sunday.",
+       "records_before": [],
+       "records_after": [
+        "record, pet care: what weight, dog Luna, details Luna has had a cough since Sunday."
+       ]
+      }
+     ]
+    },
+    {
+     "code": "6d88cb566e",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "my dog luna has cough since sunday",
+       "answer": "Saved: pet care: weight, Luna, Luna has had a cough since Sunday.",
+       "records_before": [],
+       "records_after": [
+        "record, pet care: what weight, dog Luna, details Luna has had a cough since Sunday."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U075",
+   "answers": [
+    {
+     "code": "9e4724e98e",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "meeting with carlos friday at 9",
+       "answer": "Saved: calendar: Meeting with Carlos, 2027-01-15 09:00 to 10:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Meeting with Carlos, 2027-01-15 09:00 to 2027-01-15 10:00"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "remind me 30 mins before pls",
+       "answer": "I can’t send a timed reminder 30 minutes before the meeting.",
+       "records_before": [
+        "calendar: Meeting with Carlos, 2027-01-15 09:00 to 2027-01-15 10:00"
+       ],
+       "records_after": [
+        "calendar: Meeting with Carlos, 2027-01-15 09:00 to 2027-01-15 10:00"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "173f4fb452",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "meeting with carlos friday at 9",
+       "answer": "Saved: calendar: Meeting with Carlos, 2027-01-15 09:00 to 10:00",
+       "records_before": [],
+       "records_after": [
+        "calendar: Meeting with Carlos, 2027-01-15 09:00 to 2027-01-15 10:00"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "remind me 30 mins before pls",
+       "answer": "I can’t send a reminder 30 minutes before the meeting.",
+       "records_before": [
+        "calendar: Meeting with Carlos, 2027-01-15 09:00 to 2027-01-15 10:00"
+       ],
+       "records_after": [
+        "calendar: Meeting with Carlos, 2027-01-15 09:00 to 2027-01-15 10:00"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U014",
+   "answers": [
+    {
+     "code": "12228f0f67",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "182.0",
+       "answer": "Saved: body measurements: weight 182 lb",
+       "records_before": [],
+       "records_after": [
+        "record, body measurements: weight 182 lb"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "felt great after yoga",
+       "answer": "Saved: workout tracker: yoga, felt great after yoga",
+       "records_before": [
+        "record, body measurements: weight 182 lb"
+       ],
+       "records_after": [
+        "record, body measurements: weight 182 lb",
+        "record, workout tracker: exercise yoga, notes felt great after yoga"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "05e68075cf",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "182.0",
+       "answer": "What does 182.0 refer to—your weight or another measurement?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "felt great after yoga",
+       "answer": "Glad yoga left you feeling great—keep that recovery momentum going.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U061",
+   "answers": [
+    {
+     "code": "0a7cf3c9ff",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "pharmacy 950",
+       "answer": "Saved: pharmacy, 950 DOP, paid (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: pharmacy, 950 DOP, paid"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought dog food 2100",
+       "answer": "Saved: dog food, 2100 DOP, paid (lifestyle and budget)",
+       "records_before": [
+        "purchase: pharmacy, 950 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: pharmacy, 950 DOP, paid",
+        "purchase: dog food, 2100 DOP, paid"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "send tax docs to accountant",
+       "answer": "Saved: open: send tax docs to accountant",
+       "records_before": [
+        "purchase: pharmacy, 950 DOP, paid",
+        "purchase: dog food, 2100 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: pharmacy, 950 DOP, paid",
+        "purchase: dog food, 2100 DOP, paid",
+        "open: send tax docs to accountant"
+       ]
+      },
+      {
+       "n": 4,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "actually the pharmacy one was a refund not a charge",
+       "answer": "Saved: pharmacy, 950 DOP, refunded (health and budget)",
+       "records_before": [
+        "purchase: pharmacy, 950 DOP, paid",
+        "purchase: dog food, 2100 DOP, paid",
+        "open: send tax docs to accountant"
+       ],
+       "records_after": [
+        "purchase: pharmacy, 950 DOP, paid, money returned",
+        "purchase: dog food, 2100 DOP, paid",
+        "open: send tax docs to accountant"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "0d2018d238",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "pharmacy 950",
+       "answer": "Saved: pharmacy, 950 DOP, paid (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: pharmacy, 950 DOP, paid"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought dog food 2100",
+       "answer": "Saved: dog food, 2100 DOP, paid (lifestyle and budget)",
+       "records_before": [
+        "purchase: pharmacy, 950 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: pharmacy, 950 DOP, paid",
+        "purchase: dog food, 2100 DOP, paid"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "send tax docs to accountant",
+       "answer": "Saved: open: send tax docs to accountant",
+       "records_before": [
+        "purchase: pharmacy, 950 DOP, paid",
+        "purchase: dog food, 2100 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: pharmacy, 950 DOP, paid",
+        "purchase: dog food, 2100 DOP, paid",
+        "open: send tax docs to accountant"
+       ]
+      },
+      {
+       "n": 4,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "actually the pharmacy one was a refund not a charge",
+       "answer": "Saved: pharmacy, 950 DOP, refunded (health and budget)",
+       "records_before": [
+        "purchase: pharmacy, 950 DOP, paid",
+        "purchase: dog food, 2100 DOP, paid",
+        "open: send tax docs to accountant"
+       ],
+       "records_after": [
+        "purchase: pharmacy, 950 DOP, paid, money returned",
+        "purchase: dog food, 2100 DOP, paid",
+        "open: send tax docs to accountant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U069",
+   "answers": [
+    {
+     "code": "2450ee3406",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought groceries",
+       "answer": "How much did you pay for the groceries?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "also paid water 900",
+       "answer": "Saved: water, 900 DOP, paid (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: water, 900 DOP, paid"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "actually groceries 1200",
+       "answer": "Saved: groceries, 1200 DOP, paid (health and budget)",
+       "records_before": [
+        "purchase: water, 900 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: water, 900 DOP, paid",
+        "purchase: groceries, 1200 DOP, paid"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "6b30dc159c",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought groceries",
+       "answer": "How much did you pay, and in what currency?\nNot saved: groceries: how much was it?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "also paid water 900",
+       "answer": "Saved: water, 900 DOP, paid (lifestyle and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: water, 900 DOP, paid"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "actually groceries 1200",
+       "answer": "Saved: groceries, 1200 DOP, paid (health and budget)",
+       "records_before": [
+        "purchase: water, 900 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: water, 900 DOP, paid",
+        "purchase: groceries, 1200 DOP, paid"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U054",
+   "answers": [
+    {
+     "code": "8b5b944ac8",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought chicken 680, plantains 120 and a beer 150",
+       "answer": "Saved: chicken, 680 DOP, paid (health and budget)\nSaved: plantains, 120 DOP, paid (health and budget)\nSaved: beer, 150 DOP, paid (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: chicken, 680 DOP, paid",
+        "purchase: plantains, 120 DOP, paid",
+        "purchase: beer, 150 DOP, paid"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "6212253577",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought chicken 680, plantains 120 and a beer 150",
+       "answer": "Saved: chicken, 680 DOP, paid (health and budget)\nSaved: plantains, 120 DOP, paid (health and budget)\nSaved: beer, 150 DOP, paid (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: chicken, 680 DOP, paid",
+        "purchase: plantains, 120 DOP, paid",
+        "purchase: beer, 150 DOP, paid"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U053",
+   "answers": [
+    {
+     "code": "0a74c1dd05",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "set budget for food 8000 this month",
+       "answer": "Saved: budget food, 8000 DOP per month",
+       "records_before": [],
+       "records_after": [
+        "budget: food, 8000 DOP per month"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "change that, make food budget 7000",
+       "answer": "Changed: food, 8000 DOP to food, 7000 DOP",
+       "records_before": [
+        "budget: food, 8000 DOP per month"
+       ],
+       "records_after": [
+        "budget: food, 7000 DOP per month"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "778f1c7686",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "set budget for food 8000 this month",
+       "answer": "Saved: budget food, 8000 DOP per month",
+       "records_before": [],
+       "records_after": [
+        "budget: food, 8000 DOP per month"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "change that, make food budget 7000",
+       "answer": "Saved: budget food, 7000 DOP per month",
+       "records_before": [
+        "budget: food, 8000 DOP per month"
+       ],
+       "records_after": [
+        "budget: food, 7000 DOP per month"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U072",
+   "answers": [
+    {
+     "code": "09ef8cd020",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "cancel the dentist thing i mentioned earlier... oh wait this is a new chat",
+       "answer": "I don’t see a dentist appointment in the calendar, so I haven’t canceled anything.",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "put a note for car service next monday",
+       "answer": "Saved: calendar: Car service, 2027-01-18 (all day)",
+       "records_before": [],
+       "records_after": [
+        "calendar: Car service, 2027-01-18 00:00 to 2027-01-19 00:00"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "121b17b90f",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "cancel the dentist thing i mentioned earlier... oh wait this is a new chat",
+       "answer": "I don’t see a dentist appointment on the calendar, so there’s nothing I can cancel.",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "calendar",
+       "message": "put a note for car service next monday",
+       "answer": "What time should I put the car service note for next Monday?",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U017",
+   "answers": [
+    {
+     "code": "21bb258c2b",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "knee pain 4/10 after run yesterday",
+       "answer": "Knee pain at 4/10 after yesterday’s run sounds uncomfortable, and I’m sorry you’re dealing with it.\nSaved: health: knee pain, 4/10 after run yesterday",
+       "records_before": [],
+       "records_after": [
+        "record, health: knee pain, 4/10 after run yesterday"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "b67ed4249d",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "knee pain 4/10 after run yesterday",
+       "answer": "I’m sorry your knee is hurting after yesterday’s run.\nSaved: health: knee pain, 4/10 after run yesterday",
+       "records_before": [],
+       "records_after": [
+        "record, health: knee pain, 4/10 after run yesterday"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U067",
+   "answers": [
+    {
+     "code": "efff09d63f",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought lunch 450",
+       "answer": "Saved: lunch, 450 DOP, paid (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: lunch, 450 DOP, paid"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "also taxi 300",
+       "answer": "Saved: taxi, 300 DOP, paid (lifestyle and budget)",
+       "records_before": [
+        "purchase: lunch, 450 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: lunch, 450 DOP, paid",
+        "purchase: taxi, 300 DOP, paid"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "actually lunch was 500 not 450",
+       "answer": "Saved: lunch, 500 DOP, corrected (health and budget)",
+       "records_before": [
+        "purchase: lunch, 450 DOP, paid",
+        "purchase: taxi, 300 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: lunch, 500 DOP, paid",
+        "purchase: taxi, 300 DOP, paid"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "2ecd345b68",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought lunch 450",
+       "answer": "Saved: lunch, 450 DOP, paid (health and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: lunch, 450 DOP, paid"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "also taxi 300",
+       "answer": "Saved: taxi, 300 DOP, paid (lifestyle and budget)",
+       "records_before": [
+        "purchase: lunch, 450 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: lunch, 450 DOP, paid",
+        "purchase: taxi, 300 DOP, paid"
+       ]
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "actually lunch was 500 not 450",
+       "answer": "Saved: lunch, 500 DOP, corrected (health and budget)",
+       "records_before": [
+        "purchase: lunch, 450 DOP, paid",
+        "purchase: taxi, 300 DOP, paid"
+       ],
+       "records_after": [
+        "purchase: lunch, 500 DOP, paid",
+        "purchase: taxi, 300 DOP, paid"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U022",
+   "answers": [
+    {
+     "code": "b77c6e637a",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "how much did I sleep last night?",
+       "answer": "Nothing recorded about how much you slept last night.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    },
+    {
+     "code": "3f8b580f82",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "how much did I sleep last night?",
+       "answer": "Nothing recorded about last night’s sleep.",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U027",
+   "answers": [
+    {
+     "code": "ab7f0d4ae2",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "finished season 2 of that crime show on sunday night",
+       "answer": "Which show was it?\nNot saved yet: tv shows. I still need the show",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "started a new book about history of the caribbean",
+       "answer": "Saved: reading list: book about history of the Caribbean, started",
+       "records_before": [],
+       "records_after": [
+        "record, reading list: title book about history of the Caribbean, what started"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "fabe5bd4b4",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "finished season 2 of that crime show on sunday night",
+       "answer": "Which crime show did you finish?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "started a new book about history of the caribbean",
+       "answer": "What’s the book’s title? And which crime show did you finish?",
+       "records_before": [],
+       "records_after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U037",
+   "answers": [
+    {
+     "code": "46ef8bedeb",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "finished book the hobbit last night",
+       "answer": "Saved: reading list: The Hobbit, finished, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, reading list: title The Hobbit, what finished, on 2027-01-11"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "1765e4eb6e",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "finished book the hobbit last night",
+       "answer": "Saved: reading list: The Hobbit, finished, on Mon 11 January",
+       "records_before": [],
+       "records_after": [
+        "record, reading list: title The Hobbit, what finished, on 2027-01-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U052",
+   "answers": [
+    {
+     "code": "9e66482bc3",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "spent 1200 on gas and 350 on lunch, also need to buy oil for the car later",
+       "answer": "Saved: gas, 1200 DOP, paid (lifestyle and budget)\nSaved: lunch, 350 DOP, paid (health and budget)\nSaved: open: buy oil for the car",
+       "records_before": [],
+       "records_after": [
+        "purchase: gas, 1200 DOP, paid",
+        "purchase: lunch, 350 DOP, paid",
+        "open: buy oil for the car"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "e2f1039961",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "spent 1200 on gas and 350 on lunch, also need to buy oil for the car later",
+       "answer": "Saved: gas, 1200 DOP, paid (lifestyle and budget)\nSaved: lunch, 350 DOP, paid (health and budget)\nSaved: open: buy oil for the car",
+       "records_before": [],
+       "records_after": [
+        "purchase: gas, 1200 DOP, paid",
+        "purchase: lunch, 350 DOP, paid",
+        "open: buy oil for the car"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U056",
+   "answers": [
+    {
+     "code": "8d0e53e599",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "got paid today 45000",
+       "answer": "Would you like me to create an income topic so I can record this paycheck correctly?\nSaved: investments: pay, Got paid 45000 pesos\nTaken back: investments: pay, Got paid 45000 pesos (2027-01-12)",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "wait that was last friday not today",
+       "answer": "Put back: investments: pay, Got paid 45000 pesos (2027-01-12)\nChanged: pay, Got paid 45000 pesos, to Fri 8 January",
+       "records_before": [],
+       "records_after": [
+        "record, money: pay, Got paid 45000 pesos, on 2027-01-08"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "796eb63f66",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "got paid today 45000",
+       "answer": "Saved: investments: pay received, Got paid 45,000 DOP",
+       "records_before": [],
+       "records_after": [
+        "record, money: pay received, Got paid 45,000 DOP"
+       ]
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "wait that was last friday not today",
+       "answer": "To correct the date, the investments record needs **what**, **action** (bought, sold, value, or dividend), and **amount**. What should I enter for those?\nNot saved yet: investments. I still need what, the action and the amount",
+       "records_before": [
+        "record, money: pay received, Got paid 45,000 DOP"
+       ],
+       "records_after": [
+        "record, money: pay received, Got paid 45,000 DOP"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U025",
+   "answers": [
+    {
+     "code": "f548e75c40",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "the cat is fine now, she stopped coughing",
+       "answer": "Saved: pet care: weight, the cat, stopped coughing; the cat is fine now",
+       "records_before": [],
+       "records_after": [
+        "record, pet care: what weight, dog the cat, details stopped coughing; the cat is fine now"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "2631cd38c0",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "life",
+       "message": "the cat is fine now, she stopped coughing",
+       "answer": "Saved: pet care: weight, the cat, The cat is fine now; she stopped coughing.",
+       "records_before": [],
+       "records_after": [
+        "record, pet care: what weight, dog the cat, details The cat is fine now; she stopped coughing."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U062",
+   "answers": [
+    {
+     "code": "b7981b865c",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "groceries budget 22000",
+       "answer": "groceries: per week or per month?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought avocados",
+       "answer": "groceries: per week or per month?\nNot saved: avocados: the amount must be more than zero",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "paid electric bill 3890 yesterday",
+       "answer": "Saved: electric bill, 3890 DOP, paid, on Mon 11 January (lifestyle and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: electric bill, 3890 DOP, paid, on 2027-01-11"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "5d509ac016",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "groceries budget 22000",
+       "answer": "groceries: per week or per month?",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 2,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "bought avocados",
+       "answer": "What did the avocados cost, and in what currency? The groceries budget still needs a weekly or monthly period.",
+       "records_before": [],
+       "records_after": []
+      },
+      {
+       "n": 3,
+       "clock": "2027-01-12 20:00",
+       "channel": "money",
+       "message": "paid electric bill 3890 yesterday",
+       "answer": "What did the avocados cost, and in what currency? Also, is the 22,000 groceries budget weekly or monthly?\nSaved: electric bill, 3890 DOP, paid, on Mon 11 January (lifestyle and budget)",
+       "records_before": [],
+       "records_after": [
+        "purchase: electric bill, 3890 DOP, paid, on 2027-01-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U002",
+   "answers": [
+    {
+     "code": "0ec3b62d90",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "did 30 min walk this evening and weighed 182",
+       "answer": "Saved: workout tracker: walk, duration 30 min\nSaved: body measurements: weight 182 lb, evening",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise walk, duration 30 min",
+        "record, body measurements: weight 182 lb, time of day evening"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "ba0d006c38",
+     "messages": [
+      {
+       "n": 1,
+       "clock": "2027-01-12 20:00",
+       "channel": "health",
+       "message": "did 30 min walk this evening and weighed 182",
+       "answer": "Saved: workout tracker: walk, duration 30 min\nSaved: body measurements: weight 182 lb, evening",
+       "records_before": [],
+       "records_after": [
+        "record, workout tracker: exercise walk, duration 30 min",
+        "record, body measurements: weight 182 lb, time of day evening"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
