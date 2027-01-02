@@ -31,12 +31,12 @@ export function describe(ev, { day = true } = {}) {   // what a stored event hol
 export function sayFor(params, r, ev) {
   const s = lineFor(params, r, ev);
   const change = params.type === "owner.changed" || !!params.moves || ["corrected", "refunded"].includes(params.status);
-  if (s && !s.saved) { s.thing = thingOf(params); if (r?.missing) s.missing = r.missing; } else if (s) s.thing = thingOf(params);
+  if (s && !s.saved) { s.thing = thingOf(params); if (r?.missing) { s.missing = r.missing; s.about = String(params.item ?? params.topic ?? "").trim().slice(0, 60) || null; } } else if (s) s.thing = thingOf(params);
   return s && params.delete_of ? { ...s, del: true } : s && change && s.saved ? { ...s, changed: true } : s;
 }
 // what a try is about: its own words and numbers, so a later try of the same thing is known, also with another owner, topic or type
 const PLAIN = new Set(["the", "and", "for", "with", "paid", "planned", "dop", "usd", "today", "true", "false", "add", "went"]);
-const thingOf = (p) => ({ paid: p.type === "purchase.recorded" && p.status === "paid", planned: p.type === "purchase.recorded" && p.status === "planned", name: (String(p.title ?? p.name ?? p.item ?? "").toLowerCase().match(/[\p{L}\d]{3,}/gu) ?? []).filter((w) => !/^(?:the|and|read|reading|start|book|watch|new)$/.test(w)), family: ["purchase.recorded", "record.logged"].includes(p.type) ? "record" : p.type, words: [...new Set([p.item, p.title, p.name, p.amount, p.note, ...(p.values && typeof p.values === "object" ? Object.values(p.values) : [])].filter((x) => x !== undefined && x !== null).join(" ").toLowerCase().match(/[\p{L}\d.]{2,}|\d/gu) ?? [])].filter((w) => !PLAIN.has(w)) });
+export const thingOf = (p) => ({ paid: p.type === "purchase.recorded" && p.status === "paid", planned: p.type === "purchase.recorded" && p.status === "planned", name: (String(p.title ?? p.name ?? p.item ?? "").toLowerCase().match(/[\p{L}\d]{3,}/gu) ?? []).filter((w) => !/^(?:the|and|read|reading|start|book|watch|new)$/.test(w)), family: ["purchase.recorded", "record.logged"].includes(p.type) ? "record" : p.type, words: [...new Set([p.item, p.title, p.name, p.amount, p.note, ...(p.values && typeof p.values === "object" ? Object.values(p.values) : [])].filter((x) => x !== undefined && x !== null).join(" ").toLowerCase().match(/[\p{L}\d.]{2,}|\d/gu) ?? [])].filter((w) => !PLAIN.has(w)) });
 export const sameThing = (a, b) => { if (!a || !b || a.family !== b.family) return false; const n = Math.min(a.words.length, b.words.length); return n > 0 && a.words.filter((w) => b.words.includes(w)).length / n >= 0.6; };
 function lineFor(params, r, ev) {
   const key = keyFor(params), what = params.item || params.title || params.name || params.topic || "that";
@@ -49,11 +49,11 @@ function lineFor(params, r, ev) {
     if (r.covered) return null; if (!r.ok) return { saved: false, key: "take", del: true, text: r.unfinished ? `Not taken back yet: it could not be written completely. I finish it by myself` : `Nothing was ${params.status === "put back" ? "put" : "taken"} back: ${hisWords(r.error, params, r)}` };
     return ev ? { saved: true, key: "take|" + ev.follows, del: true, text: `${ev.status === "put back" ? "Put back" : "Taken back"}: ${ev.fields.what}` } : null;
   }
-  if (r.ask_currency) return { saved: false, key: `${key}|${params.item}`, which: true, currency: r.ask_currency, text: `${r.ask_currency.amount} ${r.ask_currency.options.map((c) => PLAIN_CURRENCY[c] ?? c).join(" or ")}?` };   // the CEO, 2026-12-31
+  if (r.ask_currency) return { saved: false, key: `${key}|${params.item}`, which: true, currency: r.ask_currency, text: `Not saved yet: ${r.ask_currency.amount} ${r.ask_currency.options.map((c) => PLAIN_CURRENCY[c] ?? c).join(" or ")}?` };   // the CEO, 2026-12-31
   if (ev?.type === "record.logged" && ev.fields.owner === "cos" && ev.status === "done" && r.ok) return { saved: true, key, text: `Done: ${ev.item}` };
-  if (r.ask_unit) return { saved: false, key, which: true, unit: r.ask_unit, text: r.ask_unit.map((a) => `${a.value} ${PLAIN_UNIT[a.options[0]]} or ${PLAIN_UNIT[a.options[1]]}?`).join(" And ") };   // handover 66
+  if (r.ask_unit) return { saved: false, key, which: true, unit: r.ask_unit, text: "Not saved yet: " + r.ask_unit.map((a) => `${a.value} ${PLAIN_UNIT[a.options[0]]} or ${PLAIN_UNIT[a.options[1]]}?`).join(" And ") };   // handover 66
   if (params.type === "setting.changed") return r.ok && ev ? { saved: true, key, text: `Remembered: ${ev.item} in ${PLAIN_UNIT[ev.fields.unit]} when you name no unit` } : null;
-  if (r.ask_period) return { saved: false, key, which: true, period: true, text: r.ask_period };   // handover 76
+  if (r.ask_period) return { saved: false, key, which: true, period: true, text: `Not saved yet: ${r.ask_period}` };   // handover 76
   if (r.ask_day) return { saved: false, key, which: true, day: true, text: `Not saved yet: ${r.ask_day}. Which day was it?` };   // handover 77
   if (r.ask_which) return { saved: false, key, which: true, text: r.ask_which };
   const later = `Not saved yet: ${what}: it could not be written completely. I finish it by myself: do not send it again`;
@@ -66,6 +66,7 @@ function lineFor(params, r, ev) {
     return { saved: false, key, text: `Not saved: ${params.delete_of && !params.item ? "the delete" : what}: ${hisWords(r.error, params, r)}` };
   }
   if (r.same_amount) return { saved: false, key, same: true, text: `${r.same_amount.item} is already ${r.same_amount.amount} ${r.same_amount.currency}. Nothing was changed.` };
+  if (r.unchanged) return { saved: false, key, same: true, text: `Nothing was changed: ${r.unchanged} stands there already` };   // handover 78, A2
   if (r.stored === false) return { saved: false, key, text: `Not saved again: ${what}: same numbers as ${ev.item} in this message` };
   if (!ev) return null;
   if (ev.type === "calendar.requested") {

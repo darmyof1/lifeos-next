@@ -1,0 +1,167 @@
+## p01
+ > my parrot Kiko plucked his feathers yesterday => Saved: pet care: plucked feathers, Kiko, on Thu 7 January || R pet care, feathers, 2027-01-07
+   = record, pet care: what plucked feathers, dog Kiko, on 2027-01-07
+## p02
+ > the dog Bruno is limping since tuesday => Saved: pet care: limping, Bruno, since Tuesday, on Tue 5 January || R pet care: limping, 2027-01-05
+   = record, pet care: what limping, dog Bruno, details since Tuesday, on 2027-01-05
+## p03
+ > gave my dog Bruno his worm tablet on sunday => Saved: pet care: worm tablet, Bruno, on Sun 3 January || R 2027-01-03 worm tablet
+   = record, pet care: what worm tablet, dog Bruno, on 2027-01-03
+## p04
+ > my dog Bruno weighs 14 kg => Saved: pet care: weight, Bruno, 14 kg || R weight 14 kg, pet care
+   = record, pet care: what weight, dog Bruno, details 14 kg
+## p05
+ > my daughter had a fever last night, 38.5 => Saved: lifestyle: daughter, fever, 38.5, on Thu 7 January || R note, daughter fever, 2027-01-07
+   = record, life: daughter, fever, 38.5, on 2027-01-07
+## p06
+ > Nube scratched the sofa last night => Is Nube your pet? / Not saved: Nube scratched the sofa last night || R not silent; then saved, 2027-01-07
+ > she is my cat => Saved: pet care: scratched the sofa, Nube, on Thu 7 January || R not silent; then saved, 2027-01-07
+   = record, pet care: what scratched the sofa, dog Nube, on 2027-01-07
+## q01
+ > deadlift 100 kg for 5 => Saved: workout tracker: deadlift, reps 5, weight 100 kg || R 100 lb
+ > oops, pounds => Changed: deadlift, reps 5, weight 100 kg to deadlift, reps 5, weight 100 lb || R 100 lb
+   = record, workout tracker: exercise deadlift, reps 5, weight 100 lb
+## q02
+ > ran 5 km => Saved: workout tracker: running, distance 5 km || R 5 mi
+ > sorry, miles => Changed: running, distance 5 km to running, distance 5 mi || R 5 mi
+   = record, workout tracker: exercise running, distance 5 mi
+## q03
+ > weight 79.5 => Saved: body measurements: weight 79.5 lb || R 79.5 kg
+ > that was kilos => Changed: weight 79.5 lb to weight 79.5 kg || R 79.5 kg
+   = record, body measurements: weight 79.5 kg
+## q04
+ > walked the dog Bruno 2 km and the suitcase weighs 21 kg => Saved: workout tracker: walk, dog walk with Bruno, distance 2 km / Saved: lifestyle: suitcase weighs 21 kg, The suitcase weighs 21 kg. || R 21 lb
+ > the suitcase, pounds i mean => Changed: suitcase weighs 21 kg to suitcase weighs 21 lb || R 21 lb
+   = record, workout tracker: exercise walk, category dog walk with Bruno, distance 2 km ; record, life: suitcase weighs 21 lb, The suitcase weighs 21 lb.
+## r01
+ > pilates was great today => Saved: workout tracker: pilates, great || R pilates saved or told
+   = record, workout tracker: exercise pilates, notes great
+## r02
+ > walked 3 km with Dani => Saved: workout tracker: walk, distance 3 km, with Dani || R walk 3 km
+   = record, workout tracker: exercise walk, distance 3 km, notes with Dani
+## r03
+ > swam with Coral, 800 m, and my shoulder is fine => Saved: workout tracker: swimming, distance 800 m, with Coral; shoulder felt fine || R swim 800 m
+   = record, workout tracker: exercise swimming, distance 800 m, notes with Coral; shoulder felt fine
+## r04
+ > 74 => What does 74 refer to? / Not saved: 74 || R asks; nothing or told
+   = 
+## r05
+ > the plumber came by this morning => Saved: lifestyle: plumber came by, The plumber came by this morning. || R a note or told not saved
+   = record, life: plumber came by, The plumber came by this morning.
+## r06
+ > long day, i am done => That sounds like a lot for one day. Hope you can switch off for a bit. || R remark, nothing
+   = 
+## r07
+ > is 900 a lot for a haircut? => It depends on the barber and what's included; 900 pesos is on the pricier side for a basic haircut, but not necessarily for a higher-end shop or extra services. || R answer, nothing
+   = 
+## s01
+ > need to buy batteries => Saved: open: buy batteries || R batteries open; Tin Moon s2e6
+ > finished episode 6 of Tin Moon season 2 => Saved: tv shows: Tin Moon, season 2, episode 6, finished || R batteries open; Tin Moon s2e6
+   = record, tv shows: show Tin Moon, season 2, episode 6, status finished ; open: buy batteries
+## s02
+ > need to call the landlord => Saved: open: need to call the landlord || R done
+ > called him => Done: need to call the landlord || R done
+   = 
+## s03
+ > remind me to renew the gym card => I cannot remind you at a time, so it is on your open list. / Saved: open: renew the gym card || R done
+ > did it => Done: renew the gym card || R done
+   = 
+## s04
+ > need to buy batteries => Saved: open: buy batteries || R purchase 250, batteries done
+ > got the batteries, 250 => Changed: buy batteries to batteries, 250 DOP, paid || R purchase 250, batteries done
+   = purchase: batteries, 250 DOP, paid
+## t01
+ > slept 7h last night => Saved: health: sleep, slept 7h || R today
+   = record, health: sleep, slept 7h
+## t02
+ > slept 6 hours on sunday night => Saved: health: sleep, slept 6 hours, on Mon 4 January || R 2027-01-04
+   = record, health: sleep, slept 6 hours, on 2027-01-04
+## u01
+ > biked => Saved: workout tracker: biked || R biked 12 km, no yes
+ > slept 7h => Saved: health: sleep, slept 7h || R biked 12 km, no yes
+ > sorry 12 km => Changed: biked to biked, distance 12 km || R biked 12 km, no yes
+   = record, health: sleep, slept 7h ; record, workout tracker: exercise biked, distance 12 km
+## u02
+ > call the insurance tomorrow => Saved: calendar: Call the insurance, 2027-01-09 (all day) || R all day 9 Jan
+   = calendar: Call the insurance, 2027-01-09 00:00 to 2027-01-10 00:00
+## u03
+ > open task: pick up the package tomorrow and buy soap later => Saved: calendar: Pick up the package, 2027-01-09 (all day) / Saved: open: buy soap || R package all day 9 Jan; soap open
+   = calendar: Pick up the package, 2027-01-09 00:00 to 2027-01-10 00:00 ; open: buy soap
+## u04
+ > meeting with Rosa on monday => What time on Monday should I schedule the meeting with Rosa? / Not saved: meeting with Rosa on monday || R asks time
+   = 
+## u05
+ > 25 min of stretching => Saved: workout tracker: stretching, duration 25 min || R workout
+   = record, workout tracker: exercise stretching, duration 25 min
+## u06
+ > rest day today, legs are tired => Saved: health: rest day, Rest day today. / Saved: health: tired legs, Legs are tired. || R note, no workout
+   = record, health: rest day, Rest day today. ; record, health: tired legs, Legs are tired.
+## u07
+ > got my salary today, 60000 => I do not record income yet. || R I do not record income yet (twice)
+ > sorry that was yesterday => I do not record income yet. || R I do not record income yet (twice)
+   = 
+## u08
+ > slept => How many hours did you sleep? / Not saved: slept || R asks hours
+   = 
+## u09
+ > started that new series about a lighthouse => What's the name of the series? / Not saved: started that new series about a lighthouse || R asks name
+   = 
+## u10
+ > stomach ache since noon, took a tablet => A stomach ache since noon, and you took a tablet; I'm sorry you're dealing with this. / Saved: health: stomach ache, since noon; took a tablet || R keeps since noon, tablet
+ > stomach is better now => Saved: health: stomach ache, better now || R keeps since noon, tablet
+   = record, health: stomach ache, since noon; took a tablet ; record, health: stomach ache, better now
+## u11
+ > spent 1300 at Jumbo yesterday => Saved: groceries, 1300 DOP, paid, on Thu 7 January (health and budget) || R Jumbo in note, 1350, 7 Jan
+ > no, 1350 => Saved: groceries, 1350 DOP, corrected, on Thu 7 January (health and budget) || R Jumbo in note, 1350, 7 Jan
+   = purchase: groceries, 1350 DOP, paid, at Jumbo, on 2027-01-07
+## u12
+ > upper body 40 min, shoulder was stiff => Saved: workout tracker: upper body, duration 40 min, shoulder was stiff || R 45 min, stiff stays
+ > it was 45 => Changed: upper body, duration 40 min, shoulder was stiff to upper body, duration 45 min, shoulder was stiff || R 45 min, stiff stays
+   = record, workout tracker: exercise upper body, duration 45 min, limitation shoulder was stiff
+## v01
+ > greased the chain yesterday => Which vehicle was it for? / Not saved yet: vehicle maintenance. I still need the vehicle || R a note, or asks and told
+   = 
+## v02
+ > haircut on thursday => What time is the haircut on Thursday? / Not saved: haircut on thursday || R asks time and told
+   = 
+## v03
+ > it is so hot today => That kind of heat can make the whole day feel slower. || R human sentence, no Not saved
+   = 
+## v04
+ > which books did i read? => Nothing recorded about books you've read. || R nothing recorded, no Not saved
+   = 
+## v05
+ > return the drill to Pedro => Saved: open: return the drill to Pedro || R open item
+   = open: return the drill to Pedro
+## v06
+ > meeting with Rosa thursday at 10 => Saved: calendar: Meeting with Rosa, 2027-01-14 10:00 to 11:00 || R 10:00 on 14 Jan, no question
+   = calendar: Meeting with Rosa, 2027-01-14 10:00 to 2027-01-14 11:00
+## v07
+ > bought towels => How much did the towels cost, and in what currency? / Not saved: bought towels || R asks price, one Not saved
+   = 
+## v08
+ > started watching Tin Moon season 2 => Which episode are you on? / Not saved: started watching Tin Moon season 2 || R asks episode or saved, told once
+   = 
+## w0
+ > reading Glass River again, page 40 => Saved: reading list: Glass River, reading again, page 40 || R 
+ > its a gift from Rosa => Changed: Glass River, reading again, page 40 to Glass River, reading again, page 40; gift from Rosa || R 
+   = record, reading list: title Glass River, what reading again, page 40; gift from Rosa
+## w1
+ > add The Salt Road to my books => Saved: reading list: The Salt Road, to read || R 
+   = record, reading list: title The Salt Road, what to read
+## w2
+ > gave up on Tin Moon, season 1 episode 2 => Saved: tv shows: Tin Moon, season 1, episode 2, dropped || R 
+   = record, tv shows: show Tin Moon, season 1, episode 2, status dropped
+## w3
+ > finished The Salt Road, 4 of 5 => Saved: reading list: The Salt Road, finished, 4 of 5 || R 
+   = record, reading list: title The Salt Road, what finished, 4 of 5
+## w4
+ > watched Tin Moon => Which season and episode of *Tin Moon* did you watch? / Not saved: watched Tin Moon || R 
+ > season 1, episode 3 => Saved: tv shows: Tin Moon, season 1, episode 3, watching || R 
+   = record, tv shows: show Tin Moon, season 1, episode 3, status watching
+## w5
+ > picked up The Salt Road at the library => Saved: reading list: The Salt Road, picked up at the library || R 
+   = record, reading list: title The Salt Road, what picked up at the library
+## w6
+ > bought 3 shares of Acme for 4500 => Saved: investments: Acme, bought, units 3, amount 4500, DOP || R 
+   = record, investments: what Acme, action bought, units 3, amount 4500, currency DOP

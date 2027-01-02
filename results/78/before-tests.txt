@@ -1,0 +1,39 @@
+  AssertionError [ERR_ASSERTION]: 80 lb
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Changed: ran to ran, distance 4 km$/m. Input:
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Changed: swimming, distance 900 m to swimming, distance 900 yd$/m. Input:
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Is "buy stamps" done\? Reply yes$/m. Input:
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Saved: open: sweep the roof$/m. Input:
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /2027-01-07|Not saved/. Input:
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Changed/. Input:
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Done/. Input:
+  AssertionError [ERR_ASSERTION]: my dog Max threw up twice yesterday
+ℹ fail 24
+ℹ pass 0
+✖ 78 A1 a person: the words, the day and the order of a correction stay (555.431587ms)
+✖ 78 A1 something about a pet: the model says what it is, his words and the day stay, no word is filled in (576.032694ms)
+✖ 78 A1 when the model does not say what it is, nothing is saved under a made-up name; the second try is (525.202508ms)
+✖ 78 A2 a change that changes nothing says so, and never 'Changed' (933.506288ms)
+✖ 78 A2 only the unit is corrected: the number stays, the unit changes, one record, at once (976.831153ms)
+✖ 78 A2 yards too: 'sorry yards' changes the unit of a swim, not its note (889.400295ms)
+✖ 78 A3 a fact that is not saved is told, also beside a question or a friendly word; the words must be his (492.479379ms)
+✖ 78 A3 a question alone is not enough: he also reads that it is not saved yet (464.193951ms)
+✖ 78 A3 a question of his is never told as 'not saved' (817.082523ms)
+✖ 78 A3 he gets the question too, not only 'not saved', and one thing is told once (471.67103ms)
+✖ 78 A3 the extra question of the program leaves the door open to save it after all (469.234899ms)
+✖ 78 A3 what was saved after all is not called lost; a remark and a question get no such line, and the program asks the model only once (1379.517345ms)
+✖ 78 A4 'did it': the model is sure and he named nothing: right after the save at once, else he is asked (2041.75914ms)
+✖ 78 A4 an open item stays open when his message is not about it, and is closed when it is (904.76842ms)
+✖ 78 A5 'last night' and a sleep is today, 'Sunday night' is Monday; another day is refused and the second try is saved (7.051877ms)
+✖ 78 B1 'sorry 4k' after 'ran' and another message: a detail is added, at once, with its unit (1240.576185ms)
+✖ 78 B3 stretching goes to the workouts, a rest day is a note and no workout (1061.457727ms)
+✖ 78 B4 income is not kept under investments (539.924872ms)
+✖ 78 B5 'slept' alone: the hours are asked and nothing is saved (533.666599ms)
+✖ 78 B6 a correction keeps the details that he did not correct (938.492723ms)
+✖ 78 B7 the shop stays in the note of a purchase, also when the thing is corrected (919.945747ms)
+✖ 78 C2 a note that the list has no place for is not dropped in silence (512.883491ms)
+✖ 78 C2 the reading list: no state is filled in that he did not say, and no note is dropped in silence (518.144199ms)
+✖ 78 a plan for the whole day is never put on a day that is over, also when its end is written as today 00:00 (493.942229ms)
+✖ failing tests:

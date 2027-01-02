@@ -1,0 +1,10 @@
+{"calendar":{"steps":41,"kills":87,"saved_after":71,"not_saved_after":16,"half_lines":4,"wrong":[]}}
+{"correction":{"steps":54,"kills":115,"saved_after":99,"not_saved_after":16,"half_lines":5,"wrong":[]}}
+{"day":{"steps":54,"kills":115,"saved_after":99,"not_saved_after":16,"half_lines":5,"wrong":[]}}
+{"dayrecord":{"steps":76,"kills":162,"saved_after":146,"not_saved_after":16,"half_lines":8,"wrong":[]}}
+{"delete":{"steps":55,"kills":117,"saved_after":101,"not_saved_after":16,"half_lines":5,"wrong":[]}}
+{"purchase":{"steps":54,"kills":115,"saved_after":99,"not_saved_after":16,"half_lines":5,"wrong":[]}}
+{"record":{"steps":40,"kills":85,"saved_after":69,"not_saved_after":16,"half_lines":4,"wrong":[]}}
+{"replaces":{"steps":104,"kills":222,"saved_after":206,"not_saved_after":16,"half_lines":10,"wrong":[]}}
+{"setting":{"steps":41,"kills":87,"saved_after":71,"not_saved_after":16,"half_lines":4,"wrong":[]}}
+{"takenback":{"steps":54,"kills":115,"saved_after":99,"not_saved_after":16,"half_lines":5,"wrong":[]}}

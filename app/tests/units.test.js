@@ -1,4 +1,5 @@
 import test from "node:test";
+import { leftAsked } from "./helpers.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -12,7 +13,7 @@ import { createBus } from "../../bus/src/bus.js";
 // Handover 66, part A: a number never gets the wrong unit. Invented data; the model is a script.
 process.env.C_BACKOFF_MS = "0,0,0"; process.env.OPENAI_API_KEY = "test-not-a-key";
 const APP = new URL("..", import.meta.url).pathname, ast = (days = 0) => new Date(Date.now() - 4 * 3600000 + days * 86400000).toISOString().slice(0, 10);
-let script = [], got = []; const srv = http.createServer((req, res) => { let b = ""; req.on("data", (d) => (b += d)); req.on("end", () => { got.push(JSON.parse(b)); const x = script[Math.min(got.length, script.length) - 1]; res.writeHead(x ? 200 : 500, { "content-type": "application/json" }); res.end(JSON.stringify(x ?? {})); }); });
+let script = [], got = []; const srv = http.createServer((req, res) => { let b = ""; req.on("data", (d) => (b += d)); req.on("end", () => { const q_ = JSON.parse(b); if (got.length && leftAsked(q_)) { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify(script[Math.min(got.length, script.length) - 1])); } got.push(q_); const x = script[Math.min(got.length, script.length) - 1]; res.writeHead(x ? 200 : 500, { "content-type": "application/json" }); res.end(JSON.stringify(x ?? {})); }); });
 await new Promise((r) => srv.listen(0, r)); process.env.OPENAI_BASE_URL = `http://127.0.0.1:${srv.address().port}`; test.after(() => { srv.close(); srv.closeAllConnections(); });
 const { handle } = await import("../agent.mjs"); let n = 0;
 const HIS = { "body weight": "lb", "gym weight": "lb", distance: "km", "body length": "in" };
@@ -32,7 +33,7 @@ test("66-A1a the unit he says is saved with his number, whatever the model write
     const h = home(), r = await send(h, t, [gym(vals), ok]); assert.match(r.reply, /^Saved: workout tracker/m, t + ": " + r.reply); assert.match(file(h, WT), want, t); }
 });
 test("66-A1b also in a free note, and 'in' of 'in the morning' or 'mpg' is no unit", async () => {
-  const h = home(), note = (note, o = {}) => callsOf(pub({ type: "record.logged", owner: "cho", item: "walk", note, ...o })); await send(h, "walked 3 miles with Ana", [note("walked 3 km with Ana"), ok]); assert.match(file(h, "cho/state/health-plan.md"), /walked 3 mi(?:les)? with Ana/); assert.doesNotMatch(file(h, "cho/state/health-plan.md"), /3 km/);
+  const h = home(), note = (note, o = {}) => callsOf(pub({ type: "record.logged", owner: "cho", item: "outing", note, ...o })); await send(h, "walked 3 miles with Ana", [note("walked 3 km with Ana"), ok]); assert.match(file(h, "cho/state/health-plan.md"), /walked 3 mi(?:les)? with Ana/); assert.doesNotMatch(file(h, "cho/state/health-plan.md"), /3 km/);
   await send(h, "carried a 20 pound bag", [note("carried a 9.1 kg bag"), ok]); assert.match(file(h, "cho/state/health-plan.md"), /carried a 20 (?:lb|pounds?) bag/);
   const { quantities } = await import("../../bus/src/units.js"); for (const s of ["woke at 5 in the morning", "3 in a row", "it does 30 mpg", "going 10 km/h", "paid 5 kings"]) for (const d of ["mass", "length", "distance"]) assert.deepEqual(quantities(s, d), [], s);
 });
@@ -48,14 +49,14 @@ test("66-A2 one unit for comparisons, averages and the week, his; a line without
 test("66-A3 no unit said: his standard; the model cannot change it; not chosen yet: he is asked once, and it is remembered", async () => {
   const h = home(); let r = await send(h, "weight 176", [body({ weight: "176 kg" }), ok]); assert.match(r.reply, /weight 176 lb/); r = await send(h, "bench 135", [gym({ exercise: "bench", weight: "135 kg" }), ok]); assert.match(file(h, WT), /135 lb/); r = await send(h, "ran 5", [gym({ exercise: "run", distance: "5 miles" }), ok]); assert.match(file(h, WT), /\| 5 km \|/); r = await send(h, "waist 34", [body({ waist: "34" }), ok]); assert.match(r.reply, /waist 34 in/);
   r = await send(h, "hello", [callsOf(pub({ type: "setting.changed", item: "body weight", unit: "kg" })), say("Hello.")]); r = await send(h, "weight 175", [body({ weight: "175" }), ok]); assert.match(r.reply, /175 lb/);
-  const k = home(null); r = await send(k, "weight 176", [body({ weight: "176" }), say("How much is that?")]); assert.equal(r.reply, "176 pounds or kg?"); assert.doesNotMatch(file(k, BM), /176/);
+  const k = home(null); r = await send(k, "weight 176", [body({ weight: "176" }), say("How much is that?")]); assert.equal(r.reply, "Not saved yet: 176 pounds or kg?"); assert.doesNotMatch(file(k, BM), /176/);
   r = await send(k, "pounds"); assert.equal(r.calls, 0); assert.match(r.reply, /^Saved: body measurements: weight 176 lb$/m); assert.match(file(k, "coo/state/settings.md"), /unit \| body weight \| lb/); assert.equal(rows(k, "select * from events where type = 'setting.changed' and state = 'done'").length, 1);
   r = await send(k, "weight 175", [body({ weight: "175" }), ok]); assert.match(r.reply, /weight 175 lb/);
 });
 test("66-A5 no unit said and his standard gives a jump of more than 20 percent: asked; with a unit it is saved as he said it", async () => {
-  const h = home(); old(h, BM, `${ast(-6)} | weight 80 kg | | seed-w-1`); let r = await send(h, "weight 80", [body({ weight: "80" }), ok]); assert.equal(r.reply, "80 pounds or kg?"); assert.doesNotMatch(file(h, BM), /80 lb/);
+  const h = home(); old(h, BM, `${ast(-6)} | weight 80 kg | | seed-w-1`); let r = await send(h, "weight 80", [body({ weight: "80" }), ok]); assert.equal(r.reply, "Not saved yet: 80 pounds or kg?"); assert.doesNotMatch(file(h, BM), /80 lb/);
   r = await send(h, "kg, sorry"); assert.match(r.reply, /^Saved: body measurements: weight 80 kg$/m); assert.doesNotMatch(r.reply, /Remembered/); r = await send(h, "weight 120 pounds", [body({ weight: "120" }), ok]); assert.match(r.reply, /weight 120 lb/);
-  const k = home({ ...HIS, "body weight": "kg" }); old(k, BM, `${ast(-6)} | weight 80 kg | | seed-w-1`); r = await send(k, "weight 176", [body({ weight: "176" }), ok]); assert.equal(r.reply, "176 kg or pounds?"); r = await send(k, "what a day", [say("Tell me.")]); r = await send(k, "pounds", [say("What do you mean?")]); assert.doesNotMatch(file(k, BM), /176/, "only as the very next message");
+  const k = home({ ...HIS, "body weight": "kg" }); old(k, BM, `${ast(-6)} | weight 80 kg | | seed-w-1`); r = await send(k, "weight 176", [body({ weight: "176" }), ok]); assert.equal(r.reply, "Not saved yet: 176 kg or pounds?"); r = await send(k, "what a day", [say("Tell me.")]); r = await send(k, "pounds", [say("What do you mean?")]); assert.doesNotMatch(file(k, BM), /176/, "only as the very next message");
   const g = home(); old(g, WT, `${ast(-5)} | run | | | | | | | | | | 30 min | 5 km | | | | seed-r-1`); r = await send(g, "ran 10 today", [gym({ exercise: "run", distance: "10" }), ok]); assert.match(file(g, WT), /\| 10 km \|/, "another distance is no wrong unit"); 
 });
 test("66-A6 a correction in the next message keeps the unit, or takes the one he says", async () => {

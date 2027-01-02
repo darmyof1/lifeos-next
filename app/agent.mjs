@@ -14,9 +14,9 @@ import { createBus } from "../bus/src/bus.js";
 import { TOOL_SPECS } from "../bus/src/toolspec.js";
 import { makeChecker } from "../bus/src/checker.js";
 import { check as filter, stoppedAnswer, KIND_WORDS, flat } from "./filter.mjs";
-import { sameThing } from "../bus/src/say.js";
+import { sameThing, thingOf } from "../bus/src/say.js";
 import { OWN_FAULT, askWords } from "../bus/src/hiswords.js";
-import { dayName, addDays } from "../bus/src/when.js";
+import { dayName, addDays, wordsIn } from "../bus/src/when.js";
 import { parts as partsOf, withVoice, roleText, allowed, onlyKnownNumbers, oneNewSentence } from "./voice.mjs";
 import { requestIds, lastSaves, lastIds } from "./back.mjs";
 import { worthNote, currencyWord } from "../bus/src/currency.js";
@@ -133,6 +133,7 @@ const costOf = (u) => { const c = u?.input_tokens_details?.cached_tokens ?? 0, w
 // ---- the lines under the answer (59 point 4): one per stored or refused event, from the bus's read-back result; the model's own such lines are dropped
 function addSay(says, say, log = () => {}) {
   if (!say) return;
+  if (say.left && says.some((s) => !s.saved && !s.left && s.thing?.name.some((w) => say.thing.words.includes(w)))) return;   // he already reads what is missing for it
   const price = (a, b) => a.saved === false && a.thing?.paid && /how much was it/.test(a.text) && !b.thing?.paid;   // he bought it and the price is missing: a record of the same thing in a list does not answer that
   const same = (x) => !price(x, say) && (x.thing?.words.length && say.thing?.words.length ? sameThing(x.thing, say.thing) : x.key === say.key);
   let hidden = 0; for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && !says[i].confirm && (!says[i].which || says[i].day) && (same(says[i]) || (!say.saved && says[i].key === say.key))) { says.splice(i, 1); hidden += 1; }   // a refusal the agent then put right, or an earlier refusal of the same thing
@@ -148,7 +149,7 @@ export function compose(text, says, message, file = false, asks = false) {   // 
   let { own } = cleanOwn(text, says, asks, file);
   if (says.some((s) => s.missing) && says.some((s) => s.saved && !s.ask)) {   // partly saved: what is saved first, then ONE question, no "Not saved" line for the part he is asked about
     const open = says.filter((s) => s.missing), q = own.split(/(?<=[.!?])\s+|\n/).find((x) => x.endsWith("?")) ?? askWords(open[0].missing);
-    const kept = says.filter((s) => !s.missing).map((s) => s.text), not = notSavedYet(message, kept); return [...kept, not ? `${not} ${askWords(open[0].missing)}` : q].join("\n");
+    const kept = says.filter((s) => !s.missing).map((s) => s.text), not = notSavedYet(message, kept), about = open[0].about && !kept.some((k) => /^Not saved/.test(k) || k.toLowerCase().includes(open[0].about.toLowerCase())) ? `Not saved yet: ${open[0].about}. ` : ""; return [...kept, not ? `${not} ${askWords(open[0].missing)}` : about + q].join("\n");
   }
   if (says.length && says.every((s) => s.saved && !s.ask) && /\?\s*$/.test(own) && !asks) { const not = notSavedYet(message, says.map((s) => s.text)); if (not) return [...says.map((s) => s.text), `${not} ${own}`].join("\n"); }   // what still waits for his answer (handover 71)
   if (says.length && /^(ok|okay|done|noted)[.!]?$/i.test(own)) own = "";
@@ -163,7 +164,7 @@ const NO_PICTURES = "I can't see pictures yet.";
 export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionKey, text, system, notes = [], ceoMessage = null, budget = null, redo = null, pre = null, file = false, waiting = null, draft = null, scopeChannel = "inbox", known = null, last = null, wrote = null }) {
   const asks = () => !!out.asks;   // the model says itself that his message also asks something (handover 76)
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [...(pre?.says ?? [])], error: null, ask: null, own: "", draft };
-  const results = [], news = []; let looked = false, again_ = false, human_ = false, lost_ = null;   // what the tools gave in this turn: the numbers he may be told, and what is news to him
+  const results = [], news = []; let looked = false, again_ = false, human_ = false, left_ = null, ended_ = false, q_left = false, lost_ = null;   // what the tools gave in this turn: the numbers he may be told, and what is news to him
   let other = false;   // something in this answer besides a delete question asks him
   const earlier = hist.last(scope), clean = earlier.filter((m) => filter(m.content).ok); let left = earlier.length - clean.length;
   if (known) results.push(known);
@@ -189,7 +190,7 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
     out.calls += 1; const u = r.body.usage; out.cost += costOf(u); budget?.add(costOf(u)); out.tokens.input += u?.input_tokens ?? 0; out.tokens.output += u?.output_tokens ?? 0; out.tokens.cached += u?.input_tokens_details?.cached_tokens ?? 0;
     const items = r.body.output ?? [], calls = items.filter((x) => x.type === "function_call");
     if (!calls.length) {
-      let said_ = items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join("");
+      let said_ = items.filter((x) => x.type === "message").flatMap((x) => x.content ?? []).map((c) => c.text ?? "").join(""); if (left_?.said) { if (left_.tools === out.tools.length) said_ = left_.said; left_ = { asked: true }; }   // the program only asked what is left: his answer is the one from before
       const c = cleanOwn(said_, out.says, asks());
       if (c.approval && ceoMessage !== null && !out.says.some((s) => s.del)) addSay(out.says, await requestInstead({ bus, root, sessionKey, message: ceoMessage, modelText: said_, ceoWords }));
       const y = offerYes({ says: out.says, own: cleanOwn(said_, out.says, asks()).own, root, other, message: ceoMessage });
@@ -197,8 +198,13 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
       if (ceoMessage !== null && !file && !pre && !lost_ && !out.error && round < ROUNDS - 1 && out.says.length && out.says.every((s) => s.saved && s.id && !s.ask && !s.del) && !/\?/.test(own) && !asks()) {
         const ids = out.says.map((s) => s.id), l = lostNumbers(ceoMessage, partsOf(ceoMessage).nums, ids.map((i) => bus.store.get(i)).filter(Boolean)); if (l.length) { lost_ = ids; input.push(...items, { role: "user", content: tellLost(l) }); continue; }
       }
+      if (ceoMessage !== null && !file && !pre && !lost_ && !left_ && !ended_ && round < ROUNDS - 1 && (!out.tools.some((t) => t === "bus_publish" || t === "bus_finish") || (/\?/.test(own) && !asks() && !out.says.some((s) => !s.saved)))) {   // the model says which facts it did not save; no pattern looks for them (handover 78, A3)
+        left_ = { said: said_, tools: out.tools.length }; input.push(...items, { role: "user", content: "(The program, not him: you did not say what is left. Look at his message again. Does it tell a fact that no call saved (something he did, felt, paid, measured, a task, something he or a pet needs, or an appointment)? If you can save it now, do. Did he say not to save what you saved a message ago? Take it back. Else call bus_finish with not_saved: his own words for it, also when you ask him about it. No fact is left: not_saved empty. Then give your answer again. He does not see this note: never answer it.)" }); continue;
+      }
+      if (ceoMessage !== null && !file && !pre && !human_ && (!own || /^(ok|okay|done|noted)[.!]?$/i.test(own)) && !asks() && round < ROUNDS - 1 && out.says.length && out.says.every((s) => s.left)) { human_ = true; input.push(...items, { role: "user", content: "(The program, not him: he would read only that it is not saved. Do you need something from him to save it? Ask that one question. Else answer him with ONE short human sentence. Not OK. He does not see this note.)" }); continue; }
+      if (ceoMessage !== null && !file && !pre && !q_left && !out.says.length && ended_ && /\?/.test(own) && !/\?/.test(ceoMessage) && !asks() && !out.tools.length && round < ROUNDS - 1) { q_left = true; ended_ = false; left_ = { said: said_, tools: 0 }; input.push(...items, { role: "user", content: "(The program, not him: you ask him something, but you said that nothing is left. Is your question about a fact, a task or an appointment in his message? Then it is not saved yet: bus_finish with not_saved, his own words for it. Else not_saved empty. He does not see this note.)" }); continue; }
       const nothing = ceoMessage !== null && !file && !pre && !out.says.length && !out.tools.some((t) => t === "bus_publish" || t === "bus_finish") && (!own || /^\W*(ok|okay|done|noted|got it|understood)\W*$/i.test(own));
-      if (nothing && !human_ && round < ROUNDS - 1) { human_ = true; input.push(...items, { role: "user", content: "(The program, not him: he only made a remark, nothing is to be saved. Answer him with ONE short human sentence in your voice. Not OK, no advice he did not ask for.)" }); continue; }
+      if (nothing && !human_ && round < ROUNDS - 1) { human_ = true; input.push(...items, { role: "user", content: "(The program, not him: nothing was saved. Is it a fact, a task or an order after all? Then do it now. Is it only a remark? Answer him with ONE short human sentence in your voice. Not OK, no advice he did not ask for.)" }); continue; }
       if (nothing) own = REMARK[scopeChannel] ?? REMARK.inbox;
       try { if (ceoMessage !== null && own && !/^(ok|okay|done|noted)[.!]?$/i.test(own)) {
         const plainFact = out.says.some((s) => s.saved && !s.ask) && out.says.every((s) => s.saved) && !other && !asks() && !own.includes("?");
@@ -217,7 +223,7 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
     for (const tc of calls.map((c) => (c.name === "bus_publish" ? pubs.shift() : c))) {
       const name = tc.name; let args = {}; let result;
       try { args = JSON.parse(tc.arguments || "{}"); } catch { result = { ok: false, error: "the tool arguments were not valid JSON" }; }
-      out.tools.push(name);
+      if (!(name === "bus_finish" && !args.event_id)) out.tools.push(name);
       if (name === "bus_publish" && args.type === "ceo.asked" && args.pending?.type === "purchase.recorded" && ceoMessage !== null && Array.isArray(args.options) && args.options.length > 1 && args.options.every((o) => currencyWord(o))) args = { ...args.pending, currency_doubt: true };   // the currency is asked by code, once
       if (!result) {
         try {
@@ -229,7 +235,8 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
               if (first) { await bus.publish(AGENT, { type: "record.takenback", follows: first.id }, { sessionKey, confirmed: true }); out.says = out.says.filter((s) => s.id !== first.id); } }
             if (rest.last_time) news.push(rest.last_time); addSay(out.says, say?.unit || say?.currency ? { ...say, params: { ...args, ...(rest.day ? { day: rest.day } : {}) } } : say, log); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; }
           else if (name === "bus_read") { result = args.view === "purchases" ? { ok: false, error: "unknown view" } : bus.read(AGENT, args.include_tests && !asksForTests(ceoMessage) ? { ...args, include_tests: false } : args); if (!["open", "topics"].includes(args.view)) { news.push(result); if (result.ok && (result.count || result.found || ["week", "month"].includes(args.view) || result.entries?.length || result.budgets?.length)) looked = true; } }
-          else if (name === "bus_finish") { const it = bus.openItems().find((x) => x.event_id === args.event_id); if (it) { const { say, ...rest } = await bus.publish(AGENT, { type: "record.logged", owner: "cos", item: it.item, status: "done" }, { sessionKey, ceoMessage, ceoWords, redo }); addSay(out.says, say, log); result = rest; } else result = bus.finish(AGENT, args); }
+          else if (name === "bus_finish" && !args.event_id) { ended_ = true; const l = [].concat(args.not_saved ?? []).map((x) => String(x).trim().replace(/\s+/g, " ").slice(0, 160)).filter(Boolean), his = l.filter((x) => ceoMessage !== null && !x.endsWith("?") && wordsIn(x, [ceoMessage])); for (const x of his) addSay(out.says, { saved: false, key: "left|" + x.toLowerCase(), left: true, text: `Not saved: ${x.replace(/[.!]+$/, "")}`, thing: thingOf({ type: "record.logged", note: x }) }, log); result = his.length === l.length ? { ok: true, tell_agent: his.length ? "He reads these words automatically, do not repeat them. Do you need something from him to save it? Then your answer is that ONE question, never OK." : undefined } : { ok: false, error: "not_saved must be copied from his message, as he wrote it; a question is no fact" }; }
+          else if (name === "bus_finish") { const it = bus.openItems().find((x) => x.event_id === args.event_id); if (it) { const { say, ...rest } = await bus.publish(AGENT, { type: "record.logged", owner: "cos", item: it.item, status: "done", his_words: args.his_words, sure: args.sure }, { sessionKey, ceoMessage, ceoWords, redo, last }); addSay(out.says, say, log); result = rest; } else result = bus.finish(AGENT, args); }
           else if (name === "read") { result = readState(root, args.path); if (result.ok) { const [a, , f] = path.normalize(String(args.path)).replace(/^\.?\/+/, "").split("/"); result.text = bus.visibleText(a, f, result.text); news.push(result.text); looked = true; } }
           else result = { ok: false, error: "unknown tool" };
         } catch { result = { ok: false, error: "the tool failed" }; }

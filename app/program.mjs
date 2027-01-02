@@ -32,7 +32,7 @@ export async function beforeModel({ bus, root, scope, sessionKey, messageId, tex
   if (marker?.kind === "currency" && marker.scope === scope) {   // "850 pesos or US dollars?": his answer, or another amount, as his very next message
     const fixed = marker.list.length === 1 ? amountIn(text) : null, c = fixed ? fixed.currency : currencyAnswer(text), list = fixed ? [{ ...marker.list[0], params: { ...marker.list[0].params, amount: fixed.amount }, options: marker.list[0].options }] : marker.list;
     if (c) { const l = []; for (const x of list) { const s = await sendOne(x.params, { ceoMessage: marker.words, ceoWords: [marker.words, text], currency: c, kept_day: true }); if (s) l.push(s); } return { ...finished({ says: l }), fixed: true }; }
-    if (fixed) return { reply: `${fixed.amount} ${list[0].options.map((x) => PLAIN_CURRENCY[x] ?? x).join(" or ")}?`, says: [], ask: { kind: "currency", list, words: marker.words } };
+    if (fixed) return { reply: `Not saved yet: ${fixed.amount} ${list[0].options.map((x) => PLAIN_CURRENCY[x] ?? x).join(" or ")}?`, says: [], ask: { kind: "currency", list, words: marker.words } };
   }
   if (marker?.kind === "unit" && marker.scope === scope && text.trim().split(/\s+/).length <= 9) {   // "176 pounds or kg?": his answer, as his very next message (handover 66)
     const units = {}; for (const a of marker.asks) { const n = unitsNamed(text, dimOf(a.options[0])).filter((u) => a.options.includes(u)); if (n.length === 1) units[a.field] = n[0]; }

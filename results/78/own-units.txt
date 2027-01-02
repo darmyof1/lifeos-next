@@ -1,0 +1,79 @@
+## u10
+ > deadlift 100 kg for 5 => Saved: workout tracker: deadlift, reps 5, weight 100 kg || R 
+ > oops, pounds => Changed: deadlift, reps 5, weight 100 kg to deadlift, reps 5, weight 100 lb || R 
+   = record, workout tracker: exercise deadlift, reps 5, weight 100 lb
+## u11
+ > shoulder press 30 kg => Saved: workout tracker: shoulder press, weight 30 kg || R 
+ > nah lbs => Changed: shoulder press, weight 30 kg to shoulder press, weight 30 lb || R 
+   = record, workout tracker: exercise shoulder press, weight 30 lb
+## u12
+ > weight 79.5 => Saved: body measurements: weight 79.5 lb || R 
+ > that was kilos => Changed: weight 79.5 lb to weight 79.5 kg || R 
+   = record, body measurements: weight 79.5 kg
+## u13
+ > swam 900 m => Saved: workout tracker: swimming, distance 900 m, 900 m || R 
+ > sorry yards => The note now says 900 yards, but the structured distance still shows 900 m. / Changed: swimming, distance 900 m, 900 m to swimming, distance 900 m, Distance: 900 yards || R 
+   = record, workout tracker: exercise swimming, notes Distance: 900 yards, distance 900 m
+## u14
+ > the suitcase weighs 21 kg => Saved: lifestyle: suitcase weighs 21 kg, the suitcase weighs 21 kg || R 
+ > pounds not kilos => Changed: suitcase weighs 21 kg to suitcase weighs 21 lb || R 
+   = record, life: suitcase weighs 21 lb, the suitcase weighs 21 lb
+## u20
+ > deadlift 100 kg for 5 => Saved: workout tracker: deadlift, reps 5, weight 100 kg || R 
+ > oops, pounds => Changed: deadlift, reps 5, weight 100 kg to deadlift, reps 5, weight 100 lb || R 
+   = record, workout tracker: exercise deadlift, reps 5, weight 100 lb
+## u21
+ > shoulder press 30 kg => Saved: workout tracker: shoulder press, weight 30 kg || R 
+ > nah lbs => Changed: shoulder press, weight 30 kg to shoulder press, weight 30 lb || R 
+   = record, workout tracker: exercise shoulder press, weight 30 lb
+## u22
+ > weight 79.5 => Saved: body measurements: weight 79.5 lb || R 
+ > that was kilos => Changed: weight 79.5 lb to weight 79.5 kg || R 
+   = record, body measurements: weight 79.5 kg
+## u23
+ > swam 900 m => Saved: workout tracker: swimming, distance 900 m, 900 m || R 
+ > sorry yards => Changed: swimming, distance 900 m, 900 m to swimming, distance 900 m, distance 900 yd / Take back workout tracker: swimming, distance 900 m, distance 900 yd (2027-01-08)? Reply yes || R 
+   = record, workout tracker: exercise swimming, notes distance 900 yd, distance 900 m
+## u24
+ > the suitcase weighs 21 kg => Saved: lifestyle: suitcase weight, The suitcase weighs 21 kg || R 
+ > pounds not kilos => Changed: suitcase weight, The suitcase weighs 21 kg to suitcase weight, The suitcase weighs 21 lb || R 
+   = record, life: suitcase weight, The suitcase weighs 21 lb
+---- with yards
+## u10
+ > swam 900 m => Saved: workout tracker: swimming, distance 900 m || R 
+ > sorry yards => Changed: swimming, distance 900 m to swimming, distance 900 yd || R 
+   = record, workout tracker: exercise swimming, distance 900 yd
+## u11
+ > swam 800 yards => Saved: workout tracker: swimming, distance 800 yd || R 
+   = record, workout tracker: exercise swimming, distance 800 yd
+## u12
+ > ran 6 km => Saved: workout tracker: running, distance 6 km || R 
+ > i mean miles => Changed: running, distance 6 km to running, distance 6 mi || R 
+   = record, workout tracker: exercise running, distance 6 mi
+## u13
+ > bench 60 kg for 8 => Saved: workout tracker: bench, reps 8, weight 60 kg || R 
+ > lbs => Changed: bench, reps 8, weight 60 kg to bench, reps 8, weight 60 lb || R 
+   = record, workout tracker: exercise bench, reps 8, weight 60 lb
+## u14
+ > waist 34 in => Saved: body measurements: waist 34 in || R 
+ > no wait cm, and its 86 => Changed: waist 34 in to waist 34 cm / Changed: waist 34 cm to waist 86 cm || R 
+   = record, body measurements: waist 86 cm
+## u20
+ > swam 900 m => Saved: workout tracker: swimming, distance 900 m || R 
+ > sorry yards => Changed: swimming, distance 900 m to swimming, distance 900 yd || R 
+   = record, workout tracker: exercise swimming, distance 900 yd
+## u21
+ > swam 800 yards => Saved: workout tracker: swam, distance 800 yd || R 
+   = record, workout tracker: exercise swam, distance 800 yd
+## u22
+ > ran 6 km => Saved: workout tracker: running, distance 6 km || R 
+ > i mean miles => Changed: running, distance 6 km to running, distance 6 mi || R 
+   = record, workout tracker: exercise running, distance 6 mi
+## u23
+ > bench 60 kg for 8 => Saved: workout tracker: bench press, reps 8, weight 60 kg || R 
+ > lbs => Changed: bench press, reps 8, weight 60 kg to bench press, reps 8, weight 60 lb || R 
+   = record, workout tracker: exercise bench press, reps 8, weight 60 lb
+## u24
+ > waist 34 in => Saved: body measurements: waist 34 in || R 
+ > no wait cm, and its 86 => Changed: waist 34 in to waist 34 cm / Changed: waist 34 cm to waist 86 cm || R 
+   = record, body measurements: waist 86 cm

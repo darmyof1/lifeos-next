@@ -6,13 +6,13 @@ import path from "node:path";
 import http from "node:http";
 import { spawn } from "node:child_process";
 import "./helpers.mjs";   // noon at night
+import { fakeModel } from "./helpers.mjs";
 import { readState, instructions, toolDefs } from "../agent.mjs";
 
 const AGENT = new URL("../agent.mjs", import.meta.url).pathname;
 const mkHome = () => { const home = fs.mkdtempSync(path.join(os.tmpdir(), "c-test-")); for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.mkdirSync(path.join(home, "workspaces", a, "state"), { recursive: true });
   fs.writeFileSync(path.join(home, "workspaces", "cfo", "state", "budget.md"), "# budget\n"); fs.writeFileSync(path.join(home, "workspaces", "clo", "state", "lifestyle.md"), "# lifestyle\n"); fs.writeFileSync(path.join(home, "workspaces", "clo", "state", "topics.md"), "# topics\n"); return home; };
 // a fake model server: `script` is a list of responses, one per call; a number is an HTTP error status
-const fakeModel = (script) => new Promise((res) => { let n = 0; const calls = []; const srv = http.createServer((req, rsp) => { let b = ""; req.on("data", (d) => (b += d)); req.on("end", () => { calls.push(JSON.parse(b)); const x = script[Math.min(n++, script.length - 1)]; if (typeof x === "number") { rsp.writeHead(x); rsp.end("{}"); } else { rsp.writeHead(200, { "content-type": "application/json" }); rsp.end(JSON.stringify(x)); } }); }); srv.listen(0, () => res({ url: `http://127.0.0.1:${srv.address().port}`, calls, close: () => srv.close() })); });
 const usage = { input_tokens: 1000, output_tokens: 100, input_tokens_details: { cached_tokens: 500 } };
 const say = (text) => ({ id: "r" + Math.random(), output: [{ type: "message", content: [{ type: "output_text", text }] }], usage });
 const callsOf = (...c) => ({ id: "r" + Math.random(), output: c.map((x, i) => ({ type: "function_call", call_id: "c" + i + Math.random(), name: x[0], arguments: JSON.stringify(x[1]) })), usage });
@@ -78,7 +78,7 @@ test("C-10 every turn carries the date line: the model sees it in the CEO's mess
   assert.match(last(m.calls[1]), /^Now: Monday 2026-12-28 21:00/);
 });
 test("69-1 the price follows the model, also what is written to the cache; the model and its effort can be set; a model without a price is refused before any call", async () => {
-  const go = async (env) => { const home = mkHome(), m = await fakeModel([{ ...say("Fine."), usage: { input_tokens: 1000, output_tokens: 100, input_tokens_details: { cached_tokens: 500, cache_write_tokens: 200 } } }]); let o = ""; await new Promise((r) => { const p = spawn(process.execPath, [AGENT, "--home", home, "--channel", "life", "--session", "d1", "--message-id", "m1"], { env: { ...process.env, OPENAI_API_KEY: "k", OPENAI_BASE_URL: m.url, C_BACKOFF_MS: "0", ...env } }); p.stdout.on("data", (d) => (o += d)); p.on("close", r); p.stdin.end("what is on my reading list?"); }); m.close(); return { calls: m.calls, r: o ? JSON.parse(o.trim().split("\n").pop()) : null }; };
+  const go = async (env) => { const home = mkHome(), m = await fakeModel([{ ...say("Fine."), usage: { input_tokens: 1000, output_tokens: 100, input_tokens_details: { cached_tokens: 500, cache_write_tokens: 200 } } }], { left: true }); let o = ""; await new Promise((r) => { const p = spawn(process.execPath, [AGENT, "--home", home, "--channel", "life", "--session", "d1", "--message-id", "m1"], { env: { ...process.env, OPENAI_API_KEY: "k", OPENAI_BASE_URL: m.url, C_BACKOFF_MS: "0", ...env } }); p.stdout.on("data", (d) => (o += d)); p.on("close", r); p.stdin.end("what is on my reading list?"); }); m.close(); return { calls: m.calls, r: o ? JSON.parse(o.trim().split("\n").pop()) : null }; };
   const cost = (p) => (300 * p[0] + 200 * p[3] + 500 * p[1] + 100 * p[2]) / 1e6, near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
   let x = await go({}); assert.equal(x.calls[0].model, "gpt-6-luna"); assert.equal(x.calls[0].reasoning, undefined); near(x.r.cost, x.calls.length * cost([0.1, 0.01, 0.5, 0.125]));
   x = await go({ C_MODEL: "gpt-6.1-terra", C_EFFORT: "high" }); assert.equal(x.calls[0].model, "gpt-6.1-terra"); assert.deepEqual(x.calls[0].reasoning, { effort: "high" }); near(x.r.cost, x.calls.length * cost([1, 0.05, 5, 1.25])); x = await go({ C_MODEL: "gpt-6.2-sol" }); near(x.r.cost, x.calls.length * cost([2, 0.1, 10, 2.5]));

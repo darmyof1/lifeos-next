@@ -6,15 +6,16 @@ import path from "node:path";
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { fakeSlack, CEO } from "./fakeslack.mjs";
+import { leftAsked } from "./helpers.mjs";
 
 const SERVICE = new URL("../service.mjs", import.meta.url).pathname;
 const usage = { input_tokens: 1000, output_tokens: 100 };
-export const textOf = (body) => [...body.input].reverse().find((x) => x.role === "user").content.split("\n").slice(2).join("\n").split("\n(The program: ")[0];   // his words, without the note about his last messages
+export const textOf = (body) => [...body.input].reverse().find((x) => x.role === "user" && !x.content.startsWith("(The program, not him")).content.split("\n").slice(2).join("\n").split("\n(The program: ")[0];   // his words, without the note about his last messages
 // The fake model: "bought <item> <amount>" is published as a purchase, then it answers OK. "slow" waits, "boom" fails, "which?" asks back.
 export async function fakeModel() {
   const m = { calls: [], delay: 0 };
   const srv = http.createServer((req, res) => { let b = ""; req.on("data", (d) => (b += d)); req.on("end", async () => {
-    const body = JSON.parse(b); m.calls.push(body); const text = textOf(body); const done = body.input.some((x) => x.type === "function_call_output" && body.input.indexOf(x) > body.input.findLastIndex((y) => y.role === "user"));
+    const body = JSON.parse(b), left = leftAsked(body); if (left) body.input.pop(); else m.calls.push(body); const text = textOf(body); const done = body.input.some((x) => x.type === "function_call_output" && body.input.indexOf(x) > body.input.findLastIndex((y) => y.role === "user"));
     if (/boom/.test(text)) { res.writeHead(500); return res.end("{}"); }
     const buys = [...text.matchAll(/bought (test-\w+) (\d+)/g)];
     let output;

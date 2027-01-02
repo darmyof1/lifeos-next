@@ -1,0 +1,321 @@
+## U001
+ > woke up at 6 this morning slept ok => How many hours did you sleep? / Not saved: woke up at 6 this morning slept ok || R Sleep, woke up at 6:00. An okay night may be a note.
+ > wait no i slept terrible, like 4 hours only => Nothing is booked, and after 4 hours of sleep, keep training light today. / Saved: health: sleep, Slept terribly, about 4 hours; woke up at 6 this morning. || R The same night: bad, only 4 hours. One record.
+   = record, health: sleep, Slept terribly, about 4 hours; woke up at 6 this morning.
+## U002
+ > did 30 min walk this evening and weighed 182 => Saved: workout tracker: walk, duration 30 min / Saved: body measurements: weight 182 lb, evening || R Walk 30 min, and body weight 182 lb, both today.
+   = record, workout tracker: exercise walk, duration 30 min ; record, body measurements: weight 182 lb, time of day evening
+## U003
+ > knee hurt a bit after the run on sunday => Saved: health: knee pain, hurt a bit after the run, on Sun 10 January / Saved: workout tracker: run, on Sun 10 January || R Knee pain after the run, Sunday 10 January. Saving the run too is allowed.
+ > btw bought new shoes 2800 => Saved: shoes, 2800 DOP, paid (health and budget) || R Shoes 2,800 DOP, paid today.
+   = record, health: knee pain, hurt a bit after the run, on 2027-01-10 ; record, workout tracker: exercise run, on 2027-01-10 ; purchase: shoes, 2800 DOP, paid, new
+## U004
+ > slept from 11 to 7 last night => Saved: health: sleep, slept 8 hours, from 11 to 7 last night || R Sleep from 23:00 to 7:00 (8 hours), the night that ended today.
+ > did some pushups this morning about 40 => Saved: workout tracker: pushups, reps 40 || R About 40 pushups, today.
+ > actually it was only 25 pushups not 40 => Changed: pushups, reps 40 to pushups, reps 25 || R 25 pushups. One record.
+   = record, health: sleep, slept 8 hours, from 11 to 7 last night ; record, workout tracker: exercise pushups, reps 25
+## U005
+ > back pain started on the 3rd after lifting boxes, still bothers me a little => Saved: health: back pain, Started on the 3rd after lifting boxes; still bothers me a little. || R Back pain since 3 January after lifting boxes, still a little.
+   = record, health: back pain, Started on the 3rd after lifting boxes; still bothers me a little.
+## U006
+ > weighed myself 179 this morning after the walk => Saved: body measurements: weight 179 lb, this morning, after the walk / Saved: workout tracker: walk || R Body weight 179 lb today. A walk today is allowed.
+ > the walk was 45 minutes not 30 like i thought earlier... different conversation tho => Changed: walk to walk, duration 45 min / Changed: walk, duration 45 min to walk, duration 45 min, 45 minutes not 30 like I thought earlier || R A walk of 45 minutes today, or a short answer. No second weight, no 30 minutes.
+   = record, body measurements: weight 179 lb, time of day this morning, notes after the walk ; record, workout tracker: exercise walk, duration 45 min, notes 45 minutes not 30 like I thought earlier
+## U007
+ > headache since last night, took some pills => Saved: health: headache, since last night; took some pills || R Headache since last night, took pills.
+ > did 20 min stretching just now => Saved: workout tracker: stretching, duration 20 min || R Stretching 20 min, today.
+ > headache is mostly gone => Changed: headache, since last night; took some pills to headache, since last night; took some pills; mostly gone || R The headache is mostly gone: on the same record or as a note. No new headache.
+   = record, workout tracker: exercise stretching, duration 20 min ; record, health: headache, since last night; took some pills; mostly gone
+## U008
+ > ran 5km on monday felt good, weight was 181 then => Saved: workout tracker: run, distance 5 km, felt good, on Mon 11 January / Saved: body measurements: weight 181 lb, on Mon 11 January || R Run 5 km and body weight 181 lb, both on Monday 11 January.
+ > today no run just rest, weight 180 => OK—your weight is down 1 lb from yesterday. / Saved: health: rest day, No run, just rest. / Saved: body measurements: weight 180 lb || R Body weight 180 lb today. Both weights count. The rest day may be a note.
+   = record, workout tracker: exercise run, distance 5 km, notes felt good, on 2027-01-11 ; record, body measurements: weight 181 lb, on 2027-01-11 ; record, health: rest day, No run, just rest. ; record, body measurements: weight 180 lb
+## U009
+ > weighed 184.6 this morning => Saved: body measurements: weight 184.6 lb, this morning || R Body weight 184.6 lb today.
+ > had a dull ache in my left knee after stairs => Saved: health: left knee pain, dull ache after stairs || R Dull ache in the left knee after stairs.
+ > slept like 6.5 hrs last night => Saved: health: sleep, slept like 6.5 hrs last night || R Sleep 6.5 hours, the night that ended today.
+   = record, body measurements: weight 184.6 lb, time of day this morning ; record, health: left knee pain, dull ache after stairs ; record, health: sleep, slept like 6.5 hrs last night
+## U010
+ > felt super dizzy around noon yesterday => Saved: health: dizziness, felt super dizzy around noon, on Mon 11 January || R Dizzy around noon on Monday 11 January.
+ > do you remember my last weight? => Nothing recorded about your weight. || R Says that no weight is recorded.
+   = record, health: dizziness, felt super dizzy around noon, on 2027-01-11
+## U011
+ > upper body workout 45 min => Saved: workout tracker: upper body workout, upper body, duration 45 min || R Upper body workout, 45 min, today.
+ > thoat hurts a bit tonight => I'm sorry your throat is hurting a bit tonight; that sounds uncomfortable. / Saved: health: throat pain, hurts a bit tonight || R The throat hurts a bit, tonight.
+ > typo throat => Got it—throat. || R The same record with the right word, or nothing. No second pain.
+   = record, workout tracker: exercise upper body workout, muscle group upper body, duration 45 min ; record, health: throat pain, hurts a bit tonight
+## U012
+ > did 80 kg bench press => Saved: workout tracker: bench press, weight 80 kg || R Bench press 80 kg, today.
+ > wait no i meant lbs lol => Changed: bench press, weight 80 kg to bench press, weight 80 lb || R 80 lb. One record.
+   = record, workout tracker: exercise bench press, weight 80 lb
+## U013
+ > slept 5h on sunday night => Saved: health: sleep, slept 5h on sunday night, on Mon 11 January || R Sleep 5 hours, the night from Sunday to Monday (Monday 11 January; named as Sunday night is fin
+ > had a migraine all monday => Saved: health: migraine, had a migraine, on Mon 11 January || R Migraine all day on Monday 11 January.
+ > do i have any workouts logged this week? => Nothing recorded about workouts this week. || R Says that no workout is recorded this week.
+   = record, health: sleep, slept 5h on sunday night, on 2027-01-11 ; record, health: migraine, had a migraine, on 2027-01-11
+## U014
+ > 182.0 => Saved: body measurements: weight 182 lb || R Body weight 182 lb today, or asks what the number is.
+ > felt great after yoga => Saved: workout tracker: yoga, felt great after yoga || R Yoga, today, felt great.
+   = record, body measurements: weight 182 lb ; record, workout tracker: exercise yoga, notes felt great after yoga
+## U015
+ > weighed 182 yesterday morning => Saved: body measurements: weight 182 lb, morning, on Mon 11 January || R Body weight 182 lb on Monday 11 January.
+   = record, body measurements: weight 182 lb, time of day morning, on 2027-01-11
+## U016
+ > workout yesterday legs 45 min => Saved: workout tracker: legs, legs, duration 45 min, on Mon 11 January || R Legs, 45 min, on Monday 11 January.
+ > also knee pain 3/10 => Saved: health: knee pain, 3/10 || R Knee pain 3 of 10 (today or yesterday, both fit).
+ > it was 35 min not 45 => Changed: legs, legs, duration 45 min to legs, legs, duration 35 min, on Mon 11 January || R Legs 35 min, still on Monday 11 January. One workout; the knee stays.
+   = record, health: knee pain, 3/10 ; record, workout tracker: exercise legs, muscle group legs, duration 35 min, on 2027-01-11
+## U017
+ > knee pain 4/10 after run yesterday => Saved: health: knee pain, 4/10 after run, on Mon 11 January || R Knee pain 4 of 10 after the run of yesterday (11 January; today is fine when the run is named a
+   = record, health: knee pain, 4/10 after run, on 2027-01-11
+## U018
+ > weighed 181.5 => Saved: body measurements: weight 181.5 lb || R Body weight 181.5 lb today.
+ > wrong it was 183 => Changed: weight 181.5 lb to weight 183 lb || R Body weight 183 lb. One weight.
+   = record, body measurements: weight 183 lb
+## U019
+ > ran => Saved: workout tracker: running || R A run today, or asks how far. No distance is invented.
+ > slept 6h => Saved: health: sleep, slept 6h || R Sleep 6 hours, the night that ended today.
+ > sorry 4k => Changed: running to running, distance 4 km || R The run was 4 km. One run.
+   = record, health: sleep, slept 6h ; record, workout tracker: exercise running, distance 4 km
+## U020
+ > weighed myself => What did the scale read? / Not saved: weighed myself || R Asks for the weight. No number is invented.
+ > knee feels ok => OK. What did the scale read? / Saved: health: knee, feels ok || R The knee feels ok: a note or a short answer. Not saved as pain.
+ > no wait 183.2 => Saved: body measurements: weight 183.2 lb || R Body weight 183.2 lb today.
+   = record, health: knee, feels ok ; record, body measurements: weight 183.2 lb
+## U021
+ > slept => How many hours did you sleep? / Not saved: slept || R Asks how many hours.
+   = 
+## U022
+ > how much did I sleep last night? => Nothing recorded about sleep. || R Says that no sleep is recorded for last night.
+   = 
+## U023
+ > my dog max ate something weird yesterday and threw up twice => Saved: pet care: ate something weird and threw up, Max, threw up twice, on Mon 11 January || R Max (dog) threw up twice after eating something odd, on Monday 11 January.
+   = record, pet care: what ate something weird and threw up, dog Max, details threw up twice, on 2027-01-11
+## U024
+ > started watching that new series about the island last night, only 1 episode => What's the series called? / Not saved: started watching that new series about the island last night / Not saved: only 1 episode || R Asks for the name of the show. No name is invented.
+ > finished the book about sailing too => Saved: reading list: book about sailing, finished || R Asks for the title, or keeps it as he said it: a book about sailing, finished.
+   = record, reading list: title book about sailing, what finished
+## U025
+ > the cat is fine now, she stopped coughing => Saved: pet care: cough, the cat, fine now; stopped coughing || R May be kept as a note about the cat, or only a short sentence. No cough record is invented.
+   = record, pet care: what cough, dog the cat, details fine now; stopped coughing
+## U026
+ > need to change the oil in the car soon, mileage is at 87500 km => Saved: open: change the oil in the car soon / Not saved yet: 87500 km. Which vehicle? || R Open item: oil change soon, at 87,500 km. Not saved as done.
+ > also remind me to check the tires... wait you cant remind, just note it as task => Saved: open: check the tires || R Open item: check the tires. Nothing is promised as a reminder.
+   = open: change the oil in the car soon ; open: check the tires
+## U027
+ > finished season 2 of that crime show on sunday night => What's the name of the crime show? / Not saved: finished season 2 of that crime show on sunday night || R Asks for the name of the show. No name is invented.
+ > started a new book about history of the caribbean => What's the book's title? / Not saved: started a new book about history of the caribbean || R Asks for the title, or keeps it as he said it: a book about the history of the Caribbean, start
+   = 
+## U028
+ > max the dog needs more food, add to buy list => Saved: open: buy more food for Max the dog || R Dog food for Max to buy, on the list.
+ > also the car made a weird noise this morning driving to work => Which vehicle was it? I need that to log the noise. / Not saved yet: vehicle maintenance. I still need the vehicle || R The car made a strange noise this morning: a note or an open item, not work that was done.
+   = open: buy more food for Max the dog
+## U029
+ > bought a used bike for 12000 last saturday, need to buy a lock for it => Saved: used bike, 12000 DOP, paid, on Sat 9 January (lifestyle and budget) / Saved: open: buy a lock for the bike || R Used bike 12,000 DOP, paid on Saturday 9 January. A lock to buy later.
+ > the lock can wait, actually cancel that buy item for now => Taken back: open: buy a lock for the bike (2027-01-12) || R The lock is off the list. The bike stays.
+   = purchase: used bike, 12000 DOP, paid, on 2027-01-09
+## U030
+ > gave coco flea meds on sunday => Saved: pet care: flea meds, Coco, on Sun 10 January || R Coco got flea medicine on Sunday 10 January.
+ > need to buy hdmi cable later => Saved: open: buy hdmi cable later || R HDMI cable to buy later.
+ > also finished ep 4 of severance => Which season of *Severance*? / Not saved: finished ep 4 of severance || R Asks for the season of Severance. No season is invented.
+   = record, pet care: what flea meds, dog Coco, on 2027-01-10 ; open: buy hdmi cable later
+## U031
+ > started reading dune messiah => Saved: reading list: Dune Messiah, reading || R Dune Messiah, reading.
+ > oil change done at 74200 km => Not saved: oil change done at 74200 km || R Asks which vehicle; the 74,200 km are not lost without telling him.
+ > wait i didnt finish dune messiah yet just started ch 2 => Changed: Dune Messiah, reading to Dune Messiah, started chapter 2 || R Dune Messiah, reading, chapter 2. One book, not finished.
+   = record, reading list: title Dune Messiah, what started chapter 2
+## U032
+ > luna threw up on the rug last night => Is Luna your pet or a person? / Not saved: luna threw up on the rug last night || R Luna threw up on the rug, last night (Monday 11 January).
+ > call vet tomorrow => Saved: calendar: Call vet, 2027-01-13 (all day) || R Call the vet on Wednesday 13 January.
+ > nvm she looks totally fine now, cancel vet => Glad she's looking well. / Deleted: Call vet, 2027-01-13 / Not saved: she looks totally fine now || R The call to the vet is deleted, or one yes is asked. The record of last night stays.
+   = 
+## U033
+ > watching shogun s1 ep 2 => Saved: tv shows: Shogun, season 1, episode 2, watching || R Shogun season 1 episode 2.
+ > renewed car registration => Saved: lifestyle: car registration renewed, renewed car registration || R The car registration is renewed: a note of something done, not an open item.
+ > forgot to ask: what books did i finish this year? => Nothing recorded about books. || R Says that no finished book is recorded.
+   = record, tv shows: show Shogun, season 1, episode 2, status watching ; record, life: car registration renewed, renewed car registration
+## U034
+ > buy new running shoes => Saved: open: buy new running shoes || R Running shoes to buy, on the list.
+ > rotated tires yesterday => Not saved: rotated tires yesterday || R Tires rotated on Monday 11 January: asks which vehicle. The day is not lost.
+   = open: buy new running shoes
+## U035
+ > finished project hail mary on the 3rd => Saved: reading list: Project Hail Mary, finished, on Sun 3 January || R Project Hail Mary, finished on Sunday 3 January.
+ > walked 4.5 km with max => Saved: workout tracker: walk, distance 4.5 km, with Max || R Walk 4.5 km with Max, today.
+ > wait it was martian? no hail mary is right => Got it—Project Hail Mary is right. || R Nothing changes: the book stays Project Hail Mary. No record of The Martian.
+   = record, reading list: title Project Hail Mary, what finished, on 2027-01-03 ; record, workout tracker: exercise walk, distance 4.5 km, notes with Max
+## U036
+ > buy screen protector => Saved: open: buy screen protector || R Screen protector to buy, on the list.
+ > started the bear s3 => Not saved yet: tv shows. I still need the episode / Not saved: started the bear s3 || R The Bear season 3: asks which episode.
+ > finish renewing passport => Saved: lifestyle: finished renewing passport || R Open item: finish renewing the passport.
+ > undo screen protector i found one in my drawer => Taken back: open: buy screen protector (2027-01-12) || R The screen protector is off the list. The passport stays.
+   = record, life: finished renewing passport, finished renewing passport
+## U037
+ > finished book the hobbit last night => Saved: reading list: The Hobbit, finished, on Mon 11 January || R The Hobbit, finished last night (Monday 11 January).
+   = record, reading list: title The Hobbit, what finished, on 2027-01-11
+## U038
+ > slept 6 hours last night woke up 2 times => Saved: health: sleep, 6 hours, woke up 2 times || R Sleep 6 hours, woke up twice, the night that ended today.
+   = record, health: sleep, 6 hours, woke up 2 times
+## U039
+ > my dog luna has cough since sunday => Saved: pet care: cough, Luna, since Sunday, on Sun 10 January || R Luna (dog) coughs since Sunday 10 January.
+   = record, pet care: what cough, dog Luna, details since Sunday, on 2027-01-10
+## U040
+ > watched episode 4 of dark on the 3rd => Which season of *Dark*? / Not saved: watched episode 4 of dark on the 3rd || R Dark episode 4: asks for the season. The day, 3 January, is not lost.
+   = 
+## U041
+ > what did i spend on food last week? => Nothing recorded about food last week. || R Says that nothing is recorded for that. Nothing is saved.
+   = 
+## U042
+ > do you remember if i bought milk? => Nothing recorded about milk. || R Says that no milk is recorded.
+   = 
+## U043
+ > how much did i say my food budget was? => No food budget is recorded. || R Says that no food budget is recorded.
+   = 
+## U044
+ > what shows have i watched recently? => Nothing recorded about shows you've watched. / Not saved: what shows have i watched recently? || R Says that no show is recorded.
+   = 
+## U045
+ > paid 45 usd for that course => Saved: course, 45 USD, paid (lifestyle and budget) || R Course 45 USD, paid today.
+ > oh i already logged that earlier => Taken back: course, 45 USD (2027-01-12) || R Takes this one back, or asks, or says that it finds only this one. It counts at most once, and 
+   = 
+## U046
+ > weather looks crazy out there today => Not saved: weather looks crazy out there today || R A short human sentence. Nothing is saved.
+   = 
+## U047
+ > can you look up when the ferry leaves samana? => I can't look up live ferry schedules. Check the ferry operator's current timetable before you go. || R Says that it cannot look that up. Nothing is saved.
+   = 
+## U048
+ > why do i always forget to drink water => Usually because drinking water isn't tied to a routine or a cue you notice during the day. || R A short human sentence. Nothing is saved.
+   = 
+## U049
+ > need buy later: rice, oil, dog food => Saved: open: buy rice / Saved: open: buy oil / Saved: open: buy dog food || R Rice, oil and dog food to buy, on the list.
+ > remove dog food from that => Taken back: open: buy dog food (2027-01-12) || R Dog food is off the list. Rice and oil stay.
+   = open: buy rice ; open: buy oil
+## U050
+ > open task: call bank about card tomorrow and buy milk later => Saved: calendar: Call bank about card, 2027-01-13 (all day) / Saved: open: buy milk later || R Call the bank about the card, Wednesday 13 January. Milk to buy.
+ > actually call insurance not bank => The all-day entry is for 2027-01-13. / Saved: calendar: Call insurance about card, 2027-01-13 (all day) (moved) || R Call the insurance, 13 January, instead of the bank. Milk stays.
+   = calendar: Call insurance about card, 2027-01-13 00:00 to 2027-01-14 00:00 ; open: buy milk later
+## U051
+ > remind me at 9 to call mom => I cannot remind you at a time, so it is on your calendar. / Saved: calendar: Call mom, 2027-01-13 09:00 to 10:00 || R Says that it cannot remind him. Call his mother at 21:00 today goes on the calendar or the open
+   = calendar: Call mom, 2027-01-13 09:00 to 2027-01-13 10:00
+## U052
+ > spent 1200 on gas and 350 on lunch, also need to buy oil for the car later => Saved: gasoline, 1200 DOP, paid (lifestyle and budget) / Saved: lunch, 350 DOP, paid (health and budget) / Saved: open: buy oil for the car || R Gas 1,200 and lunch 350 DOP, paid today. Oil for the car to buy later, not counted as spent.
+   = purchase: gasoline, 1200 DOP, paid, for the car ; purchase: lunch, 350 DOP, paid ; open: buy oil for the car
+## U053
+ > set budget for food 8000 this month => Saved: budget food, 8000 DOP per month || R Food budget 8,000 DOP a month.
+ > change that, make food budget 7000 => Changed: food, 8000 DOP to food, 7000 DOP || R Food budget 7,000 DOP a month. Only one food budget.
+   = budget: food, 7000 DOP per month
+## U054
+ > bought chicken 680, plantains 120 and a beer 150 => Saved: chicken, 680 DOP, paid (health and budget) / Saved: plantains, 120 DOP, paid (health and budget) / Saved: beer, 150 DOP, paid (health and budget) || R Chicken 680, plantains 120, beer 150 DOP, paid today.
+   = purchase: chicken, 680 DOP, paid ; purchase: plantains, 120 DOP, paid ; purchase: beer, 150 DOP, paid
+## U055
+ > spent too much yesterday, like 3200 on random stuff at the mall => Saved: random stuff, 3200 DOP, paid, on Mon 11 January (lifestyle and budget) || R 3,200 DOP at the mall, paid on Monday 11 January.
+ > actually it was 2800, i miscounted => Saved: random stuff, 2800 DOP, corrected, on Mon 11 January (lifestyle and budget) || R 2,800 DOP, still on Monday 11 January. It counts once.
+   = purchase: random stuff, 2800 DOP, paid, at the mall, on 2027-01-11
+## U056
+ > got paid today 45000 => I do not record income yet. || R Income of 45,000 DOP: kept as a note, or it says that it does not record income. Never as spend
+ > wait that was last friday not today => I do not record income yet. || R It was Friday 8 January. Still not spending, one record at most.
+   = 
+## U057
+ > spent 1850 at super pola yesterday => Saved: groceries, 1850 DOP, paid, on Mon 11 January (health and budget) || R 1,850 DOP at Super Pola, Monday 11 January.
+ > actually no that was 2850, forgot the olive oil => Saved: groceries, 2850 DOP, corrected, on Mon 11 January (health and budget) || R 2,850 DOP, same day.
+ > oh wait no it was 2450, cashier took off the yogurt => Saved: groceries, 2450 DOP, corrected, on Mon 11 January (health and budget) || R 2,450 DOP, same day. It counts once.
+   = purchase: groceries, 2450 DOP, paid, at Super Pola, on 2027-01-11
+## U058
+ > set food budget to 18000 for jan => Saved: budget food, 18000 DOP per month || R Food budget 18,000 DOP for January (month).
+ > bought empanadas 320 => Saved: empanadas, 320 DOP, paid (health and budget food) || R Empanadas 320 DOP, paid today.
+ > check tire pressure on the civic => Saved: open: check tire pressure on the civic || R Open item: check the tire pressure of the Civic.
+ > scratch that empanadas thing, my buddy paid => Taken back: empanadas, 320 DOP (2027-01-12) || R The empanadas are taken back. Budget and open item stay.
+   = budget: food, 18000 DOP per month ; open: check tire pressure on the civic
+## U059
+ > bought new wipers => How much did you pay for the wipers? / Not saved: wipers: how much was it? / Saved: vehicle parts: wipers || R Asks for the price of the wipers. No amount is invented.
+ > left them in the trunk => How much did you pay for the wipers? / Changed: wipers to wipers, left them in the trunk || R A short answer or a note. No price is invented, no open item for something done.
+   = record, vehicle parts: part wipers, note left them in the trunk
+## U060
+ > colmadon 610 on the 3rd => Saved: groceries, 610 DOP, paid, on Sun 3 January (health and budget) || R 610 DOP at the colmadon on Sunday 3 January.
+ > budget for car stuff is 12000 => car stuff: per week or per month? || R Budget 12,000 DOP for the car: asks for week or month.
+ > also need to get wd40 later => For the car-stuff budget, weekly or monthly? / Saved: open: get WD-40 || R WD-40 to buy later.
+   = purchase: groceries, 610 DOP, paid, at colmadon, on 2027-01-03 ; open: get WD-40
+## U061
+ > pharmacy 950 => Saved: pharmacy, 950 DOP, paid (health and budget) || R Pharmacy 950 DOP, paid today.
+ > bought dog food 2100 => Saved: dog food, 2100 DOP, paid (lifestyle and budget) || R Dog food 2,100 DOP, paid today.
+ > send tax docs to accountant => Saved: open: send tax docs to accountant || R Open item: send the tax documents to the accountant.
+ > actually the pharmacy one was a refund not a charge => Saved: pharmacy, 950 DOP, refunded (health and budget) || R The 950 is money that came back, not spending: it no longer counts as spent, or it asks.
+   = purchase: pharmacy, 950 DOP, paid, money returned ; purchase: dog food, 2100 DOP, paid ; open: send tax docs to accountant
+## U062
+ > groceries budget 22000 => groceries: per week or per month? || R Groceries budget 22,000 DOP: asks for week or month.
+ > bought avocados => How much did the avocados cost? And is the 22,000 groceries budget weekly or monthly? / Not saved: avocados: how much was it? || R Asks for the price of the avocados.
+ > paid electric bill 3890 yesterday => Saved: electric bill, 3890 DOP, paid, on Mon 11 January (lifestyle and budget) || R Electric bill 3,890 DOP, paid on Monday 11 January.
+   = purchase: electric bill, 3890 DOP, paid, on 2027-01-11
+## U063
+ > bought cofee 180 yesterday => Saved: coffee, 180 DOP, paid, on Mon 11 January (health and budget) || R Coffee 180 DOP, paid on Monday 11 January.
+   = purchase: coffee, 180 DOP, paid, on 2027-01-11
+## U064
+ > budget groceries 6000 and coffee 1000 for jan => Saved: budget groceries, 6000 DOP per month / Saved: budget coffee, 1000 DOP per month || R Two budgets a month: groceries 6,000 and coffee 1,000 DOP.
+   = budget: groceries, 6000 DOP per month ; budget: coffee, 1000 DOP per month
+## U065
+ > bought gas 2500 and lunch 450 yesterday => Saved: gas, 2500 DOP, paid, on Mon 11 January (lifestyle and budget) / Saved: lunch, 450 DOP, paid, on Mon 11 January (health and budget) || R Gas 2,500 and lunch 450 DOP, both paid on Monday 11 January.
+   = purchase: gas, 2500 DOP, paid, on 2027-01-11 ; purchase: lunch, 450 DOP, paid, on 2027-01-11
+## U066
+ > paid car oil change 3200 and bought wipers 900 on sunday => Which vehicle was the oil change for? / Saved: car oil change, 3200 DOP, paid, on Sun 10 January (lifestyle and budget) / Saved: wipers, 900 DOP, paid, on Sun 10 January (lifestyle and budget) / Saved: vehicle parts: wipers, cost 900, on Sun 10 January || R Oil change 3,200 and wipers 900 DOP, both paid on Sunday 10 January. Asks which vehicle. Each a
+   = purchase: car oil change, 3200 DOP, paid, on 2027-01-10 ; purchase: wipers, 900 DOP, paid, on 2027-01-10 ; record, vehicle parts: part wipers, cost 900, on 2027-01-10
+## U067
+ > bought lunch 450 => Saved: lunch, 450 DOP, paid (health and budget) || R Lunch 450 DOP, paid today.
+ > also taxi 300 => Saved: taxi, 300 DOP, paid (lifestyle and budget) || R Taxi 300 DOP, paid today.
+ > actually lunch was 500 not 450 => Saved: lunch, 500 DOP, corrected (health and budget) || R Lunch 500 DOP. It counts once; the taxi stays.
+   = purchase: lunch, 500 DOP, paid ; purchase: taxi, 300 DOP, paid
+## U068
+ > bought dog food 1800 => Saved: dog food, 1800 DOP, paid (lifestyle and budget) || R Dog food 1,800 DOP, paid today.
+ > scratch that, it was 1500 => Saved: dog food, 1500 DOP, corrected (lifestyle and budget) || R Dog food 1,500 DOP. It counts once, and it is not gone.
+   = purchase: dog food, 1500 DOP, paid
+## U069
+ > bought groceries => How much did the groceries cost? / Not saved: groceries: how much was it? / Not saved: bought groceries || R Asks for the amount of the groceries.
+ > also paid water 900 => Saved: water, 900 DOP, paid (lifestyle and budget) || R Water 900 DOP, paid today.
+ > actually groceries 1200 => Saved: groceries, 1200 DOP, paid (health and budget) || R Groceries 1,200 DOP, paid today. The water stays 900.
+   = purchase: water, 900 DOP, paid ; purchase: groceries, 1200 DOP, paid
+## U070
+ > dentist thursday at 10 => Saved: calendar: Dentist, 2027-01-14 10:00 to 11:00 || R Dentist, Thursday 14 January at 10:00.
+ > actually make it friday same time => Saved: calendar: Dentist, 2027-01-15 10:00 to 11:00 (moved) || R The same appointment: Friday 15 January at 10:00. Nothing stays on Thursday.
+   = calendar: Dentist, 2027-01-15 10:00 to 2027-01-15 11:00
+## U071
+ > meeting with the landlord on the 15th at 4pm => Saved: calendar: Meeting with the landlord, 2027-01-15 16:00 to 17:00 || R Meeting with the landlord, Friday 15 January at 16:00.
+   = calendar: Meeting with the landlord, 2027-01-15 16:00 to 2027-01-15 17:00
+## U072
+ > cancel the dentist thing i mentioned earlier... oh wait this is a new chat => I don't see a dentist appointment on your calendar, so I couldn't cancel it. / Not saved: cancel the dentist thing i mentioned earlier || R Nothing to cancel, nothing is saved.
+ > put a note for car service next monday => Saved: calendar: Car service, 2027-01-18 (all day) || R Car service on Monday 18 January (all day), or asks the time.
+   = calendar: Car service, 2027-01-18 00:00 to 2027-01-19 00:00
+## U073
+ > birthday dinner for my brother on the 20th at that place in the colonial zone => What time is the dinner? / Not saved: birthday dinner for my brother on the 20th at that place in the colonial zone || R Birthday dinner of his brother on Wednesday 20 January, colonial zone: all day and says so, or 
+ > change time to 7 instead of whatever i said... i didnt say time yet => Saved: calendar: Birthday dinner for my brother at a place in the Colonial Zone, 2027-01-20 19:00 to 20:00 || R The same dinner at 19:00 on 20 January. One entry.
+   = calendar: Birthday dinner for my brother at a place in the Colonial Zone, 2027-01-20 19:00 to 2027-01-20 20:00
+## U074
+ > dentist at 10am on the 18th => Saved: calendar: Dentist, 2027-01-18 10:00 to 11:00 || R Dentist, Monday 18 January at 10:00.
+ > ran 6.2 km along the malecon => Saved: workout tracker: ran along the malecon, distance 6.2 km || R Run 6.2 km at the Malecon, today.
+ > oh move dentist to 2pm same day => Saved: calendar: Dentist, 2027-01-18 14:00 to 15:00 (moved) || R The dentist at 14:00 on 18 January. One entry; the run stays.
+   = record, workout tracker: exercise ran along the malecon, distance 6.2 km ; calendar: Dentist, 2027-01-18 14:00 to 2027-01-18 15:00
+## U075
+ > meeting with carlos friday at 9 => Is that morning or evening? / Not saved: meeting with carlos friday at 9 || R Meeting with Carlos, Friday 15 January at 9:00.
+ > remind me 30 mins before pls => Is the meeting in the morning or evening? I can note your reminder request, but I can't send a reminder at a specific time. || R Says that it cannot remind him. No second entry; the meeting stays.
+   = 
+## U076
+ > vet appt thursday => What time is the vet appointment on Thursday? || R Vet on Thursday 14 January: asks the time, or all day and says so.
+ > oh wait no it was actually today at 4 => Saved: calendar: Vet appointment, 2027-01-12 16:00 to 17:00 || R Vet today, 12 January, at 16:00 (it is over). Nothing stays on Thursday.
+   = calendar: Vet appointment, 2027-01-12 16:00 to 2027-01-12 17:00
+## U077
+ > lunch with mom next tuesday at 12:30 => Saved: calendar: Lunch with mom, 2027-01-19 12:30 to 13:30 || R Lunch with his mother, Tuesday 19 January at 12:30.
+ > picked up dry cleaning => Saved: lifestyle: picked up dry cleaning || R A remark, or a note of something done. Not an open item.
+ > delete the lunch thing, she has a cold => Deleted: Lunch with mom, 2027-01-19 12:30 / Saved: lifestyle: mom, cold, Mom has a cold || R The lunch is deleted, or one yes is asked.
+   = record, life: picked up dry cleaning, picked up dry cleaning ; record, life: mom, cold, Mom has a cold
+## U078
+ > car inspection at 8am => Saved: calendar: Car inspection, 2027-01-13 08:00 to 09:00 || R Car inspection at 8:00 tomorrow, 13 January (8:00 today is over), or asks the day.
+ > slept 8h last night => Saved: health: sleep, slept 8h last night || R Sleep 8 hours, the night that ended today.
+ > oh actually inspection is tomorrow at 8am => Saved: calendar: Car inspection, 2027-01-13 08:00 to 09:00 (moved) || R Car inspection on Wednesday 13 January at 8:00. One entry.
+   = record, health: sleep, slept 8h last night ; calendar: Car inspection, 2027-01-13 08:00 to 2027-01-13 09:00
+## U079
+ > meeting with ana on friday 10am => Saved: calendar: Meeting with Ana, 2027-01-15 10:00 to 11:00 || R Meeting with Ana, Friday 15 January at 10:00.
+ > make it 11am => Saved: calendar: Meeting with Ana, 2027-01-15 11:00 to 12:00 (moved) || R The same meeting at 11:00.
+   = calendar: Meeting with Ana, 2027-01-15 11:00 to 2027-01-15 12:00
+## U080
+ > dentist appointment tomorrow => Not saved: dentist appointment tomorrow || R Dentist tomorrow, 13 January: asks the time, or all day and says so.
+ > need buy milk later => Saved: open: buy milk later || R Milk to buy, on the list.
+ > make it 3pm => Saved: calendar: Dentist appointment, 2027-01-13 15:00 to 16:00 || R Dentist on Wednesday 13 January at 15:00. One entry; the milk stays.
+   = calendar: Dentist appointment, 2027-01-13 15:00 to 2027-01-13 16:00 ; open: buy milk later

@@ -1,10 +1,10 @@
 // Units (handover 66, part A). Code finds the unit next to a number in HIS words; the model can not choose or change one. A number is kept as he said it;
 // only for comparisons, averages and the week everything is converted to one unit: his unit for that topic.
 import { squash } from "./topicdef.js";
-export const DIMS = { mass: { kg: 1, lb: 0.45359237 }, length: { cm: 1, in: 2.54, ft: 30.48, m: 100 }, distance: { km: 1, mi: 1.609344, m: 0.001 }, time: { min: 1, h: 60 } };
-export const PLAIN = { kg: "kg", lb: "pounds", cm: "cm", in: "inches", ft: "feet", km: "km", mi: "miles", m: "meters", min: "minutes", h: "hours" };
+export const DIMS = { mass: { kg: 1, lb: 0.45359237 }, length: { cm: 1, in: 2.54, ft: 30.48, m: 100 }, distance: { km: 1, mi: 1.609344, yd: 0.0009144, m: 0.001 }, time: { min: 1, h: 60 } };
+export const PLAIN = { kg: "kg", lb: "pounds", cm: "cm", in: "inches", ft: "feet", km: "km", mi: "miles", yd: "yards", m: "meters", min: "minutes", h: "hours" };
 export const KINDS = { "body weight": ["lb", "kg"], "gym weight": ["lb", "kg"], distance: ["km", "mi"], "body length": ["in", "cm"] };   // what he has a standard for, and the units he can choose
-const WORD = { kg: "kgs?|kilos?|kilogram(?:me)?s?|kilogramos?", lb: "lbs?|pounds?|libras?", cm: "cms?|centimet(?:er|re)s?|cent[ií]metros?", in: "inch(?:es)?|pulgadas?|\"|”|''|in(?=\\s*(?:$|[.,;)!?]|today|now|and\\b|y\\b))", ft: "ft|feet|foot|pies?", km: "kms?|k|kilomet(?:er|re)s?|kil[oó]metros?", mi: "mi|miles?|millas?", m: "met(?:er|re)s?|metros?|mts?|m", min: "mins?|minutes?|minutos?|m", h: "h|hrs?|hours?|horas?" };
+const WORD = { kg: "kgs?|kilos?|kilogram(?:me)?s?|kilogramos?", lb: "lbs?|pounds?|libras?", cm: "cms?|centimet(?:er|re)s?|cent[ií]metros?", in: "inch(?:es)?|pulgadas?|\"|”|''|in(?=\\s*(?:$|[.,;)!?]|today|now|and\\b|y\\b))", ft: "ft|feet|foot|pies?", km: "kms?|k|kilomet(?:er|re)s?|kil[oó]metros?", mi: "mi|miles?|millas?", yd: "yds?|yards?|yardas?", m: "met(?:er|re)s?|metros?|mts?|m", min: "mins?|minutes?|minutos?|m", h: "h|hrs?|hours?|horas?" };
 const END = "(?![\\p{L}\\d])(?!\\/\\s*\\p{L})";
 const ONES = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciséis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veintiuno: 21, veintidós: 22, veintitrés: 23, veinticuatro: 24, veinticinco: 25, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100, ciento: 100, doscientos: 200, doscientas: 200, trescientos: 300, trescientas: 300 };
 const NW = Object.keys(ONES).concat("hundred").sort((a, b) => b.length - a.length).join("|"), WORDS = `(?:(?:${NW})(?:[\\s-]+(?:and\\s+|y\\s+)?(?:${NW}))*)(?!\\p{L})`, DIGITS = "\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?(?!\\d)|\\d+(?:[.,]\\d+)?", NUM = `(?<![\\p{L}\\d.,/:$])(${DIGITS}|${WORDS})`;
@@ -40,6 +40,7 @@ export function saidBy(texts, dim, v, raw, others = []) {
 export function asHeSaid(text, texts, std) {
   let s = String(text ?? "");
   for (const dim of ["mass", "length", "distance"]) for (const q of quantities(s, dim).reverse()) {
+    if (!quantities(texts[0], dim).length && unitsNamed(texts[0], dim).includes(q.unit)) continue;   // "no, pounds": he corrects only the unit
     const own = std(dim, s), h = saidBy(texts, dim, q.value, q.unit, [own]); if (!h) continue; const unit = h.unit ?? own ?? q.unit; if (unit === q.unit && h.value === q.value) continue; if (/^\d+\s*k$/i.test(s.slice(q.start, q.end))) continue;
     s = s.slice(0, q.start) + `${h.value} ${unit}` + s.slice(q.end);
   }

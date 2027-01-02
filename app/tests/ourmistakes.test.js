@@ -46,17 +46,17 @@ const DOUBT = { currency_doubt: true };
 test("70-2b his $850 for the iPhone: asked, nothing saved; his answer saves it; then pesos and other answers", async () => {
   for (const [a, want] of [["US dollars", "USD"], ["dollars", "USD"], ["pesos", "DOP"], ["USD please", "USD"], ["dollars, not pesos", "USD"], ["dominican pesos", "DOP"], ["it was in dollars", "USD"], ["euros", "EUR"]]) {
     const h = home_(); await send(h, "I purchase a new iphone 18 pro max.", [say("How much was it?")], { channel: "money" }); let r = await send(h, "$850", one(buy("iPhone 18 Pro Max", 850, { currency: "USD", ...DOUBT }), "Nice phone."), { channel: "money" });
-    assert.equal(r.reply, "850 pesos or US dollars?"); assert.equal(alive(h, "purchase.recorded").length, 0); r = await send(h, a, DOWN, { channel: "money" }); assert.match(r.reply, new RegExp(`^Saved: iPhone 18 Pro Max, 850 ${want}, paid`), a); assert.equal(r.models.length, 0); assert.equal(alive(h, "purchase.recorded").length, 1);
+    assert.equal(r.reply, "Not saved yet: 850 pesos or US dollars?"); assert.equal(alive(h, "purchase.recorded").length, 0); r = await send(h, a, DOWN, { channel: "money" }); assert.match(r.reply, new RegExp(`^Saved: iPhone 18 Pro Max, 850 ${want}, paid`), a); assert.equal(r.models.length, 0); assert.equal(alive(h, "purchase.recorded").length, 1);
   }
 });
 test("70-2b he corrects the amount before he answers: the new amount is asked, or saved when he says the currency", async () => {
-  const h = home_(); await send(h, "bought an iphone for $850", one(buy("iphone", 850, DOUBT)), { channel: "money" }); let r = await send(h, "sorry i meant to say 860", DOWN, { channel: "money" }); assert.equal(r.reply, "860 pesos or US dollars?"); r = await send(h, "dollars", DOWN, { channel: "money" }); assert.match(r.reply, /^Saved: iphone, 860 USD, paid/);
+  const h = home_(); await send(h, "bought an iphone for $850", one(buy("iphone", 850, DOUBT)), { channel: "money" }); let r = await send(h, "sorry i meant to say 860", DOWN, { channel: "money" }); assert.equal(r.reply, "Not saved yet: 860 pesos or US dollars?"); r = await send(h, "dollars", DOWN, { channel: "money" }); assert.match(r.reply, /^Saved: iphone, 860 USD, paid/);
   const k = home_(); await send(k, "bought an iphone for $850", one(buy("iphone", 850, DOUBT)), { channel: "money" }); r = await send(k, "sorry, 860 dollars", DOWN, { channel: "money" }); assert.match(r.reply, /^Saved: iphone, 860 USD, paid/); assert.equal(alive(k, "purchase.recorded").length, 1);
 });
 test("70-2b the last price of the same thing was in another currency: asked by code, also when the model has no doubt", async () => {
-  const h = home_(); await send(h, "paid 20 dollars for the vpn", one(buy("vpn", 20))); let r = await send(h, "paid 20 for the vpn", one(buy("vpn", 20))); assert.equal(r.reply, "20 pesos or US dollars?"); r = await send(h, "pesos"); assert.match(r.reply, /Saved: vpn, 20 DOP/);
+  const h = home_(); await send(h, "paid 20 dollars for the vpn", one(buy("vpn", 20))); let r = await send(h, "paid 20 for the vpn", one(buy("vpn", 20))); assert.equal(r.reply, "Not saved yet: 20 pesos or US dollars?"); r = await send(h, "pesos"); assert.match(r.reply, /Saved: vpn, 20 DOP/);
   r = await send(h, "paid $25 for the vpn", one(buy("vpn", 25, DOUBT))); assert.match(r.reply, /Saved: vpn, 25 DOP/, "the last one was in pesos: no doubt");
-  await send(h, "bought cheese for 9 euros", one(buy("cheese", 9, { owner: "cho" }))); r = await send(h, "bought cheese for 9", one(buy("cheese", 9, { owner: "cho" }))); assert.equal(r.reply, "9 pesos or euros?");
+  await send(h, "bought cheese for 9 euros", one(buy("cheese", 9, { owner: "cho" }))); r = await send(h, "bought cheese for 9", one(buy("cheese", 9, { owner: "cho" }))); assert.equal(r.reply, "Not saved yet: 9 pesos or euros?");
 });
 test("70-2b no question: he named the currency, or the model has no doubt; an answer about something else saves nothing", async () => {
   for (const t of ["bought an iphone for 850 dollars", "bought an iphone for RD$850", "bought an iphone, 850 pesos"]) { const h = home_(), r = await send(h, t, one(buy("iphone", 850, DOUBT)), { channel: "money" }); assert.match(r.reply, /^Saved: iphone, 850 (USD|DOP)/, t); }
@@ -107,7 +107,7 @@ test("70-6 remind me: one sentence that it cannot, and an open item that every c
   const h = home_(); let r = await send(h, "remind me to call the bank", one({ type: "record.logged", owner: "cos", item: "call the bank", reminder: true }), { channel: "inbox" }); assert.equal(r.reply, "I cannot remind you at a time, so it is on your open list.\nSaved: open: call the bank");
   const open = () => store_(h, (s, b) => b.read("coo", { view: "open" })).open_items ?? []; assert.deepEqual(open().map((x) => x.item), ["call the bank"]); assert.deepEqual(store_(h, (s, b) => b.read("coo", { view: "week" })).open.open_items, ["call the bank"]);
   r = await send(h, "what is open?", [callsOf(["bus_read", { view: "open" }]), say("Open: call the bank.")], { channel: "life" }); assert.match(r.reply, /call the bank/); const id = open()[0].event_id;
-  r = await send(h, "I called the bank", [callsOf(["bus_finish", { event_id: id, result: "called" }]), say("OK")]); assert.match(r.reply, /Done: call the bank/); assert.equal(open().length, 0);
+  r = await send(h, "I called the bank", [callsOf(["bus_finish", { event_id: id, result: "called", his_words: "I called the bank" }]), say("OK")]); assert.match(r.reply, /Done: call the bank/); assert.equal(open().length, 0);
   await send(h, "remind me to buy stamps", one({ type: "record.logged", owner: "cos", item: "buy stamps", reminder: true }), { channel: "inbox" }); r = await send(h, "undo that", one({ type: "record.takenback", follows: open()[0].event_id }), { channel: "inbox" }); assert.match(r.reply, /Taken back: open: buy stamps/); assert.equal(open().length, 0);
 });
 
@@ -155,6 +155,6 @@ test("70-10 a book first tried as a planned purchase, then saved as a book: no q
 });
 test("70-11 the currency is asked by code only, also when the model asks in its own way", async () => {
   const h = home_(); await send(h, "I purchase a new iphone 18 pro max.", [say("How much was it?")], { channel: "money" }); const ask = (amount) => pub({ type: "ceo.asked", question: "Was the iPhone price in DOP or USD?", options: ["DOP", "USD"], pending: { type: "purchase.recorded", item: "iPhone 18 Pro Max", status: "paid", amount, owner: "clo" } });
-  let r = await send(h, "$850", [callsOf(ask(850)), say("Was the $850 price in DOP or USD?")], { channel: "money" }); assert.equal(r.reply, "850 pesos or US dollars?"); assert.equal(alive(h, "ceo.asked").length + store_(h, (s) => s.search({ type: "ceo.asked", limit: 9 }).length), 0);
-  r = await send(h, "sorry i meant to say 860", DOWN, { channel: "money" }); assert.equal(r.reply, "860 pesos or US dollars?"); r = await send(h, "dollars", DOWN, { channel: "money" }); assert.match(r.reply, /^Saved: iPhone 18 Pro Max, 860 USD, paid/);
+  let r = await send(h, "$850", [callsOf(ask(850)), say("Was the $850 price in DOP or USD?")], { channel: "money" }); assert.equal(r.reply, "Not saved yet: 850 pesos or US dollars?"); assert.equal(alive(h, "ceo.asked").length + store_(h, (s) => s.search({ type: "ceo.asked", limit: 9 }).length), 0);
+  r = await send(h, "sorry i meant to say 860", DOWN, { channel: "money" }); assert.equal(r.reply, "Not saved yet: 860 pesos or US dollars?"); r = await send(h, "dollars", DOWN, { channel: "money" }); assert.match(r.reply, /^Saved: iPhone 18 Pro Max, 860 USD, paid/);
 });

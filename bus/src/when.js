@@ -55,6 +55,10 @@ export function dayMisfit(day, words, today, { early = false, sleep = false } = 
   if (named.length && !ok((d) => named.includes(weekday(d)))) return `${day} is a ${dayName(day)}`;
   if (/ (?:yesterday|ayer) /.test(w) && !/ (?:before yesterday|antes de ayer) /.test(w) && !ok((d) => d === addDays(today, -1)) && !(early && day === addDays(today, -2))) return `yesterday was ${dayName(addDays(today, -1))} ${addDays(today, -1)}`;
   if (/ (?:last night|anoche) /.test(w) && !sleep && day !== addDays(today, -1) && !(early && (day === today || day === addDays(today, -2)))) return `last night was ${dayName(addDays(today, -1))} ${addDays(today, -1)}`;   // only a sleep belongs to the morning after
+  if (sleep) {   // a sleep belongs to the day he woke up
+    if (/ (?:last night|anoche) /.test(w) && day !== today && !(early && day === addDays(today, -1))) return `a sleep of last night belongs to today, ${today}`;
+    if (named.length && / night /.test(w) && !/ (?:last night) /.test(w) && !named.includes(weekday(addDays(day, -1)))) return `a sleep belongs to the day he woke up, the day after that night: ${addDays(day, 1)}`;
+  }
   const nth = / (\d{1,2})(?:st|nd|rd|th) /.exec(w), month = new RegExp(` (?:(\\d{1,2}) (?:of )?)?${MON}(?: (\\d{1,2})(?!\\d))? `).exec(w), num = nth?.[1] ?? month?.[1] ?? month?.[3];
   if (num && !ok((d) => +d.slice(8) === +num)) return `${day} is not the ${num}`; if (month && !ok((d) => MONTHS[+d.slice(5, 7) - 1] === month[2].slice(0, 3))) return `${day} is not in that month`;
   return null;

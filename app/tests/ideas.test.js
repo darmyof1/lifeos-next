@@ -1,4 +1,5 @@
 import test from "node:test";
+import { leftAsked } from "./helpers.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -14,7 +15,7 @@ import { fits, plain } from "../ideas.mjs";
 // Handover 63, B4, B5, C, D. Invented data; the model is a script. The clock of a run is C_NOW for the words and Date.now for the store, so both are "today".
 process.env.C_BACKOFF_MS = "0,0,0"; process.env.OPENAI_API_KEY = "test-not-a-key";
 const APP = new URL("..", import.meta.url).pathname, ast = (days = 0) => new Date(Date.now() - 4 * 3600000 + days * 86400000).toISOString().slice(0, 10);
-let script = [], got = []; const srv = http.createServer((req, res) => { let b = ""; req.on("data", (d) => (b += d)); req.on("end", () => { got.push(JSON.parse(b)); const x = script[Math.min(got.length, script.length) - 1]; res.writeHead(typeof x === "number" ? x : 200, { "content-type": "application/json" }); res.end(typeof x === "number" ? "{}" : JSON.stringify(x)); }); });   // one fake model; every message brings its own answers
+let script = [], got = []; const srv = http.createServer((req, res) => { let b = ""; req.on("data", (d) => (b += d)); req.on("end", () => { const q_ = JSON.parse(b); if (got.length && leftAsked(q_)) { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify(script[Math.min(got.length, script.length) - 1])); } got.push(q_); const x = script[Math.min(got.length, script.length) - 1]; res.writeHead(typeof x === "number" ? x : 200, { "content-type": "application/json" }); res.end(typeof x === "number" ? "{}" : JSON.stringify(x)); }); });   // one fake model; every message brings its own answers
 await new Promise((r) => srv.listen(0, r)); process.env.OPENAI_BASE_URL = `http://127.0.0.1:${srv.address().port}`; test.after(() => { srv.close(); srv.closeAllConnections(); });
 const { handle } = await import("../agent.mjs"); let n = 0;
 const home = () => { const h = mkHome(); for (const o of ["cho", "cfo"]) fs.writeFileSync(path.join(h, "workspaces", o, "state", "topics.md"), "# topics\n"); execFileSync(process.execPath, [APP + "seed-topics.mjs", path.join(h, "workspaces")]); return h; };

@@ -1,0 +1,46 @@
+## x02
+ > to do: renew the passport => Saved: open: renew the passport || R open
+   = open: renew the passport
+## x03
+ > my cat Nube needs a bath next week => Saved: open: give my cat Nube a bath next week || R to do, not pet care
+   = open: give my cat Nube a bath next week
+## x05
+ > my ankle feels a bit odd today => Saved: health: ankle feels odd, feels a bit odd || R taken back
+ > dont write that down, just telling you => Taken back: health: ankle feels odd, feels a bit odd (2027-01-08) || R taken back
+   = 
+## x06
+ > is Tin Moon worth a second watch? saw it ages ago => I can't make a reliable rewatch call from the title alone. / Saved: lifestyle: saw Tin Moon ages ago, ages ago || R opinion, nothing
+   = record, life: saw Tin Moon ages ago, saw Tin Moon ages ago, ages ago
+## x07
+ > dentist wednesday => What time is the dentist appointment on Wednesday? / Not saved: dentist wednesday || R asks time and told
+   = 
+## x08
+ > ep 2 of Tin Moon and soap 90 => Which season was episode 2? / Saved: soap, 90 DOP, paid (lifestyle and budget) / Not saved: ep 2 of Tin Moon || R soap saved; Tin Moon told, season asked
+   = purchase: soap, 90 DOP, paid
+## x10
+ > task - email the accountant, and buy tape later => Saved: open: email the accountant / Saved: open: buy tape || R two open items
+   = open: email the accountant ; open: buy tape
+## x11
+ > my back was sore so i skipped the gym => Saved: health: back soreness, my back was sore / Saved: health: rest day, skipped the gym because my back was sore || R sore back; no workout
+   = record, health: back soreness, my back was sore ; record, health: rest day, skipped the gym because my back was sore
+## x12
+ > need to fix the sink => Saved: open: need to fix the sink || R stays open, then done
+ > watched ep 2 season 1 of Tin Moon => Saved: tv shows: Tin Moon, season 1, episode 2, watching || R stays open, then done
+ > fixed the sink => Done: need to fix the sink || R stays open, then done
+   = record, tv shows: show Tin Moon, season 1, episode 2, status watching
+## y1
+ > need to buy batteries => Saved: open: buy batteries || R paid
+ > got the batteries, 250 => Done: buy batteries / Changed: buy batteries to batteries, 250 DOP, paid || R paid
+   = purchase: batteries, 250 DOP, paid
+## y2
+ > need to buy a hose => Saved: open: buy a hose || R paid
+ > bought the hose, 640 => Done: buy a hose / Changed: buy a hose to hose, 640 DOP, paid || R paid
+   = purchase: hose, 640 DOP, paid
+## y3
+ > need to get new towels later => Saved: open: get new towels || R paid
+ > towels 900 => Changed: get new towels to towels, 900 DOP, planned || R paid
+   = purchase planned: towels, 900 DOP
+## y4
+ > need to buy a lamp => Saved: open: buy a lamp || R planned
+ > maybe spend 1500 on the lamp => Would you like me to save the lamp as a planned purchase for 1,500 DOP? / Not saved: maybe spend 1500 on the lamp || R planned
+   = open: buy a lamp

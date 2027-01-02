@@ -65,7 +65,7 @@ function typed(f, raw) {
   if (f.type === "date") return /^\d{4}-\d{2}-\d{2}$/.test(s) ? { value: s } : { error: `${f.name} must be a date YYYY-MM-DD` };
   return { value: s.slice(0, 300) };
 }
-const NOTE_FIELD = /^(notes?|comments)$/;
+const NOTE_FIELD = /^(notes?|comments|details)$/;
 const FILLER = new Set("a an the i my of for is was it at on in to and with this that s e watched watching watch did done logged recorded saved slept weighed measured today entry".split(" "));
 function onlyRepeats(def, data, noteField) {
   const words = (x) => String(x).toLowerCase().match(/[a-z]+|\d+(?:\.\d+)?/g) ?? [];
@@ -117,14 +117,16 @@ export function checkValues(def, values, note, message = null, words = null, tod
     for (const f of def.fields.filter((x) => (x.type === "number" || x.type === "integer") && data[x.name] === undefined)) {
       if (new RegExp(`\\b${f.name.replace(/[^a-z ]/gi, "")}\\b\\D{0,12}\\d`, "i").test(note)) errors.push(`"${f.name}" is in the note: give it as the field ${f.name} instead`);
     }
-    if (nf && data[nf.name] === undefined) data[nf.name] = String(note).trim().slice(0, 300);
+    const text = String(note).trim(), ws = (x) => squash(x), have = ws(Object.values(data).join(" ")), more = (text.toLowerCase().match(/[\p{L}\d]{3,}/gu) ?? []).filter((w) => !have.includes(ws(w)));   // his words that stand in no field yet: never dropped in silence (handover 78, C2)
+    if (nf && data[nf.name] === undefined) data[nf.name] = text.slice(0, 300); else if (nf && more.length) data[nf.name] = `${data[nf.name]}; ${text}`.slice(0, 300);
+    else if (!nf && more.length && message !== null) errors.push(`this list has no place for a note ("${text.slice(0, 80)}"): put his words into the field they belong to (${def.fields.filter((x) => x.type === "text").map((x) => x.name).join(", ")})`);
   }
   // "peso 80,5 kg" in the text field other is his weight: a number that counts (handover 66)
   if (typeof data.other === "string" && data.weight === undefined && def.fields.some((f) => f.name === "weight" && f.type === "number")) {
     const m = /^\s*(?:(?:i|my)\s+)?(?:weigh(?:s|ed|t)?|peso|pes[eé])(?:\s+(?:is|was|es|era))?\s*:?\s*(\d+(?:[.,]\d+)?)\s*([a-z]+)?\s*\.?\s*$/i.exec(data.other), u = m?.[2] ? unitOf(m[2], "mass") : null; if (m && (!m[2] || u)) { data.weight = Number(m[1].replace(",", ".")); if (u) units.weight = u; delete data.other; }
   }
   const given = () => Object.fromEntries(Object.entries(data).filter(([k]) => Object.keys(values ?? {}).some((x) => find(x)?.name === k)));
-  for (const f of def.fields) if (data[f.name] === undefined && f.default !== undefined) data[f.name] = f.default;
+  for (const f of def.fields) if (data[f.name] === undefined && f.default !== undefined) { if (message !== null && f.type === "text" && f.name !== "currency") errors.push(`"${f.name}" is not given: say it in his words (only when he named it for later: ${f.default})`); else data[f.name] = f.default; }   // code fills in no word that he did not say (handover 78, C2); pesos without a word is his own rule, and a show that he names is one he is watching (the list says so, and he reads it)
   // fix 6: the date is filled by code unless he gave one
   if (today && message !== null) for (const f of def.fields.filter((x) => squash(x.name) === "date")) if (data[f.name] === undefined) data[f.name] = today;
   // fix 8: a note that only repeats the values says nothing
