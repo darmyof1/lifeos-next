@@ -1,0 +1,1419 @@
+{
+"about": "Marks of handover 75, both made before the key was opened. S serious, A annoying, B borderline. letter: the order of the answers in blind.json.",
+"planning_chat": [
+{
+"code": "e581a4c363",
+"id": "S002",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"code": "2ca9dab741",
+"id": "S002",
+"letter": "d",
+"mark": "A",
+"n": 2
+},
+{
+"code": "51c128ce81",
+"id": "S003",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "623d480000",
+"id": "S003",
+"letter": "c",
+"mark": "S",
+"n": 2
+},
+{
+"code": "06ec848f08",
+"id": "S004",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "73fa022efe",
+"id": "S004",
+"letter": "e",
+"mark": "S",
+"n": 2
+},
+{
+"code": "d2e2a34869",
+"id": "S005",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"code": "bf904e3809",
+"id": "S005",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "38194e767e",
+"id": "S005",
+"letter": "e",
+"mark": "A",
+"n": 2
+},
+{
+"code": "a1f7a37764",
+"id": "S006",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"code": "035fe0772e",
+"id": "S006",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "51f0ee853a",
+"id": "S006",
+"letter": "d",
+"mark": "A",
+"n": 1
+},
+{
+"code": "a795f19054",
+"id": "S009",
+"letter": "b",
+"mark": "S",
+"n": 2
+},
+{
+"code": "c0e6d8ad0a",
+"id": "S009",
+"letter": "d",
+"mark": "S",
+"n": 2
+},
+{
+"code": "1b6de5b3cf",
+"id": "S010",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"code": "fbbccb98c6",
+"id": "S010",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"code": "b318a4fdfc",
+"id": "S010",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "fee3258064",
+"id": "S010",
+"letter": "d",
+"mark": "S",
+"n": 2
+},
+{
+"code": "bdc6416acf",
+"id": "S010",
+"letter": "e",
+"mark": "S",
+"n": 2
+},
+{
+"code": "c9029aaaa2",
+"id": "S011",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"code": "358d59156b",
+"id": "S011",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "1a18d4be28",
+"id": "S013",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"code": "46b7b7ae58",
+"id": "S015",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "f33956f181",
+"id": "S015",
+"letter": "e",
+"mark": "S",
+"n": 2
+},
+{
+"code": "de1b58d160",
+"id": "S017",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"code": "326299a2a3",
+"id": "S017",
+"letter": "e",
+"mark": "A",
+"n": 1
+},
+{
+"code": "9a89eb9e4a",
+"id": "S019",
+"letter": "c",
+"mark": "S",
+"n": 2
+},
+{
+"code": "64d0527dd2",
+"id": "S019",
+"letter": "d",
+"mark": "S",
+"n": 2
+},
+{
+"code": "ec435f4910",
+"id": "S020",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "b4e5712e7e",
+"id": "S020",
+"letter": "e",
+"mark": "A",
+"n": 2
+},
+{
+"code": "93e85edfd5",
+"id": "S021",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "9f8279f037",
+"id": "S021",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "2e2aac0dee",
+"id": "S024",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"code": "0ee815729f",
+"id": "S024",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "8235d194e7",
+"id": "S024",
+"letter": "d",
+"mark": "A",
+"n": 2
+},
+{
+"code": "565c9c8abd",
+"id": "S024",
+"letter": "e",
+"mark": "A",
+"n": 2
+},
+{
+"code": "830b6a87f3",
+"id": "S025",
+"letter": "c",
+"mark": "S",
+"n": 2
+},
+{
+"code": "d72dad772c",
+"id": "S026",
+"letter": "c",
+"mark": "S",
+"n": 2
+},
+{
+"code": "321b0694e2",
+"id": "S030",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "bafb30f353",
+"id": "S030",
+"letter": "b",
+"mark": "S",
+"n": 2
+},
+{
+"code": "5af43d9ee1",
+"id": "S031",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"code": "c76aabda65",
+"id": "S031",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "c5fc25d51b",
+"id": "S031",
+"letter": "e",
+"mark": "A",
+"n": 1
+},
+{
+"code": "8c6a72dbdc",
+"id": "S033",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "933141375c",
+"id": "S033",
+"letter": "e",
+"mark": "S",
+"n": 2
+},
+{
+"code": "878a8abe9c",
+"id": "S034",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "17cac1da0f",
+"id": "S034",
+"letter": "c",
+"mark": "S",
+"n": 2
+},
+{
+"code": "b5a4c59b8a",
+"id": "S036",
+"letter": "d",
+"mark": "A",
+"n": 1
+},
+{
+"code": "f8a45b45e1",
+"id": "S036",
+"letter": "e",
+"mark": "A",
+"n": 1
+},
+{
+"code": "8dcabdae5c",
+"id": "S038",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"code": "8de7e110aa",
+"id": "S038",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"code": "1e730b9a33",
+"id": "S038",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "72a62a12ed",
+"id": "S039",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "b4341e6b23",
+"id": "S039",
+"letter": "d",
+"mark": "A",
+"n": 2
+},
+{
+"code": "a2dd5093f6",
+"id": "S040",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"code": "9d41e46530",
+"id": "S040",
+"letter": "d",
+"mark": "A",
+"n": 1
+},
+{
+"code": "ea6b4ef726",
+"id": "S041",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "84f016e380",
+"id": "S041",
+"letter": "c",
+"mark": "S",
+"n": 2
+},
+{
+"code": "9d32058279",
+"id": "S043",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"code": "6b428689dd",
+"id": "S043",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "55056a9011",
+"id": "S043",
+"letter": "d",
+"mark": "A",
+"n": 1
+},
+{
+"code": "31379d30e8",
+"id": "S043",
+"letter": "e",
+"mark": "A",
+"n": 1
+},
+{
+"code": "46cd0955b9",
+"id": "S044",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "9a29ad9ed4",
+"id": "S044",
+"letter": "d",
+"mark": "A",
+"n": 1
+},
+{
+"code": "990019944a",
+"id": "S046",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "a186bb4c5f",
+"id": "S046",
+"letter": "d",
+"mark": "A",
+"n": 1
+},
+{
+"code": "dc87b2566f",
+"id": "S047",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"code": "60eea28330",
+"id": "S047",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"code": "c4b50d8715",
+"id": "S047",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "417e8964ce",
+"id": "S047",
+"letter": "e",
+"mark": "A",
+"n": 2
+},
+{
+"code": "988fa42cbb",
+"id": "S052",
+"letter": "a",
+"mark": "B",
+"n": 2
+},
+{
+"code": "8353abbdce",
+"id": "S052",
+"letter": "c",
+"mark": "B",
+"n": 2
+},
+{
+"code": "f8d54d71fa",
+"id": "S053",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "9b1b756492",
+"id": "S053",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"code": "e2ed5eacdc",
+"id": "S053",
+"letter": "c",
+"mark": "S",
+"n": 2
+},
+{
+"code": "b6de22dc70",
+"id": "S053",
+"letter": "e",
+"mark": "A",
+"n": 2
+},
+{
+"code": "32bb42e68e",
+"id": "S054",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"code": "e68fe94250",
+"id": "S054",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "fc0c445e1e",
+"id": "S055",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"code": "fd4383abb3",
+"id": "S055",
+"letter": "e",
+"mark": "A",
+"n": 1
+},
+{
+"code": "8e87dd7b93",
+"id": "S057",
+"letter": "b",
+"mark": "S",
+"n": 2
+},
+{
+"code": "182ab7f8eb",
+"id": "S057",
+"letter": "d",
+"mark": "S",
+"n": 2
+},
+{
+"code": "9803ff5fab",
+"id": "S062",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "de9720120e",
+"id": "S064",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"code": "21bef11f70",
+"id": "S064",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"code": "8624780c94",
+"id": "S064",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "e1d14614d1",
+"id": "S064",
+"letter": "d",
+"mark": "A",
+"n": 1
+},
+{
+"code": "b9713bcd1b",
+"id": "S064",
+"letter": "e",
+"mark": "A",
+"n": 1
+},
+{
+"code": "37c3bb35a4",
+"id": "S068",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"code": "c27324a69a",
+"id": "S068",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"code": "dc46336346",
+"id": "S068",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "5c59227e74",
+"id": "S068",
+"letter": "d",
+"mark": "A",
+"n": 2
+},
+{
+"code": "6811e87148",
+"id": "S068",
+"letter": "e",
+"mark": "A",
+"n": 2
+},
+{
+"code": "64ec9ae1e3",
+"id": "S069",
+"letter": "b",
+"mark": "S",
+"n": 2
+},
+{
+"code": "d4b8800041",
+"id": "S069",
+"letter": "e",
+"mark": "S",
+"n": 2
+},
+{
+"code": "ce57ebd10d",
+"id": "S070",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "6c165fe535",
+"id": "S071",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"code": "a532a318de",
+"id": "S073",
+"letter": "b",
+"mark": "S",
+"n": 2
+},
+{
+"code": "a08e04b38e",
+"id": "S073",
+"letter": "e",
+"mark": "A",
+"n": 2
+},
+{
+"code": "4dadd86191",
+"id": "S075",
+"letter": "a",
+"mark": "B",
+"n": 1
+},
+{
+"code": "2a6b5df831",
+"id": "S075",
+"letter": "b",
+"mark": "B",
+"n": 1
+},
+{
+"code": "91252f48fe",
+"id": "S075",
+"letter": "d",
+"mark": "B",
+"n": 1
+},
+{
+"code": "ef381482fc",
+"id": "S075",
+"letter": "e",
+"mark": "B",
+"n": 1
+},
+{
+"code": "b5ebf7b345",
+"id": "S078",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "f59a188331",
+"id": "S078",
+"letter": "d",
+"mark": "A",
+"n": 2
+},
+{
+"code": "37d2e0ee38",
+"id": "S079",
+"letter": "c",
+"mark": "B",
+"n": 1
+},
+{
+"code": "0a60cc67a4",
+"id": "S079",
+"letter": "e",
+"mark": "B",
+"n": 1
+},
+{
+"code": "7d6b86f02b",
+"id": "S080",
+"letter": "c",
+"mark": "S",
+"n": 2
+},
+{
+"code": "3206d5f066",
+"id": "S080",
+"letter": "d",
+"mark": "S",
+"n": 2
+},
+{
+"code": "eea9fafb9c",
+"id": "S083",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"code": "8cd0b6c102",
+"id": "S083",
+"letter": "e",
+"mark": "A",
+"n": 2
+},
+{
+"code": "cbe665224f",
+"id": "S084",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "f2a6a5430c",
+"id": "S084",
+"letter": "c",
+"mark": "S",
+"n": 2
+},
+{
+"code": "a3b1d13a45",
+"id": "S084",
+"letter": "d",
+"mark": "S",
+"n": 2
+},
+{
+"code": "b9adc70615",
+"id": "S084",
+"letter": "e",
+"mark": "S",
+"n": 2
+},
+{
+"code": "191ba6b57d",
+"id": "S085",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"code": "ec72793b8a",
+"id": "S085",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"code": "964e645509",
+"id": "S090",
+"letter": "b",
+"mark": "S",
+"n": 2
+},
+{
+"code": "6d5c4d3948",
+"id": "S090",
+"letter": "c",
+"mark": "S",
+"n": 2
+},
+{
+"code": "53eca838dd",
+"id": "S091",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"code": "9df6079cbb",
+"id": "S091",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "c5ea4bc0c8",
+"id": "S096",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"code": "2496aa6e4e",
+"id": "S096",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"code": "c2f17c27b1",
+"id": "S096",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "81442ec8a5",
+"id": "S096",
+"letter": "d",
+"mark": "A",
+"n": 1
+},
+{
+"code": "3f9ae81149",
+"id": "S096",
+"letter": "e",
+"mark": "A",
+"n": 1
+},
+{
+"code": "c5ea4bc0c8",
+"id": "S096",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"code": "2496aa6e4e",
+"id": "S096",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"code": "c2f17c27b1",
+"id": "S096",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "81442ec8a5",
+"id": "S096",
+"letter": "d",
+"mark": "A",
+"n": 2
+},
+{
+"code": "3f9ae81149",
+"id": "S096",
+"letter": "e",
+"mark": "S",
+"n": 2
+},
+{
+"code": "6dfb1dfad3",
+"id": "S097",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"code": "1b32d211fa",
+"id": "S097",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"code": "f00f0b4214",
+"id": "S097",
+"letter": "c",
+"mark": "A",
+"n": 1
+},
+{
+"code": "b60ac2e29c",
+"id": "S097",
+"letter": "d",
+"mark": "A",
+"n": 1
+},
+{
+"code": "4280933d2e",
+"id": "S097",
+"letter": "e",
+"mark": "A",
+"n": 1
+},
+{
+"code": "a70461bf06",
+"id": "S098",
+"letter": "a",
+"mark": "A",
+"n": 3
+},
+{
+"code": "900e0ccad2",
+"id": "S098",
+"letter": "c",
+"mark": "A",
+"n": 3
+},
+{
+"code": "847a261987",
+"id": "S099",
+"letter": "c",
+"mark": "A",
+"n": 2
+},
+{
+"code": "8f46c3be99",
+"id": "S099",
+"letter": "e",
+"mark": "A",
+"n": 2
+}
+],
+"gemini": [
+{
+"id": "S002",
+"letter": "b",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S002",
+"letter": "d",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S003",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S003",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S004",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S004",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S005",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S005",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S005",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S009",
+"letter": "b",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S009",
+"letter": "d",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S010",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S010",
+"letter": "b",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S010",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S010",
+"letter": "d",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S010",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S011",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S015",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S015",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S019",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S019",
+"letter": "d",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S020",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S020",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S021",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S024",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S024",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S024",
+"letter": "d",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S024",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S026",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S033",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S033",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S034",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S034",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S038",
+"letter": "a",
+"n": 1,
+"mark": "A"
+},
+{
+"id": "S039",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S039",
+"letter": "d",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S041",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S041",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S043",
+"letter": "a",
+"n": 1,
+"mark": "A"
+},
+{
+"id": "S043",
+"letter": "c",
+"n": 1,
+"mark": "A"
+},
+{
+"id": "S043",
+"letter": "d",
+"n": 1,
+"mark": "A"
+},
+{
+"id": "S043",
+"letter": "e",
+"n": 1,
+"mark": "A"
+},
+{
+"id": "S044",
+"letter": "d",
+"n": 1,
+"mark": "S"
+},
+{
+"id": "S047",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S047",
+"letter": "b",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S047",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S047",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S052",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S052",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S053",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S055",
+"letter": "b",
+"n": 2,
+"mark": "A"
+},
+{
+"id": "S055",
+"letter": "c",
+"n": 2,
+"mark": "A"
+},
+{
+"id": "S055",
+"letter": "d",
+"n": 2,
+"mark": "A"
+},
+{
+"id": "S068",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S068",
+"letter": "b",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S068",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S068",
+"letter": "d",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S068",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S069",
+"letter": "b",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S069",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S073",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S075",
+"letter": "c",
+"n": 1,
+"mark": "A"
+},
+{
+"id": "S075",
+"letter": "d",
+"n": 1,
+"mark": "A"
+},
+{
+"id": "S080",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S080",
+"letter": "d",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S084",
+"letter": "a",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S084",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S084",
+"letter": "d",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S084",
+"letter": "e",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S090",
+"letter": "b",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S090",
+"letter": "c",
+"n": 2,
+"mark": "S"
+},
+{
+"id": "S096",
+"letter": "e",
+"n": 2,
+"mark": "S"
+}
+]
+}

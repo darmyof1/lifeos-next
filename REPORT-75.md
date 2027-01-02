@@ -56,3 +56,22 @@ The others have the right record and only another wording of the line. After the
 - The key is in `results/75/key.json`. Open it only after the marks.
 - I did not mark and have no opinion here.
 - Cost: 0.93 of 1.20 USD. Nothing was installed and the test service was not touched.
+
+# Part 3: the result (planning chat, 2027-01-01)
+Two markers who did not know the versions: the planning chat (Claude) and Gemini. Both lists were finished before the key was opened (`results/75/marks.json`).
+
+| | A: today | B: rules off, same model | C: rules off, Terra |
+|---|---|---|---|
+| Messages | 346 | 346 | 173 |
+| Serious per 100, planning chat | 9.8 (34) | 1.4 (5) | 0.6 (1) |
+| Serious per 100, Gemini | 13.3 (46) | 2.9 (10) | 3.5 (6) |
+| Annoying per 100, planning chat | 14.5 | 8.7 | 6.9 |
+| Serious, corrections and undo only | 31 of 90 | 4 of 90 | 0 of 45 |
+| Middle time | 4.6 s | 4.2 s | 4.8 s |
+| A month, 50 messages a day | 0.80 USD | 0.75 USD | 4.95 USD |
+
+- By the rule set before the run, B wins: the group UNDERSTAND goes out of the code.
+- A has far more than 2 serious in 100. The "0 in 159" of handover 70 came from practice with the same messages.
+- C is not proven better than B (one marker sees it a little better, the other a little worse) and costs over six times more. The model stays `gpt-6-luna`.
+- B did not win only by leaving rules out: it also sees the last saves with their IDs and can say "this one replaces that one".
+- The planning chat wrote the right answers, so they are not fully independent. Gemini found the same order of A and B.

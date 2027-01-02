@@ -45,3 +45,4 @@ Short on purpose: one line per decision, newest last. Older history is in the re
 - 2027-01-01: Handover 74 is accepted. The planning chat looked at the menu, the versions and the year pages in a browser, wide and narrow.
 - 2027-01-01: The CEO writes in English (another language about 5% of the time): no tests in other languages.
 - 2027-01-01: Proposed by the planning chat after the second round of outside reviews: no new features until the secret test and a trial are done. The trial with real reading and workouts still waits for the CEO's yes. Until then invented data only.
+- 2027-01-01: The secret test (handover 75), marked without names by the planning chat and by Gemini: today's program 9.8 and 13.3 serious mistakes in 100 messages, the same model without our phrase rules 1.4 and 2.9. By the rule set before the run the phrase rules go out (HANDOVER-76.md). The stronger model is not proven better and costs over six times more: `gpt-6-luna` stays.
