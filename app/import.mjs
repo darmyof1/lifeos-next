@@ -17,6 +17,7 @@ import { createBus } from "../bus/src/bus.js";
 import { compareLog } from "../bus/src/logcheck.js";
 import { splitColumns } from "../bus/src/writers.js";
 import { norm } from "../bus/src/names.js";
+import { isDate } from "../bus/src/when.js";
 import { judge, numbersOf, knownFrom, readDecisions, writeList, keyOf } from "./oldtests.mjs";
 
 const AGENTS = ["coo", "cos", "cho", "cfo", "clo"], BATCH = 250;
@@ -191,10 +192,10 @@ export function makePlan(from, { known: repo = null, decisions = null } = {}) {
   // the events of the old store
   const bus = busEvents(from), P = [], other = [];
   for (const e of bus ?? []) {
-    const f = e.fields, words = [day(e.ts), e.type, e.item, e.status, flat({ ...f, _sess: undefined, columns: undefined, def: undefined }).split("\n").filter((x) => !/: (null|undefined|)$/.test(x) && x).join("; ")].filter(Boolean).join(" | "), place = { file: "bus/bus.sqlite", line: e.seq }, key = sha("bus|" + e.id);
+    const f = e.fields, own = isDate(f.day) ? f.day : isDate(f.data?.date) ? f.data.date : day(e.ts), words = [own, e.type, e.item, e.status, flat({ ...f, _sess: undefined, columns: undefined, def: undefined }).split("\n").filter((x) => !/: (null|undefined|)$/.test(x) && x).join("; ")].filter(Boolean).join(" | "), place = { file: "bus/bus.sqlite", line: e.seq }, key = sha("bus|" + e.id);
     const seen = filter(words); if (!seen.ok) { stopped.push(`bus/bus.sqlite:${e.seq}`); recs.push({ key, kind: "stopped", stop: seen.kind, places: [place] }); continue; }
-    const is = e.test ? "test" : verdict({ file: "bus/bus.sqlite", text: [e.item, f.title, words].filter(Boolean).join(" | "), kind: "event", item: e.item, old_id: e.id, run: e.request_id, follows: e.follows, date: day(e.ts) }); if (is === "test") { report.tests_in_store = (report.tests_in_store ?? 0) + 1; recs.push({ key, kind: "test", was: "event", item: e.item, date: day(e.ts), ts: e.ts, old_id: e.id, places: [{ ...place, text: words }] }); continue; }
-    const rec = { key, item: e.item, date: day(e.ts), ts: e.ts, old_id: e.id, run: e.request_id, follows: e.follows, owner: f.owner ?? null, topic: f.topic ?? null, state: e.state, places: [{ ...place, text: words }] };
+    const is = e.test ? "test" : verdict({ file: "bus/bus.sqlite", text: [e.item, f.title, words].filter(Boolean).join(" | "), kind: "event", item: e.item, old_id: e.id, run: e.request_id, follows: e.follows, date: own }); if (is === "test") { report.tests_in_store = (report.tests_in_store ?? 0) + 1; recs.push({ key, kind: "test", was: "event", item: e.item, date: own, ts: e.ts, old_id: e.id, places: [{ ...place, text: words }] }); continue; }
+    const rec = { key, item: e.item, date: own, ts: e.ts, old_id: e.id, run: e.request_id, follows: e.follows, owner: f.owner ?? null, topic: f.topic ?? null, state: e.state, places: [{ ...place, text: words }] };
     if (e.type === "purchase.recorded" && e.state === "done") P.push({ ...rec, kind: "purchase", status: e.status, amount: f.amount, currency: f.currency ?? "DOP", ...(f.file && f.columns ? { file_: f.file, columns: f.columns } : {}) }); else other.push({ ...rec, old_type: e.type, kind: "event" });
   }
   report.old_store = bus ? { events: bus.length, purchases: P.length } : null;

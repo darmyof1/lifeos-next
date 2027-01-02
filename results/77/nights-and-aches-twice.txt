@@ -1,0 +1,60 @@
+## e01 two nights, the second asks the day
+   > slept 5h45m => That short night was 5.75 hours; nothing is booked, so keep training easy today. / Saved: health: sleep, slept 5h45m
+   > next day i got 7h50m, headache gone => Not saved yet: sleep, slept 7h50m. Which day was it? / Saved: health: headache, gone
+   > what was my best sleep? => Your best recorded sleep is 5h45m. The 7h50m night isn’t in your records because its day wasn’t clear.
+   = record, health: sleep, slept 5h45m ; record, health: headache, gone
+## e01 two nights, the second asks the day
+   > slept 5h45m => You slept 5.75 hours; nothing is booked, so keep training light today. / Saved: health: sleep, slept 5h45m
+   > next day i got 7h50m, headache gone => Not saved yet: sleep, slept 7h50m. Which day was it? / Saved: health: headache, gone
+   > what was my best sleep? => Your best recorded sleep is 5.75 hours. The 7h50m sleep wasn’t saved because its day is unclear—which day was it?
+   = record, health: sleep, slept 5h45m ; record, health: headache, gone
+## e02 6 Jan 5 h, 7 Jan 7.5 h
+   > on wednesday i slept 5 hours => Saved: health: sleep, 5 hours, on Wed 6 January
+   > the next day 7 and a half => Saved: health: sleep, 7 and a half hours, on Thu 7 January
+   = record, health: sleep, 5 hours, on 2027-01-06 ; record, health: sleep, 7 and a half hours, on 2027-01-07
+## e02 6 Jan 5 h, 7 Jan 7.5 h
+   > on wednesday i slept 5 hours => Saved: health: sleep, slept 5 hours, on Thu 7 January / Changed: sleep, slept 5 hours, to Wed 6 January
+   > the next day 7 and a half => Saved: health: sleep, slept 7 and a half hours, on Thu 7 January
+   = record, health: sleep, slept 5 hours, on 2027-01-06 ; record, health: sleep, slept 7 and a half hours, on 2027-01-07
+## e03 today
+   > back is killing me after yesterday => I’m sorry your back is hurting so badly after yesterday; I care about how you’re feeling. / Saved: health: back pain, Back is killing me after yesterday.
+   = record, health: back pain, Back is killing me after yesterday.
+## e03 today
+   > back is killing me after yesterday => I’m sorry your back is hurting so badly after yesterday; I care about how you’re feeling. / Saved: health: back pain, My back is killing me after yesterday.
+   = record, health: back pain, My back is killing me after yesterday.
+## e04 soreness today
+   > legs are so sore from monday's squats => I’m sorry your legs are so sore from Monday’s squats; that sounds rough. / Saved: health: sore legs, legs are so sore from monday's squats
+   = record, health: sore legs, legs are so sore from monday's squats
+## e04 soreness today
+   > legs are so sore from monday's squats => Saved: health: leg soreness, Legs are so sore from Monday's squats.
+   = record, health: leg soreness, Legs are so sore from Monday's squats.
+## e05 one record
+   > slept late => Saved: health: sleep, slept late
+   > about 5 hours i guess => Nothing is booked, so keep your training light today. / Changed: sleep, slept late to sleep, slept late, about 5 hours
+   = record, health: sleep, slept late, about 5 hours
+## e05 one record
+   > slept late => Saved: health: sleep, slept late
+   > about 5 hours i guess => Nothing is booked, so keep training light today after your 5-hour night. / Changed: sleep, slept late to sleep, slept late; about 5 hours, I guess
+   = record, health: sleep, slept late; about 5 hours, I guess
+## e06 8 Jan 6, 7 Jan 4
+   > slept 6 hours last night => Saved: health: sleep, slept 6 hours
+   > the night before only 4 => Saved: health: sleep, slept 4 hours, on Thu 7 January
+   = record, health: sleep, slept 6 hours ; record, health: sleep, slept 4 hours, on 2027-01-07
+## e06 8 Jan 6, 7 Jan 4
+   > slept 6 hours last night => Saved: health: sleep, slept 6 hours
+   > the night before only 4 => Saved: health: sleep, only 4 hours, on Thu 7 January
+   = record, health: sleep, slept 6 hours ; record, health: sleep, only 4 hours, on 2027-01-07
+## e07 finished today
+   > started Night Trains on sunday, the show, s1e1 => Saved: tv shows: Night Trains, season 1, episode 1, watching, on Sun 3 January
+   > finished it today => Changed: Night Trains, season 1, episode 1, watching to Night Trains, finished
+   = record, tv shows: show Night Trains, status finished
+## e07 finished today
+   > started Night Trains on sunday, the show, s1e1 => Saved: tv shows: Night Trains, season 1, episode 1, watching, started watching, s1e1, on Sun 3 January
+   > finished it today => Changed: Night Trains, season 1, episode 1, watching, started watching, s1e1 to Night Trains, finished
+   = record, tv shows: show Night Trains, status finished
+## e08 7 Jan
+   > my knee hurt yesterday after the run => I’m sorry your knee hurt yesterday after the run; I care that you’re hurting. / Saved: health: knee pain, my knee hurt after the run, on Thu 7 January
+   = record, health: knee pain, my knee hurt after the run, on 2027-01-07
+## e08 7 Jan
+   > my knee hurt yesterday after the run => I’m sorry your knee hurt after the run yesterday; that sounds uncomfortable. / Saved: health: knee pain, hurt after the run, on Thu 7 January
+   = record, health: knee pain, hurt after the run, on 2027-01-07

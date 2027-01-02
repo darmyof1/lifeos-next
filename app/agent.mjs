@@ -66,8 +66,8 @@ export function readState(rootDir, p) {
 const clock = () => (process.env.C_NOW ? Date.parse(process.env.C_NOW) : Date.now());   // C_NOW fixes the clock in the tests
 export function nowLine(ms) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Santo_Domingo", weekday: "long", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
-  const day = `${p.year}-${p.month}-${p.day}`, coming = Array.from({ length: 7 }, (_, i) => addDays(day, i + 1)).map((d) => `${dayName(d).slice(0, 3)} ${d}`).join(", ");
-  return `Now: ${p.weekday} ${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} AST (America/Santo_Domingo). Coming: tomorrow ${coming}.`;
+  const day = `${p.year}-${p.month}-${p.day}`, week = (first, step) => Array.from({ length: 7 }, (_, i) => addDays(day, first + i * step)).map((d) => `${dayName(d).slice(0, 3)} ${d}`).join(", "), coming = week(1, 1), past = week(-1, -1), monday = -((new Date(day + "T12:00:00Z").getUTCDay() + 6) % 7);
+  return `Now: ${p.weekday} ${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} AST (America/Santo_Domingo). Coming: tomorrow ${coming}. Past: yesterday ${past}. Last week: ${week(monday - 7, 1)}.`;
 }
 
 // ---- history: the last messages of a thread (or of the channel when there is no thread), kept in SQLite
@@ -135,7 +135,7 @@ function addSay(says, say, log = () => {}) {
   if (!say) return;
   const price = (a, b) => a.saved === false && a.thing?.paid && /how much was it/.test(a.text) && !b.thing?.paid;   // he bought it and the price is missing: a record of the same thing in a list does not answer that
   const same = (x) => !price(x, say) && (x.thing?.words.length && say.thing?.words.length ? sameThing(x.thing, say.thing) : x.key === say.key);
-  let hidden = 0; for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && !says[i].confirm && !says[i].which && (same(says[i]) || (!say.saved && says[i].key === say.key))) { says.splice(i, 1); hidden += 1; }   // a refusal the agent then put right, or an earlier refusal of the same thing
+  let hidden = 0; for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && !says[i].confirm && (!says[i].which || says[i].day) && (same(says[i]) || (!say.saved && says[i].key === say.key))) { says.splice(i, 1); hidden += 1; }   // a refusal the agent then put right, or an earlier refusal of the same thing
   if (say.saved === false && !say.confirm && !say.which && !say.missing && says.some((s) => s.saved && !s.ask && !price(say, s) && sameThing(s.thing, say.thing))) { log("a second try was refused after the first was saved"); return; }
   if (say.saved) for (let i = says.length - 1; i >= 0; i--) if (!says[i].saved && (says[i].text.includes(OWN_FAULT) || says[i].thing?.planned) && says[i].thing?.name.length && says[i].thing.name.every((w) => say.text.toLowerCase().includes(w))) { says.splice(i, 1); hidden += 1; }   // tried in a wrong way, then saved: only the last is said
   if (say.saved) for (let i = says.length - 1; i >= 0; i--) if (says[i].period && says[i].thing?.name.some((w) => say.thing?.name.includes(w))) { says.splice(i, 1); hidden += 1; }   // a budget that was a planned purchase after all: no question for its period
@@ -160,7 +160,7 @@ const REMARK = { inbox: "Heard. One of those days.", health: "I hear you. Some d
 const FILE_NOTE = "A picture or file came with this message. You cannot see it. Record only what his words say. Never ask him to send or upload it.";
 const NO_PICTURES = "I can't see pictures yet.";
 // ---- one turn: messages in, tool calls run, ONE answer out
-export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionKey, text, system, notes = [], ceoMessage = null, budget = null, redo = null, pre = null, file = false, waiting = null, draft = null, scopeChannel = "inbox", known = null, last = null }) {
+export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionKey, text, system, notes = [], ceoMessage = null, budget = null, redo = null, pre = null, file = false, waiting = null, draft = null, scopeChannel = "inbox", known = null, last = null, wrote = null }) {
   const asks = () => !!out.asks;   // the model says itself that his message also asks something (handover 76)
   const out = { reply: "", cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [...(pre?.says ?? [])], error: null, ask: null, own: "", draft };
   const results = [], news = []; let looked = false, again_ = false, human_ = false, lost_ = null;   // what the tools gave in this turn: the numbers he may be told, and what is news to him
@@ -168,7 +168,7 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
   const earlier = hist.last(scope), clean = earlier.filter((m) => filter(m.content).ok); let left = earlier.length - clean.length;
   if (known) results.push(known);
   const finish = (reply) => (left ? `${reply}\n${leftLine(left)}`.trim() : reply);
-  let input = [...clean.map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(clock())}\n${text}${pre?.note ? "\n(" + pre.note + ")" : ""}${[known, ...notes].filter(Boolean).map((x) => "\n(" + x + ")").join("")}${file ? "\n(" + FILE_NOTE + ")" : ""}` }];
+  let input = [...clean.map((m) => ({ role: m.role, content: m.content })), { role: "user", content: `${nowLine(wrote ?? clock())}\n${text}${pre?.note ? "\n(" + pre.note + ")" : ""}${[known, ...notes].filter(Boolean).map((x) => "\n(" + x + ")").join("")}${file ? "\n(" + FILE_NOTE + ")" : ""}` }];
   const tools = toolDefs();
   // his own words in this conversation, for the checks on what the agent claims he said; a woken agent (no message) has none
   const ceoWords = ceoMessage === null ? [] : [...clean.filter((m) => m.role === "user").map((m) => m.content.replace(/^Channel: \w+\n/, "")), ceoMessage];
@@ -222,12 +222,12 @@ export async function runTurn({ log = () => {}, bus, hist, root, scope, sessionK
       if (!result) {
         try {
           if (name === "bus_publish" && pre?.ids?.has(args.delete_of)) result = { ok: true, note: "the program already handled this" };
-          else if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo, draft, last });
+          else if (name === "bus_publish") { const { say, ...rest } = await bus.publish(AGENT, args, { sessionKey, ceoMessage, ceoWords, redo, draft, last, ...(wrote ? { wrote } : {}) });
             if (rest.ok || rest.covered || say) for (const k of ["asks", "feels", "reminder"]) if (args[k] && args[k] !== "none") out[k] = args[k];
-            if (args.type === "record.logged") { if (rest.missing && rest.given && Object.keys(rest.given).length) out.draft = { owner: args.owner, topic: args.topic, values: { ...(out.draft && out.draft.topic === args.topic ? out.draft.values : {}), ...rest.given } }; else if (rest.ok && out.draft && out.draft.topic === args.topic) out.draft = null; if (rest.given) delete rest.given; }
+            if (args.type === "record.logged") { if (rest.missing && rest.given && Object.keys(rest.given).length) out.draft = { owner: args.owner, topic: args.topic, values: { ...(out.draft && out.draft.topic === args.topic ? out.draft.values : {}), ...rest.given }, ...(rest.given_day ?? (out.draft && out.draft.topic === args.topic && out.draft.day ? { day: out.draft.day, day_words: out.draft.day_words } : {})), ...(rest.ask_vehicle ? { vehicle: true } : {}) }; else if (rest.ok && out.draft && out.draft.topic === args.topic) out.draft = null; delete rest.given; delete rest.given_day; delete rest.ask_vehicle; }
             if (lost_ && say?.saved && rest.ok && args.type === "record.logged") { const n = bus.store.get(rest.event_id), first = lost_.map((i) => bus.store.get(i)).find((e) => n && e && e.id !== n.id && e.type === n.type && e.fields.owner === n.fields.owner && (e.fields.topic ?? "") === (n.fields.topic ?? "") && String(nameOf(e)).toLowerCase() === String(nameOf(n)).toLowerCase() && !bus.store.gone().has(e.id));   // the fuller record takes the place of the first
               if (first) { await bus.publish(AGENT, { type: "record.takenback", follows: first.id }, { sessionKey, confirmed: true }); out.says = out.says.filter((s) => s.id !== first.id); } }
-            if (rest.last_time) news.push(rest.last_time); addSay(out.says, say?.unit || say?.currency ? { ...say, params: args } : say, log); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; }
+            if (rest.last_time) news.push(rest.last_time); addSay(out.says, say?.unit || say?.currency ? { ...say, params: { ...args, ...(rest.day ? { day: rest.day } : {}) } } : say, log); if (args.type === "ceo.asked" || rest.proposal || rest.reaction) other = true; result = rest; }
           else if (name === "bus_read") { result = args.view === "purchases" ? { ok: false, error: "unknown view" } : bus.read(AGENT, args.include_tests && !asksForTests(ceoMessage) ? { ...args, include_tests: false } : args); if (!["open", "topics"].includes(args.view)) { news.push(result); if (result.ok && (result.count || result.found || ["week", "month"].includes(args.view) || result.entries?.length || result.budgets?.length)) looked = true; } }
           else if (name === "bus_finish") { const it = bus.openItems().find((x) => x.event_id === args.event_id); if (it) { const { say, ...rest } = await bus.publish(AGENT, { type: "record.logged", owner: "cos", item: it.item, status: "done" }, { sessionKey, ceoMessage, ceoWords, redo }); addSay(out.says, say, log); result = rest; } else result = bus.finish(AGENT, args); }
           else if (name === "read") { result = readState(root, args.path); if (result.ok) { const [a, , f] = path.normalize(String(args.path)).replace(/^\.?\/+/, "").split("/"); result.text = bus.visibleText(a, f, result.text); news.push(result.text); looked = true; } }
@@ -258,7 +258,8 @@ export async function check(home, alertCommand = process.env.BUS_ALERT_COMMAND, 
   await checker.tick(); store.close(); return counts;
 }
 // ---- one message of the CEO from start to end: used by the command line below and by the service
-export async function handle({ home, channel = "inbox", session = null, messageId = null, text, budget = null, redo = null, file = false, alertCommand = process.env.BUS_ALERT_COMMAND, log = () => {} }) {
+export async function handle({ home, channel = "inbox", session = null, messageId = null, text, budget = null, redo = null, file = false, wrote = null, alertCommand = process.env.BUS_ALERT_COMMAND, log = () => {} }) {
+  const t_ = clock(), dayAt = (ms) => new Date(ms - 4 * 3600000).toISOString().slice(0, 10); if (!(wrote <= t_ && t_ - wrote < 7 * 86400000 && dayAt(wrote) !== dayAt(t_))) wrote = null;   // written on a day before this one: "today" is the day he wrote it (handover 77)
   const root = path.join(home, "workspaces"), busDir = path.join(home, "bus"); fs.mkdirSync(busDir, { recursive: true });
   // the filter comes first: a stopped message is written nowhere and sent nowhere; it also ends an open question, so a later yes is not about an old delete
   const seen = filter(text); if (!seen.ok) { const reply = stoppedAnswer(seen.kind); closeQuestions(home, session ?? channel, reply); return { reply, stopped: seen.kind, cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: [], ask: null, error: null, secs: 0 }; }
@@ -283,7 +284,7 @@ export async function handle({ home, channel = "inbox", session = null, messageI
     const pre = await beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending: hist.pending(), now: clock() });
     const mine = /\d/.test(text) ? bus.currentBudgets().map((b) => b.item) : [], budgetNote = mine.length ? `His budgets: ${mine.join("; ")}. A purchase that belongs to one of them gets that name in budget.` : null;
     const r = pre && pre.reply !== undefined ? { reply: pre.reply, cost: 0, calls: 0, tokens: { input: 0, output: 0, cached: 0 }, tools: [], says: pre.says, ask: pre.ask, error: null }
-      : await runTurn({ log, bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre, file, waiting: hist.pending(), draft: hist.draft(scope), scopeChannel: channel, known, last: lastIds(bus, recent, clock()), notes: [budgetNote, worthNote(text, channel === "money")] }), asks = !!r.asks || !r.says.length;
+      : await runTurn({ log, bus, hist, root, scope, sessionKey, text: `Channel: ${channel}\n${text}`, system, ceoMessage: text, budget, redo, pre, file, waiting: hist.pending(), draft: hist.draft(scope), scopeChannel: channel, known, last: lastIds(bus, recent, clock()), wrote, notes: [budgetNote, worthNote(text, channel === "money")] }), asks = !!r.asks || !r.says.length;
     const saved = r.says.filter((s) => s.saved);
     const cannot = r.reminder && saved.some((s) => /^(?:Already saved|Saved|Changed): (?:open|calendar): /.test(s.text)) && !/\bcan(?:no|')t remind\b/i.test(r.reply); if (cannot) { r.own = [saved.some((s) => /: open: /.test(s.text)) ? CANNOT_REMIND : "I cannot remind you at a time, so it is on your calendar.", r.asks ? r.own : ""].filter(Boolean).join(" "); r.reply = [r.own, ...r.says.map((s) => s.text)].join("\n"); }
     if (redo && messageId) for (const e of store.db.prepare("select id from events where request_id = ? and seq <= ? and state = 'done' order by seq").all("msg:" + messageId, redo.before)) {   // the first try saved it: he is told, also when the model does not name it again

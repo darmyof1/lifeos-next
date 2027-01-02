@@ -35,7 +35,7 @@ These files say how his data looks. Their content says nothing about what he has
 Days are YYYY-MM-DD, months YYYY-MM. An empty cell means: not recorded. Never guess it.
 
 - \`today.txt\`: the day to treat as today. Never use the clock of the computer. The current week, month and year are not finished: say so when you compare them.
-- \`purchases.csv\`: ${HEADS["purchases.csv"].join(", ")}. What counts now, one line each.
+- \`purchases.csv\`: ${HEADS["purchases.csv"].join(", ")}. What counts now, one line each. date is the day it happened, also when he told it later.
   - A correction is already in the amount (corrected: yes). The wrong amount is not in the file.
   - \`return\`: money that came back on that day, as a negative amount. Adding all lines gives what was spent. It counts in the month of the return.
   - A purchase that was taken back is not in the file at all. The same goes for every other file.
@@ -43,13 +43,13 @@ Days are YYYY-MM-DD, months YYYY-MM. An empty cell means: not recorded. Never gu
   - budget is the budget it belongs to, or empty. area is health or home. date can be empty: such a line is in the total of all time, in no month; say so on the page.
 - \`planned.csv\`: ${HEADS["planned.csv"].join(", ")}. Things to buy later. Not spent.
 - \`budgets.csv\`: ${HEADS["budgets.csv"].join(", ")}. The budget as it is today; for a budget per month use the same amount for the months before and say so. period_from and period_to: the days that count now. On the page a budget that is not passed says how much is left, never "over by 0"; "over by" stands only at one that is passed. Leave the over_budget of such a budget out of facts.json.
-- \`nights.csv\`: date, hours. date is the day he told it (the morning after). A missing day was not recorded. A short night has less than 6 hours.
+- \`nights.csv\`: date, hours. date is the day he woke up. A missing day was not recorded. A short night has less than 6 hours.
 - \`calendar.csv\`: ${HEADS["calendar.csv"].join(", ")}. Times are YYYY-MM-DD HH:MM.
 - \`open-items.csv\`: since, item. To do, without a day.
 - \`notes.csv\`: ${HEADS["notes.csv"].join(", ")}. Short remarks, such as a pain.
 - \`units.csv\`: file, column, unit. The unit of every number column. Read it, do not type a unit into the program.
 
-His lists, one file each. Every line has a date, the day it was recorded:
+His lists, one file each. Every line has a date, the day it happened. An empty date: he named no day ("months ago"); such a line counts in all time and in no month:
 ${lists.map(({ l, s, file }) => `- \`${file}\` (${clean(l.name)}): ${s.fields.map(say).map(clean).join(", ")}${s.st && s.main ? `, state (planned, ongoing, finished, dropped, other), newest (yes, no)${s.head.includes("stars") ? ", stars (number)" : ""}` : ""}`).join("\n")}
 In a list with \`state\`, one thing can have several lines, one for each step. The line with newest = yes says how it is now.
 Text is as he wrote it: \`bench\` and \`bench press\` can be the same.
@@ -94,6 +94,7 @@ export function sampleSet(bus, which = 0) {
   const lists = defs.map(({ name, owner, def }, k) => {
     const isWork = squash(name) === "workouttracker", n = !S.fill || (S.fill < 1 && k % 2 && !isWork) ? 0 : isWork ? 0 : S.fill === 1 ? 20 + Math.floor(r() * 16) : 3 + Math.floor(r() * 5), at = isWork ? days.filter(() => r() < S.train).flatMap((d) => (r() < 0.15 ? [d, d] : [d])) : Array.from({ length: n }, day).sort(), main = mainField(def);
     const rows = at.map((date) => ({ date, ...Object.fromEntries(def.fields.filter((f) => f !== ownDate(def)).map((f) => { if (!f.required && f.default === undefined && r() < 0.35) return [f.name, null]; if (isNumber(f)) { const [a, b] = RANGE[f.name.toLowerCase()] ?? [1, 50], v = (a + r() * (b - a)) * kg(f.unit); return [f.name, f.type === "integer" ? Math.round(v) : Math.round(v * 10) / 10]; } if (f.type === "choice") return [f.name, pick(f.choices)]; if (f.type === "date") return [f.name, add(date, 90)]; const w = f.name === "what" && squash(name) !== "readinglist" ? null : WORDS[f.name]; return [f.name, w ? pick(w) : f === main ? pick(["alpha", "beta", "gamma", "delta"]) + " " + f.name.split(" ")[0] : `${pick(["blue", "round", "slow", "new"])} ${pick(["one", "part", "note, short"])}`]; })) }));
+    if (S.fill === 1 && rows.length && stateField(def)) rows[0].date = "";   // he read it "months ago"
     return { name, owner, def, rows };
   });
   const calendar = S.fill ? Array.from({ length: S.fill === 1 ? 24 : 6 }, () => { const d = add(S.today, Math.floor(r() * 50) - 25), h = 8 + Math.floor(r() * 10), all = r() < 0.15; return { start: `${d} ${all ? "00:00" : String(h).padStart(2, "0") + ":00"}`, end: all ? `${add(d, 1)} 00:00` : `${d} ${String(h + 1).padStart(2, "0")}:00`, title: pick(["Choir", "Eye test", "Lunch with Nadia", "Team call", "Kite club", "Bank"]), all_day: all ? "yes" : "no" }; }).sort((a, b) => (a.start < b.start ? -1 : 1)) : [];

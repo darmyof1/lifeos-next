@@ -64,6 +64,12 @@ test("62-C3 old purchases count like new ones: totals, a new payment of an old p
   assert.equal(bus.read("coo", { view: "calendar", title: "Dentist" }).entries.length, 1); assert.equal(bus.read("coo", { view: "calendar", title: "Piano" }).entries.length, 1); assert.equal(woken.length, 0); store.close(); assert.equal(same(home).status, 0);
 });
 
+test("77 A9 an old line keeps its own date, whatever its ID or the day of the import says; an event of the old bus keeps the day it happened", async () => {
+  const d = tmp(), old = path.join(d, "old"), home = path.join(d, "new"); await make(old); fs.appendFileSync(path.join(old, "clo/state/lifestyle.md"), "2026-09-03 | copper funnel | paid | 510 DOP | run: loop-20261105 | event: loop-20261105-clo-09\n");
+  const t = Date.parse("2026-12-05T16:00:00Z"), s0 = openStore(path.join(old, "bus/bus.sqlite"), { now: () => t }), b0 = createBus({ store: s0, root: old, now: () => t, wake: async () => ({ ok: true, text: "ok" }) }); await pubOk(b0, { type: "purchase.recorded", item: "silver whistle", status: "paid", amount: 620, currency: "DOP", owner: "clo", day: "2026-11-30", day_words: "on Monday", request_id: "w1" }); s0.close();
+  runImport({ from: old, home }); const { store, bus } = open(home), spent = (o) => bus.read("coo", { view: "spent", ...o }).spent; assert.equal(spent({ item: "copper funnel", from: "2026-09-03", to: "2026-09-03" }), 510); assert.equal(spent({ item: "copper funnel", from: "2026-11-05", to: "2026-12-31" }), 0); assert.equal(spent({ item: "silver whistle", from: "2026-11-30", to: "2026-11-30" }), 620); store.close();
+});
+
 test("62-C4 old data starts nothing: no alert, no notice, no open question, no model call, no write to a file", async () => {
   const d = tmp(), old = path.join(d, "old"), home = path.join(d, "new"); await make(old); runImport({ from: old, home }); const files = sums(path.join(home, "workspaces")), alerts = path.join(d, "alerts"), cmd = path.join(d, "a.sh"); fs.writeFileSync(cmd, `#!/bin/sh\necho x >> ${alerts}\n`, { mode: 0o700 });
   const model = await fakeModel(); for (let i = 0; i < 3; i++) await serviceCheck(home, cmd); await new Promise((r) => setTimeout(r, 300));

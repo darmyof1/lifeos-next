@@ -5,6 +5,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { OWNER_FILE, RECORD_FILE } from "./config.js";
 import { appendDurable } from "./dailylog.js";
+import { dayOf, isVague } from "./when.js";
 
 const day = (ts) => new Date(ts - 4 * 3600 * 1000).toISOString().slice(0, 10); // AST, same as the agents' dates
 const marker = (id, tag = "") => `event: ${id}${tag}`;
@@ -40,12 +41,14 @@ export function recordRow(cols, ev, d, values, csv = false) {
   return csv ? csvLine(cells) : cells.join(" | ");
 }
 // what a line names as the one before it: a purchase of the old system is named by its old event ID, the one that stands in the old lines
+// a correction is written below the old line, on the day he made it; the day of the purchase stands in it when that is another one
+const correctedDay = (ev) => (ev.status === "corrected" && ev.fields.day && ev.fields.day !== day(ev.ts) ? "day: " + ev.fields.day : "");
 const refOf = (ev) => ev.fields.follows_old ?? ev.follows;
 export const columnsFit = (cols, csv = false) => cols.some((c) => COL.item.test(c)) && cols.some((c) => COL.amount.test(c)) && (csv || cols.some((c) => COL.event.test(c)));
 export function topicLine(cols, ev, d, csv = false) {
   const f = ev.fields, amount = `${f.amount}${f.currency && f.currency !== "DOP" ? " " + f.currency : ""}`;
   const delivery = cols.some((c) => /^(courier|shipper|tracking)$/.test(c));   // A6: in a file with delivery columns the status column means delivery: a dash there, the purchase status in the note
-  const ref = refOf(ev), note = delivery ? ev.status + (ref ? "; follows " + ref : "") : ref ? "follows " + ref : "—";
+  const ref = refOf(ev), on = correctedDay(ev) ? "; " + correctedDay(ev) : "", note = (delivery ? ev.status + (ref ? "; follows " + ref : "") : ref ? "follows " + ref : "—") + on;
   const cells = cols.map((c) => (COL.date.test(c) ? d : COL.item.test(c) ? ev.item : COL.amount.test(c) ? amount : COL.status.test(c) ? (delivery ? "—" : ev.status) : COL.note.test(c) ? note : COL.run.test(c) ? ev.request_id : COL.event.test(c) ? ev.id : "—"));
   return csv ? csvLine(cells) : cells.join(" | ");
 }
@@ -54,13 +57,13 @@ export function topicLine(cols, ev, d, csv = false) {
 export const buildLines = (ev, extra = null) => linesOf(ev, extra).map((l) => ({ ...l, line: l.line.replace(/\s*[\r\n]+\s*/g, " ") }));
 function linesOf(ev, extra) {
   if (ev.type === "calendar.requested") return extra ?? [];
-  const f = ev.fields, d = day(ev.ts), m = marker(ev.id), run = `run: ${ev.request_id}`;
+  const f = ev.fields, d = isVague(ev) ? `before ${day(ev.ts)} (${String(f.day_words).replace(/\s*\|\s*/g, "/")})` : ev.status !== "corrected" && ["purchase.recorded", "record.logged"].includes(ev.type) ? dayOf(ev) : day(ev.ts), m = marker(ev.id), run = `run: ${ev.request_id}`;
   if (ev.type === "purchase.recorded") {
     const owner = f.owner;
-    const follows = ev.follows ? ` | follows: ${refOf(ev)}` : "";
+    const on = correctedDay(ev), follows = (ev.follows ? ` | follows: ${refOf(ev)}` : "") + (on ? " | " + on : "");
     return [
       { tag: "", agent: owner, file: f.file ?? OWNER_FILE[owner], line: f.file && f.columns ? topicLine(parseColumns(f.columns), ev, d, !!f.csv) : `${d} | ${ev.item} | ${ev.status} purchase | ${f.amount} ${f.currency}${follows} | ${run} | ${m}` },
-      { tag: ".cfo", agent: "cfo", file: OWNER_FILE.cfo, line: `${d} | Purchase: ${ev.item} | ${ev.status} | ${f.currency} ${f.amount} | owner: ${owner.toUpperCase()}${follows ? " | paid update of planned event: " + refOf(ev) : ""} | ${run} | ${m}` },
+      { tag: ".cfo", agent: "cfo", file: OWNER_FILE.cfo, line: `${d} | Purchase: ${ev.item} | ${ev.status} | ${f.currency} ${f.amount} | owner: ${owner.toUpperCase()}${follows ? " | paid update of planned event: " + refOf(ev) + (on ? " | " + on : "") : ""} | ${run} | ${m}` },
     ];
   }
   if (ev.type === "record.takenback") {   // one line below the old one in every file where the old one stands

@@ -58,7 +58,7 @@ test("61-B4 a damaged line in the middle, a changed number and a removed line ar
     const f = logFile(w), ls = fs.readFileSync(f, "utf8").split("\n"), i = ls.findIndex((l) => / event .*test-c/.test(l)), to = change(ls[i]); to === null ? ls.splice(i, 1) : (ls[i] = to); fs.writeFileSync(f, ls.join("\n"));
     const lines = []; const c = await w.bus.compare((l) => lines.push(l)); await w.bus.compare(); assert.equal(c.same, false, what); assert.equal(c.only_in_database, 1); assert.equal(c.damaged + c.lost, 1, what); assert.equal(w.alerts.length, 1, what);
     assert.match(lines[0], /^log check: DIFFERENT: events \d/); assert.doesNotMatch(lines[0], /test-|bus-\d/); assert.ok(w.store.search({ item: "test-c", named: true }).length === 1, "nothing is repaired");
-    const out = path.join(w.dir, "new.sqlite"), r = spawnSync(process.execPath, [REBUILD, w.log, out], { encoding: "utf8" }); assert.equal(r.status, 1, what); const j = JSON.parse(r.stdout); assert.equal(j.unreadable_lines + j.lost_lines, 1); assert.equal(j.events, 3);
+    const out = path.join(w.dir, "new.sqlite"), r = spawnSync(process.execPath, [REBUILD, w.log, out], { encoding: "utf8" }); assert.equal(r.status, 1, what); const j = JSON.parse(r.stdout); assert.equal(j.unreadable_lines + j.lost_lines, 1); assert.equal(j.events, 4);
   }
 });
 test("61-B5 a row changed or removed in the database is found, and a log that stands beside an empty database is not written to", async () => {
@@ -84,7 +84,7 @@ test("61-B7 a store and a log from before this handover go on working; old lines
 test("61-B two processes at once: nothing lost or doubled, the log in order", { timeout: 60000 }, async () => {
   const w = await world(); w.store.close(); const code = (k) => `import { open } from ${JSON.stringify(new URL("./crash/cases.mjs", import.meta.url).href)}; const { bus } = open(${JSON.stringify(w.dir)}); for (let i = 0; i < 25; i++) { await bus.recover(); const r = await bus.publish("coo", { type: "purchase.recorded", item: "test-${k}-" + i, status: "paid", amount: i + 1, currency: "USD", owner: "clo", request_id: "${k}" + i }); if (!r.say.saved) { console.error(JSON.stringify(r)); process.exit(1); } }`;
   const rs = await Promise.all(["p", "q", "r"].map((k) => new Promise((res) => { const p = spawn(process.execPath, ["--input-type=module", "-e", code(k)], { stdio: ["ignore", "ignore", "pipe"] }); let e = ""; p.stderr.on("data", (d) => (e += d)); p.on("close", (c) => res([c, e])); }))); assert.deepEqual(rs, [[0, ""], [0, ""], [0, ""]]);
-  const n = open(w.dir), c = await n.bus.compare(); assert.equal(c.ok, true); assert.equal(c.log_events, 77); assert.equal(fs.readFileSync(path.join(w.dir, "ws/clo/state/lifestyle.md"), "utf8").split("\n").filter((l) => /test-/.test(l)).length, 75); assert.deepEqual(rebuilt(w.dir).d, dump(n.store));
+  const n = open(w.dir), c = await n.bus.compare(); assert.equal(c.ok, true); assert.equal(c.log_events, 78); assert.equal(fs.readFileSync(path.join(w.dir, "ws/clo/state/lifestyle.md"), "utf8").split("\n").filter((l) => /test-/.test(l)).length, 75); assert.deepEqual(rebuilt(w.dir).d, dump(n.store));
 });
 test("61-B a save that reached the log and not the database is taken over at the next start, half of a save is marked as never confirmed", async () => {
   const w = await world(); const x = w.store.db.exec.bind(w.store.db); w.store.close(); void x;

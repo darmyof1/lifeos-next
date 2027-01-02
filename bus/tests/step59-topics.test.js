@@ -22,7 +22,7 @@ test("59-3a Arrow s1e2 is complete: stored with typed values, and the line is ma
   const t = mk(); const r = await rec(t, "tv shows", { Show: "Arrow", SEASON: "1", episode: 2 });
   assert.equal(r.ok, true, JSON.stringify(r)); assert.match(tv(t)[0], /Arrow \| 1 \| 2 \| watching/);
   assert.deepEqual(t.store.get(r.event_id).fields.data, { show: "Arrow", season: 1, episode: 2, status: "watching" });
-  assert.equal(r.say.text, "Saved: tv shows: Arrow, season 1, episode 2, watching");
+  assert.equal(r.say.text.replace(/, on \w+ \d+ \w+$/, ""), "Saved: tv shows: Arrow, season 1, episode 2, watching");   // at night the line names the day
 });
 test("59-3b Watched Arrow: nothing is stored and the result names season and episode", async () => {
   const t = mk(); const r = await rec(t, "tv shows", { show: "Arrow" });

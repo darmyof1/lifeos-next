@@ -4,6 +4,8 @@ import path from "node:path";
 import http from "node:http";
 import { spawn } from "node:child_process";
 
+// Between midnight and 04:00 the Saved line names the day (handover 77). The tests read the lines of the day, so at night the program they start gets noon as its clock.
+if (!process.env.C_NOW && new Date(Date.now() - 4 * 3600000).getUTCHours() < 4) process.env.C_NOW = new Date(Date.now() - 4 * 3600000).toISOString().slice(0, 10) + "T16:00:00Z";
 export const AGENT = new URL("../agent.mjs", import.meta.url).pathname;
 export const mkHome = () => { const home = fs.mkdtempSync(path.join(os.tmpdir(), "c-test-")); for (const a of ["coo", "cos", "cho", "cfo", "clo"]) fs.mkdirSync(path.join(home, "workspaces", a, "state"), { recursive: true });
   fs.writeFileSync(path.join(home, "workspaces", "cfo", "state", "budget.md"), "# budget\n"); fs.writeFileSync(path.join(home, "workspaces", "clo", "state", "lifestyle.md"), "# lifestyle\n"); fs.writeFileSync(path.join(home, "workspaces", "clo", "state", "topics.md"), "# topics\n"); fs.writeFileSync(path.join(home, "workspaces", "coo", "state", "settings.md"), "# settings\n" + ["body weight | kg", "gym weight | kg", "distance | km", "body length | cm"].map((x) => `2026-12-01 | unit | ${x} | seed\n`).join("")); return home; };

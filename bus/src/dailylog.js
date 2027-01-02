@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { logDay } from "./when.js";
 
 const AST = 4 * 3600 * 1000;
 const dayOf = (t) => new Date(t - AST).toISOString().slice(0, 10);
@@ -20,7 +21,7 @@ export class LogError extends Error { constructor(what = "the log could not be w
 
 // ---- the entries: { kind, words, obj }
 export const entry = {
-  event: (r) => ({ kind: "event", words: `${r.id} ${r.type}${r.status ? " " + r.status : ""}${r.item ? ` "${oneLine(r.item)}"` : ""} from ${r.from_agent}${r.to_agent ? " to " + r.to_agent : ""}`, obj: r }),
+  event: (r) => ({ kind: "event", words: `${r.id} ${r.type}${r.status ? " " + r.status : ""}${r.item ? ` "${oneLine(r.item)}"` : ""}${logDay(r)} from ${r.from_agent}${r.to_agent ? " to " + r.to_agent : ""}`, obj: r }),
   state: (id, o) => ({ kind: "state", words: `${id} ${o.state}`, obj: { id, ...o } }),
   status: (id, status) => ({ kind: "status", words: `${id} ${status}`, obj: { id, status } }),
   fields: (id, fields, to_agent) => ({ kind: "fields", words: `${id}`, obj: { id, fields, to_agent } }),

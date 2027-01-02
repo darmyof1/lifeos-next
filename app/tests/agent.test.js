@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import http from "node:http";
 import { spawn } from "node:child_process";
+import "./helpers.mjs";   // noon at night
 import { readState, instructions, toolDefs } from "../agent.mjs";
 
 const AGENT = new URL("../agent.mjs", import.meta.url).pathname;
@@ -72,7 +73,7 @@ test("C-10 every turn carries the date line: the model sees it in the CEO's mess
   const env = (p) => spawn(process.execPath, [AGENT, "--home", home, "--channel", "life", "--session", "d1", "--message-id", p], { env: { ...process.env, OPENAI_API_KEY: "k", OPENAI_BASE_URL: m.url, C_BACKOFF_MS: "0", C_NOW: "2026-12-29T01:00:00Z" } });
   for (const id of ["m1", "m2"]) await new Promise((r) => { const p = env(id); p.on("close", r); p.stdin.end("Add a call with Jorge tomorrow at 10:00"); });
   m.close();
-  const last = (c) => c.input[c.input.length - 1].content; assert.match(last(m.calls[0]), /^Now: Monday 2026-12-28 21:00 AST \(America\/Santo_Domingo\)\. Coming: tomorrow Tue 2026-12-29, .* Mon 2027-01-04\.\nChannel: life\nAdd a call/);
+  const last = (c) => c.input[c.input.length - 1].content; assert.match(last(m.calls[0]), /^Now: Monday 2026-12-28 21:00 AST \(America\/Santo_Domingo\)\. Coming: tomorrow Tue 2026-12-29, .* Mon 2027-01-04\. Past: yesterday Sun 2026-12-27, .* Mon 2026-12-21\. Last week: Mon 2026-12-21, .* Sun 2026-12-27\.\nChannel: life\nAdd a call/);
   const hist = m.calls[1].input.slice(0, -1).map((x) => x.content).join("|"); assert.doesNotMatch(hist, /Now: Monday/);   // history is the plain messages; the line is made fresh each turn
   assert.match(last(m.calls[1]), /^Now: Monday 2026-12-28 21:00/);
 });

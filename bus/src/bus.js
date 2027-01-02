@@ -12,7 +12,7 @@ import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
 import { approvalIn, orderIn, namedEntries, namesIt, titleOf } from "./ceo.js";
 import { sayFor } from "./say.js";
 import { compareLog, countsLine } from "./logcheck.js";
-import { dayName } from "./when.js";
+import { dayName, dayOf, writtenDay, isVague, isDate, wordsIn, dayMisfit, dayShort, sayDay } from "./when.js";
 import { unitsNamed, DIMS, KINDS, unitOf, dimOf, convert, saidBy, asHeSaid, fieldUnit, kindOf, unitAfter } from "./units.js";
 import { createTakeBack, looseId } from "./takeback.js";
 import { MANY, ASKS_PAST } from "./ceo.js";
@@ -20,7 +20,7 @@ import { currencyOf } from "./currency.js";
 import { sleepHours, series, periodOf, daysBetween, round } from "./numbers.js";
 import { loadDef as loadDefFile, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields, numbersIn } from "./topicdef.js";
 
-const brief = (ev) => (ev.type.startsWith("imported.") ? { event_id: ev.id, type: ev.type, item: ev.item, status: ev.status, date: ev.fields.date ?? null, amount: ev.fields.amount, currency: ev.fields.currency, owner: ev.fields.owner, line: ev.fields.sources?.[0]?.text?.slice(0, 300) } : { event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
+const brief = (ev) => (ev.type.startsWith("imported.") ? { event_id: ev.id, type: ev.type, item: ev.item, status: ev.status, date: dayOf(ev), amount: ev.fields.amount, currency: ev.fields.currency, owner: ev.fields.owner, line: ev.fields.sources?.[0]?.text?.slice(0, 300) } : { event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
 const CSV_FILE = /^[a-z0-9][a-z0-9-]*\.csv$/;   // 58 step 1: a topic kept in a .csv file: the header line of the FILE gives the columns
 // "lost 4 pounds" is no weight (handover 65)
@@ -88,6 +88,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
 
   async function publish(from, params, ctx = {}) {
     let r; try { r = await publish0(from, params, ctx); } catch (e) { r = { ok: false, stored: false, error: e?.code === "ELOG" ? "the log could not be written" : "it could not be written" }; }   // nothing was stored: the log comes first
+    if (r.ok && r.event_id && params?.type === "purchase.recorded") { const e = store.get(r.event_id); if (e?.type === "purchase.recorded" && e.status === "planned" && e.state === "done") await closeOpen(e.item, e.request_id, ctx); }   // the same name on his list of things to do: it is a planned purchase now (handover 77, B2)
     if (!r.ok && r.event_id && store.get(r.event_id)?.state === "accepted") { r.unfinished = true; trouble("file"); }
     try { const say = sayFor(params ?? {}, r, r.event_id ? store.get(r.event_id) : null); if (say) r.say = { ...say, id: r.event_id ?? null }; if (r.say?.saved && r.instead_of) { r.say.changed = true; r.say.text = r.instead_of; } } catch { /* the line never blocks a publish */ }
     try { store.logCall(from, "bus_publish", r.ok ? (r.duplicate ? "duplicate" : "ok") : "refused", r.event_id ?? null, r.ok ? null : r.error); } catch { /* logging never blocks a publish */ }
@@ -110,16 +111,18 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     store.setState(q.id, "open");
     return { state: "done", proposal: r.answer, proposal_id: q.id };
   }
+  // the day a purchase counts on (handover 77): the day he said last, else the one it was saved with. A correction or its day belongs to the paid purchase; a return has its own.
+  const purchaseDay = (e) => { const paid = e.status === "corrected" ? store.get(e.follows) ?? e : e; return (paid.status === "paid" ? store.search({ item: paid.item, type: "purchase.recorded", status: "corrected", named: true, limit: 1000 }).filter((x) => x.state === "done" && x.follows === paid.id && x.fields.day).sort((a, b) => a.seq - b.seq).pop()?.fields.day : null) ?? dayOf(paid); };
   const budgetPassed = (ev) => {   // code looks at the budgets the CEO set; one alert per budget and period
     if (ev.type !== "purchase.recorded" || !["paid", "corrected", "refunded"].includes(ev.status)) return null;
     const stem = (s) => norm(s).replace(/\b(weekly|monthly|yearly|annual|budget)\b/g, " ").replace(/\s+/g, " ").trim();
-    const month = astDay(ev.ts).slice(0, 7), year = astDay(ev.ts).slice(0, 4);
+    const month = purchaseDay(ev).slice(0, 7), year = month.slice(0, 4), weekAgo = astDay(now() - 7 * 86400000);
     const budgets = store.search({ type: "budget.set", includeTests: true, limit: 100 }).filter((b) => b.state === "done");
     const latest = new Map(); for (const b of [...budgets].sort((a, c) => a.seq - c.seq)) latest.set(stem(b.item), b);
     for (const [st, b] of latest) {
       if (!st || !(norm(ev.item) === st || norm(ev.item).split(" ").includes(st) || (st.split(" ").every((w) => norm(ev.item).includes(w))))) continue;
       if (b.fields.currency !== ev.fields.currency) continue;
-      const inWindow = (e) => b.fields.period === "year" ? astDay(e.ts).startsWith(year) : b.fields.period === "month" ? astDay(e.ts).startsWith(month) : e.ts >= now() - 7 * 86400000;
+      const inWindow = (e) => { const d = purchaseDay(e) ?? ""; return b.fields.period === "year" ? d.startsWith(year) : b.fields.period === "month" ? d.startsWith(month) : d > weekAgo; };
       const rows = store.search({ type: "purchase.recorded", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done" && e.fields.currency === b.fields.currency && inWindow(e) && (stem(e.item) === st || norm(e.item) === st || st.split(" ").every((w) => norm(e.item).includes(w))));
       const paid = new Map(); let refunds = 0; for (const e of [...rows].sort((a, c) => a.seq - c.seq)) { if (e.status === "paid") paid.set(e.id, e.fields.amount); else if (e.status === "corrected" && paid.has(e.follows)) paid.set(e.follows, e.fields.amount); else if (e.status === "refunded") refunds += e.fields.amount; }
       const spent = [...paid.values()].reduce((a, c) => a + c, 0) - refunds;
@@ -145,7 +148,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (ev.fields.owner_given) { const named = fit.filter((e) => e.fields.owner === ev.fields.owner); if (named.length || fit.length !== 1) fit = named; }   // a wrong owner is ignored when only one purchase fits
     if (fit.length === 0) return { ok: false, error: `no paid purchase of "${ev.item}" to ${word}${ev.fields.owner_given ? " for " + ev.fields.owner : ""}; closest: ${closest(ev.item, store.itemNames()).join(", ") || "none"}` };
     if (fit.length > 1) {
-      const which = fit.map((e) => ({ event_id: e.id, owner: e.fields.owner, amount: e.fields.amount, currency: e.fields.currency, date: new Date(e.ts - 4 * 3600 * 1000).toISOString().slice(0, 10) }));
+      const which = fit.map((e) => ({ event_id: e.id, owner: e.fields.owner, amount: e.fields.amount, currency: e.fields.currency, date: purchaseDay(e) }));
       return { ok: false, which, error: `more than one purchase of "${ev.item}" fits: ask the CEO which one, then publish again with owner set (or follows set to the event ID if the owner holds two). Nothing was written.` };
     }
     return { ok: true, paid: fit[0] };
@@ -158,7 +161,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const near = (a, b) => words(a).some((w) => words(b).some((v) => v.startsWith(w) || w.startsWith(v)));
     const numbers = (f) => [...new Set(JSON.stringify([f.values ?? null, f.note ?? ""]).match(/\d+(?:\.\d+)?/g) ?? [])].sort().join("|");
     const hit = store.db.prepare("select * from events where request_id = ? and type = ? and seq <= ? and state != 'failed' order by seq").all(ev.request_id, ev.type, redo.before).find((o) => {
-      if (redo.used.has(o.id)) return false; const f = JSON.parse(o.fields_json);
+      if (redo.used.has(o.id)) return false; const f = JSON.parse(o.fields_json); if (f.day && ev.fields.day && f.day !== ev.fields.day && (f.day_words || ev.fields.day_words)) return false;   // the same thing on another day
       if (ev.type === "budget.set") return f.amount === ev.fields.amount && f.currency === ev.fields.currency && f.period === ev.fields.period;
       if (ev.type === "calendar.requested") return (f.delete_of ?? null) === (ev.fields.delete_of ?? null) && (f.moves ?? null) === (ev.fields.moves ?? null) && f.start === ev.fields.start && f.end === ev.fields.end;
       if (ev.type === "purchase.recorded") return f.amount === ev.fields.amount && f.currency === ev.fields.currency && o.status === ev.status;
@@ -172,7 +175,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   function namedOrConfirmed(ev, params, message) {
     const changing = ev.type === "purchase.recorded" && ["corrected", "refunded"].includes(ev.status), owner = ev.type === "owner.changed", move = ev.type === "calendar.requested" && !!ev.fields.moves;
     if (!changing && !owner && !move) return null;
-    const when = (ts) => new Date(ts - 4 * 3600000).toISOString().slice(0, 16).replace("T", " ");
+    const when = (e) => { const d = purchaseDay(e); return d && d !== writtenDay(e) ? d : new Date(e.ts - 4 * 3600000).toISOString().slice(0, 16).replace("T", " "); };
     const tell = "Nothing was changed. He is asked automatically: publish nothing else for this and answer OK.";
     const confirm = (text, more) => ({ ok: false, confirm: { text, params: { ...params, ...(ev.fields.currency && !owner ? { currency: ev.fields.currency } : {}), ...more } }, error: tell, tell_agent: tell });
     const which = (text) => ({ ok: false, ask_which: text, error: tell, tell_agent: tell });
@@ -187,13 +190,13 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const target = store.get(ev.follows); if (!target) return null;
     const bought = store.search({ type: "purchase.recorded", status: "paid", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done");
     const amountOf = (e) => store.search({ item: e.item, type: "purchase.recorded", status: "corrected", named: true, limit: 100 }).filter((x) => x.state === "done" && x.follows === e.id).sort((a, b) => a.seq - b.seq).pop()?.fields.amount ?? e.fields.amount;
-    const what = `${target.item}, ${amountOf(target)} ${target.fields.currency} (${when(target.ts)})`;
+    const what = `${target.item}, ${amountOf(target)} ${target.fields.currency} (${when(target)})`;
     const text = owner ? `Move ${what} from ${String(ev.fields.from_owner).toUpperCase()} to ${String(ev.fields.to_owner).toUpperCase()}?`
-      : ev.status === "refunded" ? `Refund ${target.item}, ${ev.fields.amount} ${ev.fields.currency} (${when(target.ts)})?` : params.budget && ev.fields.amount === amountOf(target)  && ev.fields.currency === target.fields.currency && ev.fields.budget !== "none" ? `Put ${what} in the budget ${ev.fields.budget}?` : `Change ${what} to ${ev.fields.amount} ${ev.fields.currency}?`;
+      : ev.status === "refunded" ? `Refund ${target.item}, ${ev.fields.amount} ${ev.fields.currency} (${when(target)})?` : ev.fields.amount === amountOf(target) && ev.fields.day_words && ev.fields.day !== purchaseDay(target) ? `Put ${what} on ${dayShort(ev.fields.day, astDay(now()))}?` : params.budget && ev.fields.amount === amountOf(target)  && ev.fields.currency === target.fields.currency && ev.fields.budget !== "none" ? `Put ${what} in the budget ${ev.fields.budget}?` : `Change ${what} to ${ev.fields.amount} ${ev.fields.currency}?`;
     if (!namesIt(message, target.item, bought.map((e) => e.item))) return confirm(text, { item: target.item, follows: target.id });
     const twins = bought.filter((e) => norm(e.item) === norm(target.item));
     const said = (e) => new RegExp(`(?<![\\d.])${amountOf(e)}(?![\\d.])`).test(message.replace(/(?<=\d),(?=\d{3})/g, ""));
-    if (twins.length > 1 && !(said(target) && twins.filter(said).length === 1)) return which(`Which ${target.item}? ${twins.map((e) => `${amountOf(e)} ${e.fields.currency} (${when(e.ts)})`).join(" or ")}. Nothing was changed.`);
+    if (twins.length > 1 && !(said(target) && twins.filter(said).length === 1)) return which(`Which ${target.item}? ${twins.map((e) => `${amountOf(e)} ${e.fields.currency} (${when(e)})`).join(" or ")}. Nothing was changed.`);
     return null;
   }
   // ---- what he means (handover 75 and 76): the model says it in fields, code looks only whether it is possible, refuses or asks. No pattern here guesses his meaning
@@ -202,7 +205,9 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (p.type === "record.takenback" && his) {
       const back = p.status === "put back", many = Array.isArray(p.all_of) ? [...new Set(p.all_of.map(String))] : [], tell = "Nothing was changed. He is asked automatically: publish nothing else for this and answer OK.";
       if (many.length > 1) { const l = many.map((id) => ({ id, text: take.describeTarget(id)?.what })); if (l.length > 40 || l.some((x) => !x.text)) return no("an event ID in all_of is no record, or there are more than 40: take them from bus_read search", { covered: true }); return no(tell, { takeall: l, tell_agent: tell }); }
-      const id = p.follows ?? many[0] ?? p.replaces; if (!id) return no("nothing was taken back: give follows, the event ID from the note under his message or from bus_read search. More than one can be meant: ask him which one", { covered: true });
+      const id = p.follows ?? many[0] ?? p.replaces;
+      if (!id && p.item && !back) { const q = String(p.item).trim().slice(0, 60), hit = searchAll(q); return hit.count && !hit.some ? no(`nothing was taken back: ${hit.count} records hold "${q}". Take the event ID from bus_read search and publish with follows; a calendar entry goes with calendar.requested and delete_of. None of them is what he means: tell him`, { covered: true }) : no("He is told automatically that it is not there: answer OK.", { not_there: q }); }   // handover 77, B1
+      if (!id) return no("nothing was taken back: give follows, the event ID from the note under his message or from bus_read search. More than one can be meant: ask him which one", { covered: true });
       const e = store.get(String(id)); if (e?.type === "calendar.requested") return no("this is a calendar entry: publish calendar.requested with delete_of", { covered: true });
       const done = store.db.prepare("select count(*) n from events where type = 'record.takenback' and request_id = ?").get(p.request_id ?? "").n; if (done >= 6) return no("that is many: give the rest as all_of in one call, he is asked once", { covered: true });
       p.follows = e?.type === "record.takenback" ? e.follows : id; const was = store.db.prepare("select request_id r, status s from events where type = 'record.takenback' and follows = ? order by seq desc limit 1").get(String(p.follows)), again = was?.r === p.request_id && was.s === (back ? "put back" : "taken back");   // done again after a stop: the same answer as the first time
@@ -233,7 +238,11 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (!is || !p.period) { if (!was) return no("Nothing was saved: he said no period. He is asked automatically: answer OK. Was it an amount for one thing he wants to buy? Then publish a planned purchase instead.", { ask_period: `${p.item}: per week or per month?` }); p = { ...p, period: was }; }
     }
     if (p.replaces) {
-      const id = String(p.replaces); delete p.replaces; if (!["purchase.recorded", "record.logged", "budget.set"].includes(p.type)) return { p, params: { ...p } };
+      const id = String(p.replaces); delete p.replaces;
+      if (p.type === "purchase.recorded" && ["paid", "planned"].includes(p.status) && old?.type === "record.logged" && old.fields.owner === "cos") {   // something to buy got its price: the purchase takes the place of the open item (handover 77, B2)
+        const r = await publish0(from, p, ctx); if (!r.ok || r.state !== "done" || r.covered || r.stored === false || !r.event_id) return { done: r }; await closeOpen(old.item, p.request_id, ctx); const n = store.get(r.event_id); return { done: { ...r, instead_of: `Changed: ${old.item} to ${n.item}, ${n.fields.amount} ${n.fields.currency}, ${n.status}${sayDay(n)}` } };
+      }
+      if (!["purchase.recorded", "record.logged", "budget.set"].includes(p.type)) return { p, params: { ...p } };
       const was = store.db.prepare("select request_id r, status s from events where type = 'record.takenback' and follows = ? order by seq desc limit 1").get(id), again = ctx?.redo && was?.r === p.request_id && was.s === "taken back";   // done again after a stop: the first try took it back already
       if (!store.get(id) || store.get(id).type !== p.type || store.get(id).state !== "done" || (store.gone().has(id) && !again)) return no("nothing was saved: replaces names no record of this kind that counts today. Take the event ID from the note under his message or from bus_read search, or publish it without replaces when it is a new record");
       const o = store.get(id), f = o.fields, said_ = p.amount && currencyOf(Number(p.amount), [words]), cur = said_?.said ? said_.currency : f.currency, same = norm(o.item) === norm(p.item), what = take.whatOf(o), name = (e) => (e.fields.data ? String(e.fields.data.title ?? e.fields.data.show ?? e.fields.said ?? Object.values(e.fields.data).join(", ")) : e.item);
@@ -241,15 +250,31 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (his && (params.sure === false || !(ctx.last?.has(id) || namesIt(words, o.item) || take.named(words, id)))) return no("Nothing was changed. He is asked automatically: publish nothing else for this and answer OK.", { confirm: { text: `Change ${what} to ${name({ item: p.item, fields: { data: p.values } })}${p.amount ? `, ${p.amount} ${cur ?? ""}`.trimEnd() : ""}?`, params: { ...p, ...(p.amount ? { currency: cur } : {}), replaces: id } }, tell_agent: "He is asked automatically." });
       if (p.type !== "record.logged") p = { amount: f.amount, ...p, ...(p.type === "budget.set" ? { period: p.period ?? f.period, reason: p.reason ?? "corrected" } : { owner: p.owner ?? f.owner, status: p.status ?? o.status }) };
       if (p.type === "record.logged" && f.data && p.values && sameName(norm(p.topic ?? ""), norm(f.topic ?? ""))) for (const c of loadDef(root, f.owner, f.topic)?.fields.filter((x) => x.type === "choice" && f.data[x.name] !== undefined) ?? []) if (!Object.keys(p.values).some((k) => squash(k) === squash(c.name))) p = { ...p, values: { ...p.values, [c.name]: f.data[c.name] } };   // another show on the list, and no word about its status: planned, as the one before
-      const r = await publish0(from, { ...p, new: true }, { ...ctx, old: { currency: f.currency, units: f.units } }); if (!r.ok || r.state !== "done" || r.covered || r.stored === false || !r.event_id || r.event_id === id) return { done: r };
+      if (p.type === "record.logged" && !p.values && !String(p.note ?? "").trim()) p = { ...p, owner: f.owner, item: o.item, ...(f.data ? { topic: f.topic, values: f.data } : { topic: f.topic ?? undefined, note: f.note }) };   // only its day changes: the rest stays as it was
+      const key = norm(f.topic ?? "") === "reading list" ? "what" : "status", next = p.values && Object.entries(p.values).find(([k]) => squash(k) === key)?.[1], moved = !!f.data && next !== undefined && norm(next) !== norm(f.data[key] ?? "");   // begun, then finished: that is no correction, it happened today
+      const r = await publish0(from, { ...p, new: true }, { ...ctx, old: { currency: f.currency, units: f.units, data: f.data, ...(moved || p.type === "budget.set" ? {} : { day: isVague(o) ? "unclear" : dayOf(o), day_words: f.day_words }) } }); if (!r.ok || r.state !== "done" || r.covered || r.stored === false || !r.event_id || r.event_id === id) return { done: r };
       if (!(p.type === "budget.set" && budgetKey(o.item) === budgetKey(p.item))) await publish0(from, { type: "record.takenback", follows: id, request_id: p.request_id }, { ...ctx, confirmed: true });
       const n = store.get(r.event_id), short = norm(name(o)) !== norm(name(n)), say = (e) => (/purchase|budget/.test(e.type) ? `${e.item}, ${e.fields.amount} ${e.fields.currency}` : short ? name(e) : e.fields.said || (e.fields.note ? `${e.item}, ${e.fields.note}` : e.item));
-      return { done: { ...r, instead_of: `Changed: ${say(o)} to ${say(n)}` } };
+      const other = p.type !== "budget.set" && (dayOf(o) !== dayOf(n) || isVague(o) !== isVague(n)); return { done: { ...r, instead_of: other && say(o) === say(n) ? `Changed: ${say(n)}, ${isVague(n) ? n.fields.day_words : "to " + dayShort(dayOf(n), writtenDay(n))}` : `Changed: ${say(o)} to ${say(n)}${p.type === "budget.set" ? "" : sayDay(n)}` } };
     }
     return { p, params: { ...params, replaces: undefined, ...(p.follows ? { follows: p.follows } : {}), ...(p.item ? { item: p.item } : {}), ...(p.status ? { status: p.status } : {}), ...(p.moves ? { moves: p.moves } : {}) } };
   }
+  // ---- the day it happened (handover 77). The model gives the day and copies his words for it. Code looks whether it can be: his words, a real day, not to come, the weekday. Else he is asked
+  function theDay(p, ctx, { sleep = false, old = ctx?.old } = {}) {   // { day, words, named } or { error }
+    const t = ctx?.wrote ?? now(), today = astDay(t), early = new Date(t - 4 * 3600000).getUTCHours() < 4, words = String(p.day_words ?? "").trim().replace(/\s+/g, " ").slice(0, 60), his = ctx?.ceoMessage != null && !ctx.confirmed && !ctx.kept_day, said = words !== "" && (!his || wordsIn(words, [ctx.ceoMessage, ...[].concat(ctx.ceoWords ?? [])]));
+    const d = String(p.day ?? "").trim().toLowerCase(), day = d === "today" ? today : ["", "none"].includes(d) ? null : d, kept = old?.day ? { day: old.day, words: old.day_words } : { day: today }, no = (why) => ({ error: `nothing was saved: ${why}. Today is ${dayName(today)} ${today}. Publish it again with the day it happened (day) and his own words for it (day_words); he named none: day today` });
+    if (day === "unclear") return said ? { day, words, named: true } : no("day_words must be copied from his message, as he wrote them");
+    if (!day) return words ? no("his words for the day are there, and the day is not") : kept;
+    if (!isDate(day)) return no(`${d.slice(0, 20)} is no day`); if (day > today) return no(`${day} is still to come, and he tells of something that happened: take the last such day before today`);
+    if (!said) return day === today || day === old?.day ? kept : !his ? { day, named: true } : no(words ? "day_words must be copied from his message, as he wrote them" : `${day} is not today: copy his words for it into day_words`);
+    const bad = dayMisfit(day, words, today, { early, sleep }); return bad ? no(`he wrote "${words}", and ${bad}`) : { day, words, named: true };
+  }
+  const SLEEP = /\bsle(?:ep|pt)\b/i, NAP = /\bnap(?:ped|s)?\b|\bsiesta\b/i, NEEDS_DAY = (ev) => ev.type === "purchase.recorded" || (ev.fields.owner === "cho" && (ev.fields.topic ? /^(?:body measurements|workout[- ]tracker)$/.test(norm(ev.fields.topic)) : SLEEP.test(ev.item) || (TRAINS.test(ev.item) && !/pain|hurt|ache|sore|goal|plan\b/i.test(ev.item))));
+  const askDay = (ev, error) => ({ ok: false, ask_day: `${ev.item}${ev.type === "purchase.recorded" ? `, ${ev.fields.amount} ${ev.fields.currency}` : ev.fields.note && norm(ev.fields.note) !== norm(ev.item) ? ", " + ev.fields.note : ""}`, error });
+  async function closeOpen(item, request_id, ctx) { if (openItems().some((x) => norm(x.item) === norm(item))) await publish0("coo", { type: "record.logged", owner: "cos", item, status: "done", request_id }, { ...ctx, confirmed: true, old: undefined }); }
   async function publish0(from, params, ctx) {
     const rq = resolveRequest(params, ctx);
+    if (["purchase.recorded", "record.logged"].includes(params?.type) && /^today$/i.test(String(params.day ?? "").trim())) params = { ...params, day: astDay(ctx?.wrote ?? now()) };   // a yes after midnight is still about that day
     let p = { ...(params ?? {}), request_id: rq.request_id };
     if (from === "coo") { const r = await meant(from, p, params, ctx); if (r.done) return r.done; p = r.p; params = r.params; }
     if (p.type === "calendar.requested" && p.delete_of && from === "coo") {   // 59 point 1: approved and order come from the CEO's message of this turn, never from the model's flags alone
@@ -275,7 +300,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const stored = store.publish(ev, { deadlineMs: 30000 }).event; try { return finishWrites(stored); } catch { return { ok: false, event_id: stored.id, state: "accepted", error: "not recorded: it could not be written completely" }; }
     }
     if (p.type === "purchase.recorded" && p.owner === "cfo" && ctx?.ceoMessage != null) p.owner = "clo";   // a fee, a bill: what is not health is his life at home
-    if (p.type === "purchase.recorded" && p.status === "corrected" && p.budget && !(Number(p.amount) > 0)) {   // only its budget is corrected: the amount stays
+    if (p.type === "purchase.recorded" && p.status === "corrected" && (p.budget || p.day_words) && !(Number(p.amount) > 0)) {   // only its budget or its day is corrected: the amount stays
       const e = store.search({ item: p.item, type: "purchase.recorded", status: "paid", named: true, limit: 100 }).filter((x) => x.state === "done" && (!p.follows || x.id === p.follows)).sort((a, b) => a.seq - b.seq).pop(); if (e) p = { ...p, amount: nowOf(e).amount, currency: nowOf(e).currency, follows: e.id };
     }
     if (p.type === "purchase.recorded" && ["paid", "planned"].includes(p.status) && Number(p.amount) > 0 && ctx?.ceoMessage != null && new RegExp(`(?<![\\d.,])${Number(p.amount)}\\s+\\p{L}`, "u").test(String(p.item ?? ""))) {   // "iphone 18 pro max": the number in the name is no price
@@ -293,8 +318,24 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
         if (was ? was !== "DOP" : p.currency_doubt === true) doubt = { amount: ev.fields.amount, options: ["DOP", was ?? "USD"] };
       }
     }
+    const dated = (ev.type === "purchase.recorded" && ev.status !== "planned") || (ev.type === "record.logged" && ev.fields.owner !== "cos"); let D = null;
+    if (ev.type === "purchase.recorded" && ev.status === "planned" && isDate(p.day) && p.day_words && p.day < astDay(ctx?.wrote ?? now())) return askDay(ev, `nothing was saved: he named a day that is over (${p.day_words}), so he bought it: status paid, with day and day_words. Did he only mean a plan for later? Then day none`);
+    if (dated && ev.status !== "corrected") {
+      const given = Object.entries(ev.fields.values ?? {}).find(([k, v]) => squash(k) === "date" && isDate(String(v).trim())), own = given && String(given[1]).trim() <= astDay(ctx?.wrote ?? now());   // a list with its own date: the same day, said once
+      const sleep = ev.type === "record.logged" && SLEEP.test(`${ev.item} ${ev.fields.note ?? ""}`); D = theDay(own && !p.day_words ? { ...p, day: String(given[1]).trim() } : p, ctx, { sleep }); if (D.error) return askDay(ev, D.error);
+      const d = ctx?.draft; const turn = (v) => norm(Object.entries(v ?? {}).find(([k]) => /^(?:status|what)$/.test(squash(k)))?.[1] ?? "");
+      if (!D.named && d?.day && d.owner === ev.fields.owner && norm(d.topic ?? "") === norm(ev.fields.topic ?? "") && turn(ev.fields.values) === turn(d.values)) D = { day: d.day, words: d.day_words, named: true };   // he said the day with the first half of it
+      if (D.day === "unclear" && NEEDS_DAY(ev)) return askDay(ev, `Nothing was saved: "${D.words}" is no single day. He is asked automatically which day it was: answer OK. He does not know it: ask him whether to save it on today.`);
+      if (own) { if (D.day === "unclear") delete ev.fields.values[given[0]]; else ev.fields.values[given[0]] = D.day; }
+      ev.fields.day = D.day; if (D.words) ev.fields.day_words = D.words;
+      if (ev.type === "record.logged" && ev.fields.owner === "cho" && !ev.fields.topic && !ev.new && SLEEP.test(ev.item) && !NAP.test(`${ev.item} ${ev.fields.note}`) && ctx?.ceoMessage != null && !ctx.confirmed) {   // one night, one record (B3)
+        const was = store.search({ type: "record.logged", limit: 1e5 }).find((e) => e.state === "done" && e.fields.owner === "cho" && e.request_id !== ev.request_id && !e.fields.topic && SLEEP.test(e.item) && !NAP.test(`${e.item} ${e.fields.note}`) && dayOf(e) === D.day);
+        if (was) return { ok: false, error: `nothing was saved: this night has a record already (${was.id}: ${was.fields.note || was.item}). Does he tell of this same night? Then one record: replaces ${was.id}, with everything he said of it in note. Another night ("next day", "the night before") is a record of its own with its own day; day unclear when his words do not tell which. Only for a second sleep of that day: new true` };
+      }
+    }
     if (ev.type === "purchase.recorded" && ev.status === "paid" && !ev.new && ctx?.ceoMessage != null && !ctx.confirmed && !numbersIn([ctx.ceoMessage]).has(ev.fields.amount) && !/\b(?:again|another|one more|also|same|two|twice|otra|otro)\b/i.test(ctx.ceoMessage)) {   // "the Honda", after "rotated the tires, cost 1,500": he names no price, so it is the purchase that stands there already (handover 71)
       const was = store.search({ item: ev.item, type: "purchase.recorded", status: "paid", named: true, limit: 20 }).find((e) => e.state === "done" && !e.type.startsWith("imported.") && e.request_id !== ev.request_id && now() - e.ts < 3600000 && nowOf(e).amount === ev.fields.amount && !store.gone().has(e.id));
+      if (was && D.named && D.day !== purchaseDay(was)) return { ok: false, error: `nothing was saved: this purchase is there already (${was.id}). Is only its day another one? Publish status corrected with follows ${was.id}, day and day_words. A second real purchase: new true` };
       if (was) return { ok: true, covered: true, event_id: was.id, state: "done", note: "this purchase is saved already, from his message before; nothing was added" };
     }
     if (ev.type === "purchase.recorded") {   // the budget it belongs to: the one the model names, when he has it; else the one whose words are in the name
@@ -341,6 +382,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const found = findPurchase(ev); if (!found.ok) return found;
       if (!named_ && ctx?.ceoMessage != null && !ctx.confirmed) ev.fields.currency = nowOf(found.paid).currency ?? ev.fields.currency; const paid = found.paid, now_ = effOwner(paid) ?? ev.fields.owner ?? "clo"; ev.follows = paid.id; ev.fields.owner = now_; ev.fields.topic = now_ === paid.fields.owner && (paid.fields.file || !paid.fields.imported) ? (paid.fields.topic ?? null) : null;
       if (now_ === paid.fields.owner) { if (paid.fields.file) ev.fields.file = paid.fields.file; if (paid.fields.columns) ev.fields.columns = paid.fields.columns; }
+      if (ev.status === "corrected") {   // the day stays, unless he says another one
+        D = theDay(p, ctx, { old: { day: purchaseDay(paid) } }); if (D.error || D.day === "unclear") return askDay(ev, D.error ?? "Nothing was changed: that is no single day. He is asked automatically: answer OK.");
+        if (D.named || purchaseDay(paid)) ev.fields.day = D.day; if (D.words) ev.fields.day_words = D.words;
+      }
     }
     // a topic of free notes (lifestyle, health plan) is the owner's ordinary file: the thing and a note, no fields
     if ((ev.type === "record.logged" || ev.type === "purchase.recorded") && ev.fields.topic && !ev.fields.file && loadDef(root, ev.fields.owner, ev.fields.topic)?.free) {
@@ -351,16 +396,21 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const t = topicFile(ev.fields.owner, ev.fields.topic, ev.type === "purchase.recorded" ? "purchase" : "record");
       if (t.error) return { ok: false, error: t.error, topics: t.topics };
       const def = ev.type === "record.logged" ? loadDef(root, ev.fields.owner, ev.fields.topic) : null;
+      if (def && ev.fields.owner === "clo" && /^vehicle/.test(norm(def.name)) && def.fields.some((x) => x.name === "vehicle")) {   // "the car" (handover 77, B4): the one vehicle that is recorded; none or more than one: he is asked, once
+        const v = ev.fields.values ?? {}, k = Object.keys(v).find((x) => squash(x) === "vehicle"), plain = !String(v[k] ?? "").trim() || BARE_CAR.test(String(v[k]).trim()), known = plain ? vehicles() : [], asked = ctx?.draft && norm(ctx.draft.topic ?? "") === norm(def.name) && ctx.draft.owner === "clo" && ctx.draft.vehicle;
+        if (plain && (known.length === 1 || (asked && !known.length))) ev.fields.values = { ...v, [k ?? "vehicle"]: known[0] ?? (String(v[k] ?? "").trim() || "car") };
+        else if (plain && ctx?.ceoMessage != null && !ctx.confirmed && (k || def.fields.some((x) => x.name === "vehicle" && x.required))) return { ok: false, missing: ["vehicle"], ask_vehicle: true, given: Object.fromEntries(Object.entries(v).filter(([x]) => x !== k)), ...(D.named ? { given_day: { day: D.day, day_words: D.words } } : {}), error: `not saved: ${def.name} needs the vehicle${known.length ? ` (he has ${known.join(", ")})` : ", and none is recorded yet"}: ask him which one, then publish again with ALL values` };
+      }
       if (def) {   // 59 point 3: required fields, types and choices are checked BEFORE anything is stored
-        const look = (values) => checkValues(def, values, ev.fields.note, ctx?.ceoMessage ?? null, ctx?.ceoWords ?? null, astDay(now()));
+        const look = (values) => checkValues(def, values, ev.fields.note, ctx?.ceoMessage ?? null, ctx?.ceoWords ? [].concat(ctx.ceoWords, ctx.old?.data ? [Object.values(ctx.old.data).join(" ; ")] : []) : null, D.day === "unclear" ? null : D.day);
         let c = look(ev.fields.values); const d = ctx?.draft;
         if (!c.ok && c.missing.length && !c.errors.length && d && d.owner === ev.fields.owner && norm(d.topic) === norm(def.name)) {   // his message before this one said a part of it: code adds what is still missing, when the two do not speak of different things
           const other = Object.entries(d.values).some(([k, v]) => c.given[k] !== undefined && squash(c.given[k]) !== squash(v)), add = Object.fromEntries(Object.entries(d.values).filter(([k]) => c.given[k] === undefined));
           if (!other && Object.keys(add).length) { const c2 = look({ ...add, ...c.given }); if (c2.ok) c = c2; }
         }
-        if (!c.ok) return { ok: false, missing: c.missing.length ? c.missing : undefined, given: c.given, fields: def.fields, error: `not saved: ${[c.missing.length ? `${def.name} needs ${c.missing.join(" and ")}: ask him for exactly these, then publish again with ALL values, the ones he gave before too` : "", ...c.errors].filter(Boolean).join("; ")}` };
+        if (!c.ok) return { ok: false, missing: c.missing.length ? c.missing : undefined, given: c.given, ...(D.named ? { given_day: { day: D.day, day_words: D.words } } : {}), fields: def.fields, error: `not saved: ${[c.missing.length ? `${def.name} needs ${c.missing.join(" and ")}: ask him for exactly these, then publish again with ALL values, the ones he gave before too` : "", ...c.errors].filter(Boolean).join("; ")}` };
         const cols = splitColumns(t.columns);
-        const u = unitsFor(def, c, ctx); if (u.ask.length) return { ok: false, ask_unit: u.ask, error: "Nothing was saved: he is asked for the unit automatically. Answer OK and write nothing about it.", tell_agent: "He is asked automatically." };
+        const u = unitsFor(def, c, ctx); if (u.ask.length) return { ok: false, ask_unit: u.ask, day: D.day, error: "Nothing was saved: he is asked for the unit automatically. Answer OK and write nothing about it.", tell_agent: "He is asked automatically." };
         ev.fields.data = c.data; if (Object.keys(u.units).length) ev.fields.units = u.units; ev.fields.said = said(def, c.data, u.units); ev.fields.values = toColumns(def, cols, c.data, u.units); ev.fields.note = ""; ev.fields.topic = def.name;
       }
       ev.fields.file = t.file; if (t.csv) ev.fields.csv = true; if (ev.type === "purchase.recorded") ev.fields.columns = t.columns;
@@ -404,14 +454,15 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const m = /^agent:[a-z]+:bus:(bus-\d+-\d+):/.exec(ctx?.sessionKey ?? ""); const src = m ? store.get(m[1]) : null;
       if (src && (src.type === "alert.raised" || (src.type === "ceo.asked" && src.fields.pending?.alert))) return { ok: false, error: "no reaction to a reaction: an agent woken by an alert does not raise another" };
     }
-    if (ev.type === "purchase.recorded" && ev.status === "corrected" && ev.follows) {   // it is that amount already: he is told, and there is no new line
-      const paid = store.get(ev.follows), last = store.search({ item: paid.item, type: "purchase.recorded", status: "corrected", named: true, limit: 100 }).filter((x) => x.state === "done" && x.follows === paid.id && x.request_id !== ev.request_id).sort((a, b) => a.seq - b.seq).pop(), f = (last ?? paid).fields;
+    let onlyDay = null; if (ev.type === "purchase.recorded" && ev.status === "corrected" && ev.follows) {   // it is that amount already: he is told, and there is no new line
+      const paid = store.get(ev.follows), last = store.search({ item: paid.item, type: "purchase.recorded", status: "corrected", named: true, limit: 100 }).filter((x) => x.state === "done" && x.follows === paid.id && x.request_id !== ev.request_id).sort((a, b) => a.seq - b.seq).pop(), f = (last ?? paid).fields, was = purchaseDay(paid);
+      const sum = f.amount === ev.fields.amount && f.currency === ev.fields.currency && (!p.budget || (ev.fields.budget ?? "none") === (f.budget ?? "none")); if (sum && ev.fields.day && ev.fields.day !== was) onlyDay = `Changed: ${paid.item}, ${f.amount} ${f.currency}, to ${dayShort(ev.fields.day, astDay(now()))}`;
       const mine = store.search({ item: paid.item, type: "purchase.recorded", status: "corrected", named: true, limit: 100 }).some((x) => x.follows === paid.id && x.request_id === ev.request_id);
-      if (!mine && (!p.budget || (ev.fields.budget ?? "none") === (f.budget ?? "none")) && f.amount === ev.fields.amount && f.currency === ev.fields.currency) return { ok: true, stored: false, same_amount: { item: paid.item, amount: f.amount, currency: f.currency }, tell_agent: "Nothing was changed: it is that amount already, and he is told so automatically. Did he mean that he did not pay it or buy it? Then publish record.takenback with follows." };
+      if (!mine && (!p.budget || (ev.fields.budget ?? "none") === (f.budget ?? "none")) && f.amount === ev.fields.amount && f.currency === ev.fields.currency && (ev.fields.day ?? null) === (was ?? null)) return { ok: true, stored: false, same_amount: { item: paid.item, amount: f.amount, currency: f.currency }, tell_agent: "Nothing was changed: it is that amount already, and he is told so automatically. Did he mean that he did not pay it or buy it? Then publish record.takenback with follows." };
     }
     if (ev.follows && store.get(ev.follows)?.fields.old_id) ev.fields.follows_old = store.get(ev.follows).fields.old_id;
     if (from === "coo" && ctx?.ceoMessage != null && !ctx.confirmed) { const last = (ctx.last?.has(ev.follows) || ctx.last?.has(ev.fields.moves)), ask = last && params.sure !== false ? null : namedOrConfirmed(ev, params, params.sure === false ? "" : ctx.ceoMessage); if (ask) return ask; }
-    if (doubt) return { ok: false, ask_currency: doubt, error: "Nothing was saved: he is asked for the currency automatically. Answer OK and write nothing about it.", tell_agent: "He is asked automatically." };
+    if (doubt) return { ok: false, ask_currency: doubt, day: ev.fields.day, error: "Nothing was saved: he is asked for the currency automatically. Answer OK and write nothing about it.", tell_agent: "He is asked automatically." };
     if (ctx?.redo) { const had = alreadyStored(ev, ctx.redo); if (had) return { ...(had.type === "calendar.requested" && had.state === "done" ? calendarResult(had.id) : { ok: true, event_id: had.id, state: had.state }), restored: true }; }
     if (ev.host_msg && ctx?.sessionKey) ev.fields = { ...ev.fields, _sess: createHash("sha1").update(ctx.sessionKey).digest("hex").slice(0, 10) };   // which session made it: the same CEO message in ANOTHER session is a redelivery
     const pub = store.publish(ev, { deadlineMs: limits.wakeMs * (limits.retries + 1) + 30000 });
@@ -424,7 +475,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (ev.type === "alert.raised") { const x = await react(stored, {}); return { ok: true, event_id: stored.id, state: x.state, proposal: x.proposal, note: x.note, proposal_id: x.proposal_id }; }
       if (ev.type === "ceo.asked") { store.setState(stored.id, "open"); return { ok: true, event_id: stored.id, state: "open", note: "stored as open: any session of any agent sees it with bus_read view open and closes it with bus_finish when the CEO answers, in any channel" }; }
       if (["purchase.recorded", "budget.set", "record.logged", "owner.changed", "topic.created", "topic.field_added"].includes(ev.type)) {
-        const r = finishWrites(stored);
+        const r = finishWrites(stored); if (onlyDay) r.instead_of = onlyDay;
         if (ev.type === "topic.created") return { ...r, file: ev.fields.file, required: ev.fields.required, tell_ceo: `Made. Required fields: ${ev.fields.required.join(", ") || "none"}. Tell him which fields you took as required.` };
         if (ev.type === "topic.field_added") return r;
         if (ideas) { try { const l = lastTime(store.get(stored.id)); if (l) r.last_time = l; } catch { /* only an extra */ } return r; }
@@ -448,6 +499,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   // ---- whose number is it? (handover 70, part 3) His pets stand in the pet list; others were kept as "<name>, weight" in his notes.
   const petField = () => loadDef(root, "clo", "pet care")?.fields.find((f) => /^(?:dog|pet|cat|animal|name)\b/i.test(f.name))?.name ?? null, MEASURE = "weight|waist|pulse|sleep|height|temperature|chest|hips";
   function names() { const f = petField(); return { pets: f ? [...new Set(topicRows("clo", "pet care").map((r) => r[f]).filter(Boolean))] : [] }; }
+  const BARE_CAR = /^(?:(?:the|my|our|his|el|mi)\s+)?(?:car|vehicle|auto|carro|coche)$/i;   // no name of a vehicle
+  function vehicles() { const by = new Map(); for (const t of ["vehicle maintenance", "vehicle parts"]) for (const r of topicRows("clo", t)) { const v = String(r.vehicle ?? "").trim(); if (v && !BARE_CAR.test(v)) by.set(norm(v), v); } return [...by.values()]; }
   function theirs({ name, kind, label, details }) {   // the record as it should be
     const f = petField(), def = f && loadDef(root, "clo", "pet care"), what = def?.fields.find((x) => x.required && x.name !== f)?.name, more = def?.fields.find((x) => !x.required && x.type === "text" && x.name !== f)?.name;
     return kind === "pet" && what && more ? { type: "record.logged", owner: "clo", topic: "pet care", item: `${name}, ${label}`, values: { [what]: label, [f]: name, [more]: details } } : { type: "record.logged", owner: "clo", item: `${name}, ${label}`, note: details };
@@ -576,10 +629,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const rows = [], known = importedLines(), mine = new Map(), day = (ts) => astDay(ts);
     const gone = store.gone(), loose = [...gone].some((x) => x.startsWith("line-"));
     for (const e of store.imported()) { const f = e.fields; if (!f.sources || gone.has(e.id) || (e.type === "imported.test" && !tests)) continue; rows.push({ event_id: e.id, agent: f.sources[0].file.split("/")[0], file: f.sources[0].file.split("/").slice(1).join("/"), date: f.date ?? null, line: f.sources[0].text, all: f.sources.map((s) => s.text).join("\n"), source: "before the bus" }); }
-    for (const w of store.db.prepare("select w.*, e.type, e.ts from writes w join events e on e.id = w.event_id where w.done = 1 order by w.rowid").all()) {
+    for (const w of store.db.prepare("select w.*, e.type, e.ts, e.status, json_extract(e.fields_json, '$.day') happened, json_extract(e.fields_json, '$.day_words') said_day from writes w join events e on e.id = w.event_id where w.done = 1 order by w.rowid").all()) {
       const k = `${w.agent}/${w.file}`; if (!mine.has(k)) mine.set(k, new Set()); mine.get(k).add(w.line);
       if ([".cfo", ".h", ".new"].includes(w.tag) || w.type === "topic.created" || w.type === "record.takenback" || w.agent === "cos" || gone.has(w.event_id)) continue;
-      rows.push({ agent: w.agent, file: w.file, date: /^"?(\d{4}-\d{2}-\d{2})/.exec(w.line)?.[1] ?? day(w.ts), line: w.line, all: w.line, source: "bus", event_id: w.event_id });
+      rows.push({ agent: w.agent, file: w.file, date: (w.status === "corrected" && isDate(w.happened) ? w.happened : null) ?? /^"?(\d{4}-\d{2}-\d{2})/.exec(w.line)?.[1] ?? (isDate(w.happened) ? w.happened : day(w.ts)), ...(w.happened === "unclear" ? { vague: w.said_day } : {}), line: w.line, all: w.line, source: "bus", event_id: w.event_id });   // vague: he named no day, the date is only when he told it
     }
     for (const a of AGENTS) {
       const dir = path.join(root, a, "state"); if (!fs.existsSync(dir)) continue;
@@ -601,13 +654,13 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   function searchAll(q, { agent, from, to, tests } = {}) {
     const words = fold(q).split(/[\s,;]+/).filter(Boolean); if (!words.length) return { matches: [], count: 0 };
     const rows = allRows({ tests }).map(noGoogle).map(named()), budgets = budgetRecords();
-    const fit = rows.filter((r) => (!agent || r.agent === agent || fold(r.all).includes("owner: " + agent)) && (!from || (r.date && r.date >= from)) && (!to || (r.date && r.date <= to))).map((r) => { const t = fold(r.all); return { ...r, hits: words.filter((w) => t.includes(w)).length }; });
+    const fit = rows.filter((r) => (!agent || r.agent === agent || fold(r.all).includes("owner: " + agent)) && (!from || (r.date && !r.vague && r.date >= from)) && (!to || (r.date && !r.vague && r.date <= to))).map((r) => { const t = fold(r.all); return { ...r, hits: words.filter((w) => t.includes(w)).length }; });
     let hit = fit.filter((r) => r.hits === words.length), some = false;
     if (!hit.length && words.length > 1) { const best = Math.max(0, ...fit.map((r) => r.hits)); hit = best ? fit.filter((r) => r.hits === best) : []; some = hit.length > 0; }
     hit = hit.map((r, i) => ({ ...r, i })).sort((x, y) => (x.date === y.date ? y.i - x.i : (y.date ?? "") > (x.date ?? "") ? 1 : -1));   // newest first, lines without a date last
     const dates = hit.map((r) => r.date).filter(Boolean);
     return { count: hit.length, some, newest: dates[0], oldest: dates.at(-1), matches: hit.slice(0, 20).map(({ all, hits, i, loose, ...r }) => {
-      const m = { ...r, line: clip(all.includes("\n") && !words.every((w) => fold(r.line).includes(w)) ? all : r.line, words) }; if (!m.date) delete m.date;
+      const m = { ...r, line: clip(all.includes("\n") && !words.every((w) => fold(r.line).includes(w)) ? all : r.line, words) }; if (!m.date || m.vague) delete m.date;
       const br = r.agent === "cfo" && r.file === "budget.md" ? budgets.find((x) => x.line === r.line) : null;
       if (br && newerThan(budgets, br)) { m.newer_exists = true; m.note = "a newer record of this budget exists: this line is OUT OF DATE; use view budget"; } return m;
     }) };
@@ -617,7 +670,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   // the nights he told: one value per day, the last one said for that day counts
   function nights({ from, to } = {}) {
     const by = new Map();
-    for (const e of store.search({ type: "record.logged", includeTests: true, limit: 1e6 }).filter((x) => x.state === "done" && x.fields.owner === "cho").reverse()) { const said = `${e.item} ${e.fields.note ?? ""} ${e.fields.said ?? ""}`; if (!/\b(sleep|slept|night)\b/i.test(said)) continue; const h = sleepHours(said); if (h === null) continue; by.set(/\byesterday\b/i.test(e.fields.note ?? "") ? astDay(e.ts - 86400000) : astDay(e.ts), h); }
+    for (const e of store.search({ type: "record.logged", includeTests: true, limit: 1e6 }).filter((x) => x.state === "done" && x.fields.owner === "cho").reverse()) { const said = `${e.item} ${e.fields.note ?? ""} ${e.fields.said ?? ""}`; if (!/\b(sleep|slept|night)\b/i.test(said)) continue; const h = sleepHours(said); if (h === null || isVague(e)) continue; by.set(!e.fields.day && /\byesterday\b/i.test(e.fields.note ?? "") ? astDay(e.ts - 86400000) : dayOf(e), h); }   // an old record has no day of its own: as before
     for (const r of allRows()) { if (r.source === "bus" || r.agent !== "cho" || !r.date || by.has(r.date) || !/\b(sleep|slept)\b/i.test(r.line)) continue; const h = sleepHours(r.line.replace(/\d{4}-\d{2}-\d{2}/g, " ").replace(/\S*-\d{3,}\S*/g, " ")); if (h !== null) by.set(r.date, h); }
     return [...by].map(([date, value]) => ({ date, value })).filter((x) => (!from || x.date >= from) && (!to || x.date <= to)).sort((a, b) => (a.date < b.date ? -1 : 1));
   }
@@ -627,11 +680,11 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const cols = splitColumns(t.columns), i = matchColumn(cols, f.column ?? f.name), shared = i < 0 || def.fields.filter((x) => squash(x.column ?? x.name) === squash(f.column ?? f.name)).length > 1, words = fold(q ?? "").split(/\s+/).filter(Boolean), out = [], own = fieldUnit(f), dim = own && dimOf(own); out.without = 0;
     for (const r of allRows().sort((a, b) => (a.source === "bus") - (b.source === "bus"))) {   // the old lines first, then those of the bus in their order
       if (but && r.event_id === but) continue;
-      if (r.agent !== owner || r.file !== t.file || !r.date || (from && r.date < from) || (to && r.date > to) || !words.every((w) => fold(r.line).includes(w))) continue;
+      if (r.agent !== owner || r.file !== t.file || !r.date || ((from || to) && r.vague) || (from && r.date < from) || (to && r.date > to) || !words.every((w) => fold(r.line).includes(w))) continue;
       const cells = t.csv ? parseCsvLine(r.line) : r.line.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map((x) => x.trim()), text = shared ? cells.slice(1).join(" ; ") : cells[i] ?? "";
       const isWeight = shared && /^weight$/i.test(f.name), m = (isWeight ? WEIGHS : shared ? new RegExp(`\\b${f.name.replace(/[^\w ]/g, ".")}\\b([^\\d;,]{0,6})(-?\\d[\\d,]*(?:\\.\\d+)?)`, "i") : /()(-?\d[\d,]*(?:\.\d+)?)/).exec(text); if (!m || (isWeight && LOST.test(m[1]))) continue;
       let value = Number(m[2].replace(/,/g, "")), said; if (dim) { const u = unitAfter(text.slice(m.index + m[0].length), dim) ?? (f.unit ? null : own); if (!u) { out.without += 1; continue; } said = u; value = convert(value, u, own); if (u !== own) value = Math.round(value * 10) / 10; }   // a number without a unit is not guessed: it is not used, and it is counted
-      out.push({ date: r.date, value, ...(rows ? { key: r.line } : {}), ...(said && said !== own ? { said } : {}), ...(but ? { line: r.line.split("|").map((x) => x.trim()).filter((x) => x && !/^[—-]$|^(?:run|event|msg|bus|seed)[-:]/.test(x)).join(" | ") } : {}) });
+      out.push({ date: r.vague ? null : r.date, value, ...(rows ? { key: r.line } : {}), ...(said && said !== own ? { said } : {}), ...(but ? { line: r.line.split("|").map((x) => x.trim()).filter((x) => x && !/^[—-]$|^(?:run|event|msg|bus|seed)[-:]/.test(x)).join(" | ") } : {}) });
     }
     out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)); return out;
   }
@@ -647,11 +700,11 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   }
   // the last time before this one, for a chief who wants to say something new: the same purchase, or the same number
   function lastTime(ev) {
-    const today = astDay(ev.ts), ago = (d) => (d ? daysBetween(d, today) : null);
-    if (ev.type === "purchase.recorded" && ev.status === "paid") { const b = store.search({ item: ev.item, type: "purchase.recorded", status: "paid", named: true, limit: 50 }).filter((e) => e.state === "done" && e.id !== ev.id && e.ts <= ev.ts && e.request_id !== ev.request_id).sort((x, y) => x.ts - y.ts || x.seq - y.seq).pop(); if (!b) return null; const d = b.type.startsWith("imported.") ? b.fields.date : astDay(b.ts); return { date: d, days_ago: ago(d), amount: b.fields.amount, currency: b.fields.currency, ...(b.fields.currency === ev.fields.currency ? { difference: round(ev.fields.amount - b.fields.amount) } : {}) }; }
+    const today = ev.type === "purchase.recorded" ? purchaseDay(ev) : dayOf(ev), ago = (d) => (d ? daysBetween(d, today) : null); if (isVague(ev)) return null;
+    if (ev.type === "purchase.recorded" && ev.status === "paid") { const b = store.search({ item: ev.item, type: "purchase.recorded", status: "paid", named: true, limit: 50 }).filter((e) => e.state === "done" && e.id !== ev.id && e.ts <= ev.ts && e.request_id !== ev.request_id).map((e) => ({ ...e, on: purchaseDay(e) ?? "" })).filter((e) => e.on <= today).sort((x, y) => (x.on < y.on ? -1 : x.on > y.on ? 1 : x.ts - y.ts || x.seq - y.seq)).pop(); if (!b) return null; const d = b.on || null; return { date: d, days_ago: ago(d), amount: b.fields.amount, currency: b.fields.currency, ...(b.fields.currency === ev.fields.currency ? { difference: round(ev.fields.amount - b.fields.amount) } : {}) }; }
     if (ev.type !== "record.logged" || !ev.fields.data) return null;
     const def = loadDef(root, ev.fields.owner, ev.fields.topic); let out = {}; const same = def?.fields.find((f) => f.required && f.type === "text"), q = same ? ev.fields.data[same.name] : undefined;
-    for (const f of def?.fields.filter(isNumber) ?? []) { const v = ev.fields.data[f.name]; if (v === undefined) continue; const l = fieldValues(ev.fields.owner, def, f, { q, but: ev.id }); const p = l.at(-1), own = fieldUnit(f), u = ev.fields.units?.[f.name], mine = own && u ? convert(v, u, own) : v; if (p) out[f.name] = { date: p.date, days_ago: ago(p.date), value: p.value, difference: Math.round((mine - p.value) * 10) / 10, ...(own && dimOf(own) ? { unit: own } : {}), line: p.line }; }
+    for (const f of def?.fields.filter(isNumber) ?? []) { const v = ev.fields.data[f.name]; if (v === undefined) continue; const l = fieldValues(ev.fields.owner, def, f, { q, but: ev.id }).filter((x) => x.date && x.date <= today); const p = l.at(-1), own = fieldUnit(f), u = ev.fields.units?.[f.name], mine = own && u ? convert(v, u, own) : v; if (p) out[f.name] = { date: p.date, days_ago: ago(p.date), value: p.value, difference: Math.round((mine - p.value) * 10) / 10, ...(own && dimOf(own) ? { unit: own } : {}), line: p.line }; }
     // one line for all; a time over another distance is no comparison
     if (out.duration && out.distance?.difference !== 0) for (const k of ["duration", "distance"]) if (out[k]) delete out[k].difference;
     const line = Object.values(out)[0]?.line; for (const x of Object.values(out)) delete x.line; if (line && def.fields.length > 3 && same) out.line = line;
@@ -664,14 +717,14 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   // the lines of one topic, old and new, with their cells by field name; the old lines first
   function topicRows(owner, name) {
     const t = topics(owner).find((x) => sameName(x.topic, name)), def = loadDef(root, owner, name); if (!t || !def) return []; const cols = splitColumns(t.columns);
-    return allRows().filter((r) => r.agent === owner && r.file === t.file && r.date).sort((a, b) => (a.source === "bus") - (b.source === "bus")).map((r, i) => { const c = cellsOf(r, t.csv); return { i, date: r.date, event_id: r.event_id, line: r.line, ...Object.fromEntries(def.fields.map((f) => [f.name, plainCell(c[matchColumn(cols, f.column ?? f.name)] ?? "")])) }; }).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.i - b.i));
+    return allRows().filter((r) => r.agent === owner && r.file === t.file && r.date).sort((a, b) => (a.source === "bus") - (b.source === "bus")).map((r, i) => { const c = cellsOf(r, t.csv); return { i, date: r.date, ...(r.vague ? { vague: r.vague } : {}), event_id: r.event_id, line: r.line, ...Object.fromEntries(def.fields.map((f) => [f.name, plainCell(c[matchColumn(cols, f.column ?? f.name)] ?? "")])) }; }).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.i - b.i));
   }
   function glance(q, view) {
     const today = astDay(now()), at = new Date(now() - 4 * 3600000).toISOString().slice(0, 16).replace("T", " "), day = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
-    const from = q.from ?? (view === "month" ? today.slice(0, 8) + "01" : day(today, -6)), to = q.to ?? today, within = (d) => d && d >= from && d <= to, out = { ok: true, view, from, to, today };
+    const from = q.from ?? (view === "month" ? today.slice(0, 8) + "01" : day(today, -6)), to = q.to ?? today, within = (d) => d && d >= from && d <= to, here = (r) => !r.vague && within(r.date), out = { ok: true, view, from, to, today };
     const n = nights({ from, to }), s = series(n); out.sleep = n.length ? { nights: s.count, average_hours: s.average, short_nights_under_6: n.filter((x) => x.value < 6).length, shortest: s.lowest } : "nothing recorded";
-    const loose = allRows().filter((r) => r.agent === "cho" && r.file === "health-plan.md" && within(r.date) && TRAINS.test(r.line.split("|")[1] ?? "") && !/pain|hurt|ache|sore|goal|plan\b/i.test(r.line.split("|").slice(1, 3).join(" "))).map((r) => ({ date: r.date, exercise: r.line.split("|")[1].trim() }));
-    const tr = [...topicRows("cho", "workout tracker").filter((r) => within(r.date)), ...loose], kinds = {}; for (const r of tr) { const k = String(r.exercise ?? "training").toLowerCase(); kinds[k] = (kinds[k] ?? 0) + 1; }
+    const loose = allRows().filter((r) => r.agent === "cho" && r.file === "health-plan.md" && here(r) && TRAINS.test(r.line.split("|")[1] ?? "") && !/pain|hurt|ache|sore|goal|plan\b/i.test(r.line.split("|").slice(1, 3).join(" "))).map((r) => ({ date: r.date, exercise: r.line.split("|")[1].trim() }));
+    const tr = [...topicRows("cho", "workout tracker").filter(here), ...loose], kinds = {}; for (const r of tr) { const k = String(r.exercise ?? "training").toLowerCase(); kinds[k] = (kinds[k] ?? 0) + 1; }
     out.training = tr.length ? { days: new Set(tr.map((r) => r.date)).size, entries: tr.length, kinds, last: tr.map((r) => r.date).sort().at(-1) } : "nothing recorded";
     if (n.length && tr.length) { const short = n.filter((x) => x.value < 6).map((x) => x.date), days = new Set(tr.map((r) => r.date)); out.sleep_and_training = { training_days_after_a_short_night: short.filter((d) => days.has(d)).length, training_days_after_a_longer_night: n.filter((x) => x.value >= 6 && days.has(x.date)).length, short_nights_without_training: short.filter((d) => !days.has(d)).length }; }
     const bd = loadDef(root, "cho", "body measurements"), bf = bd?.fields.find((f) => f.name === "weight"), w = bf ? fieldValues("cho", bd, bf, { from, to }).map(({ date, value }) => ({ date, value })) : []; if (w.length === 1) out.body = { weight: w[0].value, date: w[0].date, unit: bf.unit }; else if (w.length) out.body = { first_weight: w[0], last_weight: w.at(-1), change: Math.round((w.at(-1).value - w[0].value) * 10) / 10, unit: bf.unit };
@@ -680,7 +733,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (bought.length || over.length || off.tell_ceo) out.money = { spent: sums, purchases: bought.length, biggest: [...bought].sort((a, b) => b.amount - a.amount).slice(0, 3).map((x) => ({ item: x.item, amount: x.amount, currency: x.currency })), ...(over.length ? { budgets_passed: over } : {}), ...off };
     const cur = currentEntries(readJournal(root)), show = (r) => ({ title: titleOf(r.name), day: r.start.slice(0, 10), weekday: dayName(r.start.slice(0, 10)), ...(r.start.endsWith("00:00") && r.end.endsWith("00:00") ? { all_day: true } : { start: r.start.slice(11) }) }), by = (a, b) => (a.start < b.start ? -1 : 1), end = view === "month" ? 30 : 7;
     const was = cur.filter((r) => r.start.slice(0, 10) >= from && r.start.slice(0, 10) <= to && r.start <= at).sort(by), comes = to >= today ? cur.filter((r) => r.start > at && r.start.slice(0, 10) <= day(today, end)).sort(by) : []; if (was.length || comes.length) out.calendar = { was: was.slice(-8).map(show), comes: comes.slice(0, 8).map(show), comes_until: day(today, end) };
-    const fin = topics("clo").flatMap((t) => { const d = loadDef(root, "clo", t.topic); if (!d || d.free) return []; const first = d.fields.find((f) => f.required)?.name; return topicRows("clo", t.topic).filter((r) => within(r.date) && d.fields.some((f) => /^(finished|completed|done)\b/i.test(r[f.name] ?? ""))).map((r) => ({ what: r[first], list: t.topic, day: r.date })); }); if (fin.length) out.finished = fin.slice(-6);
+    const fin = topics("clo").flatMap((t) => { const d = loadDef(root, "clo", t.topic); if (!d || d.free) return []; const first = d.fields.find((f) => f.required)?.name; return topicRows("clo", t.topic).filter((r) => here(r) && d.fields.some((f) => /^(finished|completed|done)\b/i.test(r[f.name] ?? ""))).map((r) => ({ what: r[first], list: t.topic, day: r.date })); }); if (fin.length) out.finished = fin.slice(-6);
     const paid = store.search({ type: "purchase.recorded", status: "paid", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done"), planned = store.search({ type: "purchase.recorded", status: "planned", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done" && !paid.some((p) => p.follows === e.id || (norm(p.item) === norm(e.item) && p.ts >= e.ts))).sort((a, b) => a.ts - b.ts);
     const asked = store.search({ type: "ceo.asked", includeTests: true, limit: 50 }).filter((e) => e.state === "open"); const todo = openItems(); if (planned.length || asked.length || todo.length) out.open = { ...(todo.length ? { open_items: todo.slice(-8).map((x) => x.item) } : {}), planned_purchases: planned.slice(0, 4).map((e) => ({ item: e.item, amount: e.fields.amount, currency: e.fields.currency })), questions_to_him: asked.slice(0, 3).map((e) => e.fields.question) };
     return out;
@@ -697,10 +750,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const lists = [], notes = [];
     for (const o of ["cho", "clo", "cfo"]) for (const t of topics(o)) {
       const def = loadDef(root, o, t.topic); if (!def) continue;
-      if (def.free) { for (const r of allRows().filter((x) => x.agent === o && x.file === t.file && x.date)) { const c = cellsOf(r, t.csv).slice(1).map(plainCell).filter(Boolean); if (!c.length || !real(c[0]) || /\b(?:planned|paid|corrected|refunded)\b/i.test(c[1] ?? "") || /\bpurchase\b/i.test(c[1] ?? "") || /\b(?:sleep|slept)\b/i.test(c.slice(0, 2).join(" "))) continue; notes.push({ date: r.date, area: o === "cho" ? "health" : "home", what: c.length > 1 ? c[0] : "", note: c.slice(1).join("; ") || c[0] }); } continue; }
+      if (def.free) { for (const r of allRows().filter((x) => x.agent === o && x.file === t.file && x.date)) { const c = cellsOf(r, t.csv).slice(1).map(plainCell).filter(Boolean); if (!c.length || !real(c[0]) || /\b(?:planned|paid|corrected|refunded)\b/i.test(c[1] ?? "") || /\bpurchase\b/i.test(c[1] ?? "") || /\b(?:sleep|slept)\b/i.test(c.slice(0, 2).join(" "))) continue; notes.push({ date: r.vague ? "" : r.date, area: o === "cho" ? "health" : "home", what: c.length > 1 ? c[0] : "", note: c.slice(1).join("; ") || c[0] }); } continue; }
       const nums = Object.fromEntries(def.fields.filter(isNumber).map((f) => [f.name, new Map(fieldValues(o, def, f, { rows: true }).map((x) => [x.key, x.value]))])), shares = (f) => def.fields.filter((x) => squash(x.column ?? x.name) === squash(f.column ?? f.name)).length > 1;
       const own = def.fields.find((f) => f.type === "date" && squash(f.column ?? f.name).startsWith("date"));
-      lists.push({ name: def.name, owner: o, def, rows: topicRows(o, t.topic).map((r) => ({ date: r.date, ...Object.fromEntries(def.fields.filter((f) => f !== own).map((f) => [f.name, isNumber(f) ? nums[f.name].get(json(r)) ?? null : shares(f) ? null : r[f.name]])) })).filter((r) => !Object.values(r).some((v) => typeof v === "string" && isTest(v))) });
+      lists.push({ name: def.name, owner: o, def, rows: topicRows(o, t.topic).map((r) => ({ date: r.vague ? "" : r.date, ...Object.fromEntries(def.fields.filter((f) => f !== own).map((f) => [f.name, isNumber(f) ? nums[f.name].get(json(r)) ?? null : shares(f) ? null : r[f.name]])) })).filter((r) => !Object.values(r).some((v) => typeof v === "string" && isTest(v))) });
     }
     return { today, purchases, planned, budgets: set, nights: nights(), calendar, open: openItems().filter((x) => real(x.item)).map((x) => ({ since: x.since, item: x.item })), lists, notes };
   }
@@ -728,7 +781,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     return null;
   }
   // records of the same pain before this one
-  function painBefore(part, id) { const today = astDay(now()); return allRows().filter((r) => r.agent === "cho" && r.event_id !== id && r.date && daysBetween(r.date, today) <= 60 && new RegExp(`\\b${part}`, "i").test(r.line) && /\b(pain\w*|hurt\w*|ache\w*|aching|sore\w*|migraine\w*)\b/i.test(r.line)).length; }
+  function painBefore(part, id) { const today = astDay(now()); return allRows().filter((r) => r.agent === "cho" && r.event_id !== id && r.date && !r.vague && daysBetween(r.date, today) <= 60 && new RegExp(`\\b${part}`, "i").test(r.line) && /\b(pain\w*|hurt\w*|ache\w*|aching|sore\w*|migraine\w*)\b/i.test(r.line)).length; }
   // the newest budget of every kind with what is spent in its period, by code
   const budgetWords = (item) => { const l = budgetName(item); return l.length ? l : norm(item).split(" "); };
   const currentBudgets = () => { const by = new Map(); for (const r of budgetRecords()) by.set(r.key, { ...r, older_records: (by.get(r.key)?.older_records ?? -1) + 1 }); return [...by.values()]; };
@@ -795,8 +848,8 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (q.view === "numbers") return numbers(q);
     if (q.view === "week" || q.view === "month") return glance(q, q.view);
     if (q.view === "purchases") {   // with_ids too: only for code: every paid purchase with its amount of today, refunds as negative amounts
-      const all = store.search({ type: "purchase.recorded", includeTests: true, limit: 1e6 }).filter((e) => e.state === "done").sort((a, b) => a.seq - b.seq), out = new Map(), d = (e) => (e.type === "imported.purchase" ? e.fields.date ?? null : astDay(e.ts));
-      for (const e of all) { if (e.status === "paid") out.set(e.id, { item: e.item, topic: e.fields.topic, amount: e.fields.amount, currency: e.fields.currency, budget: e.fields.budget, date: d(e) }); else if (e.status === "corrected" && out.has(e.follows)) Object.assign(out.get(e.follows), { amount: e.fields.amount, currency: e.fields.currency, ...(e.fields.budget ? { budget: e.fields.budget } : {}) }); else if (e.status === "refunded") out.set(e.id, { item: e.item, budget: out.get(e.follows)?.budget, amount: -e.fields.amount, currency: e.fields.currency, date: d(e) }); }
+      const all = store.search({ type: "purchase.recorded", includeTests: true, limit: 1e6 }).filter((e) => e.state === "done").sort((a, b) => a.seq - b.seq), out = new Map(), d = dayOf;
+      for (const e of all) { if (e.status === "paid") out.set(e.id, { item: e.item, topic: e.fields.topic, amount: e.fields.amount, currency: e.fields.currency, budget: e.fields.budget, date: d(e) }); else if (e.status === "corrected" && out.has(e.follows)) Object.assign(out.get(e.follows), { amount: e.fields.amount, currency: e.fields.currency, ...(e.fields.budget ? { budget: e.fields.budget } : {}), ...(e.fields.day ? { date: e.fields.day } : {}) }); else if (e.status === "refunded") out.set(e.id, { item: e.item, budget: out.get(e.follows)?.budget, amount: -e.fields.amount, currency: e.fields.currency, date: d(e) }); }
       return q.with_ids ? [...out].map(([id, x]) => ({ id, ...x })) : [...out.values()];
     }
     if (q.view === "spent") {
@@ -807,9 +860,9 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       }
       const all = store.search({ item: q.item, type: "purchase.recorded", named: !!q.item, includeTests, limit: 1e6 }).filter((e) => e.state === "done" && (!q.agent || !["clo", "cho"].includes(q.agent) || effOwnerOf(e) === q.agent)).sort((a, b) => a.seq - b.seq);
       if (q.item && !all.length) return { ok: true, view: "spent", item: q.item, found: false, ...unknown(q.item, "no purchase of that name; ask the CEO which one, never add different items together") };
-      const dateOf = (e) => (e.type === "imported.purchase" ? e.fields.date ?? null : astDay(e.ts)), inside = (d) => (!q.from && !q.to) || (d !== null && (!q.from || d >= q.from) && (!q.to || d <= q.to));
+      const dateOf = dayOf, inside = (d) => (!q.from && !q.to) || (d !== null && (!q.from || d >= q.from) && (!q.to || d <= q.to));
       const paidNow = new Map(), totals = {}, timed = !!(q.from || q.to);
-      for (const e of all) { if (e.status === "paid") paidNow.set(e.id, { date: dateOf(e), item: e.item, amount: e.fields.amount, currency: e.fields.currency, topic: e.fields.topic }); else if (e.status === "corrected" && paidNow.has(e.follows)) Object.assign(paidNow.get(e.follows), { amount: e.fields.amount, currency: e.fields.currency, corrected: true }); }
+      for (const e of all) { if (e.status === "paid") paidNow.set(e.id, { date: dateOf(e), item: e.item, amount: e.fields.amount, currency: e.fields.currency, topic: e.fields.topic }); else if (e.status === "corrected" && paidNow.has(e.follows)) Object.assign(paidNow.get(e.follows), { amount: e.fields.amount, currency: e.fields.currency, corrected: true, ...(e.fields.day ? { date: e.fields.day } : {}) }); }
       const round = (n) => Math.round(n * 100) / 100, add = (c, n) => { if (c) totals[c] = round((totals[c] ?? 0) + n); }, paid = [...paidNow.values()].filter((v) => inside(v.date)), back = all.filter((e) => e.status === "refunded" && inside(dateOf(e))), planned = all.filter((e) => e.status === "planned" && inside(dateOf(e)));
       for (const v of paid) add(v.currency, v.amount); for (const e of back) add(e.fields.currency, -e.fields.amount);
       const cur = Object.keys(totals), newest = [...paid].sort((a, b) => ((b.date ?? "") > (a.date ?? "") ? 1 : -1)).slice(0, 40).map(({ topic, ...v }) => ({ ...v, currency: v.currency ?? "not recorded" }));

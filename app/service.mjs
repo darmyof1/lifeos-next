@@ -175,7 +175,7 @@ async function turn(m) {
   try {
     const built = await atDesk(m, area);   // an order, a change, a yes or a no for a page; a fact beside it is still saved below
     if (built && !built.fact) return update(m.id, { state: "answered", answer: built.answer });
-    const r = await handle({ home: HOME, channel: area, session, messageId: `${area}-${m.ts}`, text: built?.fact ?? m.text, file: !!m.file, budget, redo: redo ? {} : null, alertCommand: ALERT, log });
+    const r = await handle({ home: HOME, channel: area, session, messageId: `${area}-${m.ts}`, text: built?.fact ?? m.text, wrote: Number(m.ts) * 1000, file: !!m.file, budget, redo: redo ? {} : null, alertCommand: ALERT, log });
     answer = r.reply || "OK";
     if (r.error === "daily limit") limitAlert();
     else if (r.error && !["filter", "records cannot be opened"].includes(r.error) && !r.says.some((s) => s.saved)) answer = "Not saved: the model did not answer. Send it again later.";

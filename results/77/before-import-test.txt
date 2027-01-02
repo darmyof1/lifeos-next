@@ -1,0 +1,5 @@
+✖ 77 A9 an old line keeps its own date, whatever its ID or the day of the import says; an event of the old bus keeps the day it happened (545.575604ms)
+✖ failing tests:
+✖ 77 A9 an old line keeps its own date, whatever its ID or the day of the import says; an event of the old bus keeps the day it happened (545.575604ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  0 !== 620

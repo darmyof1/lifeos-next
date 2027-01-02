@@ -2,6 +2,7 @@ import { PLAIN as PLAIN_UNIT } from "./units.js";
 import { titleOf } from "./ceo.js";
 import { PLAIN_CURRENCY } from "./currency.js";
 import { hisWords, needWords } from "./hiswords.js";
+import { sayDay } from "./when.js";
 
 // The line the CEO reads about one publish (handover 59 point 4). Made by code from the stored event and the read-back result, never by the model.
 // Returns { saved, text, key } or null (nothing to tell: a question, an alert, a repeat of what this message already holds). No event ID unless he needs it.
@@ -12,18 +13,18 @@ export const whenOf = (r) => (/ 00:00$/.test(r.start) && / 00:00$/.test(r.end ??
 export const RECORD_FILES = { cho: "health-plan.md", clo: "lifestyle.md", cfo: "investments.md" };
 
 const within = (a, b) => { const w = (s) => String(s).toLowerCase().split(/[^\p{L}\p{N}]+/u), have = w(b); return w(a).every((x) => have.includes(x)); };   // the budget "tea" of the purchase "tea" is not said twice
-export function describe(ev) {   // what a stored event holds, in words
-  const f = ev.fields;
-  if (ev.type === "purchase.recorded") return `${ev.item}, ${money(f)}, ${ev.status} (${f.topic ? f.topic : base({ clo: "lifestyle.md", cho: "health-plan.md" }[f.owner])} and budget${f.budget && f.budget !== "none" && !within(f.budget, ev.item) ? " " + f.budget : ""})`;
+export function describe(ev, { day = true } = {}) {   // what a stored event holds, in words, and the day it happened when it is not today (handover 77)
+  const f = ev.fields, on = day ? sayDay(ev) : "";
+  if (ev.type === "purchase.recorded") return `${ev.item}, ${money(f)}, ${ev.status}${on} (${f.topic ? f.topic : base({ clo: "lifestyle.md", cho: "health-plan.md" }[f.owner])} and budget${f.budget && f.budget !== "none" && !within(f.budget, ev.item) ? " " + f.budget : ""})`;
   if (ev.type === "budget.set") return `budget ${ev.item}, ${money(f)} per ${f.period ?? "week"}`;
   if (ev.type === "owner.changed") return `${ev.item} moved to ${String(f.to_owner).toUpperCase()}`;
   if (ev.type === "topic.created") return `new topic ${f.name} with ${f.def ? f.def.fields.map((x) => x.name).join(", ") + (f.required?.length ? ` (required: ${f.required.join(", ")})` : "") : "columns " + f.columns}`;
   if (ev.type === "topic.field_added") return `new field ${f.field.name} in ${f.name}`;
   if (ev.type === "record.logged") {
     if (f.owner === "cos") return `open: ${ev.item}`;
-    if (f.said) return `${f.topic}: ${f.said}`;
-    if (f.values) return `${f.topic}: ${Object.values(f.values).join(", ")}`;
-    return `${f.topic ? f.topic : base(f.file ?? RECORD_FILES[f.owner])}: ${ev.item}${f.note && f.note.trim().toLowerCase() !== String(ev.item).trim().toLowerCase() ? ", " + f.note : ""}`;
+    if (f.said) return `${f.topic}: ${f.said}${on}`;
+    if (f.values) return `${f.topic}: ${Object.values(f.values).join(", ")}${on}`;
+    return `${f.topic ? f.topic : base(f.file ?? RECORD_FILES[f.owner])}: ${ev.item}${f.note && f.note.trim().toLowerCase() !== String(ev.item).trim().toLowerCase() ? ", " + f.note : ""}${on}`;
   }
   return ev.item ?? ev.type;
 }
@@ -44,6 +45,7 @@ function lineFor(params, r, ev) {
   if (params.type === "record.takenback") {   // handover 65: his own words for it, never a code
     if (r.takeall) return { saved: false, key: "take", del: true, which: true, takeall: { ids: r.takeall.map((x) => x.id), act: params.status === "put back" ? "put back" : "taken back" }, text: `${params.status === "put back" ? "Put" : "Take"} back all of these ${r.takeall.length}?\n${r.takeall.map((x) => "- " + x.text).join("\n")}\nFor all of this list, reply "approve all" as your next message. For only one of them, write its name and day.` };
     if (r.already) return { saved: false, key: "take", same: true, del: true, text: `${r.already} is already ${params.status === "put back" ? "there" : "taken back"}. Nothing was changed.` };
+    if (r.not_there) return { saved: false, key: "take|" + r.not_there, text: `Nothing recorded about ${r.not_there}, so nothing was removed` };   // handover 77, B1
     if (r.covered) return null; if (!r.ok) return { saved: false, key: "take", del: true, text: r.unfinished ? `Not taken back yet: it could not be written completely. I finish it by myself` : `Nothing was ${params.status === "put back" ? "put" : "taken"} back: ${hisWords(r.error, params, r)}` };
     return ev ? { saved: true, key: "take|" + ev.follows, del: true, text: `${ev.status === "put back" ? "Put back" : "Taken back"}: ${ev.fields.what}` } : null;
   }
@@ -52,6 +54,7 @@ function lineFor(params, r, ev) {
   if (r.ask_unit) return { saved: false, key, which: true, unit: r.ask_unit, text: r.ask_unit.map((a) => `${a.value} ${PLAIN_UNIT[a.options[0]]} or ${PLAIN_UNIT[a.options[1]]}?`).join(" And ") };   // handover 66
   if (params.type === "setting.changed") return r.ok && ev ? { saved: true, key, text: `Remembered: ${ev.item} in ${PLAIN_UNIT[ev.fields.unit]} when you name no unit` } : null;
   if (r.ask_period) return { saved: false, key, which: true, period: true, text: r.ask_period };   // handover 76
+  if (r.ask_day) return { saved: false, key, which: true, day: true, text: `Not saved yet: ${r.ask_day}. Which day was it?` };   // handover 77
   if (r.ask_which) return { saved: false, key, which: true, text: r.ask_which };
   const later = `Not saved yet: ${what}: it could not be written completely. I finish it by myself: do not send it again`;
   if (r.covered) return null;   // told in the chief's own words, or held by another line

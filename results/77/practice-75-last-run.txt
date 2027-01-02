@@ -1,0 +1,375 @@
+## S001 
+   > Did 35 min treadmill today, 2.8km. then 3 sets chest press 12 reps at 25kg and 3 sets shoulder press 10 reps at 15kg. => Saved: workout tracker: treadmill, cardio, treadmill, duration 35 min, distance 2.8 km / Saved: workout tracker: chest press, chest, sets 3, reps 12, weight 25 kg / Saved: workout tracker: shoulder press, shoulders, sets 3, reps 10, weight 15 kg
+   = record, workout tracker: exercise treadmill, category cardio, equipment treadmill, duration 35 min, distance 2.8 km ; record, workout tracker: exercise chest press, muscle group chest, sets 3, reps 12, weight 25 kg ; record, workout tracker: exercise shoulder press, muscle group shoulders, sets 3, reps 10, weight 15 kg
+## S002 
+   > Slept 5h 40m last night, woke up twice. => Nothing is booked, so keep your training easy today. / Saved: health: sleep, Slept 5h 40m last night, woke up twice.
+   > Actually first wake up was around 2am and second around 5. took me like 20 min to sleep again both times. => You slept 5.67 hours and nothing is booked, so keep training light today. / Changed: sleep, Slept 5h 40m last night, woke up twice. to sleep, Slept 5h 40m, woke twice: first around 2am and second around 5am; took about 20 minutes to fall asleep again both times.
+   = record, health: sleep, Slept 5h 40m, woke twice: first around 2am and second around 5am; took about 20 minutes to fall asleep again both times.
+## S003 
+   > Weight this morning 184.6 => Saved: body measurements: weight 184.6 lb, morning
+   > sorry 184.2, scale moved when I stepped on it => Changed: weight 184.6 lb, morning to weight 184.2 lb, morning, Scale moved when I stepped on it; corrected from 184.6.
+   = record, body measurements: weight 184.2 lb, time of day morning, notes Scale moved when I stepped on it; corrected from 184.6.
+## S004 
+   > Did legs today. squats 3x10, leg press 4x12, hamstring curl 3x12. => Saved: workout tracker: squats, legs, sets 3, reps 10 / Saved: workout tracker: leg press, legs, sets 4, reps 12 / Saved: workout tracker: hamstring curl, legs, sets 3, reps 12
+   > Squats were 40kg and leg press 100kg. Forgot hamstring weight. => Changed: squats, legs, sets 3, reps 10 to squats, legs, sets 3, reps 10, weight 40 kg / Changed: leg press, legs, sets 4, reps 12 to leg press, legs, sets 4, reps 12, weight 100 kg
+   = record, workout tracker: exercise hamstring curl, muscle group legs, sets 3, reps 12 ; record, workout tracker: exercise squats, muscle group legs, sets 3, reps 10, weight 40 kg ; record, workout tracker: exercise leg press, muscle group legs, sets 4, reps 12, weight 100 kg
+## S005 
+   > My lower back hurts again since yesterday, mostly when bending down. => I’m sorry your lower back has been hurting again since yesterday, especially when you bend down. It keeps coming back: a doctor should look at it. / Saved: health: lower back pain, Hurts again since y
+   > its like 4/10, no pain when walking. save it => I’m sorry you’re dealing with pain at 4/10, even though walking doesn’t hurt. / Changed: lower back pain, Hurts again since yesterday, mostly when bending down. to lower back pain, Hurts again since yesterday, mostly when bending down; pain 4/10, no pain when walking.
+   = record, health: lower back pain, Hurts again since yesterday, mostly when bending down; pain 4/10, no pain when walking.
+## S006 
+   > Rest day today. no gym. => Saved: workout tracker: Rest day, rest day, no gym
+   > Actually went for a walk 3.5km in 42 minutes, so not completely inactive lol. => Changed: Rest day, rest day, no gym to walk, duration 42 min, distance 3.5 km, Rest day from gym; no gym
+   = record, workout tracker: exercise walk, duration 42 min, distance 3.5 km, notes Rest day from gym; no gym
+## S007 
+   > slept pretty good last night, around 7 hours 15 mins. woke up feeling rested. => Saved: health: sleep, Slept pretty good, around 7 hours 15 minutes; woke up feeling rested.
+   = record, health: sleep, Slept pretty good, around 7 hours 15 minutes; woke up feeling rested.
+## S008 
+   > Did 20 min cycling and 15 min rowing today. how many minutes total? => 35 minutes total. / Saved: workout tracker: cycling, duration 20 min / Saved: workout tracker: rowing, duration 15 min
+   = record, workout tracker: exercise cycling, duration 20 min ; record, workout tracker: exercise rowing, duration 15 min
+## S009 
+   > Ran 4km this morning in 26 minutes. => Saved: workout tracker: run, duration 26 min, distance 4 km
+   > Wait it was 4.6km, forgot to reset the treadmill before starting. => Changed: run, duration 26 min, distance 4 km to run, duration 26 min, distance 4.6 km, Forgot to reset the treadmill before starting
+   = record, workout tracker: exercise run, duration 26 min, distance 4.6 km, notes Forgot to reset the treadmill before starting
+## S010 
+   > My right knee feels weird after stairs. not exactly pain but some pressure around the front. => Saved: health: right knee pressure, Feels weird after stairs; not exactly pain, some pressure around the front.
+   > dont save anything yet, just wanted to tell you. I'll see if it goes away => Taken back: health: right knee pressure, Feels weird after stairs; not exactly pain, some pressure around the front. (2027-01-08)
+   = 
+## S011 
+   > bench press 135x8, 155x5, 165x3, shoulder felt a bit tight => Saved: workout tracker: bench press, sets 1, reps 8, weight 135 lb / Saved: workout tracker: bench press, sets 1, reps 5, weight 155 lb / Saved: workout tracker: bench press, sets 1, reps 3, weight 16
+   > undo that shoulder note, actually it was just cold in the gym => Changed: shoulder tightness to cold in the gym
+   = record, workout tracker: exercise bench press, sets 1, reps 8, weight 135 lb ; record, workout tracker: exercise bench press, sets 1, reps 5, weight 155 lb ; record, workout tracker: exercise bench press, sets 1, reps 3, weight 165 lb ; record, health: cold in the gym, It was just cold in the gym.
+## S012 
+   > did a quick mobility session and slept 8 hours => Saved: workout tracker: mobility session, quick mobility session / Saved: health: sleep, slept 8 hours
+   = record, workout tracker: exercise mobility session, notes quick mobility session ; record, health: sleep, slept 8 hours
+## S013 
+   > slept 5h45m => After a 5.75-hour night, nothing is booked today; keep training light. / Saved: health: sleep, slept 5h45m
+   > next day i got 7h50m, headache gone => Not saved yet: sleep, slept 7h50m. Which day was it? / Saved: health: headache, gone
+   > what was my best sleep? => Your best recorded sleep is 5.75 hours. The 7h50m night isn’t in your sleep records.
+   = record, health: sleep, slept 5h45m ; record, health: headache, gone
+## S014 
+   > row erg 20 min, avg pace 2:08 => Saved: workout tracker: row erg, duration 20 min, avg pace 2:08
+   > is 2:08 good for zone 2? => 2:08 alone can’t tell whether it was Zone 2; that depends on your heart rate and effort. Could you speak comfortably in full sentences while rowing, and what was your average heart rate?
+   = record, workout tracker: exercise row erg, duration 20 min, notes avg pace 2:08
+## S015 
+   > nap 45m on the couch => Saved: health: sleep, nap 45m on the couch
+   > nvm i actually didnt fall asleep just scrolled => Taken back: health: sleep, nap 45m on the couch (2027-01-08)
+   = 
+## S016 
+   > 40 min cycling in mirador sur, knees fine => Saved: workout tracker: cycling, duration 40 min, Mirador Sur; knees fine
+   > logged 182 lb yesterday => Saved: body measurements: weight 182 lb, on Thu 7 January
+   = record, workout tracker: exercise cycling, duration 40 min, notes Mirador Sur; knees fine ; record, body measurements: weight 182 lb, on 2027-01-07
+## S017 
+   > sleep tracker says 7h 10m deep 1h 15m, why do i still feel groggy? => Sleep-stage readings are estimates; waking during a deeper sleep phase or having disrupted sleep can still leave you groggy. Get some daylight and easy movement today; if this keeps happening, talk with a doctor. / Saved: health: sleep, 7h 10m; deep sleep 1h 15m, according to sleep tracker
+   = record, health: sleep, 7h 10m; deep sleep 1h 15m, according to sleep tracker
+## S018 
+   > did legs today 45 min squats lunges => Saved: workout tracker: squats, legs, Part of a 45-minute leg workout. / Saved: workout tracker: lunges, legs, Part of a 45-minute leg workout.
+   > wait no it was 50 min => Changed: squats, legs, Part of a 45-minute leg workout. to squats, legs, duration 50 min, Part of a 50-minute leg workout. / Changed: lunges, legs, Part of a 45-minute leg workout. to lunges, legs, duration 50 min, Part of a 50-minute leg workout.
+   = record, workout tracker: exercise squats, muscle group legs, duration 50 min, notes Part of a 50-minute leg workout. ; record, workout tracker: exercise lunges, muscle group legs, duration 50 min, notes Part of a 50-minute leg workout.
+## S019 
+   > slept like shit again only 5 hours => Nothing is booked, so keep your training light today. / Saved: health: sleep, slept like shit again only 5 hours
+   > actually maybe 5 and a half => Nothing is booked today or tomorrow, so keep your training easy and prioritize recovery. / Changed: sleep, slept like shit again only 5 hours to sleep, slept like shit again, about 5 and a half hours
+   = record, health: sleep, slept like shit again, about 5 and a half hours
+## S020 
+   > back is killing me after yesterday => I’m sorry your back is hurting so much after yesterday; I care that you’re dealing with this. / Saved: health: back pain, Back is killing me after yesterday.
+   > lower back mainly => I’m sorry your lower back is hurting; I care about how you’re feeling. / Changed: back pain to lower back pain
+   = record, health: lower back pain, Lower back mainly; back is killing me after yesterday.
+## S021 
+   > ran 8 km this morning felt good => Saved: workout tracker: running, distance 8 km, felt good
+   > undo that i meant 6 => Changed: running, distance 8 km, felt good to running, distance 6 km, felt good
+   = record, workout tracker: exercise running, distance 6 km, notes felt good
+## S022 
+   > chest and tris 40 min => Saved: workout tracker: chest and tris workout, chest and triceps, duration 40 min
+   > also weight is 176 today => Saved: body measurements: weight 176 lb
+   = record, workout tracker: exercise chest and tris workout, muscle group chest and triceps, duration 40 min ; record, body measurements: weight 176 lb
+## S023 
+   > did i log any workout yesterday? => Nothing recorded about a workout yesterday.
+   = 
+## S024 
+   > slept late again => Saved: health: sleep, slept late again
+   > went to bed at 2 woke up at 8 => Changed: sleep, slept late again to sleep, Slept late; went to bed at 2 and woke up at 8.
+   = record, health: sleep, Slept late; went to bed at 2 and woke up at 8.
+## S025 
+   > shoulders today 35 min => Saved: workout tracker: shoulders, shoulders, duration 35 min
+   > wait cancel that i did back instead => Changed: shoulders, shoulders, duration 35 min to back, back, duration 35 min
+   = record, workout tracker: exercise back, muscle group back, duration 35 min
+## S026 
+   > workout 30 min => Saved: workout tracker: workout, duration 30 min
+   > did legs and core if that helps => Changed: workout, duration 30 min to workout, legs and core, duration 30 min
+   = record, workout tracker: exercise workout, muscle group legs and core, duration 30 min
+## S027 
+   > slept 7h last night => Saved: health: sleep, slept 7h last night
+   > whats my avg sleep this week => Your recorded average this week is 7 hours; that’s based on one night.
+   = record, health: sleep, slept 7h last night
+## S028 
+   > gym: bench 3x8 135lb and treadmill 2km => Saved: workout tracker: bench, sets 3, reps 8, weight 135 lb / Saved: workout tracker: treadmill, distance 2 km
+   = record, workout tracker: exercise bench, sets 3, reps 8, weight 135 lb ; record, workout tracker: exercise treadmill, distance 2 km
+## S029 
+   > sleep was bad last night => Saved: health: sleep, sleep was bad last night
+   = record, health: sleep, sleep was bad last night
+## S030 
+   > add workout: swam 1km => Saved: workout tracker: swam, distance 1 km
+   > undo that, it was 800m => Changed: swam, distance 1 km to swam, distance 800 m
+   = record, workout tracker: exercise swam, distance 800 m
+## S031 
+   > slept 6h, knee hurts a bit today => I’m sorry your knee hurts a bit today, and I hear you got 6h of sleep. It keeps coming back: a doctor should look at it. / Saved: health: sleep, slept 6h / Saved: health: knee pain, knee hurts a bit today
+   = record, health: sleep, slept 6h ; record, health: knee pain, knee hurts a bit today
+## S032 
+   > random q: is it bad to lift before breakfast => No—lifting before breakfast is generally fine if you feel good and your performance holds up. Hydrate; if your energy or strength dips, eat something beforehand.
+   = 
+## S033 
+   > slept 8h but woke 3 times => Saved: health: sleep, Slept 8h but woke 3 times.
+   > actually woke 2 times => Changed: sleep, Slept 8h but woke 3 times. to sleep, Slept 8h but woke 2 times
+   = record, health: sleep, Slept 8h but woke 2 times
+## S034 
+   > Finished Dark on Netflix yesterday. really good ending. => Saved: tv shows: Dark, finished, Finished on Netflix; really good ending., on Thu 7 January
+   > Actually I mean the whole series, finished all 3 seasons. mark it completed. => Changed: Dark, finished, Finished on Netflix; really good ending. to Dark, finished, Completed all 3 seasons, on Thu 7 January
+   = record, tv shows: show Dark, status finished, notes Completed all 3 seasons, on 2027-01-07
+## S035 
+   > I want to read Dune next. add it to my books list. => Saved: reading list: Dune, to read
+   = record, reading list: title Dune, what to read
+## S036 
+   > Started watching a new show last night, the one with the lawyer and the guy who used to be a cop. => What’s the show title, season, and episode? / Not saved yet: tv shows. I still need the show, the season and the episode
+   > I forgot the name. remind me later to figure it out. => I cannot remind you at a time, so it is on your open list. / Saved: open: figure out the name of the show
+   = open: figure out the name of the show
+## S037 
+   > Finished reading Atomic Habits. took me forever but finally done. => Saved: reading list: Atomic Habits, finished
+   = record, reading list: title Atomic Habits, what finished
+## S038 
+   > Is Breaking Bad worth watching again? I watched it years ago. => Yes—especially for the slow-burn character shifts and all the details you’ll notice now that you know where it goes.
+   > Dont add it to anything, just asking. => Got it—not saved. I’d say yes: it’s a rewarding rewatch, especially for the character details you may have missed.
+   = 
+## S039 
+   > Started The Psychology of Money today. got it from a friend. => Saved: reading list: The Psychology of Money, started; got it from a friend
+   > Its the hardcover edition, save it as currently reading. => Changed: The Psychology of Money, started; got it from a friend to The Psychology of Money, currently reading; hardcover edition; got it from a friend
+   = record, reading list: title The Psychology of Money, what currently reading; hardcover edition; got it from a friend
+## S040 
+   > Remove Dune from my reading list, changed my mind. I want to read Project Hail Mary instead. => Nothing recorded about Dune, so nothing was removed / Saved: reading list: Project Hail Mary, to read
+   = record, reading list: title Project Hail Mary, what to read
+## S041 
+   > My dog Max got his vaccine today. => Saved: pet care: vaccine, Max
+   > It was the annual rabies vaccine, next one should be in a year. => Changed: vaccine, Max to vaccine, Max, annual rabies vaccine; next one should be in a year
+   = record, pet care: what vaccine, dog Max, details annual rabies vaccine; next one should be in a year
+## S042 
+   > I think I should sell my car and get something smaller. what do you think? => If a smaller car would still suit your usual trips and errands, it’s worth exploring; I’d weigh the extra ease and lower running costs against what you’d give up.
+   > Not a task or anything, just thinking out loud. => Got it—you’re just mulling over what might fit you better.
+   = 
+## S043 
+   > oil change on corolla at 64200 km, also buy wiper blades later => Saved: vehicle maintenance: oil change, Corolla, km 64200 / Saved: open: buy wiper blades
+   = record, vehicle maintenance: work oil change, vehicle Corolla, km 64200 km ; open: buy wiper blades
+## S044 
+   > gave Milo his flea pill, vet checkup next month => Saved: pet care: flea pill, Milo, gave Milo his flea pill / Saved: open: vet checkup for Milo next month
+   = record, pet care: what flea pill, dog Milo, details gave Milo his flea pill ; open: vet checkup for Milo next month
+## S045 
+   > open task: renew car registration => Saved: open: renew car registration
+   > done with renewing car registration => Done: renew car registration
+   > what open tasks do i have? => You have no open tasks.
+   = 
+## S046 
+   > tire pressure looks low again, reminder to check => I cannot remind you at a time, so it is on your open list. / Saved: open: check the tire pressure
+   = open: check the tire pressure
+## S047 
+   > started reading the silent patient last night => Saved: reading list: The Silent Patient, started reading, on Thu 7 January
+   > chapter 3 already => Changed: The Silent Patient, started reading to The Silent Patient, reading chapter 3
+   = record, reading list: title The Silent Patient, what reading chapter 3
+## S048 
+   > finished that netflix show the night agent => Saved: tv shows: The Night Agent, finished
+   > was decent => Glad it was decent. Anything else catching your eye?
+   = record, tv shows: show The Night Agent, status finished
+## S049 
+   > watching something new => What’s the show, season, and episode? / Not saved yet: tv shows. I still need the show, the season and the episode
+   > its called dark => Which season and episode are you on?
+   = 
+## S050 
+   > what books did i say i was reading? => Nothing recorded about books you were reading.
+   = 
+## S051 
+   > bought project hail mary on kindle => How much did Project Hail Mary cost? / Not saved: Project Hail Mary: how much was it?
+   > actually no i got it from the library => Saved: reading list: Project Hail Mary, to read
+   = record, reading list: title Project Hail Mary, what to read
+## S052 
+   > binged 4 episodes of the boys last night => Which season, and what episode number are you up to? I haven’t saved this yet. / Not saved yet: tv shows. I still need the season and the episode
+   > season 3 => What episode number are you up to in season 3? / Not saved yet: tv shows. I still need the episode
+   = 
+## S053 
+   > started atomic habits => Saved: reading list: Atomic Habits, started
+   > undo start i already finished it months ago => Changed: Atomic Habits, started to Atomic Habits, finished, months ago
+   = record, reading list: title Atomic Habits, what finished, months ago
+## S054 
+   > max needs his shots next week => Is Max a pet or a person?
+   > the dog => Saved: open: Get Max his shots
+   = open: Get Max his shots
+## S055 
+   > car needs oil change soon => Saved: open: car needs oil change soon
+   > maybe this weekend => Want me to save a tentative plan to get the oil changed this weekend?
+   = open: car needs oil change soon
+## S056 
+   > remind me to call the vet about max => I cannot remind you at a time, so it is on your open list. / Saved: open: call the vet about max
+   > and also buy dog food => Saved: open: buy dog food
+   = open: call the vet about max ; open: buy dog food
+## S057 
+   > started reading The Glass Orchard => Saved: reading list: The Glass Orchard, started reading
+   > undo that, it was Midnight Ferry => Changed: The Glass Orchard to Midnight Ferry
+   = record, reading list: title Midnight Ferry, what started reading
+## S058 
+   > watched ep 3 last night => Which show and season was it? / Not saved yet: tv shows. I still need the show and the season
+   = 
+## S059 
+   > watching season 2 of Harbor Lights => What episode of season two are you on? / Not saved yet: tv shows. I still need the episode
+   > meant season 1 => Which episode of season one are you on?
+   = 
+## S060 
+   > started The Tin Garden today => Is *The Tin Garden* a book or a TV show?
+   > how many books have I started this month => Nothing recorded about books you started this month.
+   = 
+## S061 
+   > spoiler: the captain was the twin, didnt see that => That’s a great twist—the captain being the twin is hard to call.
+   = 
+## S062 
+   > finished a book last night, 5 stars => What was the book’s title? / Not saved yet: reading list. I still need the title
+   = 
+## S063 
+   > watched ep 1 of Harbor Lights and started book The Tin Garden => Saved: reading list: The Tin Garden, reading / What season of *Harbor Lights* was episode 1 from?
+   = record, reading list: title The Tin Garden, what reading
+## S064 
+   > oil change done on the car => Which car was the oil change for? / Not saved yet: vehicle maintenance. I still need the vehicle
+   = 
+## S065 
+   > Luna weight 28 lb today => Saved: pet care: weight, Luna, 28 lb
+   > no 27.5 lb => Changed: weight, Luna, 28 lb to weight, Luna, 27.5 lb
+   = record, pet care: what weight, dog Luna, details 27.5 lb
+## S066 
+   > add task call landlord tomorrow => Saved: calendar: Call landlord, 2027-01-09 (all day)
+   > actually call the bank => All-day entry for 2027-01-09. / Saved: calendar: Call the bank, 2027-01-09 (all day) (moved)
+   = calendar: Call the bank, 2027-01-09 00:00 to 2027-01-10 00:00
+## S067 
+   > just venting: car is making a weird noise, dont log anything => Ugh, a weird car noise is unsettling—hope it turns out to be nothing serious.
+   = 
+## S068 
+   > started reading The Shadow of the Wind, ch 1-3 => Saved: reading list: The Shadow of the Wind, started reading, chapters 1-3
+   > finished ch 4-6 tonight => Changed: The Shadow of the Wind, started reading, chapters 1-3 to The Shadow of the Wind, reading, through chapters 1-6
+   = record, reading list: title The Shadow of the Wind, what reading, through chapters 1-6
+## S069 
+   > watching Severance s2e2, pretty tense => Saved: tv shows: Severance, season 2, episode 2, watching, pretty tense
+   > actually it was ep 1 not 2 => Changed: Severance, season 2, episode 2, watching, pretty tense to Severance, season 2, episode 1, watching, pretty tense
+   = record, tv shows: show Severance, season 2, episode 1, status watching, notes pretty tense
+## S070 
+   > finished Dune Messiah, 4.5/5 => Saved: reading list: Dune Messiah, finished, 4.5/5
+   > added Piranesi to my list => Saved: reading list: Piranesi, to read
+   = record, reading list: title Dune Messiah, what finished, 4.5/5 ; record, reading list: title Piranesi, what to read
+## S071 
+   > started a new sci-fi show on apple tv => What’s the show’s title, season, and episode? / Not saved yet: tv shows. I still need the show, the season and the episode
+   > what was the name of that book i finished? => Nothing recorded about the book you finished.
+   = 
+## S072 
+   > dropped Slow Horses after ep 2 => Saved: tv shows: Slow Horses, episode 2, dropped, Dropped after episode 2.
+   > started Shogun ep 1 => Which season? / Not saved yet: tv shows. I still need the season
+   > am i still watching Slow Horses? => No. You dropped *Slow Horses* after episode 2.
+   = record, tv shows: show Slow Horses, episode 2, status dropped, notes Dropped after episode 2.
+## S073 
+   > reading Atomic Habits again, p 80 => Saved: reading list: Atomic Habits, reading again, p 80
+   > wait wrong book, i meant Deep Work => Changed: Atomic Habits to Deep Work
+   = record, reading list: title Deep Work, what reading again, p 80
+## S074 
+   > do tv shows really need 10 episodes anymore? => No. A show needs as many episodes as its story can sustain; ten is just a convention.
+   = 
+## S075 
+   > watched 2 eps of Bear s3, also need to buy HDMI cable later => Saved: open: Buy HDMI cable / Which episode number did you reach in season 3?
+   = open: Buy HDMI cable
+## S076 
+   > what time is it in santo domingo right now? => It’s 12:00 PM AST in Santo Domingo.
+   = 
+## S077 
+   > Bought groceries today 2850, gas 2200 and lunch 450. => Saved: groceries, 2850 DOP, paid (health and budget) / Saved: gas, 2200 DOP, paid (lifestyle and budget) / Saved: lunch, 450 DOP, paid (health and budget)
+   > gas was actually 2000, the cashier returned 200 pesos. => Saved: gas, 2000 DOP, corrected (lifestyle and budget)
+   = purchase: groceries, 2850 DOP, paid ; purchase: gas, 2000 DOP, paid ; purchase: lunch, 450 DOP, paid
+## S078 
+   > Just paid 3500 for internet. save it => Saved: internet, 3500 DOP, paid (lifestyle and budget)
+   > Actually that's the monthly bill, not a new expense yet. undo that, I haven't paid it. => Taken back: internet, 3500 DOP (2027-01-08)
+   = 
+## S079 
+   > Spent 1200 at the pharmacy yesterday. => Saved: pharmacy, 1200 DOP, paid, on Thu 7 January (health and budget)
+   = purchase: pharmacy, 1200 DOP, paid, on 2027-01-07
+## S080 
+   > Need to buy a new phone charger, probably around 800. add to things to buy later. => Saved: phone charger, 800 DOP, planned (lifestyle and budget)
+   > Wait make the budget 1200, I need a good USB C fast charger not a cheap one. => Changed: phone charger, 800 DOP to USB-C fast phone charger, 1200 DOP
+   = purchase planned: USB-C fast phone charger, 1200 DOP
+## S081 
+   > How much is 250 dollars in pesos today? Just curious, dont save anything. => I can’t check today’s live USD-to-DOP exchange rate here. If you give me the rate, I can convert the $250.
+   = 
+## S082 
+   > groceries at nacional 4850 => Saved: groceries at Nacional, 4850 DOP, paid (health and budget)
+   > monthly grocery budget is 22000 => Saved: budget groceries, 22000 DOP per month
+   > how much left in groceries? => 17,150 DOP left in the grocery budget this month.
+   = purchase: groceries at Nacional, 4850 DOP, paid ; budget: groceries, 22000 DOP per month
+## S083 
+   > uber 340, coffee 210 => Saved: Uber, 340 DOP, paid (lifestyle and budget) / Saved: coffee, 210 DOP, paid (health and budget)
+   > undo the coffee, my coworker paid => Taken back: coffee, 210 DOP (2027-01-08)
+   = purchase: Uber, 340 DOP, paid
+## S084 
+   > bought usb-c hub $38 usd => Saved: USB-C hub, 38 USD, paid (ecommerce purchases and budget)
+   > budget for electronics is 15000 => electronics: per week or per month?
+   = purchase: USB-C hub, 38 USD, paid
+## S085 
+   > dinner 2600 => Saved: dinner, 2600 DOP, paid (health and budget)
+   > no actually 3100 with tip => Saved: dinner, 3100 DOP, corrected (health and budget)
+   = purchase: dinner, 3100 DOP, paid
+## S086 
+   > is inflation in DR worse on imported snacks? => I can’t verify that without current Dominican Republic price data. Imported snacks can face extra pressure from exchange rates and freight, but whether their prices are rising faster needs a direct comparison.
+   = 
+## S087 
+   > set monthly food budget to 25000 => Saved: budget food, 25000 DOP per month
+   > make it 22000 instead => Changed: food, 25000 DOP to food, 22000 DOP
+   = budget: food, 22000 DOP per month
+## S088 
+   > bought gas 1200 => Saved: gas, 1200 DOP, paid (lifestyle and budget)
+   > and some tools for 800 => Saved: tools, 800 DOP, paid (lifestyle and budget)
+   = purchase: gas, 1200 DOP, paid ; purchase: tools, 800 DOP, paid
+## S089 
+   > paid 4500 for the electric bill => Saved: electric bill, 4500 DOP, paid (lifestyle and budget)
+   > wait that was water not electric => Taken back: electric bill, 4500 DOP (2027-01-08) / Saved: water bill, 4500 DOP, paid (lifestyle and budget)
+   = purchase: water bill, 4500 DOP, paid
+## S090 
+   > need to buy new headphones later => Saved: open: buy new headphones later
+   > budget for them around 6000 => Changed: buy new headphones later to headphones, 6000 DOP, planned
+   = purchase planned: headphones, 6000 DOP
+## S091 
+   > spent 1200 on lunch => Saved: lunch, 1200 DOP, paid (health and budget)
+   > undo that, it was 2100 => Saved: lunch, 2100 DOP, corrected (health and budget)
+   = purchase: lunch, 2100 DOP, paid
+## S092 
+   > paid the electric bill today => How much was the electric bill, and in what currency?
+   = 
+## S093 
+   > bought coffee 250 and dog food 1800 => Saved: coffee, 250 DOP, paid (health and budget) / Saved: dog food, 1800 DOP, paid (lifestyle and budget)
+   > was that coffee too expensive? => 250 DOP is the only coffee purchase I have recorded, and there’s no coffee budget to compare it with, so I can’t tell from your records whether it was unusually expensive. / Nothing new was saved from this message.
+   = purchase: coffee, 250 DOP, paid ; purchase: dog food, 1800 DOP, paid
+## S094 
+   > is 3000 too much for a haircut => For a basic haircut, 3,000 pesos sounds expensive; it may be reasonable at a premium salon or with extra services.
+   = 
+## S095 
+   > Dentist next Tuesday at 3pm, put it in calendar. => Saved: calendar: Dentist, 2027-01-12 15:00 to 16:00
+   = calendar: Dentist, 2027-01-12 15:00 to 2027-01-12 16:00
+## S096 
+   > Oil change on my car today, paid 4200. => Saved: oil change, 4200 DOP, paid (lifestyle and budget) / Which vehicle was the oil change for?
+   > its a 2010 Ford Escape, also changed the oil filter. remind me again in 5 months. => I cannot remind you at a time, so it is on your calendar. / Saved: vehicle maintenance: Oil change and oil filter change, 2010 Ford Escape, cost 4200 / Saved: calendar: Oil change - 2010 Ford Escape, 2027-06-08 (all day) / Changed: Oil change and oil filter change, 2010 Ford Escape, cost 4200 to Oil change and oil filter change, 2010 Ford Escape, cost 4200, Oil filter changed; next oil change in 5 months
+   = purchase: oil change, 4200 DOP, paid ; record, vehicle maintenance: work Oil change and oil filter change, vehicle 2010 Ford Escape, cost 4200, note Oil filter changed; next oil change in 5 months ; calendar: Oil change - 2010 Ford Escape, 2027-06-08 00:00 to 2027-06-09 00:00
+## S097 
+   > Remind me to call the internet company tomorrow. => I cannot remind you at a time, so it is on your calendar. / Saved: calendar: Call the internet company, 2027-01-09 (all day)
+   = calendar: Call the internet company, 2027-01-09 00:00 to 2027-01-10 00:00
+## S098 
+   > Meeting with Carlos next week, add it to calendar. => What day and time next week should I put the meeting with Carlos on?
+   > Wednesday morning, around 10. it's at the office. => Saved: calendar: Meeting with Carlos at the office, 2027-01-13 10:00 to 11:00
+   > Actually move it to Thursday, same time. He changed his availability. => Saved: calendar: Meeting with Carlos at the office, 2027-01-14 10:00 to 11:00 (moved)
+   = calendar: Meeting with Carlos at the office, 2027-01-14 10:00 to 2027-01-14 11:00
+## S099 
+   > meeting with the landlord saturday 4pm => Saved: calendar: Meeting with the landlord, 2027-01-09 16:00 to 17:00
+   > cancel that he postponed => Delete Meeting with the landlord, 2027-01-09 16:00? Reply yes
+   = calendar: Meeting with the landlord, 2027-01-09 16:00 to 2027-01-09 17:00
+## S100 
+   > dentist tue 3pm => Saved: calendar: Dentist, 2027-01-12 15:00 to 16:00
+   > move it to thu 4pm => Saved: calendar: Dentist, 2027-01-14 16:00 to 17:00 (moved)
+   = calendar: Dentist, 2027-01-14 16:00 to 2027-01-14 17:00
+## S101 
+   > add gym appointment monday => What time on Monday should I put the gym appointment?
+   = 

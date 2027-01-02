@@ -4,6 +4,7 @@
 import { readJournal, currentEntries, inRange } from "../bus/src/calendar.js";
 import { titleOf } from "../bus/src/ceo.js";
 import { sleepHours, series, periodOf } from "../bus/src/numbers.js";
+import { dayOf } from "../bus/src/when.js";
 import { allowed, unknownNumbers } from "./voice.mjs";
 
 const SHORT = 6, ast = (ms) => new Date(ms - 4 * 3600000).toISOString(), addDays = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
@@ -22,7 +23,8 @@ const EASY = /\b(eas(?:y|ier)|light\w*|short\w*|gentle|skip\w*|move\w*|cancel\w*
 export function sleepFacts({ bus, root, event, message, now, asks = null }) {
   if (event.type !== "record.logged" || event.fields.owner !== "cho") return null; const f = event.fields, said = `${event.item} ${f.note ?? ""} ${f.said ?? ""}`;
   if (!/\b(sle(?:pt|ep\w*)|night)\b/i.test(said) || /\bnap(?:ped|s)?\b/i.test(said)) return null; const hours = sleepHours(`slept ${f.note ?? ""} ${f.said ?? ""}`) ?? sleepHours(said); if (hours === null || hours >= SHORT) return null;
-  const today = ast(now).slice(0, 10), at = ast(now).slice(0, 16).replace("T", " "), next = addDays(today, 1);
+  const today = ast(now).slice(0, 10), at = ast(now).slice(0, 16).replace("T", " "); if (dayOf(event) !== today) return null;   // an older night: today is no lighter day for it (handover 77)
+  const next = addDays(today, 1);
   const booked = inRange(currentEntries(readJournal(root)), today, next).filter((r) => r.end > at).sort((a, b) => (a.start < b.start ? -1 : 1)).map((r) => ({ day: r.start.slice(0, 10) <= today ? "today" : "tomorrow", title: titleOf(r.name), ...(wholeDay(r) ? { all_day: true } : { start: r.start.slice(11), end: r.end.slice(11) }), ...(TRAIN.test(titleOf(r.name)) && lighter(titleOf(r.name)) ? { training: true } : {}), can_be_lighter: lighter(titleOf(r.name)) }));
   const week = bus.nights({ from: addDays(today, -6), to: today }).filter((x) => x.value < SHORT), told = bus.store.search({ type: "alert.raised", item: "sleep.low", includeTests: true, limit: 200 }).some((a) => a.fields.detail?.three && a.follows !== event.id && now - a.ts < 7 * 86400000);
   const three = week.length >= 3 && !told ? { short_nights: week.length, within_days: 7, average_hours: series(week).average } : null;
@@ -31,7 +33,7 @@ export function sleepFacts({ bus, root, event, message, now, asks = null }) {
 export function budgetFacts({ bus, event, now }) {
   if (event.type !== "purchase.recorded" || !["paid", "corrected"].includes(event.status)) return null;
   for (const b of bus.currentBudgets()) {
-    if (!b.period || b.currency !== event.fields.currency || !bus.inBudget(b, { item: event.item, budget: event.fields.budget ?? (event.follows ? bus.store.get(event.follows)?.fields.budget : null) })) continue; const s = bus.budgetState(b); if (!s?.over) continue;
+    if (!b.period || b.currency !== event.fields.currency || !bus.inBudget(b, { item: event.item, budget: event.fields.budget ?? (event.follows ? bus.store.get(event.follows)?.fields.budget : null) })) continue; const s = bus.budgetState(b); if (!s?.over) continue; const on = dayOf(event); if (on && (on < s.period_from || on > s.period_to)) continue;   // it belongs to a period that is over
     const window = periodOf(b.period, ast(now).slice(0, 10)).window;   // a week is the last seven days: not said again within seven days
     if (bus.store.search({ type: "alert.raised", item: "budget.passed", includeTests: true, limit: 1000 }).some((a) => a.follows !== event.id && a.fields.detail?.key === b.key && a.fields.detail?.amount === b.amount && (window ? a.fields.detail.window === window : now - a.ts < 7 * 86400000))) continue;
     return { kind: "budget.passed", follows: event.id, facts: { what: "a budget is passed", budget: b.item, amount: b.amount, currency: b.currency, per: b.period, spent: s.spent, over: s.over, ...(window ? { days_left_in_period: s.days_left } : {}), last_purchase: event.item }, detail: { key: b.key, amount: b.amount, window, spent: s.spent } };

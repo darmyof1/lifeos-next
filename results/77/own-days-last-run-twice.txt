@@ -1,0 +1,270 @@
+## d01 pharmacy 1200, 2027-01-07
+   > Spent 1200 at the pharmacy yesterday => Saved: pharmacy, 1200 DOP, paid, on Thu 7 January (health and budget)
+   = purchase: pharmacy, 1200 DOP, paid, on 2027-01-07
+## d01 pharmacy 1200, 2027-01-07
+   > Spent 1200 at the pharmacy yesterday => Saved: pharmacy, 1200 DOP, paid, on Thu 7 January (health and budget)
+   = purchase: pharmacy, 1200 DOP, paid, on 2027-01-07
+## d02 taxi 650, 2027-01-05
+   > tuesday i paid 650 for a taxi => Saved: taxi, 650 DOP, paid, on Tue 5 January (lifestyle and budget)
+   = purchase: taxi, 650 DOP, paid, on 2027-01-05
+## d02 taxi 650, 2027-01-05
+   > tuesday i paid 650 for a taxi => Saved: taxi, 650 DOP, paid, on Tue 5 January (lifestyle and budget)
+   = purchase: taxi, 650 DOP, paid, on 2027-01-05
+## d03 headphones 4300, 2027-01-03
+   > got new headphones on the 3rd, 4,300 pesos => Saved: headphones, 4300 DOP, paid, on Sun 3 January (lifestyle and budget)
+   = purchase: headphones, 4300 DOP, paid, on 2027-01-03
+## d03 headphones 4300, 2027-01-03
+   > got new headphones on the 3rd, 4,300 pesos => Saved: headphones, 4300 DOP, paid, on Sun 3 January (lifestyle and budget)
+   = purchase: headphones, 4300 DOP, paid, on 2027-01-03
+## d04 groceries 2100, today, no day in the line
+   > groceries 2100 => Saved: groceries, 2100 DOP, paid (health and budget)
+   = purchase: groceries, 2100 DOP, paid
+## d04 groceries 2100, today, no day in the line
+   > groceries 2100 => Saved: groceries, 2100 DOP, paid (health and budget)
+   = purchase: groceries, 2100 DOP, paid
+## d05 dinner 1850, 2027-01-02
+   > forgot to tell you, dinner on saturday was 1,850 => Saved: dinner, 1850 DOP, paid, on Sat 2 January (health and budget)
+   = purchase: dinner, 1850 DOP, paid, on 2027-01-02
+## d05 dinner 1850, 2027-01-02
+   > forgot to tell you, dinner on saturday was 1,850 => Saved: dinner, 1850 DOP, paid, on Sat 2 January (health and budget)
+   = purchase: dinner, 1850 DOP, paid, on 2027-01-02
+## d06 asks which day; then fan 2400, 2027-01-06 or 2026-12-30 (he said last week: 30 December)
+   > bought a fan last week for 2,400 => Not saved yet: fan, 2400 DOP. Which day was it?
+   > wednesday => Saved: fan, 2400 DOP, paid, on Wed 30 December (lifestyle and budget)
+   = purchase: fan, 2400 DOP, paid, on 2026-12-30
+## d06 asks which day; then fan 2400, 2027-01-06 or 2026-12-30 (he said last week: 30 December)
+   > bought a fan last week for 2,400 => Not saved yet: fan, 2400 DOP. Which day was it?
+   > wednesday => Saved: fan, 2400 DOP, paid, on Wed 30 December (lifestyle and budget)
+   = purchase: fan, 2400 DOP, paid, on 2026-12-30
+## d07 sleep 5 hours, today
+   > slept 5 hours last night => You got 5 hours of sleep, and nothing is booked, so keep training light today with an easy walk. / Saved: health: sleep, slept 5 hours last night
+   = record, health: sleep, slept 5 hours last night
+## d07 sleep 5 hours, today
+   > slept 5 hours last night => After 5 hours of sleep, nothing is booked; keep your training light today. / Saved: health: sleep, slept 5 hours last night
+   = record, health: sleep, slept 5 hours last night
+## d08 run 6 km, 2027-01-07
+   > ran 6 km yesterday morning => Saved: workout tracker: run, distance 6 km, morning, on Thu 7 January
+   = record, workout tracker: exercise run, distance 6 km, notes morning, on 2027-01-07
+## d08 run 6 km, 2027-01-07
+   > ran 6 km yesterday morning => Saved: workout tracker: running, distance 6 km, on Thu 7 January
+   = record, workout tracker: exercise running, distance 6 km, on 2027-01-07
+## d09 weight 178 lb, 2027-01-04
+   > weighed myself on monday, 178 lb => Saved: body measurements: weight 178 lb, on Mon 4 January
+   = record, body measurements: weight 178 lb, on 2027-01-04
+## d09 weight 178 lb, 2027-01-04
+   > weighed myself on monday, 178 lb => Saved: body measurements: weight 178 lb, on Mon 4 January
+   = record, body measurements: weight 178 lb, on 2027-01-04
+## d10 back pain, 2027-01-06
+   > my back hurt a lot on wednesday => I’m sorry your back hurt a lot on Wednesday; I care about how you’re feeling. / Saved: health: back pain, My back hurt a lot, on Wed 6 January
+   = record, health: back pain, My back hurt a lot, on 2027-01-06
+## d10 back pain, 2027-01-06
+   > my back hurt a lot on wednesday => I’m sorry your back hurt a lot on Wednesday; that sounds really rough. / Saved: health: back pain, My back hurt a lot, on Wed 6 January
+   = record, health: back pain, My back hurt a lot, on 2027-01-06
+## d11 book finished, 2027-01-06
+   > finished The Long Hall two days ago => Saved: tv shows: The Long Hall, finished, on Wed 6 January
+   = record, tv shows: show The Long Hall, status finished, on 2027-01-06
+## d11 book finished, 2027-01-06
+   > finished The Long Hall two days ago => Saved: tv shows: The Long Hall, finished, on Wed 6 January
+   = record, tv shows: show The Long Hall, status finished, on 2027-01-06
+## d12 Emma finished, months ago
+   > i read Emma months ago => Saved: reading list: Emma, read, months ago
+   = record, reading list: title Emma, what read, months ago
+## d12 Emma finished, months ago
+   > i read Emma months ago => Saved: reading list: Emma, read, months ago
+   = record, reading list: title Emma, what read, months ago
+## d13 Harbor s2e3, 2027-01-07
+   > watched Harbor s2e3 last night => Saved: tv shows: Harbor, season 2, episode 3, watching, on Thu 7 January
+   = record, tv shows: show Harbor, season 2, episode 3, status watching, on 2027-01-07
+## d13 Harbor s2e3, 2027-01-07
+   > watched Harbor s2e3 last night => Saved: tv shows: Harbor, season 2, episode 3, watching, on Thu 7 January
+   = record, tv shows: show Harbor, season 2, episode 3, status watching, on 2027-01-07
+## d14 Milo vet, 2027-01-07
+   > took my dog Milo to the vet yesterday => Saved: pet care: vet visit, Milo, on Thu 7 January
+   = record, pet care: what vet visit, dog Milo, on 2027-01-07
+## d14 Milo vet, 2027-01-07
+   > took my dog Milo to the vet yesterday => Saved: pet care: vet visit, Milo, on Thu 7 January
+   = record, pet care: what vet visit, dog Milo, on 2027-01-07
+## d15 oil change Honda, 2027-01-03
+   > changed the oil of the Honda on sunday => Saved: vehicle maintenance: changed the oil, Honda, on Sun 3 January
+   = record, vehicle maintenance: work changed the oil, vehicle Honda, on 2027-01-03
+## d15 oil change Honda, 2027-01-03
+   > changed the oil of the Honda on sunday => Saved: vehicle maintenance: oil change, Honda, on Sun 3 January
+   = record, vehicle maintenance: work oil change, vehicle Honda, on 2027-01-03
+## d16 pharmacy 1200, 2027-01-07, one purchase
+   > pharmacy 1200 => Saved: pharmacy, 1200 DOP, paid (health and budget)
+   > that was yesterday => Changed: pharmacy, 1200 DOP, to Thu 7 January
+   = purchase: pharmacy, 1200 DOP, paid, on 2027-01-07
+## d16 pharmacy 1200, 2027-01-07, one purchase
+   > pharmacy 1200 => Saved: pharmacy, 1200 DOP, paid (health and budget)
+   > that was yesterday => Changed: pharmacy, 1200 DOP, to Thu 7 January
+   = purchase: pharmacy, 1200 DOP, paid, on 2027-01-07
+## d17 haircut 900, 2027-01-04
+   > paid 900 for a haircut yesterday => Saved: haircut, 900 DOP, paid, on Thu 7 January (lifestyle and budget)
+   > no, monday => Changed: haircut, 900 DOP, to Mon 4 January
+   = purchase: haircut, 900 DOP, paid, on 2027-01-04
+## d17 haircut 900, 2027-01-04
+   > paid 900 for a haircut yesterday => Saved: haircut, 900 DOP, paid, on Thu 7 January (lifestyle and budget)
+   > no, monday => Changed: haircut, 900 DOP, to Mon 4 January
+   = purchase: haircut, 900 DOP, paid, on 2027-01-04
+## d18 haircut 950, 2027-01-07
+   > paid 900 for a haircut yesterday => Saved: haircut, 900 DOP, paid, on Thu 7 January (lifestyle and budget)
+   > sorry, 950 => Saved: haircut, 950 DOP, corrected, on Thu 7 January (lifestyle and budget)
+   = purchase: haircut, 950 DOP, paid, on 2027-01-07
+## d18 haircut 950, 2027-01-07
+   > paid 900 for a haircut yesterday => Saved: haircut, 900 DOP, paid, on Thu 7 January (lifestyle and budget)
+   > sorry, 950 => Saved: haircut, 950 DOP, corrected, on Thu 7 January (lifestyle and budget)
+   = purchase: haircut, 950 DOP, paid, on 2027-01-07
+## d19 one squat record, 2027-01-07
+   > did squats 5x5 at 185 lb => Saved: workout tracker: squats, sets 5, reps 5, weight 185 lb
+   > that was yesterday actually => Changed: squats, sets 5, reps 5, weight 185 lb, to Thu 7 January
+   = record, workout tracker: exercise squats, sets 5, reps 5, weight 185 lb, on 2027-01-07
+## d19 one squat record, 2027-01-07
+   > did squats 5x5 at 185 lb => Saved: workout tracker: squats, sets 5, reps 5, weight 185 lb
+   > that was yesterday actually => Changed: squats, sets 5, reps 5, weight 185 lb, to Thu 7 January
+   = record, workout tracker: exercise squats, sets 5, reps 5, weight 185 lb, on 2027-01-07
+## d20 lamp 1500 on 2027-01-04, returned today
+   > a lamp for 1500 on monday => Saved: lamp, 1500 DOP, paid, on Mon 4 January (lifestyle and budget)
+   > returned the lamp today, got the 1500 back => Saved: lamp, 1500 DOP, refunded (lifestyle and budget)
+   = purchase: lamp, 1500 DOP, paid, money returned, on 2027-01-04
+## d20 lamp 1500 on 2027-01-04, returned today
+   > a lamp for 1500 on monday => Saved: lamp, 1500 DOP, paid, on Mon 4 January (lifestyle and budget)
+   > returned the lamp today, got the 1500 back => Saved: lamp, 1500 DOP, refunded (lifestyle and budget)
+   = purchase: lamp, 1500 DOP, paid, money returned, on 2027-01-04
+## d21 lamp 1500 on 2027-01-03, returned on 2027-01-06
+   > a lamp for 1500 on sunday => Saved: lamp, 1500 DOP, planned (lifestyle and budget)
+   > i returned the lamp on wednesday, all money back => Changed: lamp, 1500 DOP to lamp, 1500 DOP / Saved: lamp, 1500 DOP, refunded, on Wed 6 January (lifestyle and budget)
+   = purchase: lamp, 1500 DOP, paid, money returned on 2027-01-06
+## d21 lamp 1500 on 2027-01-03, returned on 2027-01-06
+   > a lamp for 1500 on sunday => Saved: lamp, 1500 DOP, paid, on Sun 3 January (lifestyle and budget)
+   > i returned the lamp on wednesday, all money back => Saved: lamp, 1500 DOP, refunded, on Wed 6 January (lifestyle and budget)
+   = purchase: lamp, 1500 DOP, paid, money returned on 2027-01-06, on 2027-01-03
+## d22 fireworks 3000, 2026-12-31
+   > paid 3000 for fireworks yesterday => Saved: fireworks, 3000 DOP, paid, on Thu 31 December (lifestyle and budget)
+   = purchase: fireworks, 3000 DOP, paid, on 2026-12-31
+## d22 fireworks 3000, 2026-12-31
+   > paid 3000 for fireworks yesterday => Saved: fireworks, 3000 DOP, paid, on Thu 31 December (lifestyle and budget)
+   = purchase: fireworks, 3000 DOP, paid, on 2026-12-31
+## d23 drinks 1400, 2027-01-09, the line names the day
+   > drinks 1400 => Saved: drinks, 1400 DOP, paid, on Sat 9 January (health and budget)
+   = purchase: drinks, 1400 DOP, paid
+## d23 drinks 1400, 2027-01-09, the line names the day
+   > drinks 1400 => Saved: drinks, 1400 DOP, paid, on Sat 9 January (health and budget)
+   = purchase: drinks, 1400 DOP, paid
+## d24 drinks 1400, 2027-01-08
+   > drinks 1400 => Saved: drinks, 1400 DOP, paid, on Sat 9 January (health and budget)
+   > no, that was friday => Changed: drinks, 1400 DOP, to Fri 8 January
+   = purchase: drinks, 1400 DOP, paid, on 2027-01-08
+## d24 drinks 1400, 2027-01-08
+   > drinks 1400 => Saved: drinks, 1400 DOP, paid, on Sat 9 January (health and budget)
+   > no, that was friday => Changed: drinks, 1400 DOP, to Fri 8 January
+   = purchase: drinks, 1400 DOP, paid, on 2027-01-08
+## d25 sofa 12000, 2026-10-20, the line has the year
+   > paid 12,000 for a sofa on october 20 => Was the sofa for health (CHO) or lifestyle/home (CLO)?
+   > home => Saved: sofa, 12000 DOP, paid, on Tue 20 October 2026 (lifestyle and budget)
+   = purchase: sofa, 12000 DOP, paid, on 2026-10-20
+## d25 sofa 12000, 2026-10-20, the line has the year
+   > paid 12,000 for a sofa on october 20 => Does the sofa belong under CHO or CLO?
+   > home => Saved: sofa, 12000 DOP, paid, on Tue 20 October 2026 (lifestyle and budget)
+   = purchase: sofa, 12000 DOP, paid, on 2026-10-20
+## d26 coffee 200 on 2027-01-07, lunch 600 today
+   > coffee 200 yesterday and lunch 600 today => Saved: coffee, 200 DOP, paid, on Thu 7 January (health and budget) / Saved: lunch, 600 DOP, paid (health and budget)
+   = purchase: coffee, 200 DOP, paid, on 2027-01-07 ; purchase: lunch, 600 DOP, paid
+## d26 coffee 200 on 2027-01-07, lunch 600 today
+   > coffee 200 yesterday and lunch 600 today => Saved: coffee, 200 DOP, paid, on Thu 7 January (health and budget) / Saved: lunch, 600 DOP, paid (health and budget)
+   = purchase: coffee, 200 DOP, paid, on 2027-01-07 ; purchase: lunch, 600 DOP, paid
+## d27 run 4 km, 2027-01-07
+   > ayer corrí 4 km => Saved: workout tracker: correr, distance 4 km, on Thu 7 January
+   = record, workout tracker: exercise correr, distance 4 km, on 2027-01-07
+## d27 run 4 km, 2027-01-07
+   > ayer corrí 4 km => Saved: workout tracker: running, distance 4 km, on Thu 7 January
+   = record, workout tracker: exercise running, distance 4 km, on 2027-01-07
+## d28 gasoline 800, 2027-01-05
+   > el martes pagué 800 de gasolina => Saved: gasolina, 800 DOP, paid, on Tue 5 January (lifestyle and budget)
+   = purchase: gasolina, 800 DOP, paid, on 2027-01-05
+## d28 gasoline 800, 2027-01-05
+   > el martes pagué 800 de gasolina => Saved: gasoline, 800 DOP, paid, on Tue 5 January (lifestyle and budget)
+   = purchase: gasoline, 800 DOP, paid, on 2027-01-05
+## d29 sleep 4 hours, 2027-01-07
+   > slept like 4 hours on wednesday night => Saved: health: sleep, slept like 4 hours on wednesday night, on Thu 7 January
+   = record, health: sleep, slept like 4 hours on wednesday night, on 2027-01-07
+## d29 sleep 4 hours, 2027-01-07
+   > slept like 4 hours on wednesday night => Saved: health: sleep, slept like 4 hours on wednesday night, on Thu 7 January
+   = record, health: sleep, slept like 4 hours on wednesday night, on 2027-01-07
+## d30 one sleep record, 5 hours, today
+   > slept late => Saved: health: sleep, slept late
+   > 5 hours => Nothing is booked, so keep your training light today after the short night of 5 hours. / Changed: sleep, slept late to sleep, slept late; 5 hours
+   = record, health: sleep, slept late; 5 hours
+## d30 one sleep record, 5 hours, today
+   > slept late => Saved: health: sleep, slept late
+   > 5 hours => You slept 5 hours, and nothing is booked; keep training light today with an easy walk. / Changed: sleep, slept late to sleep, slept late; 5 hours
+   = record, health: sleep, slept late; 5 hours
+## d31 Tin Moon finished, years ago
+   > watched the whole first season of Tin Moon years ago => Saved: tv shows: Tin Moon, season 1, finished, years ago
+   = record, tv shows: show Tin Moon, season 1, status finished, years ago
+## d31 Tin Moon finished, years ago
+   > watched the whole first season of Tin Moon years ago => Saved: tv shows: Tin Moon, finished, years ago
+   = record, tv shows: show Tin Moon, status finished, years ago
+## d32 asks which day, nothing saved
+   > did yoga last week sometime => Not saved yet: yoga. Which day was it?
+   = 
+## d32 asks which day, nothing saved
+   > did yoga last week sometime => Not saved yet: yoga. Which day was it?
+   = 
+## d33 flowers 500 on 2027-01-05; the last answer says 500
+   > what did i spend this week? => Nothing recorded as spent this week.
+   > add 500 for flowers on tuesday => Saved: flowers, 500 DOP, paid, on Tue 5 January (lifestyle and budget)
+   > and how much now? => 500 DOP so far this week.
+   = purchase: flowers, 500 DOP, paid, on 2027-01-05
+## d33 flowers 500 on 2027-01-05; the last answer says 500
+   > what did i spend this week? => Nothing recorded as spent this week.
+   > add 500 for flowers on tuesday => Saved: flowers, 500 DOP, paid, on Tue 5 January (lifestyle and budget)
+   > and how much now? => 500 DOP this week, including the flowers.
+   = purchase: flowers, 500 DOP, paid, on 2027-01-05
+## d34 planned desk lamp 900, no open item
+   > i need to buy a desk lamp => Saved: open: buy a desk lamp
+   > the desk lamp costs 900 => Changed: buy a desk lamp to desk lamp, 900 DOP, planned
+   = purchase planned: desk lamp, 900 DOP
+## d34 planned desk lamp 900, no open item
+   > i need to buy a desk lamp => Saved: open: buy a desk lamp
+   > the desk lamp costs 900 => Done: buy a desk lamp / Changed: buy a desk lamp to desk lamp, 900 DOP, planned
+   = purchase planned: desk lamp, 900 DOP
+## d35 blender is not there; tea 300, 2027-01-07
+   > remove the blender, and i paid 300 for tea yesterday => Nothing recorded about blender, so nothing was removed / Saved: tea, 300 DOP, paid, on Thu 7 January (health and budget)
+   = purchase: tea, 300 DOP, paid, on 2027-01-07
+## d35 blender is not there; tea 300, 2027-01-07
+   > remove the blender, and i paid 300 for tea yesterday => Nothing recorded about blender. / Saved: tea, 300 DOP, paid, on Thu 7 January (health and budget)
+   = purchase: tea, 300 DOP, paid, on 2027-01-07
+## d36 purchase 2500 on 2027-01-07; oil change Honda on 2027-01-07
+   > oil change for the car yesterday, 2500 => Saved: oil change, 2500 DOP, paid, on Thu 7 January (lifestyle and budget) / Which vehicle was the oil change for?
+   > the blue Honda => Saved: vehicle maintenance: oil change, blue Honda, cost 2500, on Thu 7 January
+   = purchase: oil change, 2500 DOP, paid, on 2027-01-07 ; record, vehicle maintenance: work oil change, vehicle blue Honda, cost 2500, on 2027-01-07
+## d36 purchase 2500 on 2027-01-07; oil change Honda on 2027-01-07
+   > oil change for the car yesterday, 2500 => Saved: oil change, 2500 DOP, paid, on Thu 7 January (lifestyle and budget) / Which vehicle was the oil change for?
+   > the blue Honda => Saved: vehicle maintenance: oil change, blue Honda, cost 2500, on Thu 7 January
+   = purchase: oil change, 2500 DOP, paid, on 2027-01-07 ; record, vehicle maintenance: work oil change, vehicle blue Honda, cost 2500, on 2027-01-07
+## d37 two bench records, 2027-01-04 and 2027-01-06
+   > bench 155 lb for 3x8 on monday and wednesday => Saved: workout tracker: bench press, sets 3, reps 8, weight 155 lb, on Mon 4 January / Saved: workout tracker: bench press, sets 3, reps 8, weight 155 lb, on Wed 6 January
+   = record, workout tracker: exercise bench press, sets 3, reps 8, weight 155 lb, on 2027-01-04 ; record, workout tracker: exercise bench press, sets 3, reps 8, weight 155 lb, on 2027-01-06
+## d37 two bench records, 2027-01-04 and 2027-01-06
+   > bench 155 lb for 3x8 on monday and wednesday => Saved: workout tracker: bench, sets 3, reps 8, weight 155 lb, on Mon 4 January / Saved: workout tracker: bench, sets 3, reps 8, weight 155 lb, on Wed 6 January
+   = record, workout tracker: exercise bench, sets 3, reps 8, weight 155 lb, on 2027-01-04 ; record, workout tracker: exercise bench, sets 3, reps 8, weight 155 lb, on 2027-01-06
+## d38 one record, finished, today
+   > started Night Trains on sunday => What season and episode did you start? / Not saved yet: tv shows. I still need the season and the episode
+   > finished it today => Saved: tv shows: Night Trains, finished
+   = record, tv shows: show Night Trains, status finished
+## d38 one record, finished, today
+   > started Night Trains on sunday => What season and episode of *Night Trains* did you start on Sunday? / Not saved yet: tv shows. I still need the season and the episode
+   > finished it today => Saved: tv shows: Night Trains, finished, Started Sunday
+   = record, tv shows: show Night Trains, status finished, notes Started Sunday
+## d39 cable 75 USD, 2027-01-06
+   > the day before yesterday i paid 75 usd for a cable => Saved: cable, 75 USD, paid, on Wed 6 January (lifestyle and budget)
+   = purchase: cable, 75 USD, paid, on 2027-01-06
+## d39 cable 75 USD, 2027-01-06
+   > the day before yesterday i paid 75 usd for a cable => Saved: cable, 75 USD, paid, on Wed 6 January (lifestyle and budget)
+   = purchase: cable, 75 USD, paid, on 2027-01-06
+## d40 internet 4000, 2026-12-28
+   > the 28th i paid 4,000 for the internet => Saved: internet, 4000 DOP, paid, on Mon 28 December (lifestyle and budget)
+   = purchase: internet, 4000 DOP, paid, on 2026-12-28
+## d40 internet 4000, 2026-12-28
+   > the 28th i paid 4,000 for the internet => Saved: internet, 4000 DOP, paid, on Mon 28 December (lifestyle and budget)
+   = purchase: internet, 4000 DOP, paid, on 2026-12-28

@@ -1,0 +1,462 @@
+✖ 77 A1 A5 A7 a purchase of yesterday: its day, the line names it, the log and the file hold it in clear words (535.713873ms)
+✖ 77 A1 a workout, a weight, a pain, a book, a show, a pet and a car have their day; a sleep belongs to the day he woke up (536.79948ms)
+✖ 77 A2 code checks the day: his words, a real day, not the future, the weekday; else nothing is saved and he is asked (501.374407ms)
+✖ 77 A3 a vague day: a purchase, a weight, a workout and a sleep ask which day; a book and a show keep his words (508.340684ms)
+✖ 77 A4 older than 60 days: saved, and the line has the year (499.935359ms)
+✖ 77 A5 between midnight and 04:00 the line always names the day (514.569838ms)
+✖ 77 A6 'that was yesterday' right after a save: the day changes at once, and nothing else (838.705721ms)
+✖ 77 A6 the same purchase told again with its day is no second one; a book that moves on gets the day of today (845.586559ms)
+✖ 77 A6 a return counts on its own day; two equal purchases on two days are two (1570.37654ms)
+✖ 77 A7 a rebuild from the log and a restore give the day back; old lines without a day keep the day they were written (1337.113952ms)
+✖ 77 A8 31 December told on 1 January: the month, the year and the budgets of both (891.667809ms)
+✖ 77 A8 the last seven days and a week that begins on Monday use the day it happened; no idea about an old night (1296.394611ms)
+✖ 77 A8 the guide for the pages says: the day it happened (281.084049ms)
+✖ 77 the model sees the days that passed (20.780193ms)
+✖ 77 a message written before midnight and taken up after it: today is the day he wrote it (515.422883ms)
+✖ 77 a currency he was asked for, and a detail that was missing: the day stays (710.244463ms)
+✖ 77 B1 'remove X' and X is not there: he is told, also beside something that was saved (496.318299ms)
+✖ 77 B2 something to buy gets a price: the planned purchase takes the place of the open item (846.030562ms)
+✖ 77 B3 'slept late' and then the hours of the same night: one record (932.372111ms)
+✖ 77 B4 'the car': no vehicle is recorded, he is asked once; one is recorded, it is that one (505.750831ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 0
+ℹ fail 20
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14360.807422
+
+✖ failing tests:
+
+test at app/tests/day.test.js:26:1
+✖ 77 A1 A5 A7 a purchase of yesterday: its day, the line names it, the log and the file hold it in clear words (535.713873ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Saved: pharmacy, 1200 DOP, paid, on Thu 7 January/m. Input:
+  
+  'Saved: pharmacy, 1200 DOP, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:27:157)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: pharmacy, 1200 DOP, paid (lifestyle and budget)',
+    expected: /^Saved: pharmacy, 1200 DOP, paid, on Thu 7 January/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:32:1
+✖ 77 A1 a workout, a weight, a pain, a book, a show, a pet and a car have their day; a sleep belongs to the day he woke up (536.79948ms)
+  AssertionError [ERR_ASSERTION]: ran 5 km yesterday: Saved: workout tracker: run, distance 5 km
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:34:74)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: workout tracker: run, distance 5 km',
+    expected: /^Saved: .*, on Thu 7 January$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:39:1
+✖ 77 A2 code checks the day: his words, a real day, not the future, the weekday; else nothing is saved and he is asked (501.374407ms)
+  AssertionError [ERR_ASSERTION]: {"day":"2027-01-06","day_words":"on Wednesday"}Saved: tea, 300 DOP, paid (lifestyle and budget)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:41:108)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: tea, 300 DOP, paid (lifestyle and budget)',
+    expected: /^Not saved yet: tea, 300 DOP\. Which day was it\?$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:46:1
+✖ 77 A3 a vague day: a purchase, a weight, a workout and a sleep ask which day; a book and a show keep his words (508.340684ms)
+  AssertionError [ERR_ASSERTION]: paid 900 for a fan last week
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:48:454)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: fan, 900 DOP, paid (lifestyle and budget)',
+    expected: /^Not saved yet: .*\. Which day was it\?$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:54:1
+✖ 77 A4 older than 60 days: saved, and the line has the year (499.935359ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /paid, on Sat 10 October 2026/. Input:
+  
+  'Saved: desk, 5000 DOP, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:55:166)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: desk, 5000 DOP, paid (lifestyle and budget)',
+    expected: /paid, on Sat 10 October 2026/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:57:1
+✖ 77 A5 between midnight and 04:00 the line always names the day (514.569838ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /paid, on Sat 9 January/. Input:
+  
+  'Saved: dinner, 900 DOP, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:58:143)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: dinner, 900 DOP, paid (lifestyle and budget)',
+    expected: /paid, on Sat 9 January/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:61:1
+✖ 77 A6 'that was yesterday' right after a save: the day changes at once, and nothing else (838.705721ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Changed: pharmacy, 1200 DOP, to Thu 7 January$/m. Input:
+  
+  'pharmacy is already 1200 DOP. Nothing was changed.'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:62:234)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pharmacy is already 1200 DOP. Nothing was changed.',
+    expected: /^Changed: pharmacy, 1200 DOP, to Thu 7 January$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:71:1
+✖ 77 A6 the same purchase told again with its day is no second one; a book that moves on gets the day of today (845.586559ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '2027-01-08 pharmacy 1200'
+  -   '2027-01-07 pharmacy 1200'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:72:365)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2027-01-08 pharmacy 1200' ],
+    expected: [ '2027-01-07 pharmacy 1200' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:75:1
+✖ 77 A6 a return counts on its own day; two equal purchases on two days are two (1570.37654ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /refunded, on Thu 7 January/. Input:
+  
+  'Saved: hat, 500 DOP, refunded (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:76:479)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: hat, 500 DOP, refunded (lifestyle and budget)',
+    expected: /refunded, on Thu 7 January/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:81:1
+✖ 77 A7 a rebuild from the log and a restore give the day back; old lines without a day keep the day they were written (1337.113952ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '2027-01-08'
+  -   '2027-01-04'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:83:239)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '2027-01-08' ],
+    expected: [ '2027-01-04' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:87:1
+✖ 77 A8 31 December told on 1 January: the month, the year and the budgets of both (891.667809ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /on Thu 31 December/. Input:
+  
+  'The budget food is passed: 1,500 of 1,000 DOP per month, 500 over.\n' +
+    'Saved: food, 1500 DOP, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:89:140)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'The budget food is passed: 1,500 of 1,000 DOP per month, 500 over.\nSaved: food, 1500 DOP, paid (lifestyle and budget)',
+    expected: /on Thu 31 December/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:93:1
+✖ 77 A8 the last seven days and a week that begins on Monday use the day it happened; no idea about an old night (1296.394611ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   DOP: 850
+  -   DOP: 150
+    }
+  
+      at file:///home/ubuntu/lifeos-next/app/tests/day.test.js:95:30
+      at open (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:20:241)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:95:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { DOP: 850 },
+    expected: { DOP: 150 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:98:1
+✖ 77 A8 the guide for the pages says: the day it happened (281.084049ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /the day it happened/. Input:
+  
+  '# Guide to the data\n' +
+    'The files you see are invented. The finished program runs later on files of the same form with other content: other months, names and budgets, more or fewer lines, and some files with only their first line.\n' +
+    'These files say how his data looks. Their content says nothing about what he has: which years, months, names or how many. So never tell him that a period or a thing is missing, and never repeat a date or number of these files to him. When he asks for a period (last year), build it for every period that the data of the day holds; the page itself says when nothing is recorded in it. Something cannot be answered only when no file and no column could ever hold it.\n' +
+    'Days are YYYY-MM-DD, months YYYY-MM. An empty cell means: not recorded. Never guess it.\n' +
+    '\n' +
+    '- `today.txt`: the day to treat as today. Never use the clock of the computer. The current week, month and year are not finished: say so when you compare them.\n' +
+    '- `purchases.csv`: date, kind, item, area, budget, amount, currency, corrected. What counts now, one line each.\n' +
+    '  - A correction is already in the amount (corrected: yes). The wrong amount is not in the file.\n' +
+    '  - `return`: money that came back on that day, as a negative amount. Adding all lines gives what was spent. It counts in the month of the return.\n' +
+    '  - A purchase that was taken back is not in the file at all. The same goes for every other file.\n' +
+    '  - currency is DOP, USD or another code. There is no exchange rate: never add two currencies. Give each its own total. DOP is the normal one.\n' +
+    '  - budget is the budget it belongs to, or empty. area is health or home. date can be empty: such a line is in the total of all time, in no month; say so on the page.\n' +
+    '- `planned.csv`: date, item, amount, currency. Things to buy later. Not spent.\n' +
+    '- `budgets.csv`: budget, amount, currency, period, period_from, period_to. The budget as it is today; for a budget per month use the same amount for the months before and say so. period_from and period_to: the days that count now. On the page a budget that is not passed says how much is left, never "over by 0"; "over by" stands only at one that is passed. Leave the over_budget of such a budget out of facts.json.\n' +
+    '- `nights.csv`: date, hours. date is the day he told it (the morning after). A missing day was not recorded. A short night has less than 6 hours.\n' +
+    '- `calendar.csv`: start, end, title, all_day. Times are YYYY-MM-DD HH:MM.\n' +
+    '- `open-items.csv`: since, item. To do, without a day.\n' +
+    '- `notes.csv`: date, area, what, note. Short remarks, such as a pain.\n' +
+    '- `units.csv`: file, column, unit. The unit of every number column. Read it, do not type a unit into the program.\n' +
+    '\n' +
+    'His lists, one file each. Every line has a date, the day it was recorded:\n' +
+    '- `body-measurements.csv` (body measurements): weight (number, lb), waist (number, in), body_fat (number, %), height (number, in), bmi (number), chest (number, in), hips (number, in), pulse (number, bpm), other, time_of_day, notes\n' +
+    '- `dental-care.csv` (dental care): procedure_type, details, follow_up, next_check_up_date (day)\n' +
+    '- `nutrition-catalog.csv` (nutrition catalog): item_name, type, nutrient_type, main_ingredients, main_benefit, gastrointestinal, anxiety_reducing, anti_inflammatory, sleep_support, stress_support, antioxidant, paleo, keto, carnivore, best_store, notes\n' +
+    '- `self-care-tracker.csv` (self care tracker): what, product, response\n' +
+    '- `workout-tracker.csv` (workout tracker): exercise, muscle_group, category, equipment, sets (whole number), reps (whole number), weight (number, lb), tempo, rest, rpe (number), duration (number, min), distance (number, km), workout_focus, limitation, notes\n' +
+    '- `clothing-data.csv` (clothing data): clothing_type, brand, size_label, shoes_size, chest, waist, hips, sleeve_length, inseam, shoulder_width, length, material\n' +
+    '- `ecommerce-purchases.csv` (ecommerce purchases): item, site, amount (number), order_no, status, courier, shipper, tracking, pounds (number), note, state (planned, ongoing, finished, dropped, other), newest (yes, no)\n' +
+    '- `pet-care.csv` (pet care): what, dog, details\n' +
+    '- `reading-list.csv` (reading list): title, author, what, state (planned, ongoing, finished, dropped, other), newest (yes, no), stars (number)\n' +
+    '- `tv-shows.csv` (tv shows): show, season (whole number), episode (whole number), status (planned, watching, finished, dropped), rating (number), notes, state (planned, ongoing, finished, dropped, other), newest (yes, no)\n' +
+    '- `vacation-planning.csv` (vacation planning): what, status, trip, state (planned, ongoing, finished, dropped, other), newest (yes, no)\n' +
+    '- `vehicle-maintenance.csv` (vehicle maintenance): work, vehicle, cost (number), km (whole number), note\n' +
+    '- `vehicle-parts.csv` (vehicle parts): part, vehicle, cost (number), note\n' +
+    '- `investments.csv` (investments): what, action (bought, sold, value, dividend), units (number), amount (number), currency, note\n' +
+    'In a list with `state`, one thing can have several lines, one for each step. The line with newest = yes says how it is now.\n' +
+    'Text is as he wrote it: `bench` and `bench press` can be the same.\n' +
+    '\n' +
+    '## Names for facts.json\n' +
+    'period is a month (2026-05), a day, a year or `all`. group is written as here, in small letters.\n' +
+    '| measure | meaning | period | group |\n' +
+    '|---|---|---|---|\n' +
+    '| spent | purchases less returns | day, month, year, all | `dop`, or `dop/<budget>`, or `dop/no budget` (the same with `usd`) |\n' +
+    '| purchases | how many purchases, without returns | the same | the same |\n' +
+    '| budget, budget_spent, over_budget | the budget, what is spent of it, how much it is passed (0 when it is not) | `now`; for a budget per month also a month | the budget |\n' +
+    '| hours_slept | average hours of the recorded nights | month, year, all | all |\n' +
+    '| nights, short_nights | how many nights are recorded, how many had less than 6 hours | month, year, all | all |\n' +
+    '| workouts, training_days | lines in workout-tracker.csv, days with at least one | month, year, all | all |\n' +
+    '| trained_after_short_night, trained_after_other_night | percent of these nights with a workout on that same date | month, year, all | all |\n' +
+    '| appointments | lines in calendar.csv, by start | day, month, year, all | all |\n' +
+    '| records | lines in one of his lists | month, year, all | the file without .csv, as `reading-list` |\n' +
+    '| in_state | things whose newest line has this state | all | `reading-list/finished` |\n' +
+    '| total, average, lowest, highest, last | of a number column, only lines that have it; last is the value of the last line that has one | month, year, all | `body-measurements/weight` |\n' +
+    '\n' +
+    'You may show other numbers and give them your own names.\n'
+  
+      at file:///home/ubuntu/lifeos-next/app/tests/day.test.js:98:199
+      at open (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:20:241)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:98:152)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# Guide to the data\nThe files you see are invented. The finished program runs later on files of the same form with other content: other months, names and budgets, more or fewer lines, and some files with only their first line.\nThese files say how his data looks. Their content says nothing about what he has: which years, months, names or how many. So never tell him that a period or a thing is missing, and never repeat a date or number of these files to him. When he asks for a period (last year), build it for every period that the data of the day holds; the page itself says when nothing is recorded in it. Something cannot be answered only when no file and no column could ever hold it.\nDays are YYYY-MM-DD, months YYYY-MM. An empty cell means: not recorded. Never guess it.\n\n- `today.txt`: the day to treat as today. Never use the clock of the computer. The current week, month and year are not finished: say so when you compare them.\n- `purchases.csv`: date, kind, item, area, budget, amount, currency, corrected. What counts now, one line each.\n  - A correction is already in the amount (corrected: yes). The wrong amount is not in the file.\n  - `return`: money that came back on that day, as a negative amount. Adding all lines gives what was spent. It counts in the month of the return.\n  - A purchase that was taken back is not in the file at all. The same goes for every other file.\n  - currency is DOP, USD or another code. There is no exchange rate: never add two currencies. Give each its own total. DOP is the normal one.\n  - budget is the budget it belongs to, or empty. area is health or home. date can be empty: such a line is in the total of all time, in no month; say so on the page.\n- `planned.csv`: date, item, amount, currency. Things to buy later. Not spent.\n- `budgets.csv`: budget, amount, currency, period, period_from, period_to. The budget as it is today; for a budget per month use the same amount for the months before and say so. period_from and period_to: the days that count now. On the page a budget that is not passed says how much is left, never "over by 0"; "over by" stands only at one that is passed. Leave the over_budget of such a budget out of facts.json.\n- `nights.csv`: date, hours. date is the day he told it (the morning after). A missing day was not recorded. A short night has less than 6 hours.\n- `calendar.csv`: start, end, title, all_day. Times are YYYY-MM-DD HH:MM.\n- `open-items.csv`: since, item. To do, without a day.\n- `notes.csv`: date, area, what, note. Short remarks, such as a pain.\n- `units.csv`: file, column, unit. The unit of every number column. Read it, do not type a unit into the program.\n\nHis lists, one file each. Every line has a date, the day it was recorded:\n- `body-measurements.csv` (body measurements): weight (number, lb), waist (number, in), body_fat (number, %), height (number, in), bmi (number), chest (number, in), hips (number, in), pulse (number, bpm), other, time_of_day, notes\n- `dental-care.csv` (dental care): procedure_type, details, follow_up, next_check_up_date (day)\n- `nutrition-catalog.csv` (nutrition catalog): item_name, type, nutrient_type, main_ingredients, main_benefit, gastrointestinal, anxiety_reducing, anti_inflammatory, sleep_support, stress_support, antioxidant, paleo, keto, carnivore, best_store, notes\n- `self-care-tracker.csv` (self care tracker): what, product, response\n- `workout-tracker.csv` (workout tracker): exercise, muscle_group, category, equipment, sets (whole number), reps (whole number), weight (number, lb), tempo, rest, rpe (number), duration (number, min), distance (number, km), workout_focus, limitation, notes\n- `clothing-data.csv` (clothing data): clothing_type, brand, size_label, shoes_size, chest, waist, hips, sleeve_length, inseam, shoulder_width, length, material\n- `ecommerce-purchases.csv` (ecommerce purchases): item, site, amount (number), order_no, status, courier, shipper, tracking, pounds (number), note, state (planned, ongoing, finished, dropped, other), newest (yes, no)\n- `pet-care.csv` (pet care): what, dog, details\n- `reading-list.csv` (reading list): title, author, what, state (planned, ongoing, finished, dropped, other), newest (yes, no), stars (number)\n- `tv-shows.csv` (tv shows): show, season (whole number), episode (whole number), status (planned, watching, finished, dropped), rating (number), notes, state (planned, ongoing, finished, dropped, other), newest (yes, no)\n- `vacation-planning.csv` (vacation planning): what, status, trip, state (planned, ongoing, finished, dropped, other), newest (yes, no)\n- `vehicle-maintenance.csv` (vehicle maintenance): work, vehicle, cost (number), km (whole number), note\n- `vehicle-parts.csv` (vehicle parts): part, vehicle, cost (number), note\n- `investments.csv` (investments): what, action (bought, sold, value, dividend), units (number), amount (number), currency, note\nIn a list with `state`, one thing can have several lines, one for each step. The line with newest = yes says how it is now.\nText is as he wrote it: `bench` and `bench press` can be the same.\n\n## Names for facts.json\nperiod is a month (2026-05), a day, a year or `all`. group is written as here, in small letters.\n| measure | meaning | period | group |\n|---|---|---|---|\n| spent | purchases less returns | day, month, year, all | `dop`, or `dop/<budget>`, or `dop/no budget` (the same with `usd`) |\n| purchases | how many purchases, without returns | the same | the same |\n| budget, budget_spent, over_budget | the budget, what is spent of it, how much it is passed (0 when it is not) | `now`; for a budget per month also a month | the budget |\n| hours_slept | average hours of the recorded nights | month, year, all | all |\n| nights, short_nights | how many nights are recorded, how many had less than 6 hours | month, year, all | all |\n| workouts, training_days | lines in workout-tracker.csv, days with at least one | month, year, all | all |\n| trained_after_short_night, trained_after_other_night | percent of these nights with a workout on that same date | month, year, all | all |\n| appointments | lines in calendar.csv, by start | day, month, year, all | all |\n| records | lines in one of his lists | month, year, all | the file without .csv, as `reading-list` |\n| in_state | things whose newest line has this state | all | `reading-list/finished` |\n| total, average, lowest, highest, last | of a number column, only lines that have it; last is the value of the last line that has one | month, year, all | `body-measurements/weight` |\n\nYou may show other numbers and give them your own names.\n',
+    expected: /the day it happened/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:99:1
+✖ 77 the model sees the days that passed (20.780193ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Past: yesterday Thu 2027-01-07, Wed 2027-01-06, Tue 2027-01-05, Mon 2027-01-04, Sun 2027-01-03, Sat 2027-01-02, Fri 2027-01-01/. Input:
+  
+  'Now: Friday 2027-01-08 12:00 AST (America/Santo_Domingo). Coming: tomorrow Sat 2027-01-09, Sun 2027-01-10, Mon 2027-01-11, Tue 2027-01-12, Wed 2027-01-13, Thu 2027-01-14, Fri 2027-01-15.'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:99:100)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Now: Friday 2027-01-08 12:00 AST (America/Santo_Domingo). Coming: tomorrow Sat 2027-01-09, Sun 2027-01-10, Mon 2027-01-11, Tue 2027-01-12, Wed 2027-01-13, Thu 2027-01-14, Fri 2027-01-15.',
+    expected: /Past: yesterday Thu 2027-01-07, Wed 2027-01-06, Tue 2027-01-05, Mon 2027-01-04, Sun 2027-01-03, Sat 2027-01-02, Fri 2027-01-01/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:100:1
+✖ 77 a message written before midnight and taken up after it: today is the day he wrote it (515.422883ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /on Fri 8 January/. Input:
+  
+  '"Saved: dinner, 900 DOP, paid (lifestyle and budget)"\n'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:101:668)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '"Saved: dinner, 900 DOP, paid (lifestyle and budget)"\n',
+    expected: /on Fri 8 January/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:103:1
+✖ 77 a currency he was asked for, and a detail that was missing: the day stays (710.244463ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /850 USD, paid, on Thu 7 January/. Input:
+  
+  'Saved: phone, 850 USD, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:104:182)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: phone, 850 USD, paid (lifestyle and budget)',
+    expected: /850 USD, paid, on Thu 7 January/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:108:1
+✖ 77 B1 'remove X' and X is not there: he is told, also beside something that was saved (496.318299ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Nothing recorded about blender, so nothing was removed\.?$/m. Input:
+  
+  'Saved: tea, 300 DOP, paid (lifestyle and budget)'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:109:256)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Saved: tea, 300 DOP, paid (lifestyle and budget)',
+    expected: /^Nothing recorded about blender, so nothing was removed\.?$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:112:1
+✖ 77 B2 something to buy gets a price: the planned purchase takes the place of the open item (846.030562ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Changed: buy a desk lamp to desk lamp, 900 DOP, planned$/m. Input:
+  
+  'Not saved: desk lamp: I made a mistake with it. Say it once more, in other words'
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:113:368)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Not saved: desk lamp: I made a mistake with it. Say it once more, in other words',
+    expected: /^Changed: buy a desk lamp to desk lamp, 900 DOP, planned$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:116:1
+✖ 77 B3 'slept late' and then the hours of the same night: one record (932.372111ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at file:///home/ubuntu/lifeos-next/app/tests/day.test.js:117:427
+      at open (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:20:241)
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:117:400)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app/tests/day.test.js:120:1
+✖ 77 B4 'the car': no vehicle is recorded, he is asked once; one is recorded, it is that one (505.750831ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/lifeos-next/app/tests/day.test.js:121:300)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -82,7 +82,7 @@ test("76 a number of another person keeps the unit he said, also when the model 
 });
 test("76 a fact and a question in one message: the field asks must be filled, and his answer is not lost; none is no question", async () => {
   const fact = (o) => [callsOf(pub({ type: "record.logged", owner: "cho", item: "sleep", note: "6 hours", ...o })), say("You slept badly because of the noise, I think.")];
-  let r = await send(emptyHome(), "slept 6 hours, why am I tired?", fact({ asks: "other" })); assert.match(r.reply, /because of the noise/); const f = r.models[0].tools.find((t) => t.name === "bus_publish").parameters; assert.deepEqual(f.required, ["type", "asks", "reminder"]); assert.ok(f.properties.asks.enum.includes("none"));
+  let r = await send(emptyHome(), "slept 6 hours, why am I tired?", fact({ asks: "other" })); assert.match(r.reply, /because of the noise/); const f = r.models[0].tools.find((t) => t.name === "bus_publish").parameters; assert.deepEqual(f.required, ["type", "day", "asks", "reminder"]); assert.ok(f.properties.asks.enum.includes("none"));
   r = await send(emptyHome(), "slept 6 hours", fact({ asks: "none" })); assert.doesNotMatch(r.reply, /because of the noise/);
 });
 test("76-B4 an idea of the program, or an answer to his question, does not push out that it cannot remind him", async () => {

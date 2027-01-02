@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { daysSaid } from "./when.js";
+import { daysSaid, dayOf, isVague } from "./when.js";
 import { describe } from "./say.js";
 import { splitColumns } from "./writers.js";
 
@@ -37,12 +37,13 @@ export function pick(message, options, today) {
 export function createTakeBack({ store, root, topics, allRows, writable, now }) {
   const kept = (e) => e.state === "done", row = (r) => ({ ...r, fields: JSON.parse(r.fields_json) });
   const amountNow = (e) => store.search({ item: e.item, type: "purchase.recorded", status: "corrected", named: true, limit: 1000 }).filter((x) => kept(x) && x.follows === e.id).sort((a, b) => a.seq - b.seq).pop()?.fields ?? e.fields;
-  const dateOf = (e) => (e.type.startsWith("imported.") ? e.fields.date ?? null : astDay(e.ts)), dated = (text, d) => (d && !text.includes(d) ? `${text} (${d})` : text);
+  const dayNow = (e) => store.search({ item: e.item, type: "purchase.recorded", status: "corrected", named: true, limit: 1000 }).filter((x) => kept(x) && x.follows === e.id && x.fields.day).sort((a, b) => a.seq - b.seq).pop()?.fields.day;
+  const dateOf = (e) => (e.status === "paid" ? dayNow(e) : null) ?? (isVague(e) ? null : dayOf(e)), dated = (text, d) => (d && !text.includes(d) ? `${text} (${d})` : text);
   // a record in his words, without codes
   function whatOf(e) {
     if (/purchase/.test(e.type)) { const f = e.status === "paid" ? amountNow(e) : e.fields; return dated(`${e.item}, ${f.amount} ${f.currency ?? "(currency not recorded)"}${e.status === "paid" ? "" : ", " + e.status}`, dateOf(e)); }
     if (e.type.startsWith("imported.")) return dated(cells(e.fields.sources?.[0]?.text ?? e.item ?? "").slice(0, 5).filter((x) => x !== e.fields.date).join(", ").slice(0, 160) || String(e.item), e.fields.date);
-    return dated(describe(e).replace(/^new topic (.*?) with .*$/s, "the list $1").replace(/^new field (.*?) in /, "the field $1 in "), dateOf(e));
+    return dated(describe(e, { day: false }).replace(/^new topic (.*?) with .*$/s, "the list $1").replace(/^new field (.*?) in /, "the field $1 in "), isVague(e) ? e.fields.day_words : dateOf(e));
   }
   const looseText = (r) => dated((r.file.endsWith(".csv") ? r.line.split(",").map((x) => x.replace(/^"|"$/g, "").trim()).filter((x) => x && !/seed-|bus-/.test(x)) : cells(r.line)).filter((x) => x !== r.date).slice(0, 5).join(", ").slice(0, 160), r.date);
   const wordsFor = (...t) => new Set(t.flatMap(tokens)), kindWords = (e, text) => [/purchase/.test(e.type) ? "purchase" : "", /budget/.test(e.type) ? "budget" : "", /\b(sleep|slept|night)\b/i.test(text) ? "sleep slept night hours" : "", e.fields?.topic ?? ""];

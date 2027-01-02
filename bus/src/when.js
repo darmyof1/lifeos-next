@@ -35,3 +35,27 @@ export function daysSaid(message, today) {
   });
   return { days, named: named && days.size > 0 };
 }
+
+// ---- the day it happened (handover 77). Every purchase and record keeps it in fields.day, beside the time he wrote it; the words he used for it stand in fields.day_words.
+// A record from before has no day: then it is the day it was written. "unclear": he named no day ("months ago"), only his words are kept.
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], AST_MS = 4 * 3600000;
+export const isDate = (d) => /^\d{4}-\d\d-\d\d$/.test(d ?? "") && !Number.isNaN(Date.parse(d + "T12:00:00Z")) && new Date(d + "T12:00:00Z").toISOString().slice(0, 10) === d;
+export const writtenDay = (e) => new Date(e.ts - AST_MS).toISOString().slice(0, 10), isVague = (e) => e.fields?.day === "unclear";
+export const dayOf = (e) => (String(e.type).startsWith("imported.") ? e.fields.date ?? null : isDate(e.fields?.day) ? e.fields.day : writtenDay(e));
+export const dayShort = (day, today) => `${dayName(day).slice(0, 3)} ${+day.slice(8)} ${MONTH_NAMES[+day.slice(5, 7) - 1]}${addDays(day, 60) < today ? " " + day.slice(0, 4) : ""}`;
+// the end of a Saved line: named when it is not the day he wrote it, and always between midnight and 04:00
+export const sayDay = (e) => (!e.fields?.day ? "" : isVague(e) ? `, ${e.fields.day_words}` : dayOf(e) !== writtenDay(e) || new Date(e.ts - AST_MS).getUTCHours() < 4 ? `, on ${dayShort(dayOf(e), writtenDay(e))}` : "");
+// in clear words for the log
+export const logDay = (e) => { const d = e.fields?.day, w = e.fields?.day_words ? ` ("${String(e.fields.day_words).replace(/\s+/g, " ").replace(/::/g, ":").slice(0, 60)}")` : ""; return !d ? "" : isVague(e) ? ` on a day not named${w}` : isDate(d) ? ` on ${dayName(d)} ${d}${w}` : ""; };
+const flatWords = (s) => ` ${String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+export const wordsIn = (words, texts) => flatWords(words).trim() !== "" && texts.some((t) => flatWords(t).includes(flatWords(words)));
+// The model read the day out of his words; code looks only whether the two fit. Returns what does not fit, or null. early: it is between midnight and 04:00; sleep: the night before counts too.
+export function dayMisfit(day, words, today, { early = false, sleep = false } = {}) {
+  const w = flatWords(words), ok = (f) => f(day) || (sleep && f(addDays(day, -1))), named = DAYS.map((l, i) => (l.some((n) => w.includes(` ${flatWords(n).trim()} `)) ? i : -1)).filter((i) => i >= 0);
+  if (named.length && !ok((d) => named.includes(weekday(d)))) return `${day} is a ${dayName(day)}`;
+  if (/ (?:yesterday|ayer) /.test(w) && !/ (?:before yesterday|antes de ayer) /.test(w) && !ok((d) => d === addDays(today, -1)) && !(early && day === addDays(today, -2))) return `yesterday was ${dayName(addDays(today, -1))} ${addDays(today, -1)}`;
+  if (/ (?:last night|anoche) /.test(w) && !sleep && day !== addDays(today, -1) && !(early && (day === today || day === addDays(today, -2)))) return `last night was ${dayName(addDays(today, -1))} ${addDays(today, -1)}`;   // only a sleep belongs to the morning after
+  const nth = / (\d{1,2})(?:st|nd|rd|th) /.exec(w), month = new RegExp(` (?:(\\d{1,2}) (?:of )?)?${MON}(?: (\\d{1,2})(?!\\d))? `).exec(w), num = nth?.[1] ?? month?.[1] ?? month?.[3];
+  if (num && !ok((d) => +d.slice(8) === +num)) return `${day} is not the ${num}`; if (month && !ok((d) => MONTHS[+d.slice(5, 7) - 1] === month[2].slice(0, 3))) return `${day} is not in that month`;
+  return null;
+}
