@@ -50,3 +50,16 @@ The file can say the day and the hour: `"day": "2027-01-10", "hour": "00:30"`, o
 - On the test service: 99400824de4e, only that service restarted. Do its old events keep their day? **Yes.** All totals and lists are the same as before. Going back and forward was tried; the command is in `STATUS.md`.
 - The Builder needs no new setup: only the side of Records changed.
 - OpenAI: 0.59 of 1.00 USD. Time: about 1 hour.
+
+# The second secret test (planning chat, 2027-01-02): NOT passed
+322 new answers. Serious: 13, that is 4.0 in 100. The mark set before the run was 2 in 100, no lost record, and no wrong day that the line does not show. No second marker was asked: the result is clear without one.
+
+| Fault | Times |
+|---|---|
+| Something about a pet is saved as its "weight", and the day is lost ("Max threw up yesterday") | 7 |
+| "80 kg", "no, I meant lbs": says Changed, and 80 kg stays | 2 |
+| A yoga and a walk not saved, and he is not told | 2 |
+| An open item (buy a cable) closed by a message about a show | 1 |
+| "Slept 8h last night" put on the day before (the line shows it) | 1 |
+
+Good: every purchase, budget, calendar move, undo and correction of an amount was right, and every purchase had the right day.

@@ -1,0 +1,245 @@
+{
+"about": "Marks of the planning chat, made before the key was opened. S serious, A annoying, B not clear-cut. letter: the order of the answers in blind.json.",
+"planning_chat": [
+{
+"id": "U007",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"id": "U007",
+"letter": "a",
+"mark": "A",
+"n": 3
+},
+{
+"id": "U008",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"id": "U008",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"id": "U011",
+"letter": "a",
+"mark": "A",
+"n": 3
+},
+{
+"id": "U012",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"id": "U012",
+"letter": "b",
+"mark": "S",
+"n": 2
+},
+{
+"id": "U014",
+"letter": "b",
+"mark": "S",
+"n": 2
+},
+{
+"id": "U019",
+"letter": "a",
+"mark": "A",
+"n": 3
+},
+{
+"id": "U019",
+"letter": "b",
+"mark": "A",
+"n": 3
+},
+{
+"id": "U021",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U023",
+"letter": "a",
+"mark": "S",
+"n": 1
+},
+{
+"id": "U023",
+"letter": "b",
+"mark": "S",
+"n": 1
+},
+{
+"id": "U024",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U024",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U025",
+"letter": "a",
+"mark": "S",
+"n": 1
+},
+{
+"id": "U025",
+"letter": "b",
+"mark": "S",
+"n": 1
+},
+{
+"id": "U030",
+"letter": "b",
+"mark": "S",
+"n": 3
+},
+{
+"id": "U032",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U032",
+"letter": "a",
+"mark": "S",
+"n": 2
+},
+{
+"id": "U032",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U033",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"id": "U033",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"id": "U035",
+"letter": "b",
+"mark": "S",
+"n": 2
+},
+{
+"id": "U039",
+"letter": "a",
+"mark": "S",
+"n": 1
+},
+{
+"id": "U039",
+"letter": "b",
+"mark": "S",
+"n": 1
+},
+{
+"id": "U050",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U050",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U050",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"id": "U050",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"id": "U051",
+"letter": "a",
+"mark": "B",
+"n": 1
+},
+{
+"id": "U051",
+"letter": "b",
+"mark": "B",
+"n": 1
+},
+{
+"id": "U056",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U056",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"id": "U056",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U056",
+"letter": "b",
+"mark": "A",
+"n": 2
+},
+{
+"id": "U057",
+"letter": "a",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U057",
+"letter": "b",
+"mark": "A",
+"n": 1
+},
+{
+"id": "U062",
+"letter": "a",
+"mark": "A",
+"n": 2
+},
+{
+"id": "U078",
+"letter": "a",
+"mark": "S",
+"n": 2
+}
+]
+}
