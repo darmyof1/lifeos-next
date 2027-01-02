@@ -1,9 +1,9 @@
 # Next
-**`HANDOVER-76.md`**: take the phrase rules out. Start it when the CEO says "start 76" to you.
+**`HANDOVER-77.md`**: the day it happened. Start it when the CEO says "start 77" to you.
 
-- Branch: `work76`, from `main`
+- Branch: `work77`, from `main`
 - Model of Records: stays `gpt-6-luna`
 - No new features. Invented data only. Install nothing, open no port, no sudo
-- "76 READY" when finished
+- "77 FROZEN" when finished
 
-Handover 75 is checked and in `main`.
+Handover 76 is checked and in `main`.
