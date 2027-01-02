@@ -1,6 +1,6 @@
-# Status of work75 (handover 75: the secret test, and do our phrase rules help?)
-- Done: part 1 and part 2. See REPORT-75.md.
-- FROZEN commit: e3a12c980851. Program, instructions and runner did not change after it.
-- Mixed answers: `results/75/blind.json`. Key: `results/75/key.json`, to be opened only after the marks.
-- Next: the planning chat and an AI of another family mark the answers without the key. They need the messages of the test file, by `id` and `n`.
-- Blocks: nothing. I do not mark.
+# Status of work76 (handover 76: take the phrase rules out)
+- Done: parts A, B and C. See REPORT-76.md.
+- INSTALLLINE
+- Go back to the version before, one command on the VM (the same command again goes forward): `bash ~/lifeos-next-service/back.sh`
+- Next: the planning chat writes a new secret test.
+- Blocks: nothing.

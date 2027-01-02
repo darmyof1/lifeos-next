@@ -4,7 +4,6 @@ import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
 import { unitOf, dimOf, fieldUnit, quantities, convert, DIMS } from "./units.js";
-import { understands } from "./meaning.js";
 
 export const TYPES_OF_FIELD = ["text", "integer", "number", "choice", "date"];
 // Field names match without looking at capitals, spaces, hyphens and underscores.
@@ -67,7 +66,6 @@ function typed(f, raw) {
   return { value: s.slice(0, 300) };
 }
 const NOTE_FIELD = /^(notes?|comments)$/;
-const DATE_SAID = /\b(yesterday|today|tomorrow|ago|last|monday|tuesday|wednesday|thursday|friday|saturday|sunday|jan(uary)?|feb(ruary)?|march|april|june|july|aug(ust)?|sep(tember)?|oct(ober)?|nov(ember)?|dec(ember)?)\b|\bmay \d|\b\d{1,2}(st|nd|rd|th)\b|\d{4}-\d\d-\d\d|\b\d{1,2}\/\d{1,2}\b/i;
 const FILLER = new Set("a an the i my of for is was it at on in to and with this that s e watched watching watch did done logged recorded saved slept weighed measured today entry".split(" "));
 function onlyRepeats(def, data, noteField) {
   const words = (x) => String(x).toLowerCase().match(/[a-z]+|\d+(?:\.\d+)?/g) ?? [];
@@ -105,8 +103,6 @@ export function numbersIn(texts) {
   return out;
 }
 // values: what the agent sent by name; note: its free text. Returns { ok, data } (typed values by field name) or { ok:false, missing, errors }.
-// "going with Fargo", "I will watch Dark next": a choice for later, nothing he has seen (handover 70)
-export const saysPlan = (m) => /\b(?:going (?:with|to)|i(?:['’]ll| will)|next|this weekend|pick|decided)\b/i.test(m) && !/\b(?:watched|watching|finished|episode|season|saw|seen)\b/i.test(m);
 export function checkValues(def, values, note, message = null, words = null, today = null) {
   const data = {}, errors = [], units = {};
   const find = (key) => def.fields.find((f) => [f.name, f.column, f.unit ? f.name + f.unit : null, f.unit === "%" ? f.name + "percent" : null].some((n) => n && squash(n) === squash(key)));
@@ -127,15 +123,10 @@ export function checkValues(def, values, note, message = null, words = null, tod
   if (typeof data.other === "string" && data.weight === undefined && def.fields.some((f) => f.name === "weight" && f.type === "number")) {
     const m = /^\s*(?:(?:i|my)\s+)?(?:weigh(?:s|ed|t)?|peso|pes[eé])(?:\s+(?:is|was|es|era))?\s*:?\s*(\d+(?:[.,]\d+)?)\s*([a-z]+)?\s*\.?\s*$/i.exec(data.other), u = m?.[2] ? unitOf(m[2], "mass") : null; if (m && (!m[2] || u)) { data.weight = Number(m[1].replace(",", ".")); if (u) units.weight = u; delete data.other; }
   }
-  // A choice that the definition ties to his own words (said) and that his message does not support was made up by the agent: it counts as not given.
   const given = () => Object.fromEntries(Object.entries(data).filter(([k]) => Object.keys(values ?? {}).some((x) => find(x)?.name === k)));
-  if (message !== null && understands()) for (const f of def.fields.filter((x) => x.type === "choice")) {
-    const words = def.said?.[data[f.name]];
-    if (words && !(data[f.name] === "planned" && saysPlan(message)) && !words.some((w) => new RegExp(`\\b${w}`, "i").test(message))) delete data[f.name];
-  }
   for (const f of def.fields) if (data[f.name] === undefined && f.default !== undefined) data[f.name] = f.default;
   // fix 6: the date is filled by code unless he gave one
-  if (today && message !== null) for (const f of def.fields.filter((x) => squash(x.name) === "date")) if (understands() ? !DATE_SAID.test((words ?? [message]).join("\n")) : data[f.name] === undefined) data[f.name] = today;
+  if (today && message !== null) for (const f of def.fields.filter((x) => squash(x.name) === "date")) if (data[f.name] === undefined) data[f.name] = today;
   // fix 8: a note that only repeats the values says nothing
   for (const f of def.fields.filter((x) => NOTE_FIELD.test(x.name))) if (data[f.name] !== undefined && onlyRepeats(def, data, f)) delete data[f.name];
   if (words !== null) {   // a number in a required field must be one he said; otherwise the agent made it up and it counts as missing

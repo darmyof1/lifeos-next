@@ -12,22 +12,19 @@ import { loadReactions, isQuiet, astDay, fill } from "./reactions.js";
 import { approvalIn, orderIn, namedEntries, namesIt, titleOf } from "./ceo.js";
 import { sayFor } from "./say.js";
 import { compareLog, countsLine } from "./logcheck.js";
-import { checkStart, dayName } from "./when.js";
-import { DIMS, KINDS, unitOf, dimOf, convert, saidBy, asHeSaid, fieldUnit, kindOf, unitAfter } from "./units.js";
+import { dayName } from "./when.js";
+import { unitsNamed, DIMS, KINDS, unitOf, dimOf, convert, saidBy, asHeSaid, fieldUnit, kindOf, unitAfter } from "./units.js";
 import { createTakeBack, looseId } from "./takeback.js";
 import { MANY, ASKS_PAST } from "./ceo.js";
 import { currencyOf } from "./currency.js";
-import { whose } from "./whose.js";
-import { understands } from "./meaning.js";
 import { sleepHours, series, periodOf, daysBetween, round } from "./numbers.js";
-import { loadDef as loadDefFile, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields, saysPlan, numbersIn } from "./topicdef.js";
+import { loadDef as loadDefFile, saveDef, checkValues, toColumns, columnsFor, said, squash, cleanFields, numbersIn } from "./topicdef.js";
 
 const brief = (ev) => (ev.type.startsWith("imported.") ? { event_id: ev.id, type: ev.type, item: ev.item, status: ev.status, date: ev.fields.date ?? null, amount: ev.fields.amount, currency: ev.fields.currency, owner: ev.fields.owner, line: ev.fields.sources?.[0]?.text?.slice(0, 300) } : { event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
 const CSV_FILE = /^[a-z0-9][a-z0-9-]*\.csv$/;   // 58 step 1: a topic kept in a .csv file: the header line of the FILE gives the columns
 // "lost 4 pounds" is no weight (handover 65)
 const LOST = /\b(?:los[st]\w*|loss|gain\w*|change\w*|dropped|less|more|down|up)\b/i, WEIGHS = /\bweigh[a-z]*\b([^\d;,|]{0,16}?)(\d+(?:\.\d+)?)/i;
-const lostOnly = (said, v) => { const n = String(Number(v)).replace(".", "\\."), all = [...said.matchAll(new RegExp(`(?<![\\d.])${n}(?![\\d]|\\.\\d)`, "g"))]; return all.length > 0 && all.every((m) => /\b(?:los[st]\w*|gain\w*|dropped|down|up)\s+(?:about |like |around |some |by )?$/i.test(said.slice(0, m.index))); };
 const WRITABLE = (f) => PLAIN_FILE.test(f) || CSV_FILE.test(f);
 export const TROUBLE_TEXT = "LifeOS: records cannot be written to disk. Nothing is saved until this is repaired.";
 export const DIFF_TEXT = "LifeOS: the log and the database are not the same, or a log line cannot be read";
@@ -199,7 +196,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (twins.length > 1 && !(said(target) && twins.filter(said).length === 1)) return which(`Which ${target.item}? ${twins.map((e) => `${amountOf(e)} ${e.fields.currency} (${when(e.ts)})`).join(" or ")}. Nothing was changed.`);
     return null;
   }
-  // ---- a run without the rules that read his words (handover 75): the model says in fields what he means, code looks only whether it is possible
+  // ---- what he means (handover 75 and 76): the model says it in fields, code looks only whether it is possible, refuses or asks. No pattern here guesses his meaning
   async function meant(from, p, params, ctx) {
     const his = ctx?.ceoMessage != null && !ctx.confirmed, no = (error, more = {}) => ({ done: { ok: false, error, ...more } }), old = p.replaces ? store.get(String(p.replaces)) : null, words = ctx?.ceoMessage ?? "";
     if (p.type === "record.takenback" && his) {
@@ -208,11 +205,12 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const id = p.follows ?? many[0] ?? p.replaces; if (!id) return no("nothing was taken back: give follows, the event ID from the note under his message or from bus_read search. More than one can be meant: ask him which one", { covered: true });
       const e = store.get(String(id)); if (e?.type === "calendar.requested") return no("this is a calendar entry: publish calendar.requested with delete_of", { covered: true });
       const done = store.db.prepare("select count(*) n from events where type = 'record.takenback' and request_id = ?").get(p.request_id ?? "").n; if (done >= 6) return no("that is many: give the rest as all_of in one call, he is asked once", { covered: true });
-      p.follows = e?.type === "record.takenback" ? e.follows : id; if (take.describeTarget(String(p.follows)) && store.takenBack().has(p.follows) !== back) return no(back ? "this record was never taken back, it counts. To take it back, publish it again without status" : "this record is taken back already. If he means another one, give its event ID; else tell him", { covered: true });
+      p.follows = e?.type === "record.takenback" ? e.follows : id; const was = store.db.prepare("select request_id r, status s from events where type = 'record.takenback' and follows = ? order by seq desc limit 1").get(String(p.follows)), again = was?.r === p.request_id && was.s === (back ? "put back" : "taken back");   // done again after a stop: the same answer as the first time
+      if (!again && take.describeTarget(String(p.follows)) && store.takenBack().has(p.follows) !== back) return no(back ? "this record was never taken back, it counts. To take it back, publish it again without status" : "this record is taken back already. If he means another one, give its event ID; else tell him", { covered: true });
       p.status = back ? "put back" : undefined; return { p, params: { ...params, follows: p.follows } };
     }
     if (p.type === "record.logged" && his && p.whose && !/^(?:me|my|his|himself|self|own|ceo|none|no)$/i.test(String(p.whose).trim())) {   // the record is made by code in the same form as today
-      const name = String(p.whose).trim().slice(0, 40), pet = p.pet === true || names().pets.some((x) => norm(x) === norm(name)), v = p.values ? Object.entries(p.values).find(([, x]) => /\d/.test(String(x))) : null, text = `${p.item ?? ""} ${p.note ?? ""}`, details = v ? String(v[1]) : p.note ?? p.item, label = new RegExp(`\\b(?:${MEASURE})\\b`, "i").exec(`${v?.[0] ?? ""} ${text}`)?.[0].toLowerCase() ?? (/sle(?:pt|ep)/i.test(text) ? "sleep" : "weight");
+      const name = String(p.whose).trim().slice(0, 40), pet = p.pet === true || names().pets.some((x) => norm(x) === norm(name)), v = p.values ? Object.entries(p.values).find(([, x]) => /\d/.test(String(x))) : null, text = `${p.item ?? ""} ${p.note ?? ""}`, bare = v && /^\d+(?:\.\d+)?$/.test(String(v[1]).trim()) ? Object.keys(DIMS).map((d) => saidBy([ctx.ceoMessage], d, Number(v[1]), null)?.unit).find(Boolean) : null, details = v ? `${v[1]}${bare ? " " + bare : ""}` : p.note ?? p.item, label = new RegExp(`\\b(?:${MEASURE})\\b`, "i").exec(`${v?.[0] ?? ""} ${text}`)?.[0].toLowerCase() ?? (/sle(?:pt|ep)/i.test(text) ? "sleep" : "weight");
       if (p.values && Object.values(p.values).filter((x) => /\d/.test(String(x))).length > 1 && !(pet && sameName(norm(p.topic ?? ""), "pet care"))) return no(`not saved: publish the number of ${name} alone, and his own numbers as another record`);
       const made = theirs({ name, kind: pet ? "pet" : "other", label, details }); if (!sameName(norm(p.topic ?? ""), norm(made.topic ?? "")) || p.owner !== "clo" || !p.topic) { const q = { ...made, request_id: p.request_id, ...(p.replaces ? { replaces: p.replaces } : {}), ...(p.new ? { new: true } : {}) }; return p.replaces ? meant(from, q, q, ctx) : { p: q, params: q }; }
     }
@@ -229,10 +227,16 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
         if (p.weekday && dayName(day).slice(0, 3).toLowerCase() !== String(p.weekday).trim().slice(0, 3).toLowerCase()) return no(`nothing was saved: ${day} is a ${dayName(day)}, that is not the day he said (${p.weekday}). Take the day from the Coming list.`, { wrong_day: true });
       }
     }
+    if (p.type === "budget.set" && his && !ctx.old) {   // the period is his: the words the model copied must stand in a message of his; else the budget keeps the period it has, or he is asked (handover 76)
+      const said = norm(p.period_words ?? ""), is = said && [words, ...[].concat(ctx.ceoWords ?? [])].some((t) => norm(t).includes(said)), was = old?.fields.period ?? currentBudgets().find((b) => b.key === budgetKey(p.item ?? ""))?.period;
+      if (p.period && !p.period_words && !was) return no("Nothing was saved: copy his words that say the period into period_words. He said none? Then leave period out, he is asked", { covered: true });
+      if (!is || !p.period) { if (!was) return no("Nothing was saved: he said no period. He is asked automatically: answer OK. Was it an amount for one thing he wants to buy? Then publish a planned purchase instead.", { ask_period: `${p.item}: per week or per month?` }); p = { ...p, period: was }; }
+    }
     if (p.replaces) {
       const id = String(p.replaces); delete p.replaces; if (!["purchase.recorded", "record.logged", "budget.set"].includes(p.type)) return { p, params: { ...p } };
-      if (!old && !store.get(id) || (store.get(id).type !== p.type) || store.get(id).state !== "done" || store.gone().has(id)) return no("nothing was saved: replaces names no record of this kind that counts today. Take the event ID from the note under his message or from bus_read search, or publish it without replaces when it is a new record");
-      const o = store.get(id), f = o.fields, said_ = p.amount && currencyOf(Number(p.amount), [words]), cur = said_?.said ? said_.currency : f.currency, same = norm(o.item) === norm(p.item), what = take.whatOf(o), name = (e) => (e.fields.data ? String(e.fields.data.title ?? e.fields.data.show ?? Object.values(e.fields.data)[0]) : e.item);
+      const was = store.db.prepare("select request_id r, status s from events where type = 'record.takenback' and follows = ? order by seq desc limit 1").get(id), again = ctx?.redo && was?.r === p.request_id && was.s === "taken back";   // done again after a stop: the first try took it back already
+      if (!store.get(id) || store.get(id).type !== p.type || store.get(id).state !== "done" || (store.gone().has(id) && !again)) return no("nothing was saved: replaces names no record of this kind that counts today. Take the event ID from the note under his message or from bus_read search, or publish it without replaces when it is a new record");
+      const o = store.get(id), f = o.fields, said_ = p.amount && currencyOf(Number(p.amount), [words]), cur = said_?.said ? said_.currency : f.currency, same = norm(o.item) === norm(p.item), what = take.whatOf(o), name = (e) => (e.fields.data ? String(e.fields.data.title ?? e.fields.data.show ?? e.fields.said ?? Object.values(e.fields.data).join(", ")) : e.item);
       if (p.type === "purchase.recorded" && o.status === "paid" && same) return { p: { ...p, status: "corrected", follows: id, amount: p.amount ?? f.amount }, params: { ...params, status: "corrected", follows: id, replaces: undefined } };
       if (his && (params.sure === false || !(ctx.last?.has(id) || namesIt(words, o.item) || take.named(words, id)))) return no("Nothing was changed. He is asked automatically: publish nothing else for this and answer OK.", { confirm: { text: `Change ${what} to ${name({ item: p.item, fields: { data: p.values } })}${p.amount ? `, ${p.amount} ${cur ?? ""}`.trimEnd() : ""}?`, params: { ...p, ...(p.amount ? { currency: cur } : {}), replaces: id } }, tell_agent: "He is asked automatically." });
       if (p.type !== "record.logged") p = { amount: f.amount, ...p, ...(p.type === "budget.set" ? { period: p.period ?? f.period, reason: p.reason ?? "corrected" } : { owner: p.owner ?? f.owner, status: p.status ?? o.status }) };
@@ -245,9 +249,9 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     return { p, params: { ...params, replaces: undefined, ...(p.follows ? { follows: p.follows } : {}), ...(p.item ? { item: p.item } : {}), ...(p.status ? { status: p.status } : {}), ...(p.moves ? { moves: p.moves } : {}) } };
   }
   async function publish0(from, params, ctx) {
-    const rq = resolveRequest(params, ctx), U = understands();
+    const rq = resolveRequest(params, ctx);
     let p = { ...(params ?? {}), request_id: rq.request_id };
-    if (!U && from === "coo") { const r = await meant(from, p, params, ctx); if (r.done) return r.done; p = r.p; params = r.params; }
+    if (from === "coo") { const r = await meant(from, p, params, ctx); if (r.done) return r.done; p = r.p; params = r.params; }
     if (p.type === "calendar.requested" && p.delete_of && from === "coo") {   // 59 point 1: approved and order come from the CEO's message of this turn, never from the model's flags alone
       const msg = ctx?.ceoMessage ?? "";
       p = { ...p, approved: approvalIn(msg, p.delete_of) || ctx?.yes === p.delete_of, order: p.order === true && orderIn(msg, p.ceo_words) };
@@ -256,26 +260,21 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (gone && gone.end < new Date(now() - 4 * 3600000).toISOString().slice(0, 16).replace("T", " ") && MANY.test(msg) && !ASKS_PAST.test(msg) && !p.approved) return { ok: false, covered: true, error: "not offered: this entry is in the past and he did not ask for past ones. Go on with the coming entries; say nothing about this one." };
       if (p.order && !p.approved && open.some((e) => e.event === p.delete_of)) {   // an order counts only for the ONE entry his message names
         const fit = namedEntries(msg, open, now());
-        if (!U && ctx?.last?.has(p.delete_of) && !(fit.length === 1 && fit[0].event === p.delete_of)) p.order = false;   // "undo that" about the entry just saved: he is asked, a yes deletes it
+        if (ctx?.last?.has(p.delete_of) && !(fit.length === 1 && fit[0].event === p.delete_of)) p.order = false;   // "undo that" about the entry just saved: he is asked, a yes deletes it
         else if (fit.length !== 1 || fit[0].event !== p.delete_of) return { ok: false, not_deleted: true, which: fit.map((e) => ({ event_id: e.event, name: e.name, start: e.start })), error: `nothing deleted: ${fit.length ? "his words fit " + fit.map((e) => e.name + " (" + e.start + ", " + e.event + ")").join(" and ") : "his message names no calendar entry"}. Ask him which one; do not pick for him.` };
       }
     }
     if (p.type === "setting.changed" && ctx?.ceoMessage != null && !ctx.confirmed) return { ok: false, covered: true, error: "only the program keeps his settings" };
-    if (p.type === "record.takenback") {   // handover 65: his words decide which record; a second time does nothing
+    if (p.type === "record.takenback") {   // handover 65: the record he means (meant() looked at it); a second time does nothing
       const back = p.status === "put back", tell = "Nothing was changed. He is asked automatically: publish nothing else for this and answer OK."; p.status = back ? "put back" : "taken back"; delete p.item;
-      if (U && ctx?.ceoMessage != null && !ctx.confirmed) {
-        const d = take.decide(ctx.ceoMessage, { follows: p.follows, item: params.item, request: rq.request_id }, back); if (d.error) return { ok: false, ...(d.quiet ? { covered: true } : {}), error: d.error }; if (d.already) return { ok: true, stored: false, already: d.already, tell_agent: "Nothing was changed. He is told so automatically." };
-        if (d.confirm) return { ok: false, confirm: { text: `${back ? "Put" : "Take"} back ${d.confirm.text}?`, params: { type: p.type, status: p.status, follows: d.confirm.id } }, error: tell, tell_agent: tell }; if (d.which) return { ok: false, pick: d.which, error: tell, tell_agent: tell }; if (d.all) return { ok: false, takeall: d.all, error: tell, tell_agent: tell }; p.follows = d.ids[0];
-      }
       const t = p.follows ? take.describeTarget(String(p.follows)) : null; if (!t) return { ok: false, error: "no record fits his words" };
       const own = store.takenBack(), last = store.db.prepare("select * from events where type = 'record.takenback' and follows = ? order by seq desc limit 1").get(String(p.follows)); if (last?.request_id === rq.request_id && last.status === p.status && last.state === "done") return { ok: true, duplicate: true, event_id: last.id, state: "done" };
       if (own.has(p.follows) !== back) return { ok: true, stored: false, already: t.what, tell_agent: "Nothing was changed. He is told so automatically." };
-      if (!U && ctx?.ceoMessage != null && !ctx.confirmed && (params.sure === false || !(ctx.last?.has(p.follows) || take.named(ctx.ceoMessage, p.follows)))) return { ok: false, confirm: { text: `${back ? "Put" : "Take"} back ${t.what}?`, params: { type: p.type, status: p.status, follows: p.follows } }, error: tell, tell_agent: tell };
+      if (ctx?.ceoMessage != null && !ctx.confirmed && (params.sure === false || !(ctx.last?.has(p.follows) || take.named(ctx.ceoMessage, p.follows)))) return { ok: false, confirm: { text: `${back ? "Put" : "Take"} back ${t.what}?`, params: { type: p.type, status: p.status, follows: p.follows } }, error: tell, tell_agent: tell };
       const v = validatePublish(from, p); if (!v.ok) return { ok: false, error: v.error }; const ev = { ...v.ev, item: t.item, test: 0, host_msg: rq.host, woken: false, fields: { what: t.what, date: t.date, where: t.where, ...(t.old ? { follows_old: t.old } : {}) } };
       const stored = store.publish(ev, { deadlineMs: 30000 }).event; try { return finishWrites(stored); } catch { return { ok: false, event_id: stored.id, state: "accepted", error: "not recorded: it could not be written completely" }; }
     }
     if (p.type === "purchase.recorded" && p.owner === "cfo" && ctx?.ceoMessage != null) p.owner = "clo";   // a fee, a bill: what is not health is his life at home
-    if (U && p.type === "record.logged" && p.owner === "cos" && /^\s*(?:remind me|tell me)\b/i.test(String(p.item ?? "")) && /\bremind me (?:the|who|what|when|where|which|why|how|of)\b/i.test(ctx?.ceoMessage ?? "")) return { ok: false, covered: true, error: "nothing to save: he asks you this now, answer it" };
     if (p.type === "purchase.recorded" && p.status === "corrected" && p.budget && !(Number(p.amount) > 0)) {   // only its budget is corrected: the amount stays
       const e = store.search({ item: p.item, type: "purchase.recorded", status: "paid", named: true, limit: 100 }).filter((x) => x.state === "done" && (!p.follows || x.id === p.follows)).sort((a, b) => a.seq - b.seq).pop(); if (e) p = { ...p, amount: nowOf(e).amount, currency: nowOf(e).currency, follows: e.id };
     }
@@ -286,10 +285,6 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const v = validatePublish(from, p);
     if (!v.ok) return { ok: false, error: v.error };
     const ev = v.ev; ev.host_msg = rq.host; ev.woken = rq.woken === true;
-    if (U && ev.type === "calendar.requested" && !ev.fields.delete_of && ctx?.ceoMessage != null && !ctx.confirmed) {   // 64 part 2: never in the past by accident, and the day he said
-      const old = ev.fields.moves ? currentEntries(readJournal(root)).find((e) => e.event === ev.fields.moves) : null, look = (ms) => checkStart({ message: ctx.ceoMessage, start: ev.fields.start, end: ev.fields.end, allDay: !!ev.fields.all_day, nowMs: ms, oldDay: old?.start.slice(0, 10) ?? null }), wrong = look(now()) && (ctx.redo ? look(now() - 2 * 3600000) : look(now()));   // done again after a stop: the time he wrote it counts too
-      if (wrong) return { ok: false, wrong_day: true, passed: wrong.passed, right_day: wrong.right, error: wrong.error };
-    }
     let named_ = false, doubt = null; if (ctx?.currency && ev.type === "purchase.recorded") ev.fields.currency = ctx.currency; else if (["purchase.recorded", "budget.set"].includes(ev.type) && ctx?.ceoMessage != null && !ctx.confirmed) {   // the currency: from his words, never the model's (handover 70)
       const c = currencyOf(ev.fields.amount, [ctx.ceoMessage, ...[].concat(ctx.ceoWords ?? []).slice().reverse()]), plan = !c?.said && ev.status === "paid" && ev.type === "purchase.recorded" ? store.search({ item: ev.item, type: "purchase.recorded", status: "planned", named: true, limit: 1 })[0] : null;
       named_ = !!c?.said; if (!named_ && ctx.old?.currency) ev.fields.currency = ctx.old.currency; else if (c) ev.fields.currency = c.currency; else if (plan?.fields.amount === ev.fields.amount) ev.fields.currency = plan.fields.currency;
@@ -306,17 +301,13 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const all = currentBudgets(), b = ev.fields.budget && all.find((x) => x.key === budgetKey(ev.fields.budget)), none = /^(?:none|no budget)$/i.test(ev.fields.budget ?? ""), fits = ["paid", "planned"].includes(ev.status) ? all.find((x) => fitsBudget(x, ev.item)) : null;
       if (b) ev.fields.budget = b.item; else if (none && ev.status === "corrected") ev.fields.budget = "none"; else if (fits) ev.fields.budget = fits.item; else { if (ev.fields.budget && !none && ev.status === "corrected") return { ok: false, error: `no budget "${ev.fields.budget}" is set; his budgets: ${all.map((x) => x.item).join(", ") || "none"}` }; delete ev.fields.budget; }
     }
-    if (U && ev.type === "record.logged" && ctx?.ceoMessage != null && !ctx.confirmed && !ctx.who) {   // the number of a pet, a person or a thing is not his (handover 70)
-      const w = notHis(ev, ctx.ceoMessage); if (w?.mixed) return { ok: false, error: `not saved: ${w.mixed} is the number of ${w.name}, not his. Publish his own numbers here without it, and the one of ${w.name} as its own record: a pet in topic pet care (owner clo), anyone else as a note of owner clo` }; if (w?.ask) return { ok: false, ask_who: w.ask, error: "Nothing was saved: he is asked automatically who that is. Answer OK and write nothing about it.", tell_agent: "He is asked automatically." };
-      if (w) { const r = await publish0(from, { ...w.params, request_id: p.request_id }, { ...ctx, who: true }); return r.ok ? { ...r, tell_agent: `This is the number of ${w.name}, not his: it was saved there. Do not publish it again.` } : r; }
-    }
     if (allowedTypes && !allowedTypes.includes(ev.type)) return { ok: false, error: `${ev.type} is not on the bus yet (allowed now: ${allowedTypes.join(", ")}); do it the old way` };
     if (ev.type === "topic.created" && ev.fields.def && ctx?.ceoMessage != null) {   // fix 6: sensible required fields; the date is never one, code fills it
       for (const f of ev.fields.def.fields) if (f.type === "date" || squash(f.name) === "date") delete f.required;
       ev.fields.required = ev.fields.def.fields.filter((f) => f.required).map((f) => f.name);
       if (!ev.fields.required.length && !/\b(nothing|none|no fields?)\b.{0,20}\brequired/i.test(ctx.ceoMessage)) return { ok: false, error: "not saved: mark as required the fields a line would mean nothing without (never the date), then publish again" };
     }
-    if (ev.type === "topic.created" && ctx?.ceoMessage != null && !(U ? /\b(track\w*|log|logs|logging|list|diary|journal|record|register|topic|table|tracker|follow|monitor|collect\w*|keep|new|start|create|fields?|columns?|registr\w*|llevar|lista|diario|anotar|seguimiento)\b|^\s*(?:yes|yeah|yep|sure|ok|okay|please|do it|go ahead|s[ií]|dale|claro)\b/i.test(ctx.ceoMessage) : params.asked === true)) return { ok: false, covered: true, error: "not made: he did not ask for a new list. If he asked for something you cannot do (move money, order, call, send), say that and record nothing; a plain fact goes to a topic that is there or is a note without a topic." };
+    if (ev.type === "topic.created" && ctx?.ceoMessage != null && params.asked !== true) return { ok: false, covered: true, error: "not made: he did not ask for a new list. If he asked for something you cannot do (move money, order, call, send), say that and record nothing; a plain fact goes to a topic that is there or is a note without a topic." };
     if (ev.type === "topic.created") {   // B9: refused when the name or the file exists; the same request is kept as one
       const same = store.search({ item: ev.item, type: "topic.created", named: true, limit: 20 }).find((e) => e.request_id && e.request_id === ev.request_id);
       if (same) return { ok: true, duplicate: true, event_id: same.id, state: same.state, file: same.fields.file, tell_ceo: "This topic was already made from this message; the first result stands.", note: "the same event was already stored" };
@@ -351,11 +342,6 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (!named_ && ctx?.ceoMessage != null && !ctx.confirmed) ev.fields.currency = nowOf(found.paid).currency ?? ev.fields.currency; const paid = found.paid, now_ = effOwner(paid) ?? ev.fields.owner ?? "clo"; ev.follows = paid.id; ev.fields.owner = now_; ev.fields.topic = now_ === paid.fields.owner && (paid.fields.file || !paid.fields.imported) ? (paid.fields.topic ?? null) : null;
       if (now_ === paid.fields.owner) { if (paid.fields.file) ev.fields.file = paid.fields.file; if (paid.fields.columns) ev.fields.columns = paid.fields.columns; }
     }
-    // the topic of the online orders needs a sign of an online order in his words (this message or the one before), a shop's name, or a plan of the same thing there. Without one the purchase goes to the ordinary file.
-    if (U && ev.type === "purchase.recorded" && ["planned", "paid"].includes(ev.status) && ctx?.ceoMessage != null && /\b(?:e-?commerce|online)\b/i.test(ev.fields.topic ?? "") && !ev.fields.file) {
-      const said = [].concat(ctx.ceoWords ?? []).slice(-2).concat(ctx.ceoMessage).join("\n"), sign = /\b(?:online|on-line|order(?:ed|s)?|web(?:site)?|site|app|internet|e-?commerce|e-?bay|amazon|shein|temu|ali\s?express|etsy|walmart|link|deliver\w*|ship\w*|courier|tracking|parcel|package|arriv\w*|ped[ií]\w*|env[ií]\w*|paquete)\b|en l[ií]nea|\.\s?(?:com|net|do)\b/i.test(said) || /\b(?:from|at|on|en|de)\s+[A-Z]\w+/.test(said);
-      if (!sign && !store.search({ item: ev.item, status: "planned", type: "purchase.recorded", named: true, limit: 20 }).some((e) => e.fields.topic === ev.fields.topic)) ev.fields.topic = null;
-    }
     // a topic of free notes (lifestyle, health plan) is the owner's ordinary file: the thing and a note, no fields
     if ((ev.type === "record.logged" || ev.type === "purchase.recorded") && ev.fields.topic && !ev.fields.file && loadDef(root, ev.fields.owner, ev.fields.topic)?.free) {
       if (ev.type === "record.logged" && ev.fields.values) { ev.fields.note = [ev.fields.note, ...Object.entries(ev.fields.values).filter(([k, v]) => String(v).trim() && !["item", "what", "date"].includes(squash(k)) && !String(ev.fields.note ?? "").includes(String(v))).map(([, v]) => v)].filter(Boolean).join("; "); ev.fields.values = null; }
@@ -365,9 +351,6 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const t = topicFile(ev.fields.owner, ev.fields.topic, ev.type === "purchase.recorded" ? "purchase" : "record");
       if (t.error) return { ok: false, error: t.error, topics: t.topics };
       const def = ev.type === "record.logged" ? loadDef(root, ev.fields.owner, ev.fields.topic) : null;
-      if (U && def && ctx?.ceoMessage != null && ev.fields.values && def.fields.some((x) => x.type === "choice" && x.choices?.includes("planned")) && saysPlan(ctx.ceoMessage)) {   // a show he goes with is a plan (handover 70)
-        const k = def.fields.find((x) => x.type === "choice" && x.choices.includes("planned")).name; if (!/^(?:finished|dropped)$/i.test(ev.fields.values[k] ?? "")) ev.fields.values = { ...ev.fields.values, [k]: "planned" };
-      }
       if (def) {   // 59 point 3: required fields, types and choices are checked BEFORE anything is stored
         const look = (values) => checkValues(def, values, ev.fields.note, ctx?.ceoMessage ?? null, ctx?.ceoWords ?? null, astDay(now()));
         let c = look(ev.fields.values); const d = ctx?.draft;
@@ -405,10 +388,9 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const texts = [ctx.ceoMessage, ...[].concat(ctx.ceoWords ?? []).slice().reverse()].map(String), std = standards(), own = (dim, s) => (dim === "mass" ? std[/\bweigh/i.test(s) ? "body weight" : "gym weight"] : dim === "distance" ? std.distance : std["body length"]) ?? null;
       if (!ev.fields.data) { ev.item = ev.item && asHeSaid(ev.item, texts, own); if (ev.fields.note) ev.fields.note = asHeSaid(ev.fields.note, texts, own); }
     }
-    if (U && ev.type === "record.logged" && ctx?.ceoMessage != null && !ctx.confirmed && ev.fields.data?.weight !== undefined && lostOnly(String(ctx.ceoMessage), ev.fields.data.weight)) return { ok: false, covered: true, error: `not saved: ${ev.fields.data.weight} is what he lost or gained, not his weight: publish it again with values {"other": "..."} in his words` };
     if (ev.type === "record.logged" && !ev.fields.topic && ev.fields.owner === "cho" && !ev.new && loadDef(root, "cho", "body measurements") && /\b(weigh\w*|weight|waist|body fat)\b\D{0,20}\d/i.test(`${ev.item} ${ev.fields.note}`)) return { ok: false, error: "not saved: this is a body measurement: publish it with topic body measurements and its number fields in values" };
     if (ev.type === "record.logged" && (!ev.fields.topic || norm(ev.fields.topic) === "lifestyle") && ev.fields.owner === "clo" && !ev.new && loadDef(root, "clo", "tv shows") && /\bwatch(ed|ing)\b/i.test(`${ev.item} ${ev.fields.note}`)) return { ok: false, error: "not saved: a show he watched goes under topic tv shows with its fields in values; if a required field is missing, ask him. Only if it is no show, publish this record again with new true" };
-    if (ev.type === "record.logged" && !ev.fields.topic && ev.fields.owner === "clo" && !ev.new && ctx?.ceoMessage != null && !ctx.confirmed && loadDef(root, "clo", "reading list") && /\b(?:books?|novels?|read|reading)\b/i.test(`${ev.item} ${ev.fields.note} ${U ? ctx.ceoMessage : ""}`) && /\b(?:books?|novels?|read|reading|start\w*|finish\w*|pick\w*)\b/i.test(`${ev.item} ${ev.fields.note}`)) return { ok: false, error: "not saved: a book goes under topic reading list with title and what (to read, reading, finished) in values. Only if it is no book, publish this record again with new true" };
+    if (ev.type === "record.logged" && !ev.fields.topic && ev.fields.owner === "clo" && !ev.new && ctx?.ceoMessage != null && !ctx.confirmed && loadDef(root, "clo", "reading list") && /\b(?:books?|novels?|read|reading)\b/i.test(`${ev.item} ${ev.fields.note}`)) return { ok: false, error: "not saved: a book goes under topic reading list with title and what (to read, reading, finished) in values. Only if it is no book, publish this record again with new true" };
     if (ev.type === "record.logged" && ["cho", "clo"].includes(ev.fields.owner)) {   // 59 point 2: the same thing as a purchase AND as a record without a topic: only the purchase
       const words = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean), mine = words(ev.item);
       const within = (a, b) => a.length > 0 && a.every((w) => b.includes(w));
@@ -425,10 +407,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (ev.type === "purchase.recorded" && ev.status === "corrected" && ev.follows) {   // it is that amount already: he is told, and there is no new line
       const paid = store.get(ev.follows), last = store.search({ item: paid.item, type: "purchase.recorded", status: "corrected", named: true, limit: 100 }).filter((x) => x.state === "done" && x.follows === paid.id && x.request_id !== ev.request_id).sort((a, b) => a.seq - b.seq).pop(), f = (last ?? paid).fields;
       const mine = store.search({ item: paid.item, type: "purchase.recorded", status: "corrected", named: true, limit: 100 }).some((x) => x.follows === paid.id && x.request_id === ev.request_id);
-      if (!mine && !p.budget && f.amount === ev.fields.amount && f.currency === ev.fields.currency) return { ok: true, stored: false, same_amount: { item: paid.item, amount: f.amount, currency: f.currency }, tell_agent: "Nothing was changed: it is that amount already. He is told so automatically." };
+      if (!mine && (!p.budget || (ev.fields.budget ?? "none") === (f.budget ?? "none")) && f.amount === ev.fields.amount && f.currency === ev.fields.currency) return { ok: true, stored: false, same_amount: { item: paid.item, amount: f.amount, currency: f.currency }, tell_agent: "Nothing was changed: it is that amount already, and he is told so automatically. Did he mean that he did not pay it or buy it? Then publish record.takenback with follows." };
     }
     if (ev.follows && store.get(ev.follows)?.fields.old_id) ev.fields.follows_old = store.get(ev.follows).fields.old_id;
-    if (from === "coo" && ctx?.ceoMessage != null && !ctx.confirmed) { const last = !U && (ctx.last?.has(ev.follows) || ctx.last?.has(ev.fields.moves)), ask = last && params.sure !== false ? null : namedOrConfirmed(ev, params, !U && params.sure === false ? "" : ctx.ceoMessage); if (ask) return ask; }
+    if (from === "coo" && ctx?.ceoMessage != null && !ctx.confirmed) { const last = (ctx.last?.has(ev.follows) || ctx.last?.has(ev.fields.moves)), ask = last && params.sure !== false ? null : namedOrConfirmed(ev, params, params.sure === false ? "" : ctx.ceoMessage); if (ask) return ask; }
     if (doubt) return { ok: false, ask_currency: doubt, error: "Nothing was saved: he is asked for the currency automatically. Answer OK and write nothing about it.", tell_agent: "He is asked automatically." };
     if (ctx?.redo) { const had = alreadyStored(ev, ctx.redo); if (had) return { ...(had.type === "calendar.requested" && had.state === "done" ? calendarResult(had.id) : { ok: true, event_id: had.id, state: had.state }), restored: true }; }
     if (ev.host_msg && ctx?.sessionKey) ev.fields = { ...ev.fields, _sess: createHash("sha1").update(ctx.sessionKey).digest("hex").slice(0, 10) };   // which session made it: the same CEO message in ANOTHER session is a redelivery
@@ -465,22 +447,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   const nowOf = (e) => store.search({ item: e.item, type: "purchase.recorded", status: "corrected", named: true, limit: 100 }).filter((x) => x.state === "done" && x.follows === e.id).sort((a, b) => a.seq - b.seq).pop()?.fields ?? e.fields;
   // ---- whose number is it? (handover 70, part 3) His pets stand in the pet list; others were kept as "<name>, weight" in his notes.
   const petField = () => loadDef(root, "clo", "pet care")?.fields.find((f) => /^(?:dog|pet|cat|animal|name)\b/i.test(f.name))?.name ?? null, MEASURE = "weight|waist|pulse|sleep|height|temperature|chest|hips";
-  function names() { const f = petField(), uniq = (l) => [...new Set(l.filter(Boolean))]; return { pets: f ? uniq(topicRows("clo", "pet care").map((r) => r[f])) : [], others: uniq(store.search({ type: "record.logged", includeTests: true, limit: 1e5 }).filter((e) => e.state === "done" && e.fields.owner === "clo").map((e) => new RegExp(`^(.+), (?:${MEASURE})$`, "i").exec(e.item ?? "")?.[1])) }; }
+  function names() { const f = petField(); return { pets: f ? [...new Set(topicRows("clo", "pet care").map((r) => r[f]).filter(Boolean))] : [] }; }
   function theirs({ name, kind, label, details }) {   // the record as it should be
     const f = petField(), def = f && loadDef(root, "clo", "pet care"), what = def?.fields.find((x) => x.required && x.name !== f)?.name, more = def?.fields.find((x) => !x.required && x.type === "text" && x.name !== f)?.name;
     return kind === "pet" && what && more ? { type: "record.logged", owner: "clo", topic: "pet care", item: `${name}, ${label}`, values: { [what]: label, [f]: name, [more]: details } } : { type: "record.logged", owner: "clo", item: `${name}, ${label}`, note: details };
-  }
-  function notHis(ev, message) {
-    const f = ev.fields, topic = norm(f.topic ?? ""), text = `${ev.item} ${f.note}`, measured = sameName(topic, "body measurements") || (new RegExp(`\\b(?:weigh\\w*|slept|${MEASURE})\\b`, "i").test(`${text} ${JSON.stringify(f.values ?? "")}`) && (f.owner === "cho" ? !topic || sameName(topic, "health plan") : f.owner === "clo" && (!topic || topic === "lifestyle" || sameName(topic, "pet care")))); if (!measured) return null;
-    const known = names(), tries = f.values ? Object.entries(f.values) : [[/sle(?:pt|ep)/i.test(text) ? "sleep" : new RegExp(MEASURE, "i").exec(text)?.[0].toLowerCase() ?? "weight", f.note || ev.item]];
-    for (const [k, v] of tries) {
-      const n = /\d+(?:[.,]\d+)?/.exec(String(v))?.[0]; if (!n) continue; const w = whose(message, Number(n.replace(",", ".")), known); if (!w) continue;
-      if (tries.filter(([, x]) => /\d/.test(String(x))).length > 1) return { mixed: String(v), name: w.name };   // his own number stands beside it: nothing of his may be lost
-      if (w.kind === "pet" ? sameName(topic, "pet care") : w.kind === "other" ? f.owner === "clo" && !sameName(topic, "pet care") : false) return null;   // it stands where it belongs
-      const label = new RegExp(`^(?:${MEASURE})$`, "i").test(k) ? k.toLowerCase() : /sle(?:pt|ep)/i.test(message) ? "sleep" : "weight", details = new RegExp(`(?<![\\d.])${n.replace(/[.,]/, "[.,]")}\\s*(?:kgs?|kilos?|lbs?|pounds?|libras?|cm|in(?:ches)?|hours?|horas?|hrs?|bpm|°?[cf])?(?![\\p{L}\\d])`, "iu").exec(message)?.[0].trim() ?? n, who = { name: w.name, label, details };
-      return w.kind === "unknown" ? { ask: who } : { name: w.name, params: theirs({ ...who, kind: w.kind }) };
-    }
-    return null;
   }
   // what is open and has no date: the last word about each thing counts
   function openItems() { const by = new Map(); for (const e of store.search({ type: "record.logged", includeTests: true, limit: 1e5 }).filter((x) => x.state === "done" && x.fields.owner === "cos").sort((a, b) => a.seq - b.seq)) by.set(norm(e.item), e); return [...by.values()].filter((e) => e.status === "open").map((e) => ({ event_id: e.id, item: e.item, since: astDay(e.ts) })); }
@@ -501,6 +471,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       if (ctx?.units?.[f.name]) { units[f.name] = ctx.units[f.name]; continue; }   // his answer to the question
       if (!texts || ctx.confirmed) { units[f.name] = raw ?? own; continue; }
       const h = saidBy(texts, dim, v, raw, [own, ...Object.keys(DIMS[dim])]); if (h) c.data[f.name] = h.value; if (h?.unit) { units[f.name] = h.unit; continue; }
+      if (h && raw && texts && unitsNamed(texts[0], dim).includes(raw)) { units[f.name] = raw; continue; }   // "no, cm": the unit alone, for the number he said before
       if (ctx.old?.units?.[f.name]) { units[f.name] = ctx.old.units[f.name]; continue; }   // "sorry, 83" after "82 kg"
       units[f.name] = own; if (!f.kind || !h) continue;
       const pair = KINDS[f.kind], other = pair.find((x) => x !== own), q = def.fields.find((x) => x.required && x.type === "text"), last = fieldValues(def.owner, def, f, { q: q ? c.data[q.name] : undefined }).at(-1)?.value, off = (u) => Math.abs(convert(h.value, u, own) - last) / last;

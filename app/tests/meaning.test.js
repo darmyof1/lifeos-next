@@ -7,31 +7,18 @@ import { spawn, execFileSync } from "node:child_process";
 import { fakeModel, say, callsOf, AGENT } from "./helpers.mjs";
 import { openStore } from "../../bus/src/store.js";
 import { createBus } from "../../bus/src/bus.js";
-import { wordsAdded, MEANING } from "../../bus/src/meaning.js";
 import { emptyHome, records, read } from "../../practice/secret.mjs";
 
-// Handover 75: a test run without the rules that read his words. Invented data; the model is a script; Friday 2027-01-08 12:00.
+// Handover 75 and 76: the model says what he means, code checks it. Invented data; the model is a script; Friday 2027-01-08 12:00.
 const NOW = "2027-01-08T16:00:00Z", RUNNER = new URL("../../practice/secret.mjs", import.meta.url).pathname; let n = 0;
-const env = (url, off = true, more = {}) => { const e = { ...process.env, OPENAI_API_KEY: "k", OPENAI_BASE_URL: url, C_BACKOFF_MS: "0,0,0", C_NOW: NOW, ...more }; if (off) e.C_UNDERSTAND = "off"; else delete e.C_UNDERSTAND; return e; };
-async function send(home, text, script, { channel = "life", off = true } = {}) {   // a script may hold functions: they get the last input of the model and give the answer
-  const m = await fakeModel(script), r = await new Promise((ok) => { const p = spawn(process.execPath, ["--no-warnings", AGENT, "--home", home, "--channel", channel, "--message-id", "m" + ++n], { env: env(m.url, off) }); let o = ""; p.stdout.on("data", (d) => (o += d)); p.on("close", () => ok(JSON.parse(o.trim().split("\n").pop()))); p.stdin.end(text); }); m.close(); return { ...r, models: m.calls };
+const env = (url) => ({ ...process.env, OPENAI_API_KEY: "k", OPENAI_BASE_URL: url, C_BACKOFF_MS: "0,0,0", C_NOW: NOW });
+async function send(home, text, script, { channel = "life" } = {}) {   // a script may hold functions: they get the last input of the model and give the answer
+  const m = await fakeModel(script), r = await new Promise((ok) => { const p = spawn(process.execPath, ["--no-warnings", AGENT, "--home", home, "--channel", channel, "--message-id", "m" + ++n], { env: env(m.url) }); let o = ""; p.stdout.on("data", (d) => (o += d)); p.on("close", () => ok(JSON.parse(o.trim().split("\n").pop()))); p.stdin.end(text); }); m.close(); return { ...r, models: m.calls };
 }
 const pub = (x) => ["bus_publish", x], one = (x, words = "OK") => [callsOf(pub(x)), say(words)], open = (home, f) => { const s = openStore(path.join(home, "bus/bus.sqlite"), { logDir: path.join(home, "bus/log") }); try { return f(s, createBus({ store: s, root: path.join(home, "workspaces"), now: () => Date.parse(NOW), wake: async () => ({ ok: false }) })); } finally { s.close(); } };
 const now = (home) => open(home, records), lastId = (home, type = null) => open(home, (s) => s.db.prepare(`select id from events where state = 'done' ${type ? "and type = '" + type + "'" : ""} order by seq desc limit 1`).get().id);
 const book = (title, o = {}) => ({ type: "record.logged", owner: "clo", topic: "reading list", item: title, values: { title, what: "to read" }, ...o }), buy = (item, amount, o = {}) => ({ type: "purchase.recorded", item, status: "paid", amount, owner: "clo", ...o });
 
-test("75 without the switch the model sees the same tools and the same instructions as before; with it at most 300 more words", async () => {
-  assert.ok(wordsAdded() <= 300, String(wordsAdded())); const a = emptyHome(), b = emptyHome(), ra = await send(a, "hello", [say("Hi.")], { off: false }), rb = await send(b, "hello", [say("Hi.")]);
-  const fields = (r) => Object.keys(r.models[0].tools[0].parameters.properties); assert.ok(!fields(ra).some((k) => k in MEANING)); for (const k of Object.keys(MEANING)) assert.ok(fields(rb).includes(k), k);
-  assert.ok(JSON.stringify(ra.models[0].input).includes("Coming: Sat 2027-01-09")); assert.ok(JSON.stringify(rb.models[0].input).includes("Coming: tomorrow Sat 2027-01-09"));
-  assert.ok(!ra.models[0].instructions.includes("What he means (this section wins)")); assert.ok(rb.models[0].instructions.includes("What he means (this section wins)"));
-});
-test("75 switch off: his words decide nothing, the same message goes to the model", async () => {
-  for (const [first, text] of [[book("Dune"), "actually make it Emma"], [book("Dune"), "undo that"], [buy("mouse", 900), "sorry, 950"], [buy("mouse", 900), "change 900 to 950"]]) {
-    const h = emptyHome(); await send(h, "one", one(first)); const before = now(h); assert.equal(before.length, 1); const r = await send(h, text, [say("Fine.")]); assert.ok(r.models.length > 0, text); assert.deepEqual(now(h), before, text);
-    const k = emptyHome(); await send(k, "one", one(first), { off: false }); const s = await send(k, text, [say("Fine.")], { off: false }); assert.equal(s.models.length, 0, text); assert.match(s.reply, /^(?:Changed|Taken back): |\? Reply yes$/, text);
-  }
-});
 test("75 replaces: the new record first, then the old one is taken back; he reads one line", async () => {
   const h = emptyHome(); await send(h, "i will start Dune", one(book("Dune"))); let r = await send(h, "hmm, rather Emma", one(book("Emma", { replaces: lastId(h) }))); assert.equal(r.reply, "Changed: Dune to Emma"); assert.deepEqual(now(h).map((x) => /title (\w+)/.exec(x)[1]), ["Emma"]);
   const s = emptyHome(); await send(s, "add Dark", one({ type: "record.logged", owner: "clo", topic: "tv shows", item: "Dark", values: { show: "Dark", status: "planned" } })); r = await send(s, "no wait, Severance", one({ type: "record.logged", owner: "clo", topic: "tv shows", item: "Severance", values: { show: "Severance" }, replaces: lastId(s) })); assert.equal(r.reply, "Changed: Dark to Severance"); assert.match(now(s).join("; "), /^record, tv shows: show Severance, status planned$/);
@@ -69,12 +56,52 @@ test("75 a reminder, a number that is not his, a new list, a pain: the model say
   r = await send(h, "my knee is bad again", [callsOf(pub({ type: "record.logged", owner: "cho", item: "knee trouble", note: "bad again", feels: "pain again" })), say("OK"), say("That knee again, I am sorry.")], { channel: "health" }); assert.match(r.reply, /a doctor should look at it/);
 });
 
+// ---- handover 76, part B: four faults that were left
+const budget = (o) => ({ type: "budget.set", item: "electronics", amount: 15000, ...o });
+test("76-B1 a budget without a period of his is not saved: per week or per month? His answer completes it; a budget that is there keeps its period", async () => {
+  const h = emptyHome(), M = { channel: "money" }; for (const o of [{}, { period: "week", period_words: "a week" }, { period: "month", period_words: "monthly" }]) { const r = await send(h, "budget for electronics is 15000", one(budget(o)), M); assert.equal(r.reply, "electronics: per week or per month?", JSON.stringify(o)); assert.deepEqual(now(h), []); }
+  let r = await send(h, "month", one(budget({ period: "month", period_words: "month" })), M); assert.match(r.reply, /^Saved: budget electronics, 15000 DOP per month$/); r = await send(h, "make electronics 20000", one(budget({ amount: 20000 })), M); assert.deepEqual(now(h), ["budget: electronics, 20000 DOP per month"]);
+  r = await send(h, "electronics 300 a week then", one(budget({ amount: 300, period: "week", period_words: "a week", replaces: lastId(h) })), M); assert.deepEqual(now(h), ["budget: electronics, 300 DOP per week"]);
+  const k = emptyHome(); r = await send(k, "a budget for toys, 2000 per month", [callsOf(pub(budget({ item: "toys", amount: 2000, period: "month" }))), callsOf(pub(budget({ item: "toys", amount: 2000, period: "month", period_words: "per month" }))), say("OK")], M); assert.equal(r.reply, "Saved: budget toys, 2000 DOP per month"); assert.match(JSON.stringify(r.models[1].input.at(-1)), /period_words/);
+});
+test("76-B1 an amount for one thing he wants to buy: the tool says so to the model, a planned purchase takes the place of the open item or stands alone", async () => {
+  const h = emptyHome(), r = await send(h, "about 6000 for the lamp", [callsOf(pub(budget({ item: "lamp", amount: 6000 }))), callsOf(pub(buy("lamp", 6000, { status: "planned" }))), say("OK")]); assert.match(JSON.stringify(r.models[1].input.at(-1)), /planned purchase/); assert.deepEqual(now(h), ["purchase planned: lamp, 6000 DOP"]); assert.doesNotMatch(r.reply, /per week or per month/);
+});
+test("76-B3 he takes it back and tells what is true: the old one goes and the new fact is saved, in one line", async () => {
+  const h = emptyHome(); await send(h, "began Emma", one(book("Emma", { values: { title: "Emma", what: "reading" } }))); const r = await send(h, "no, scratch it, I read it last summer", one(book("Emma", { values: { title: "Emma", what: "finished last summer" }, replaces: lastId(h) }))); assert.match(r.reply, /^Changed: .*reading.* to .*finished last summer$/); assert.equal(now(h).length, 1); assert.match(now(h)[0], /finished last summer/);
+});
+test("76-B4 remind me, and it goes on the calendar: he is told that it cannot remind him", async () => {
+  const h = emptyHome(), r = await send(h, "remind me to water the garden tomorrow", one({ type: "calendar.requested", title: "Water the garden", domain: "CLO", start: "2027-01-09", all_day: true, weekday: "Saturday", reminder: true })); assert.match(r.reply, /^I cannot remind you at a time, so it is on your calendar\.\nSaved: calendar: Water the garden/); assert.match(r.models[0].instructions, /For both set reminder true/); assert.match(JSON.stringify(r.models[0].tools), /an open item or a calendar entry: did he ask to be reminded/);
+});
+test("76-B2 not paid after all: a correction to the same amount changes nothing, the model is told to take it back, and he reads one line", async () => {
+  const h = emptyHome(); await send(h, "paid 700 for parking", one(buy("parking", 700)), { channel: "money" }); const id = lastId(h), r = await send(h, "no, that one is still to pay, drop it", [callsOf(pub({ type: "purchase.recorded", item: "parking", status: "corrected", amount: 700, budget: "none", follows: id })), callsOf(pub({ type: "record.takenback", follows: id })), say("OK")], { channel: "money" });
+  assert.match(JSON.stringify(r.models[1].input.at(-1)), /record\.takenback with follows/); assert.match(r.reply, /^Taken back: parking, 700 DOP/); assert.equal(r.reply.split("\n").length, 1); assert.deepEqual(now(h), []);
+});
+test("76 a number of another person keeps the unit he said, also when the model leaves it out", async () => {
+  const h = emptyHome(); await send(h, "my daughter weighed 31 kg today", one({ type: "record.logged", owner: "clo", item: "daughter", whose: "daughter", values: { weight: "31" }, note: "" })); assert.match(now(h).join(), /31 kg/);
+});
+test("76 a fact and a question in one message: the field asks must be filled, and his answer is not lost; none is no question", async () => {
+  const fact = (o) => [callsOf(pub({ type: "record.logged", owner: "cho", item: "sleep", note: "6 hours", ...o })), say("You slept badly because of the noise, I think.")];
+  let r = await send(emptyHome(), "slept 6 hours, why am I tired?", fact({ asks: "other" })); assert.match(r.reply, /because of the noise/); const f = r.models[0].tools.find((t) => t.name === "bus_publish").parameters; assert.deepEqual(f.required, ["type", "asks", "reminder"]); assert.ok(f.properties.asks.enum.includes("none"));
+  r = await send(emptyHome(), "slept 6 hours", fact({ asks: "none" })); assert.doesNotMatch(r.reply, /because of the noise/);
+});
+test("76-B4 an idea of the program, or an answer to his question, does not push out that it cannot remind him", async () => {
+  const cal = { type: "calendar.requested", title: "Rotate the tires", domain: "CLO", start: "2027-06-08", all_day: true, reminder: true };
+  let r = await send(emptyHome(), "rotated the tires of the van, remind me again in 5 months", [callsOf(pub({ type: "record.logged", owner: "clo", topic: "vehicle maintenance", item: "tires", values: { work: "rotated the tires", vehicle: "van" } }), pub(cal)), say("OK"), say("The van is next on 2027-06-08.")]);
+  assert.ok(r.idea, "there is an idea"); assert.match(r.reply, /^I cannot remind you at a time, so it is on your calendar\.\n/); assert.match(r.reply, /2027-06-08/);
+  r = await send(emptyHome(), "remind me of the tires in june, and is rubber natural?", [callsOf(pub({ ...cal, asks: "other" })), say("Partly, yes.")]); assert.match(r.reply, /^I cannot remind you at a time/); assert.match(r.reply, /Partly, yes/);
+});
+test("76-A nothing of the switch is left, and no message of his is answered before the model for what it means", async () => {
+  const src = ["../", "../../bus/src/"].flatMap((d) => fs.readdirSync(new URL(d, import.meta.url)).filter((f) => /\.m?js$/.test(f)).map((f) => fs.readFileSync(new URL(d + f, import.meta.url), "utf8"))).join("\n"); assert.doesNotMatch(src, /C_UNDERSTAND|understands\(/);
+  for (const t of ["undo that", "actually make it Emma", "remind me to call the bank", "change 900 to 950"]) { const h = emptyHome(); await send(h, "one", one(buy("mouse", 900))); const before = now(h), r = await send(h, t, [say("Fine.")]); assert.ok(r.models.length > 0, t); assert.deepEqual(now(h), before, t); }
+});
+
 // ---- the runner
 const wait = (args, e) => new Promise((ok) => { const p = spawn(process.execPath, ["--no-warnings", RUNNER, ...args], { env: e }); let o = ""; p.stdout.on("data", (d) => (o += d)); p.stderr.on("data", (d) => (o += d)); p.on("close", (code) => ok({ code, o })); });
 test("75 the runner: an empty memory for each conversation, hidden arms, mixed answers, a key apart, and it goes on where it was", async () => {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), "r75-")), file = path.join(d, "in.json"), m = await fakeModel([say("Fine.")]), e = env(m.url, false); delete e.C_NOW;
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "r75-")), file = path.join(d, "in.json"), m = await fakeModel([say("Fine.")]), e = env(m.url); delete e.C_NOW;
   fs.writeFileSync(file, JSON.stringify({ about: "x", conversations: [{ id: "a", channel: "life", messages: ["hello", "again"], right: "SECRET-ANSWER" }, { id: "b", channel: "money", messages: ["hi"] }] }));
-  let r = await wait(["run", file, path.join(d, "out"), "1", "A1"], e); assert.equal(r.code, 0, r.o); assert.equal(m.calls.filter((c) => c.model === "gpt-6.1-terra").length, 0); r = await wait(["run", file, path.join(d, "out"), "1", "A2,B2,C1"], e); m.close(); assert.equal(r.code, 0, r.o); assert.match(r.o, /8 conversations to do, now 10 of 10 done/);
+  let r = await wait(["run", file, path.join(d, "out"), "1", "P1"], e); assert.equal(r.code, 0, r.o); assert.equal(m.calls.filter((c) => c.model === "gpt-6.1-terra").length, 0); r = await wait(["run", file, path.join(d, "out"), "1", "P4,T1"], e); m.close(); assert.equal(r.code, 0, r.o); assert.match(r.o, /8 conversations to do, now 10 of 10 done/);
   assert.ok(m.calls.every((c) => JSON.stringify(c.input).includes("Now: Friday 2027-01-08 12:00 AST"))); assert.ok(!JSON.stringify(m.calls).includes("SECRET-ANSWER")); assert.ok(m.calls.some((c) => c.model === "gpt-6.1-terra")); assert.ok(m.calls.every((c) => c.reasoning === undefined));
   const B = path.join(d, "blind.json"), K = path.join(d, "key.json"); r = await wait(["blind", file, path.join(d, "out"), B, K], e); assert.equal(r.code, 0, r.o); const b = JSON.parse(fs.readFileSync(B, "utf8")), k = JSON.parse(fs.readFileSync(K, "utf8"));
   assert.equal(b.conversations.flatMap((c) => c.answers).length, 10); assert.equal(k.codes.length, 10); assert.ok(k.codes.every((x) => x.arm && x.secs && x.cost)); const t = JSON.stringify(b.conversations); for (const w of ['"arm"', '"secs"', '"cost"', "terra", "luna", "SECRET"]) assert.ok(!t.includes(w), w); assert.ok(b.conversations.every((c) => c.answers.every((x) => x.messages.every((y) => Array.isArray(y.records_before) && Array.isArray(y.records_after)))));

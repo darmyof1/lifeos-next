@@ -8,7 +8,7 @@ import { DatabaseSync } from "node:sqlite";
 import http from "node:http";
 import { mkHome, say, callsOf } from "./helpers.mjs";
 import { sleepHours, periodOf, series } from "../../bus/src/numbers.js";
-import { allowed, unknownNumbers, onlyKnownNumbers, oneNewSentence, isQuestion, withVoice } from "../voice.mjs";
+import { allowed, unknownNumbers, onlyKnownNumbers, oneNewSentence, withVoice } from "../voice.mjs";
 import { fits, plain } from "../ideas.mjs";
 
 // Handover 63, B4, B5, C, D. Invented data; the model is a script. The clock of a run is C_NOW for the words and Date.now for the store, so both are "today".
@@ -38,9 +38,9 @@ test("63-C2 a short night: every time an idea from the calendar, in the answer, 
 });
 test("63-C3 a budget is passed: said once for each budget and period, with the numbers; again for a new amount", async () => {
   const h = home(), buy = (amount, o = {}) => send(h, "paid " + amount + " for groceries", [callsOf(pub({ type: "purchase.recorded", item: "groceries", status: "paid", amount, owner: "clo", ...o })), say("OK"), say("")], { channel: "money" });
-  await send(h, "groceries 1000 a month", [callsOf(pub({ type: "budget.set", item: "groceries", amount: 1000, period: "month" })), say("OK")]);
+  await send(h, "groceries 1000 a month", [callsOf(pub({ type: "budget.set", item: "groceries", amount: 1000, period: "month", period_words: "a month" })), say("OK")]);
   assert.equal((await buy(900)).idea, null); const p = await buy(350); assert.match(p.reply, /^The budget groceries is passed: 1,250 of 1,000 DOP per month, 250 over\.\nSaved: groceries, 350 DOP/); assert.equal((await buy(40)).idea, null);
-  await send(h, "groceries 1100 a month", [callsOf(pub({ type: "budget.set", item: "groceries", amount: 1100, period: "month" })), say("OK")]); const q = await buy(10); assert.match(q.reply, /1,300 of 1,100/);
+  await send(h, "groceries 1100 a month", [callsOf(pub({ type: "budget.set", item: "groceries", amount: 1100, period: "month", period_words: "a month" })), say("OK")]); const q = await buy(10); assert.match(q.reply, /1,300 of 1,100/);
   const w = await send(h, "how is the groceries budget?", [callsOf(read({ view: "budget", item: "groceries" })), say("You spent 1,300 of 1,100, 200 over.")], { channel: "money" }); assert.match(w.reply, /200 over/);
 });
 test("63-C4 a new entry overlaps another: the overlap and one way out, also when the other is busy; a move away has none", async () => {
@@ -57,7 +57,7 @@ test("63-C5 the third short night within seven days: told once in the same idea,
   age(h, "sleep", 1); const s = await send(h, "slept 5 hours", [sleepRec("Slept 5 hours"), say("OK"), say("")]); assert.doesNotMatch(s.reply, /on average/); assert.match(s.reply, /A lighter day/);
 });
 test("63-C6 one idea in an answer, in the order overlap, budget, short night; what was not said is said at the next one", async () => {
-  const h = home(), D = ast(2); await send(h, "x", [cal("Call", D + " 15:00"), say("OK")]); await send(h, "b", [callsOf(pub({ type: "budget.set", item: "tea", amount: 10, period: "month" })), say("OK")]);
+  const h = home(), D = ast(2); await send(h, "x", [cal("Call", D + " 15:00"), say("OK")]); await send(h, "tea 10 a month", [callsOf(pub({ type: "budget.set", item: "tea", amount: 10, period: "month", period_words: "a month" })), say("OK")]);
   const tea = pub({ type: "purchase.recorded", item: "tea", status: "paid", amount: 50, owner: "clo" }), r = await send(h, "all", [callsOf(pub({ type: "record.logged", owner: "cho", item: "sleep", note: "Slept 4 hours" }), tea, pub({ type: "calendar.requested", title: "Tennis", domain: "CLO", start: D + " 15:30" })), say("OK"), say("")]);
   assert.match(r.reply, /^Tennis overlaps Call/); assert.doesNotMatch(r.reply, /budget tea|lighter/); assert.equal(r.reply.split("\n").filter((l) => /^Saved/.test(l)).length, 3); assert.equal(alerts(h).length, 1);
   assert.match((await send(h, "tea again", [callsOf(tea), say("OK"), say("")])).reply, /budget tea is passed: 100 of 10/);
@@ -80,7 +80,7 @@ test("63-B4 after a plain fact: nothing, or one sentence with something new from
   const r = await send(h, "weight 79.5", [w(79.5), say("Down 0.7 kg since the last one. Keep going! You rock.")]); assert.equal(r.reply, "Down 0.7 kg since the last one.\nSaved: body measurements: weight 79.5 kg"); const out = r.models[1].input.at(-1).output; assert.match(out, /"last_time":\{"weight":\{.*"value":80\.2,"difference":-0\.7/);
   const d = await send(h, "weight 79.4", [w(79.4), say("Down 3 kg this month.")]); assert.equal(d.reply, "Saved: body measurements: weight 79.4 kg");
   const q = await send(h, "what is my average weight?", [callsOf(read({ view: "numbers", item: "weight" })), say("About 78.3 kg."), say("79.7 kg on average.")]); assert.equal(q.reply, "79.7 kg on average."); assert.match(q.models[2].input.at(-1).content, /78\.3 stands in no result/);
-  const z = await send(h, "how many books did I read?", [say("You read 14 books."), say("You read 15 books.")]); assert.equal(z.reply, "I have no number for that in your records, so I give you none."); assert.equal(isQuestion("Rocky got his pill"), false);
+  const z = await send(h, "how many books did I read?", [say("You read 14 books."), say("You read 15 books.")]); assert.equal(z.reply, "I have no number for that in your records, so I give you none.");
 });
 test("63-B5 numbers by code: sleep, a field, a budget with its period and pace", async () => {
   assert.deepEqual([periodOf("month", "2027-02-10").days_left, periodOf("month", "2027-02-10").before.from, periodOf("week", "2027-03-02").from, periodOf("year", "2027-01-01").window], [18, "2027-01-01", "2027-02-24", "2027"]); assert.equal(series([{ date: "2027-01-02", value: 4 }, { date: "2027-01-01", value: 5.25 }]).average, 4.6);
@@ -93,7 +93,7 @@ test("63-D1 topics: an investment with its fields; lifestyle and health plan as 
   const h = home(), inv = (values) => callsOf(pub({ type: "record.logged", owner: "cfo", topic: "investments", item: "investment", values, note: "" }));
   const r = await send(h, "bought 10 units of Fund Aurora for 5000", [inv({ what: "Fund Aurora", action: "bought", units: "10", amount: "5000" }), say("OK")], { channel: "money" }); assert.match(r.reply, /^Saved: investments: Fund Aurora, bought, units 10, amount 5000, DOP$/); assert.match(fs.readFileSync(path.join(h, "workspaces/cfo/state/investments.md"), "utf8"), /\| Fund Aurora \| bought \| 10 \| 5000 \| DOP \|/);
   assert.match((await send(h, "bought Fund Aurora", [inv({ what: "Fund Aurora", action: "bought" }), say("How much?")], { channel: "money" })).reply, /still need the amount/);
-  const f = await send(h, "the gate squeaks", [callsOf(pub({ type: "record.logged", owner: "clo", topic: "lifestyle", item: "garden gate", note: "squeaks" })), say("OK")]); assert.match(f.reply, /^Saved: lifestyle: garden gate, squeaks$/); assert.match((await send(h, "knee hurts", [callsOf(pub({ type: "record.logged", owner: "cho", topic: "health plan", item: "knee", values: { note: "hurts" } })), say("OK")])).reply, /^I am sorry, that is no fun\.\nSaved: health: knee, hurts$/);
+  const f = await send(h, "the gate squeaks", [callsOf(pub({ type: "record.logged", owner: "clo", topic: "lifestyle", item: "garden gate", note: "squeaks" })), say("OK")]); assert.match(f.reply, /^Saved: lifestyle: garden gate, squeaks$/); assert.match((await send(h, "knee hurts", [callsOf(pub({ type: "record.logged", owner: "cho", topic: "health plan", item: "knee", feels: "pain", values: { note: "hurts" } })), say("OK")])).reply, /^I am sorry, that is no fun\.\nSaved: health: knee, hurts$/);
 });
 test("63-D2 'Watched Arrow', then 'season 1, episode 3': code adds the show; another show is not mixed in", async () => {
   const tv = (values) => callsOf(pub({ type: "record.logged", owner: "clo", topic: "tv shows", item: "episode", values, note: "" })), h = home(), O = { channel: "life" };
@@ -123,7 +123,7 @@ test("63-X2 the last time is the newest one of all lines, old and new; a clock t
   const s = await send(h, "sorry, weight 79.2", [w(79.2), say("Down 1 kg. A ride at 5.55 today.")]); assert.equal(s.error, null); assert.match(s.reply, /Saved: body measurements: weight 79\.2 kg$/);
 });
 test("63-X3 a budget is found by any form of its name, and when none fits the names are shown", async () => {
-  const h = home(); await send(h, "b", [callsOf(pub({ type: "budget.set", item: "weekly grocery budget", amount: 150, period: "week" }), pub({ type: "budget.set", item: "eating out", amount: 4000, period: "month" })), say("OK")]);
+  const h = home(); await send(h, "groceries 150 a week, eating out 4000 a month", [callsOf(pub({ type: "budget.set", item: "weekly grocery budget", amount: 150, period: "week", period_words: "a week" }), pub({ type: "budget.set", item: "eating out", amount: 4000, period: "month", period_words: "a month" })), say("OK")]);
   for (const [item, n] of [["groceries", 1], ["weekly groceries", 1], ["my grocery budget", 1], ["Eating-out", 1], ["horses", 0]]) { const r = await send(h, "how is it?", [callsOf(read({ view: "budget", item })), say("OK")]), o = JSON.parse(r.models[1].input.find((x) => x.type === "function_call_output").output); assert.equal(o.budgets.length, n, item); assert.equal(o.items.length, 2); }
 });
 test("63-X4 the last time shows its line, so a run of another distance is not called faster", async () => {
@@ -131,20 +131,20 @@ test("63-X4 the last time shows its line, so a run of another distance is not ca
   const o = JSON.parse(r.models[1].input.find((x) => x.type === "function_call_output").output); assert.match(o.last_time.line, /25 min \| 4 km/); assert.equal(o.last_time.duration.difference, undefined);
 });
 test("63-X5 '3 hours' fills the one open length in minutes, also when the agent leaves it out", async () => {
-  const h = home(); await send(h, "Start a log for my migraines: start time, how long, pain", [callsOf(pub({ type: "topic.created", name: "migraines", owner: "cho", fields: [{ name: "start time", type: "text" }, { name: "how long", type: "number", unit: "min", required: true }, { name: "pain", type: "integer", min: 1, max: 10 }] })), say("OK")]);
+  const h = home(); await send(h, "Start a log for my migraines: start time, how long, pain", [callsOf(pub({ type: "topic.created", asked: true, name: "migraines", owner: "cho", fields: [{ name: "start time", type: "text" }, { name: "how long", type: "number", unit: "min", required: true }, { name: "pain", type: "integer", min: 1, max: 10 }] })), say("OK")]);
   const r = await send(h, "Had one at 2 pm, 3 hours, pain 6", [callsOf(pub({ type: "record.logged", owner: "cho", topic: "migraines", item: "migraine", values: { "start time": "2 pm", pain: "6" }, note: "" })), say("How many minutes?")]); assert.match(r.reply, /Saved: migraines: 2 pm, how long 3 h, pain 6/);
   const s = await send(h, "Had one at 5 pm, 2 hours, pain 4", [callsOf(pub({ type: "record.logged", owner: "cho", topic: "migraines", item: "migraine", values: { "start time": "5 pm", "how long": "2", pain: "4" }, note: "" })), say("OK")]); assert.match(s.reply, /how long 2 h/);
-  await send(h, "Track my naps: length, date", [callsOf(pub({ type: "topic.created", name: "naps", owner: "cho", fields: [{ name: "duration minutes", type: "number", required: true }, { name: "date", type: "date" }] })), say("OK")]); await send(h, "nap of 2 hours", [callsOf(pub({ type: "record.logged", owner: "cho", topic: "naps", item: "nap", values: { date: ast() }, note: "" })), say("OK")]); assert.match(fs.readFileSync(path.join(h, "workspaces/cho/state/naps.md"), "utf8"), new RegExp("\\n" + ast() + " \\| 2 h \\|"), "the date first, 2 hours as he said");
+  await send(h, "Track my naps: length, date", [callsOf(pub({ type: "topic.created", asked: true, name: "naps", owner: "cho", fields: [{ name: "duration minutes", type: "number", required: true }, { name: "date", type: "date" }] })), say("OK")]); await send(h, "nap of 2 hours", [callsOf(pub({ type: "record.logged", owner: "cho", topic: "naps", item: "nap", values: { date: ast() }, note: "" })), say("OK")]); assert.match(fs.readFileSync(path.join(h, "workspaces/cho/state/naps.md"), "utf8"), new RegExp("\\n" + ast() + " \\| 2 h \\|"), "the date first, 2 hours as he said");
 });
 test("63-X6 the list of fields says when a required one is not needed: a finished season needs no episode", async () => {
   const h = home(), r = await send(h, "finished season 2 of Dune", [callsOf(read({ view: "topics", agent: "clo" })), say("OK")]), o = JSON.parse(r.models[1].input.find((x) => x.type === "function_call_output").output), f = o.topics.find((t) => t.topic === "tv shows").fields;
   assert.equal(f.find((x) => x.name === "episode").not_needed_when, "planned, finished, dropped"); assert.equal(f.find((x) => x.name === "show").not_needed_when, undefined);
 });
 test("63-X7 a new list is made only when he asks for one (or says yes to it), never to note something the system cannot do", async () => {
-  const top = callsOf(pub({ type: "topic.created", name: "transfers", owner: "cfo", fields: [{ name: "amount", type: "number", required: true }, { name: "to", type: "text" }] })), h = home(), O = { channel: "money" }, made = () => fs.existsSync(path.join(h, "workspaces/cfo/state/transfers.md"));
-  const a = await send(h, "Transfer 5000 to my savings account", [top, say("I cannot move money. Do you want a list of transfers?")], O); assert.equal(made(), false); assert.equal(a.reply, "I cannot move money. Do you want a list of transfers?");
-  await send(h, "yes please", [top, say("OK")], O); assert.equal(made(), true);
-  for (const [i, t] of ["Track my plants: plant, what I did", "I want to keep a diary of my dreams", "start a log for my migraines", "make me a list of wines", "quiero llevar un registro de mis cafes", "create a new topic for coffee beans"].entries()) assert.match((await send(h, t, [callsOf(pub({ type: "topic.created", name: "topic " + i, owner: "clo", fields: [{ name: "a", type: "text", required: true }, { name: "b", type: "text" }] })), say("OK")])).reply, /^Saved: new topic/, t);
+  const top = (asked) => callsOf(pub({ type: "topic.created", ...(asked ? { asked } : {}), name: "transfers", owner: "cfo", fields: [{ name: "amount", type: "number", required: true }, { name: "to", type: "text" }] })), h = home(), O = { channel: "money" }, made = () => fs.existsSync(path.join(h, "workspaces/cfo/state/transfers.md"));
+  const a = await send(h, "Transfer 5000 to my savings account", [top(), say("I cannot move money. Do you want a list of transfers?")], O); assert.equal(made(), false); assert.equal(a.reply, "I cannot move money. Do you want a list of transfers?");
+  await send(h, "yes please", [top(true), say("OK")], O); assert.equal(made(), true);
+  for (const [i, t] of ["Track my plants: plant, what I did", "I want to keep a diary of my dreams", "start a log for my migraines", "make me a list of wines", "quiero llevar un registro de mis cafes", "create a new topic for coffee beans"].entries()) assert.match((await send(h, t, [callsOf(pub({ type: "topic.created", asked: true, name: "topic " + i, owner: "clo", fields: [{ name: "a", type: "text", required: true }, { name: "b", type: "text" }] })), say("OK")])).reply, /^Saved: new topic/, t);
 });
 test("63-X8 'Nov 3 to 80.1 kg' is a date and a weight, not two days; a range of days stays one", () => {
   const a = allowed([{ values: [{ date: "2026-11-03", value: 82.4 }, { date: "2026-12-27", value: 80.1 }, { date: "2026-12-24", value: 12 }], change: -2.3, count: 4 }], [], Date.parse("2026-12-30T17:00:00-04:00"));

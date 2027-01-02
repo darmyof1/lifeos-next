@@ -9,7 +9,7 @@ import { fakeSlack, CEO } from "./fakeslack.mjs";
 
 const SERVICE = new URL("../service.mjs", import.meta.url).pathname;
 const usage = { input_tokens: 1000, output_tokens: 100 };
-export const textOf = (body) => [...body.input].reverse().find((x) => x.role === "user").content.split("\n").slice(2).join("\n");
+export const textOf = (body) => [...body.input].reverse().find((x) => x.role === "user").content.split("\n").slice(2).join("\n").split("\n(The program: ")[0];   // his words, without the note about his last messages
 // The fake model: "bought <item> <amount>" is published as a purchase, then it answers OK. "slow" waits, "boom" fails, "which?" asks back.
 export async function fakeModel() {
   const m = { calls: [], delay: 0 };

@@ -93,11 +93,11 @@ test("B9 the COO may make a topic for an owner on the CEO's words; a crash betwe
 });
 
 // Budget period: the line says per week, per month or per year as the CEO said.
-test("B10 a budget carries its period: week by default, month or year when said", async () => {
+test("B10 a budget carries its period: week, month or year; without one it is refused", async () => {
   const t = setup();
   const m = await t.bus.publish("cfo", { type: "budget.set", item: "coffee budget", amount: 800, currency: "DOP", period: "month", request_id: "x1" }); assert.equal(m.ok, true, JSON.stringify(m));
   const y = await t.bus.publish("cfo", { type: "budget.set", item: "travel budget", amount: 60000, currency: "USD", period: "year", request_id: "x2" }); assert.equal(y.ok, true);
-  const w = await t.bus.publish("coo", { type: "budget.set", item: "snack budget", amount: 90, request_id: "x3" }); assert.equal(w.ok, true);
+  const w = await t.bus.publish("coo", { type: "budget.set", item: "snack budget", amount: 90, period: "week", request_id: "x3" }); assert.equal(w.ok, true); assert.match((await t.bus.publish("coo", { type: "budget.set", item: "tea budget", amount: 90, request_id: "x5" })).error, /period is missing/);
   const b = t.read("cfo", "budget.md");
   assert.match(lines(b, "coffee budget")[0], /DOP 800 per month/); assert.match(lines(b, "travel budget")[0], /USD 60000 per year/); assert.match(lines(b, "snack budget")[0], /DOP 90 per week/);
   assert.equal((await t.bus.publish("cfo", { type: "budget.set", item: "x budget", amount: 5, period: "fortnight", request_id: "x4" })).ok, false);

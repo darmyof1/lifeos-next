@@ -1,13 +1,11 @@
 // What the PROGRAM does itself, with no model in between (handover 59, the fixes after the CEO's Slack test): the delete question and its answers,
-// "change 900 to 950", and the cleaning of the model's own text. Whether something gets deleted is decided here and in the bus, never by the model.
+// his answers about a currency or a unit, and the cleaning of the model's own text. Whether something gets deleted is decided here and in the bus, never by the model.
 import { readJournal, currentEntries } from "../bus/src/calendar.js";
 import { whenOf } from "../bus/src/say.js";
 import { unitsNamed, dimOf } from "../bus/src/units.js";
 import { currencyAnswer, PLAIN_CURRENCY } from "../bus/src/currency.js";
-import { undoOrPutBack, correction, amountIn, pickOf, onlyKinds, KINDS_ANSWER } from "./back.mjs";
-import { reminder, whoIs, CANNOT_REMIND, NOT_SAVED, SAVE_IT } from "./mind.mjs";
+import { amountIn, pickOf } from "./back.mjs";
 import { ASKS_PAST, approvalIn, namedEntries, titleOf } from "../bus/src/ceo.js";
-import { understands } from "../bus/src/meaning.js";
 
 export const waitingDeletes = (root) => { const rows = readJournal(root); return currentEntries(rows).filter((e) => rows.some((r) => r.event === e.event && r.status === "delete-pending-approval")); };
 const question = (e, yes) => `Delete ${titleOf(e.name)}, ${whenOf(e)}? ${yes ? "Reply yes" : "Say it with its name to confirm"}`;
@@ -17,9 +15,6 @@ const CHANGE_YES = /^\s*(yes|yeah|yep)(\s*,?\s*(please|do it|go ahead|(please\s+
 const PLAIN_NO = /^\s*(no|nope|no thanks|no, thanks|don'?t)\s*[.!]*\s*$/i;
 const NOTHING_WAITING = "Nothing is waiting for a yes.";
 const ONLY_APPROVE = /^(?:(?:yes|ok|okay|sure|please|i|and)\b[\s,:!-]*)*approve\s+[\w-]+[\s.!]*$/i;
-const CHANGE = /^\s*(?:please\s+)?(?:change|correct|update|fix)\s+(?:the\s+)?(?:(?:amount|price)\s+)?(?:from\s+)?(?:(?:rd|us)?\$\s*)?(\d[\d,]*(?:\.\d+)?)\s*(?:dop|usd|pesos)?\s+(?:to|->|→)\s+(?:(?:rd|us)?\$\s*)?(\d[\d,]*(?:\.\d+)?)\s*(?:dop|usd|pesos)?(?:\s+please)?[\s.!]*$/i;
-const RECENT_DAYS = 30;
-const day = (ts) => new Date(ts - 4 * 3600000).toISOString().slice(0, 10);
 
 // Deletes of many entries (handover 64, part 5): one list, the coming ones first, and "approve all" for exactly this list, only as his next message.
 const LIST_FROM = 2, APPROVE_ALL = /^\s*(?:(?:yes|ok|okay|sure|please|i)\b[\s,:!-]*)*approve\s+(?:them\s+)?all(?:\s+of\s+(?:them|these|this(?:\s+list)?))?(?:\s+please)?\s*[.!]*\s*$/i;
@@ -28,32 +23,23 @@ const CAL = /\b(appointments?|entries|entry|events?|meetings?|calendar)\b/i;
 export const listText = (l) => `Delete all of these ${l.length}?\n${l.map((e) => `- ${titleOf(e.name)}, ${whenOf(e)}`).join("\n")}\nTo delete all of this list, reply "approve all" as your next message. For only some of them, write their names.`;
 const atNow = (ms) => new Date(ms - 4 * 3600000).toISOString().slice(0, 16).replace("T", " "), order = (now) => (a, b) => (a.end < now) - (b.end < now) || (a.start < b.start ? -1 : 1);
 // Returns null (the model takes the message), { reply, says, ask } (done, no model) or { says, note, ids } (partly done; the model does the rest).
-export async function beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending, recent = [], now = Date.now() }) {
+export async function beforeModel({ bus, root, scope, sessionKey, messageId, text, marker, lastAnswer, pending, now = Date.now() }) {
   const says = [];
   const publish = async (params, extra = {}) => { const { say, ...r } = await bus.publish("coo", params, { sessionKey, ceoMessage: text, ceoWords: [text], ...extra }); if (say) says.push(say); return r; };
   const done = (more = []) => { const y = offerYes({ says, own: "", root, other: false }); return { reply: [...y.says.map((s) => s.text), ...more].join("\n"), says: y.says, ask: y.ask }; };
   const rows = readJournal(root), current = currentEntries(rows), goneText = (r) => `Deleted: ${titleOf(r.name)}, ${whenOf(r)}`;
   const sendOne = async (params, extra) => { const { say } = await bus.publish("coo", params, { sessionKey, ceoMessage: text, ceoWords: [text], ...extra }); return say ?? null; }, finished = (r) => ({ reply: r.reply ?? [...new Set(r.says.map((s) => s.text))].join("\n"), says: r.says ?? [], ask: r.ask ?? null, drop: !!r.says });
-  const U = understands();   // false only in a test run without the rules that read his words (handover 75)
-  if (U && onlyKinds(text)) return { reply: KINDS_ANSWER, says: [], ask: null };
-  if (U) { const un = await undoOrPutBack({ bus, root, text, recent, marker, send: sendOne }); if (un) return finished(un); }
-  if (U) { const fix = await correction({ bus, root, text, recent, now, send: sendOne, messageId, lastAnswer }); if (fix) return { ...finished(fix), fixed: true }; }
-  const open = U ? reminder(text) : null; if (open) { const s = await sendOne({ type: "record.logged", owner: "cos", item: open }); if (s) { const l = finished({ says: [s] }); return s.saved ? { ...l, reply: `${CANNOT_REMIND}\n${l.reply}` } : l; } }
   if (marker?.kind === "currency" && marker.scope === scope) {   // "850 pesos or US dollars?": his answer, or another amount, as his very next message
     const fixed = marker.list.length === 1 ? amountIn(text) : null, c = fixed ? fixed.currency : currencyAnswer(text), list = fixed ? [{ ...marker.list[0], params: { ...marker.list[0].params, amount: fixed.amount }, options: marker.list[0].options }] : marker.list;
     if (c) { const l = []; for (const x of list) { const s = await sendOne(x.params, { ceoMessage: marker.words, ceoWords: [marker.words, text], currency: c }); if (s) l.push(s); } return { ...finished({ says: l }), fixed: true }; }
     if (fixed) return { reply: `${fixed.amount} ${list[0].options.map((x) => PLAIN_CURRENCY[x] ?? x).join(" or ")}?`, says: [], ask: { kind: "currency", list, words: marker.words } };
   }
-  if (U && marker?.kind === "who" && marker.scope === scope) {   // "Who is Luna?": his answer, as his very next message (handover 70)
-    const k = whoIs(text), s = k === "me" ? await sendOne(marker.params, { ceoMessage: marker.words, ceoWords: [marker.words, text], who: true }) : k ? await sendOne(bus.theirs({ ...marker.who, kind: k }), { confirmed: true }) : null; if (s) return finished({ says: [s] });
-  }
-  if (U && String(lastAnswer ?? "").includes(NOT_SAVED) && SAVE_IT.test(text)) return null;   // the model saves what he chose
   if (marker?.kind === "unit" && marker.scope === scope && text.trim().split(/\s+/).length <= 9) {   // "176 pounds or kg?": his answer, as his very next message (handover 66)
     const units = {}; for (const a of marker.asks) { const n = unitsNamed(text, dimOf(a.options[0])).filter((u) => a.options.includes(u)); if (n.length === 1) units[a.field] = n[0]; }
     if (marker.asks.every((a) => units[a.field])) { const l = [], s = await sendOne(marker.params, { ceoMessage: marker.words, ceoWords: [marker.words, text], units }); if (s) l.push(s); if (s?.saved) for (const a of marker.asks) if (a.remember) { const k = await sendOne({ type: "setting.changed", item: a.kind, unit: units[a.field] }, { confirmed: true }); if (k) l.push(k); } return finished({ says: l }); }
   }
-  if (marker?.kind === "pick" && marker.scope === scope && (U || marker.act === "delete")) {   // one of the few he was just shown
-    const hit = pickOf(text, marker.ids, { bus, root }, new Date(now - 4 * 3600000).toISOString().slice(0, 10)); if (hit) { const l = []; for (const o of hit) { const s = await sendOne(marker.act === "delete" ? { type: "calendar.requested", delete_of: o.id, ceo_words: text.slice(0, 300) } : { type: "record.takenback", status: marker.act, follows: o.id }, marker.act === "delete" ? { yes: o.id } : { confirmed: true }); if (s) l.push(s); } return finished({ says: l }); }
+  if (marker?.kind === "pick" && marker.scope === scope) {   // one of the few he was just shown
+    const hit = pickOf(text, marker.ids, { bus, root }, new Date(now - 4 * 3600000).toISOString().slice(0, 10)); if (hit) { const l = []; for (const o of hit) { const s = await sendOne({ type: "calendar.requested", delete_of: o.id, ceo_words: text.slice(0, 300) }, { yes: o.id }); if (s) l.push(s); } return finished({ says: l }); }
   }
 
   // "approve all": exactly the list he was just shown
@@ -113,19 +99,6 @@ export async function beforeModel({ bus, root, scope, sessionKey, messageId, tex
     return { reply: [head, ...dels.map((e) => question(e, false)), ...(change ? [`${change.text} Say it with its name to confirm`] : [])].join("\n"), says: [], ask: { kind: "delete", id: dels[0].event, alone: false } };
   }
 
-  // "change 900 to 950" (fix 7): one recent purchase with that amount is corrected; more than one is asked
-  const m = U ? CHANGE.exec(text) : null;
-  if (m) {
-    const [from, to] = [m[1], m[2]].map((x) => Number(x.replace(/,/g, "")));
-    const all = bus.store.search({ type: "purchase.recorded", includeTests: true, limit: 500 }).filter((e) => e.state === "done").sort((a, b) => a.seq - b.seq);
-    const amount = new Map(); for (const e of all) { if (e.status === "paid") amount.set(e.id, e.fields.amount); else if (e.status === "corrected" && amount.has(e.follows)) amount.set(e.follows, e.fields.amount); }
-    const fit = all.filter((e) => e.status === "paid" && amount.get(e.id) === from && Date.now() - e.ts < RECENT_DAYS * 86400000);
-    if (fit.length > 1) return { reply: `Which one should I change to ${to}: ${fit.map((e) => `${e.item}, ${from} ${e.fields.currency} (${day(e.ts)} ${new Date(e.ts - 4 * 3600000).toISOString().slice(11, 16)})`).join(" or ")}?`, says: [], ask: null };
-    if (fit.length === 1) {
-      const r = await publish({ type: "purchase.recorded", item: fit[0].item, status: "corrected", amount: to, currency: fit[0].fields.currency, follows: fit[0].id });
-      return done(r.reaction?.proposal ? [r.reaction.proposal] : []);
-    }
-  }
   return null;
 }
 
@@ -137,10 +110,10 @@ const REPEATS = /\b(i(['’]ve| have)? (also )?(saved|recorded|logged|added|note
 // what only restates a Saved line: the time of a calendar entry just saved, the fields of a topic just made. A clash or a proposal is news and stays.
 const RESTATES = [[/^(Already saved|Saved): calendar:/, /\b\d{1,2}(:\d\d)?\s*[ap]\.?m\b|\b\d{1,2}:\d\d\b|\bappointment\b|\bon (your|the) calendar\b|^\W*(one|1) hour\W*$/i], [/^Saved: new topic/, /./]];   // the line of a new topic says it all
 const NEWS = /\b(overlaps?|clash(es)?|conflicts?|proposal|propose|heads[- ]up)\b/i;
-export function cleanOwn(text, says, message, file = false) {
+export function cleanOwn(text, says, asks = false, file = false) {
   const lines = String(text ?? "").split("\n").filter((l) => !OWN_LINES.test(l));
   const block = lines.filter((l) => LABEL.test(l)).length >= 3;
-  const changeAsked = says.some((s) => s.confirm || s.which), deleting = says.some((s) => s.del), saved = says.some((s) => s.saved) && !String(message ?? "").trim().endsWith("?");
+  const changeAsked = says.some((s) => s.confirm || s.which), deleting = says.some((s) => s.del), saved = says.some((s) => s.saved) && !asks;
   let approval = false;
   const own = lines.map((line) => {
     if (block && LABEL.test(line)) { approval = true; return ""; }
@@ -159,8 +132,7 @@ export function cleanOwn(text, says, message, file = false) {
   return { own, approval };
 }
 // The model wrote an approval text and nothing is stored: the program stores the request itself, or says that nothing was requested.
-export async function requestInstead({ bus, root, sessionKey, message, modelText, ceoWords, back = false, sure = false }) {
-  if (understands() && !namedEntries(message, currentEntries(readJournal(root))).length) { const { say } = await bus.publish("coo", { type: "record.takenback", ...(back ? { status: "put back" } : {}) }, { sessionKey, ceoMessage: message, ceoWords }); if (say && !/^Nothing was/.test(say.text) && (!sure || say.saved)) return say; }   if (sure) return null;   // it is about a record, not about the calendar
+export async function requestInstead({ bus, root, sessionKey, message, modelText, ceoWords }) {
   const current = currentEntries(readJournal(root)), byId = current.filter((e) => new RegExp(`(?<![\\w-])${e.event}(?![\\w-])`).test(modelText));
   const fit = byId.length === 1 && namedEntries(message, current).every((e) => e.event === byId[0].event) ? byId : namedEntries(message, current);
   const many_ = fit.length > 1 && fit.length < 6;
@@ -171,7 +143,6 @@ export async function requestInstead({ bus, root, sessionKey, message, modelText
 export function offerYes({ says, own, root, other, message = "" }) {
   const asks = says.filter((s) => s.ask || s.confirm);
   const cur_ = says.filter((s) => s.currency); if (cur_.length && !asks.length) return { says, ask: { kind: "currency", list: cur_.map((s) => ({ params: s.params, options: s.currency.options })), words: message } };
-  const who_ = says.find((s) => s.who); if (who_ && !asks.length) return { says, ask: { kind: "who", who: who_.who, params: who_.params, words: message } };
   const u_ = says.find((s) => s.unit); if (u_ && !asks.length) return { says, ask: { kind: "unit", asks: u_.unit, params: u_.params, words: message } };
   const shown_ = says.find((s) => s.pick || s.takeall); if (shown_ && !asks.length) return { says, ask: shown_.pick ? { kind: "pick", ...shown_.pick } : { kind: "takeall", ...shown_.takeall } };
   if (!asks.length) return { says, ask: null };

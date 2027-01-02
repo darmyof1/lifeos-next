@@ -69,7 +69,7 @@ test("a crash after the event is stored but before its lines are planned is comp
 test("budget.set appends a new line and never edits the old one", async () => {
   const t = setup();
   const before = t.read("cfo", "budget.md");
-  const r = await t.bus.publish("coo", { type: "budget.set", request_id: "r5", item: "weekly grocery budget", amount: 130, currency: "DOP", reason: "meal plan" });
+  const r = await t.bus.publish("coo", { type: "budget.set", request_id: "r5", item: "weekly grocery budget", amount: 130, currency: "DOP", period: "week", reason: "meal plan" });
   assert.equal(r.state, "done");
   const after = t.read("cfo", "budget.md");
   assert.ok(after.startsWith(before)); assert.equal(after.split("\n").length, before.split("\n").length + 1);

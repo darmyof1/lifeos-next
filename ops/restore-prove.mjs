@@ -24,7 +24,8 @@ try {
   // one invented record, saved and taken back by the program itself
   const say = (id, text) => handle({ home: data, channel: "life", session: "restore-test", messageId: `restore-test-${process.pid}-${id}`, text, alertCommand: null });
   next.push({ output: [{ type: "function_call", call_id: "c1", name: "bus_publish", arguments: JSON.stringify({ type: "purchase.recorded", item: "invented restore lamp", status: "paid", amount: 123, currency: "DOP", owner: "clo" }) }] });
-  const a = await say(1, "paid 123 for an invented restore lamp"); line("the program runs and saves one invented record", /^Saved: invented restore lamp, 123 DOP/m.test(a.reply ?? "")); s = open(); const mid = view(s); s.store.close(); line("the total counts it", mid.total !== before.total);
+  const a = await say(1, "paid 123 for an invented restore lamp"); line("the program runs and saves one invented record", /^Saved: invented restore lamp, 123 DOP/m.test(a.reply ?? "")); s = open(); const mid = view(s), lamp = s.store.search({ item: "invented restore lamp", type: "purchase.recorded", includeTests: true, limit: 1 })[0]?.id; s.store.close(); line("the total counts it", mid.total !== before.total);
+  next.push({ output: [{ type: "function_call", call_id: "c2", name: "bus_publish", arguments: JSON.stringify({ type: "record.takenback", follows: lamp }) }] });
   const b = await say(2, "undo that"); line("it is taken back", /^Taken back: invented restore lamp/m.test(b.reply ?? "")); s = open(); const after = view(s), c = compareLog(s.store, logOf(data));
   const same = (x, y) => { const X = JSON.parse(x) ?? {}, Y = JSON.parse(y) ?? {}; return [...new Set([...Object.keys(X), ...Object.keys(Y)])].every((k) => (X[k] ?? 0) === (Y[k] ?? 0)); };
   line("the total is as before", same(after.total, before.total)); line("log and store are the same", c.ok, `${c.log_events} events in the log, ${c.database_events} in the store`);

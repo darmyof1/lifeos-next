@@ -1,0 +1,6 @@
+// size.mjs [folder of the repo] : how big is the program (app/ and bus/src/): lines, characters, patterns, and the words the model reads as instructions and as tool texts
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath, pathToFileURL } from "node:url";
+const R = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "..")), files = ["app", "bus/src"].flatMap((d) => fs.readdirSync(path.join(R, d)).filter((f) => /\.m?js$/.test(f)).map((f) => fs.readFileSync(path.join(R, d, f), "utf8")));
+const patterns = (s) => (s.match(/(?<![\w)\]])\/(?![/*])(?:\\.|\[(?:\\.|[^\]\n])*\]|[^/\n\\])+\/[gimsuy]*(?=\s*[.,;)\]:?&|]|\s*$)/gm) ?? []).length + s.split("new RegExp(").length - 1, words = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length, sum = (f) => files.reduce((n, s) => n + f(s), 0);
+const a = await import(pathToFileURL(path.join(R, "app/agent.mjs"))), texts = (v) => (Array.isArray(v) ? v.map(texts).join(" ") : v && typeof v === "object" ? Object.entries(v).map(([k, x]) => (k === "description" ? x : texts(x))).join(" ") : "");
+console.log(JSON.stringify({ lines: sum((s) => s.split("\n").length - 1), characters: sum((s) => s.length), patterns: sum(patterns), words_of_instructions: words(a.instructions()), words_of_tool_texts: words(texts(a.toolDefs())) }));

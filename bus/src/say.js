@@ -42,17 +42,16 @@ function lineFor(params, r, ev) {
   if (params.type === "alert.raised" || params.type === "ceo.asked" || params.type === "question.asked") return null;
   if (r.confirm) return { saved: false, key, confirm: r.confirm, text: `${r.confirm.text} Reply yes` };
   if (params.type === "record.takenback") {   // handover 65: his own words for it, never a code
-    if (r.pick) return { saved: false, key: "take", del: true, which: true, pick: { ids: r.pick.map((x) => x.id), act: params.status === "put back" ? "put back" : "taken back" }, text: `Which one should I ${params.status === "put back" ? "put" : "take"} back: ${r.pick.map((x) => x.text).join(" or ")}?` };
     if (r.takeall) return { saved: false, key: "take", del: true, which: true, takeall: { ids: r.takeall.map((x) => x.id), act: params.status === "put back" ? "put back" : "taken back" }, text: `${params.status === "put back" ? "Put" : "Take"} back all of these ${r.takeall.length}?\n${r.takeall.map((x) => "- " + x.text).join("\n")}\nFor all of this list, reply "approve all" as your next message. For only one of them, write its name and day.` };
     if (r.already) return { saved: false, key: "take", same: true, del: true, text: `${r.already} is already ${params.status === "put back" ? "there" : "taken back"}. Nothing was changed.` };
     if (r.covered) return null; if (!r.ok) return { saved: false, key: "take", del: true, text: r.unfinished ? `Not taken back yet: it could not be written completely. I finish it by myself` : `Nothing was ${params.status === "put back" ? "put" : "taken"} back: ${hisWords(r.error, params, r)}` };
     return ev ? { saved: true, key: "take|" + ev.follows, del: true, text: `${ev.status === "put back" ? "Put back" : "Taken back"}: ${ev.fields.what}` } : null;
   }
   if (r.ask_currency) return { saved: false, key: `${key}|${params.item}`, which: true, currency: r.ask_currency, text: `${r.ask_currency.amount} ${r.ask_currency.options.map((c) => PLAIN_CURRENCY[c] ?? c).join(" or ")}?` };   // the CEO, 2026-12-31
-  if (r.ask_who) return { saved: false, key, which: true, who: r.ask_who, text: `Who is ${r.ask_who.name}: a pet or a person?` };   // handover 70
   if (ev?.type === "record.logged" && ev.fields.owner === "cos" && ev.status === "done" && r.ok) return { saved: true, key, text: `Done: ${ev.item}` };
   if (r.ask_unit) return { saved: false, key, which: true, unit: r.ask_unit, text: r.ask_unit.map((a) => `${a.value} ${PLAIN_UNIT[a.options[0]]} or ${PLAIN_UNIT[a.options[1]]}?`).join(" And ") };   // handover 66
   if (params.type === "setting.changed") return r.ok && ev ? { saved: true, key, text: `Remembered: ${ev.item} in ${PLAIN_UNIT[ev.fields.unit]} when you name no unit` } : null;
+  if (r.ask_period) return { saved: false, key, which: true, period: true, text: r.ask_period };   // handover 76
   if (r.ask_which) return { saved: false, key, which: true, text: r.ask_which };
   const later = `Not saved yet: ${what}: it could not be written completely. I finish it by myself: do not send it again`;
   if (r.covered) return null;   // told in the chief's own words, or held by another line

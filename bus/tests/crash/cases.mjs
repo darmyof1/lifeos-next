@@ -19,6 +19,7 @@ export const SAVES = {
   record: { params: () => ({ type: "record.logged", owner: "clo", item: "Rocky", note: "got a bath, 47 minutes" }), mark: "47 minutes", files: [["clo", "lifestyle.md", 1]] },
   correction: { params: () => buy({ status: "corrected", amount: 957 }), mark: "957", files: [["cho", "health-plan.md", 1], ["cfo", "budget.md", 1]] },
   calendar: { params: () => ({ type: "calendar.requested", title: "Dentist", start: "2027-01-05 15:00" }), mark: "Dentist", files: [["cos", "calendar-journal.md", 1]] },
+  replaces: { params: (st) => buy({ item: "whey", amount: 957, replaces: st.search({ type: "purchase.recorded", limit: 9, withTakenBack: true }).find((e) => e.item === "creatine").id }), ctx: () => ({ ceoMessage: "not the creatine, it was whey for 957" }), mark: "957", files: [["cho", "health-plan.md", 1], ["cfo", "budget.md", 1]], after: (st) => st.gone().size === 1 || "the old record still counts" },
   takenback: { params: (st) => ({ type: "record.takenback", item: "creatine", follows: st.search({ type: "purchase.recorded", limit: 1, withTakenBack: true })[0].id }), ctx: () => ({ ceoMessage: "remove the creatine purchase" }), mark: "taken back", files: [["cho", "health-plan.md", 1], ["cfo", "budget.md", 1]] },
   setting: { params: () => ({ type: "setting.changed", item: "body weight", unit: "lb" }), ctx: () => ({ ceoMessage: "pounds", confirmed: true }), mark: "body weight", files: [["coo", "settings.md", 1]] },
   delete: { params: (st) => ({ type: "calendar.requested", delete_of: entryOf(st), ceo_words: "delete the haircut", order: true }), ctx: () => ({ ceoMessage: "delete the haircut" }), mark: "| deleted |", files: [["cos", "calendar-journal.md", 1]] },
@@ -57,7 +58,7 @@ export async function killOnce(seed, name, step, part) {
   if (store.unfinished().length) why.push("something is still unfinished"); if (none && store.search({ limit: 1 })[0].seq !== 2) why.push("an event without its lines");
   // the message is done again, as the service does after a stop: exactly once in the end, and he is told so
   store.close(); ({ store, bus } = open(dir, { alert: async (t) => alerts.push(t) }));
-  if (name !== "delete" || none) { const again = await bus.publish("coo", S.params(store), { sessionKey: "agent:coo:explicit:x", redo: { before: store.search({ limit: 1 })[0].seq, used: new Set() }, ...(S.ctx?.(store) ?? {}) }); if (!again.say?.saved) why.push("done again: not saved: " + JSON.stringify(again)); }
+  if (name !== "delete" || none) { const again = await bus.publish("coo", S.params(store), { sessionKey: "agent:coo:explicit:x", redo: { before: store.search({ limit: 1 })[0].seq, used: new Set() }, ...(S.ctx?.(store) ?? {}) }); if (!again.say?.saved) why.push("done again: not saved: " + JSON.stringify(again)); const all = S.after?.(store) ?? true; if (all !== true) why.push("done again: " + all); }
   if (S.files.some((f) => count(dir, f, S.mark) !== f[2])) why.push("done again: not exactly once"); if (!(await bus.compare()).same) why.push("done again: log and database differ"); same("done again");
   if (alerts.length > 1) why.push("alerted twice"); store.close();
   if (!why.length) fs.rmSync(dir, { recursive: true, force: true });

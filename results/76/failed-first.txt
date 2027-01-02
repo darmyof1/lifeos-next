@@ -1,0 +1,23 @@
+ℹ fail 8
+ℹ pass 8
+✔ 75 a reminder, a number that is not his, a new list, a pain: the model says it in a field
+✔ 75 an older record he does not name, or a guess: he is asked, and his yes does it
+✔ 75 code checks whether it is possible: a wrong ID, another kind, a weekday that does not fit, the past
+✔ 75 replaces: the new record first, then the old one is taken back; he reads one line
+✔ 75 take back and put back with the event ID; many at once are asked; a calendar entry needs his approval as today
+✔ 75 the runner: an empty memory for each conversation, hidden arms, mixed answers, a key apart, and it goes on where it was
+✔ 75 what protects stays on: currency, units, the filter, required fields, a yes
+✔ 76-B3 he takes it back and tells what is true: the old one goes and the new fact is saved, in one line
+✖ 76 a fact and a question in one message: the field asks must be filled, and his answer is not lost; none is no question
+✖ 76 a number of another person keeps the unit he said, also when the model leaves it out
+✖ 76-A nothing of the switch is left, and no message of his is answered before the model for what it means
+✖ 76-B1 a budget without a period of his is not saved: per week or per month? His answer completes it; a budget that is there keeps its period
+✖ 76-B1 an amount for one thing he wants to buy: the tool says so to the model, a planned purchase takes the place of the open item or stands alone
+✖ 76-B2 not paid after all: a correction to the same amount changes nothing, the model is told to take it back, and he reads one line
+✖ 76-B4 an idea of the program, or an answer to his question, does not push out that it cannot remind him
+✖ 76-B4 remind me, and it goes on the calendar: he is told that it cannot remind him
+✖ failing tests:
+
+Seen with the real model before the repair (practice/secret75-s1.jsonl): S053 only taken back, S078 "corrected" to the same amount, S017 his question not answered (answer written, but the field asks was empty), S096 no word that it cannot remind him.
+Kill test, first runs: takenback "done again" was refused; replaces "done again: not saved: replaces names no record". Both stood in the code of arm B.
+Restore test for his Mac: the take back had no follows, "it is taken back: NO".

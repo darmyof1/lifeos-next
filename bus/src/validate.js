@@ -104,8 +104,8 @@ export function validatePublish(from, p) {
       e = need("item") || need("amount");
       if (e) return bad(e + " (budget.set needs item, amount, currency, reason)");
       if (!(Number(p.amount) > 0)) return bad("amount must be a number above 0");
-      if (p.period !== undefined && !["week", "month", "year"].includes(p.period)) return bad("period must be week, month or year");
-      ev.to = "cfo"; ev.status = "set"; ev.fields = { amount: Number(p.amount), currency: String(p.currency || "DOP").toUpperCase().slice(0, 4), period: p.period ?? "week", reason: p.reason ? String(p.reason).slice(0, 200) : "" };
+      if (!["week", "month", "year"].includes(p.period)) return bad("period is missing: week, month or year");
+      ev.to = "cfo"; ev.status = "set"; ev.fields = { amount: Number(p.amount), currency: String(p.currency || "DOP").toUpperCase().slice(0, 4), period: p.period, reason: p.reason ? String(p.reason).slice(0, 200) : "" };
       const o = mayRequest(from, p.type); if (o) return bad(o);
       break;
     }

@@ -83,20 +83,16 @@ test("F4e the answer asked him something else too: nothing is deleted and he is 
 });
 test("F4f 'yes but not now' is not a plain yes", async () => { const { home } = await asked(); await send(home, "yes but not now"); assert.equal(count(home, "deleted"), 0); });
 // 6
-const plants = (req) => pub({ type: "topic.created", owner: "clo", name: "plants", fields: [{ name: "date", type: "date", required: req }, { name: "plant", type: "text", required: req }, { name: "what I did", type: "text", required: req }, { name: "how it looks", type: "text" }] });
+const plants = (req) => pub({ type: "topic.created", owner: "clo", name: "plants", asked: true, fields: [{ name: "date", type: "date", required: req }, { name: "plant", type: "text", required: req }, { name: "what I did", type: "text", required: req }, { name: "how it looks", type: "text" }] });
 test("F6 a new topic needs required fields, says which, never requires the date, and code fills the date", async () => {
   const home = mkHome(); const r = await send(home, "Track my plants: date, plant, what I did, how it looks", [callsOf(plants(false)), callsOf(plants(true)), say("")]);
   assert.equal(r.reply, "Saved: new topic plants with date, plant, what I did, how it looks (required: plant, what I did)");
-  await send(home, "Watered the monstera", [callsOf(pub({ type: "record.logged", owner: "clo", item: "monstera", topic: "plants", values: { date: "2020-01-01", plant: "monstera", "what I did": "watered" } })), say("")]);
+  await send(home, "Watered the monstera", [callsOf(pub({ type: "record.logged", owner: "clo", item: "monstera", topic: "plants", values: { plant: "monstera", "what I did": "watered" } })), say("")]);
   const line = fs.readFileSync(path.join(home, "workspaces", "clo", "state", "plants.md"), "utf8").trim().split("\n").at(-1);
   assert.match(line, new RegExp("^" + new Date(Date.now() - 4 * 3600000).toISOString().slice(0, 10) + " \\| monstera \\| watered"));
 });
 // 7
 const buy = (item, amount) => [callsOf(pub({ type: "purchase.recorded", item, status: "paid", amount, currency: "DOP", owner: "cho" })), say("")];
-test("F7b two purchases with that amount: it asks which", async () => {
-  const home = mkHome(); await send(home, "900 for creatine", buy("creatine", 900)); await send(home, "900 for a scale", buy("scale", 900));
-  const r = await send(home, "change 900 to 950", [500]); assert.match(r.reply, /^Which one.*creatine.*scale.*\?/); assert.equal(events(home).length, 2);
-});
 // 8
 test("F8a a note that only repeats the values is not stored; a note that adds something is", async () => {
   const home = mkHome(); const tv = (note, ep) => callsOf(pub({ type: "record.logged", owner: "clo", item: "Arrow", topic: "tv shows", values: { show: "Arrow", season: "1", episode: ep, status: "watching", notes: note } }));
@@ -138,7 +134,8 @@ test("F5b nothing of the model stands above the delete question about confirming
 // ---- named or confirmed: a change to an existing record happens at once only when his message names the thing
 const fix = (item, amount, o = {}) => [callsOf(pub({ type: "purchase.recorded", item, status: "corrected", amount, currency: "DOP", ...o })), say("")];
 const changes = (home) => events(home).filter((e) => e.type === "purchase.recorded" && e.status !== "paid").length;
-const bought = async () => { const home = mkHome(); await send(home, "900 for creatine", buy("creatine", 900)); return home; };
+const between = (home) => send(home, "what a day", [say("Long.")]);   // what his message just before saved is corrected at once (the CEO, 2026-12-30), so something stands in between
+const bought = async () => { const home = mkHome(); await send(home, "900 for creatine", buy("creatine", 900)); await between(home); return home; };
 const ASK = /^Change creatine, 900 DOP \(\d{4}-\d\d-\d\d \d\d:\d\d\) to 950 DOP\? Reply yes$/;
 const DONE = "Saved: creatine, 950 DOP, corrected (health and budget)";
 const NOTHING = "Nothing is waiting for a yes.";
@@ -146,32 +143,28 @@ test("G1 'the creatine was 950' names it: at once", async () => {
   const home = await bought(); assert.equal((await send(home, "the creatine was 950", fix("creatine", 950))).reply, DONE);
 });
 test("G1b the model picks a record his words do not name: nothing changes, he is asked", async () => {
-  const home = await bought(); await send(home, "900 for a duvet", buy("duvet", 900));
+  const home = await bought(); await send(home, "900 for a duvet", buy("duvet", 900)); await between(home);
   const r = await send(home, "the creatine was 950", fix("duvet", 950)); assert.equal(changes(home), 0, r.reply); assert.match(r.reply, /^Change duvet, 900 DOP .*\? Reply yes$/);
 });
-test("G2 'change 900 to 950' shows the one that fits and waits; yes changes it; a second yes finds nothing", async () => {
-  const home = await bought(); const q = await send(home, "change 900 to 950", [500]); assert.match(q.reply, ASK); assert.equal(changes(home), 0);
+test("G2 'make it 950' shows the one that fits and waits; yes changes it; a second yes finds nothing", async () => {
+  const home = await bought(); const q = await send(home, "make it 950", fix("creatine", 950)); assert.match(q.reply, ASK); assert.equal(changes(home), 0);
   const y = await send(home, "yes", [500]); assert.equal(y.reply, DONE); assert.equal(changes(home), 1);
   assert.equal((await send(home, "yes", [500])).reply, NOTHING); assert.equal(changes(home), 1);
 });
 test("G3 then no: nothing changes, and a later yes finds nothing", async () => {
-  const home = await bought(); await send(home, "change 900 to 950", [500]);
+  const home = await bought(); await send(home, "make it 950", fix("creatine", 950));
   assert.equal((await send(home, "no", [500])).reply, "Nothing was changed."); assert.equal((await send(home, "yes", [500])).reply, NOTHING); assert.equal(changes(home), 0);
 });
 test("G4 something else in between: the yes changes nothing and he is asked again", async () => {
-  const home = await bought(); await send(home, "change 900 to 950", [500]); await send(home, "traffic was bad");
+  const home = await bought(); await send(home, "make it 950", fix("creatine", 950)); await send(home, "traffic was bad");
   const r = await send(home, "yes", [500]); assert.equal(changes(home), 0); assert.match(r.reply, /^Nothing changed yet\.\nChange creatine.*Reply yes$/);
   assert.equal((await send(home, "yes", [500])).reply, DONE);
 });
-test("62-E4 the model proposes the same change again on a message about something else: he is not asked again, and a later yes changes nothing yet", async () => {
-  const home = await bought(); await send(home, "change 900 to 950", [500]); const t = await send(home, "man, traffic was insane today", fix("creatine", 950)); assert.doesNotMatch(t.reply, /Change|Saved/);
-  const r = await send(home, "yes", [500]); assert.equal(changes(home), 0); assert.match(r.reply, /^Nothing changed yet\.\nChange creatine.*Reply yes$/);
-});
 test("G4b another conversation: nothing changes, he is asked there", async () => {
-  const home = await bought(); await send(home, "change 900 to 950", [500]);
+  const home = await bought(); await send(home, "make it 950", fix("creatine", 950));
   const r = await send(home, "yes", [500], { session: "s1:thread" }); assert.equal(changes(home), 0); assert.match(r.reply, /Nothing changed yet/);
 });
-test("G5 'it was 950' right after the purchase asks, and 'return it' asks", async () => {
+test("G5 'it was 950' later asks, and 'return it' asks", async () => {
   const home = await bought(); const r = await send(home, "it was 950", fix("creatine", 950)); assert.match(r.reply, ASK); assert.equal(changes(home), 0);
   const back = await send(home, "return it", [callsOf(pub({ type: "purchase.recorded", item: "creatine", status: "refunded", amount: 900, currency: "DOP" })), say("Done, I refunded it.")]);
   assert.match(back.reply, /^Refund creatine, 900 DOP \(.*\)\? Reply yes$/); assert.equal(changes(home), 0);
@@ -182,7 +175,7 @@ test("G6 an owner change: unnamed asks, named at once", async () => {
   await send(home, "the creatine is lifestyle", move); assert.equal(events(home).filter((e) => e.type === "owner.changed").length, 1);
 });
 test("G7 a calendar move: unnamed asks, yes moves; named at once", async () => {
-  const home = mkHome(); await send(home, "dentist on Jan 5 at 3pm", add("Dentist")); const id = events(home)[0].id;
+  const home = mkHome(); await send(home, "dentist on Jan 5 at 3pm", add("Dentist")); await between(home); const id = events(home)[0].id;
   const move = [callsOf(pub({ type: "calendar.requested", title: "Dentist", domain: "CHO", start: "2027-01-07 15:00", moves: id })), say("")];
   const r = await send(home, "move it to the 7th", move); assert.equal(r.reply, "Move Dentist, 2027-01-05 15:00 to 2027-01-07 15:00? Reply yes"); assert.equal(count(home, "moved"), 0);
   await send(home, "yes", [500]); assert.equal(count(home, "moved"), 1);

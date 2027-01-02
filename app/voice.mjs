@@ -58,7 +58,6 @@ export function onlyKnownNumbers(text, a) {
 }
 
 // ---- after a plain fact: at most one sentence, only when it holds something from his records that he did not just say
-export const isQuestion = (m) => /\?/.test(m ?? "") || /^\s*(?:hey|hi|ok|and|so|please|chief|coach)?[\s,]*(?:what|whats|when|where|who|which|why|how|is|are|do|does|did|can|could|should|would|will|have i|has|tell me|show me|give me|list|remind me)\b/i.test(m ?? "") || /\b(tell me|show me|let me know|what do you think|any ideas?|remind me (?:the|who|what|when|where|which|why|how|of))\b/i.test(m ?? "");
 const DULL = new Set("this that with from have been your yours were what when then than them they just also very more most some into over only will would should could today tomorrow yesterday paid saved recorded record purchase date time note item amount currency event status owner done".split(" "));
 const texts = (v, out = []) => { if (Array.isArray(v)) v.forEach((x) => texts(x, out)); else if (v && typeof v === "object") Object.values(v).forEach((x) => texts(x, out)); else if (v !== null && v !== undefined) out.push(String(v)); return out; };
 const wordsOf = (s) => (String(s).toLowerCase().match(/[\p{L}]{4,}/gu) ?? []).filter((w) => !DULL.has(w));

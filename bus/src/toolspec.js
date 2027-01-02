@@ -1,14 +1,14 @@
 // The three tool definitions (name, description, parameters) in ONE place: the OpenClaw plugin (index.js) and the own program (version C) use the same text.
 const obj = (properties, required = []) => ({ type: "object", properties, required, additionalProperties: false });
-const S = (description) => ({ type: "string", description });
+const S = (description) => ({ type: "string", description }), B = (description) => ({ type: "boolean", description });
 export const TOOL_SPECS = {
   bus_publish: {
 name: "bus_publish",
       description: "Send ONE event to the bus. Code checks it, stores it once, writes the lines or wakes the agent, and says whether it landed. Never say something is recorded unless this returns ok true and state done.",
       parameters: obj({
-        type: S("record.logged, purchase.recorded, budget.set, calendar.requested, question.asked, owner.changed (a purchase belongs to another owner), topic.created (a new tracking topic), topic.field_added (a new optional field for a topic), record.takenback (he takes a record back: set item to his words for it, and follows to the event_id from bus_read search when you have it; status put back brings it back; never for a calendar entry) or ceo.asked (leave a question for the CEO open)"),
+        type: S("record.logged, purchase.recorded, budget.set, calendar.requested, question.asked, owner.changed (a purchase belongs to another owner), topic.created (a new tracking topic), topic.field_added (a new optional field for a topic), record.takenback (he takes a record back: set follows to its event ID; status put back brings back what was taken back; never for a calendar entry) or ceo.asked (leave a question for the CEO open)"),
         request_id: S("one id per CEO message; every event from that message uses the same one"),
-        item: S("the thing: a name such as test-cushion9"), status: S("planned, paid, corrected or refunded (purchases); put back (record.takenback)"), amount: { type: "number" }, currency: S("as he said it; none or $ alone is DOP"), currency_doubt: { type: "boolean", description: "purchase.recorded: true when he named no currency and nobody could buy this thing for so few pesos, such as a new phone for 850: code asks him. Never for an everyday price" },
+        item: S("the thing: a name such as test-cushion9"), status: S("planned, paid, corrected (another amount for something he did pay) or refunded (purchases); put back (record.takenback)"), amount: { type: "number" }, currency: S("as he said it; none or $ alone is DOP"), currency_doubt: { type: "boolean", description: "purchase.recorded: true when he named no currency and nobody could buy this thing for so few pesos, such as a new phone for 850: code asks him. Never for an everyday price" },
         owner: S("clo or cho for purchases; cho, clo or cfo for records; cos for an open item: something he has to do, without a date (item = what, no topic)"), note: S("short text"), reason: S("why: a budget, or a delete a chief asks for"), to: S("target agent for a question"), question: S("the question"),
         title: S("calendar title (the plain title; code makes the entry name <DOMAIN> - <Title> - <MMDDYYYY>-<NNNN>)"), domain: S("calendar domain code: CHO health, CLO lifestyle, CFO finance, CFA family, CSO social, CCO career, CSP spirituality, CDO development; COO when there is none"), start: S("YYYY-MM-DD HH:MM"), end: S("YYYY-MM-DD HH:MM, optional for an appointment (code uses one hour and says so)"), moves: S("event ID of the calendar entry this one replaces"),
         delete_of: S("calendar.requested: the event ID of the calendar entry he wants deleted (bus_read view calendar)"), approved: { type: "boolean", description: "delete: he wrote approve and the event ID (code checks his message)" }, order: { type: "boolean", description: "delete: his words are an order to delete (code checks his message)" },
@@ -16,9 +16,17 @@ name: "bus_publish",
         values: { type: "object", description: "record.logged: the CEO's values by the topic's field name (or column name), from bus_read view topics; every value he gave, none he did not", additionalProperties: { type: ["string", "number"] } },
         fields: { type: "array", items: obj({ name: S("field name"), type: S("text, integer, number, choice or date"), required: { type: "boolean" }, choices: { type: "array", items: { type: "string" } }, min: { type: "number" }, max: { type: "number" }, unit: S("for a number, such as kg") }, ["name"]), description: "topic.created: the fields; topic.field_added: the one new field" },
         columns: { type: "array", items: { type: "string" }, description: "topic.created: the column names the CEO asked for (run ID and event ID are added by code)" }, name: S("topic.created: the topic's name"),
-        to_owner: S("owner.changed: the new owner, cho or clo"), follows: S("an event ID: the purchase a refund, correction or move is about, when the item has more than one"), budget: S("purchase.recorded: the one of his budgets this purchase belongs to, by its name, or none"), period: S("budget.set: week (default), month or year"),
+        to_owner: S("owner.changed: the new owner, cho or clo"), follows: S("an event ID: the purchase a refund, correction or move is about, when the item has more than one"), budget: S("purchase.recorded: the one of his budgets this purchase belongs to, by its name, or none"), period: S("budget.set: week, month or year, only when he said it"), period_words: S("budget.set: his words that say the period, copied from his message"),
         options: { type: "array", items: { type: "string" }, description: "ceo.asked: the answers offered" }, pending: { type: "object", description: "ceo.asked: the request to finish once the CEO answers (its fields)", additionalProperties: true },
-      }, ["type"]),
+        // what he means: the model says it here, code only checks it (handover 75 and 76)
+        replaces: S("event ID of the record (or renamed budget) this one takes the place of: give the whole new record"), sure: B("false when you guess which record he means: code asks him"),
+        all_of: { type: "array", items: { type: "string" }, description: "record.takenback of many: all event IDs; code asks him once" },
+        weekday: S("calendar: the weekday of start"), past: B("calendar: he tells of something that is over"),
+        whose: S("a body number or sleep that is not his own, alone in its record: the name he gave, also in a message before, else \"wife\", \"the dog\""), pet: B("whose is a pet"),
+        asks: { type: "string", enum: ["none", "train", "rest", "other"], description: "does his message, beside what you save, also ask you something (why, how, should I)? whether to train, to skip or rest, something else, or none. Only then your answer is sent with the saved lines" },
+        feels: { type: "string", enum: ["loss", "pain", "pain again"], description: "someone died or a loss; something hurts; it came back or lasts" },
+        reminder: B("an open item or a calendar entry: did he ask to be reminded of it, now or again later"), asked: B("topic.created: he asked for this list or said yes to it"),
+      }, ["type", "asks", "reminder"]),
   },
   bus_read: {
 name: "bus_read",

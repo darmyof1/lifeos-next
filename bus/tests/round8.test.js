@@ -63,7 +63,7 @@ test("budget a chief was told: the CLO may publish a budget the CEO told it (no 
   const { t, as } = env();
   const a = await as("clo", "s1", "m1")({ type: "budget.set", item: "monthly pharmacy budget", amount: 400, currency: "DOP", period: "month" });
   assert.equal(a.ok, true, JSON.stringify(a)); assert.equal(lines(t.read("cfo", "budget.md"), "pharmacy").length, 1);
-  const b = await t.bus.publish("cos", { type: "budget.set", item: "x", amount: 5 }); assert.equal(b.ok, false); assert.match(b.error, /CoS/);
+  const b = await t.bus.publish("cos", { type: "budget.set", item: "x", amount: 5, period: "week" }); assert.equal(b.ok, false); assert.match(b.error, /CoS/);
 });
 test("owner of a new purchase: left out by the COO or the CFO, code uses the owner of the same item bought before; an unknown item says to ask the CEO and writes nothing", async () => {
   const { t, as } = env();

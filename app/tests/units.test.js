@@ -21,7 +21,7 @@ function home(units = HIS) { const h = mkHome(); for (const o of ["cho", "cfo"])
 async function send(h, text, answers = [], o = {}) { script = answers; got = []; const r = await handle({ home: h, channel: o.channel ?? "health", messageId: o.id ?? "m" + ++n, text }); return { ...r, models: got }; }
 const pub = (a) => ["bus_publish", a], body = (values, o = {}) => callsOf(pub({ type: "record.logged", owner: "cho", topic: "body measurements", item: "weight", values, ...o })), gym = (values) => callsOf(pub({ type: "record.logged", owner: "cho", topic: "workout tracker", item: values.exercise, values })), ok = say("OK");
 const file = (h, f) => fs.readFileSync(path.join(h, "workspaces", f), "utf8"), BM = "cho/state/body-measurements.md", WT = "cho/state/workout-tracker.md", old = (h, f, l) => fs.appendFileSync(path.join(h, "workspaces", f), l + "\n");
-async function look(h, view) { const store = openStore(path.join(h, "bus/bus.sqlite"), { logDir: path.join(h, "bus/log") }), bus = createBus({ store, root: path.join(h, "workspaces"), wake: async () => ({ ok: false }) }); try { return bus.read("coo", view); } finally { store.close(); } }
+async function look(h, view) { const store = openStore(path.join(h, "bus/bus.sqlite"), { logDir: path.join(h, "bus/log") }), bus = createBus({ store, root: path.join(h, "workspaces"), wake: async () => ({ ok: false }) }); try { return typeof view === "function" ? view(store) : bus.read("coo", view); } finally { store.close(); } }
 const rows = (h, q) => { const d = new DatabaseSync(path.join(h, "bus/bus.sqlite")); try { return d.prepare(q).all(); } finally { d.close(); } };
 
 test("66-A1a the unit he says is saved with his number, whatever the model writes (also when the model converts)", async () => {
@@ -59,8 +59,8 @@ test("66-A5 no unit said and his standard gives a jump of more than 20 percent: 
   const g = home(); old(g, WT, `${ast(-5)} | run | | | | | | | | | | 30 min | 5 km | | | | seed-r-1`); r = await send(g, "ran 10 today", [gym({ exercise: "run", distance: "10" }), ok]); assert.match(file(g, WT), /\| 10 km \|/, "another distance is no wrong unit"); 
 });
 test("66-A6 a correction in the next message keeps the unit, or takes the one he says", async () => {
-  const h = home(); await send(h, "weight 80 kg", [body({ weight: "80" }), ok]); let r = await send(h, "sorry, I meant 79"); assert.equal(r.reply, "Changed: weight, 80 to 79 kg"); assert.match(file(h, BM), /weight 79 kg/);
-  await send(h, "weight 176", [body({ weight: "176" }), ok]); r = await send(h, "sorry, 174 pounds"); assert.equal(r.reply, "Changed: weight, 176 to 174 lb"); await send(h, "waist 34", [body({ waist: "34" }), ok]); r = await send(h, "no, cm"); assert.equal(r.reply, "Changed: waist, 34 in to 34 cm"); assert.match(file(h, BM), /waist 34 cm/);
+  const h = home(), fix = async (v) => [body(v, { replaces: await look(h, (s) => s.search({ type: "record.logged", limit: 1 })[0].id) }), ok]; await send(h, "weight 80 kg", [body({ weight: "80" }), ok]); let r = await send(h, "sorry, I meant 79", await fix({ weight: "79" })); assert.match(r.reply, /^Changed: weight 80 kg to weight 79 kg$/m); assert.match(file(h, BM), /weight 79 kg/);
+  await send(h, "weight 176", [body({ weight: "176" }), ok]); r = await send(h, "sorry, 174 pounds", await fix({ weight: "174" })); assert.match(file(h, BM), /weight 174 lb/); await send(h, "waist 34", [body({ waist: "34" }), ok]); r = await send(h, "no, cm", await fix({ waist: "34 cm" })); assert.match(file(h, BM), /waist 34 cm/);
 });
 test("66-A7 a weight that the model puts in the text field is moved to the number; what he lost stays text", async () => {
   const h = home(); let r = await send(h, "peso 80,5 kg", [body({ other: "peso 80,5 kg" }), ok]); assert.match(r.reply, /^Saved: body measurements: weight 80\.5 kg$/m); r = await send(h, "I weigh 176", [body({ other: "weight 176" }), ok]); assert.match(r.reply, /weight 176 lb$/m);

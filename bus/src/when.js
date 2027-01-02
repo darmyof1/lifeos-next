@@ -8,7 +8,7 @@ export const dayName = (d) => DAYS[weekday(d)][0].replace(/^./, (c) => c.toUpper
 // his own words say that it is over
 export const SAYS_PAST = /\b(yesterday|last (?:night|week|month|year|sun|mon|tues?|wed|thurs?|fri|sat)\w*|ago|earlier today|this morning i|was|were|had|went|took place|already happened|in the past|ayer|pasad[oa])\b/i;
 // Returns { days: Set of days his words allow, named: he named a day at all }
-export function daysSaid(message, today, oldDay = null) {
+export function daysSaid(message, today) {
   let s = " " + String(message ?? "").toLowerCase().replace(/[’]/g, "'") + " "; const days = new Set(), add = (...d) => d.forEach((x) => x && days.add(x)); let named = false;
   const cut = (re, fn) => { s = s.replace(re, (...a) => { named = true; fn(a); return " ; "; }); };
   const near = (m, d) => { const y = +today.slice(0, 4), f = (yy) => `${yy}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`; return [f(y - 1), f(y), f(y + 1)]; };
@@ -32,28 +32,6 @@ export function daysSaid(message, today, oldDay = null) {
     if (/^(last|past)$/.test(h) || (!h && SAYS_PAST.test(message))) add(addDays(first, -7)); if (/^(last|past)$/.test(h)) return;
     if (next && !h) { const monday = addDays(today, 7 - ((weekday(today) + 6) % 7)); add(addDays(monday, (w + 6) % 7)); return; }   // "next week on Tuesday": the week that begins next Monday
     add(first); if (ahead === 0 || /^(next|pr)/.test(h) || every) add(addDays(first, 7)); if (every) for (let i = 2; i < 60; i++) add(addDays(first, 7 * i));
-    if (oldDay) for (let i = -6; i <= 6; i++) if (weekday(addDays(oldDay, i)) === w) add(addDays(oldDay, i));   // a move "to Thursday" may mean the week the entry stands in
   });
-  if (oldDay && days.size > 1) days.delete(oldDay);   // "move it from Monday to Wednesday"
   return { days, named: named && days.size > 0 };
-}
-// "a meeting with boss at 10:30 am": a time and no day (handover 71). Today when it is still to come, else tomorrow. null for a move, a day, the past or no order
-const CLOCK = /\b(?:at\s+)?(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\b|\b(?:at\s+)?(\d{1,2}):(\d\d)\b/gi, WANTS = /\b(?:schedule|book|add|set up|put|plan|create|agenda|reserve)\b/i, NO_ORDER = /\b(?:move|change|make it|push|reschedule|instead|postpone|every|each|daily|weekly|delete|cancel|remove)\b|\?\s*$/i;
-export function timeOnly(message, nowMs) {
-  const s = String(message ?? ""), now = new Date(nowMs - 4 * 3600000).toISOString().slice(0, 16), today = now.slice(0, 10), l = [...s.matchAll(CLOCK)]; if (!l.length || l.length > 2 || !WANTS.test(s) || NO_ORDER.test(s) || SAYS_PAST.test(s) || daysSaid(s, today).named) return null;
-  const m = l[0], h = m[3] ? (+m[1] % 12) + (/p/i.test(m[3]) ? 12 : 0) : +m[4], t = `${String(h).padStart(2, "0")}:${m[2] ?? m[5] ?? "00"}`; if (h > 23) return null;
-  return { time: t, day: t > now.slice(11) ? today : addDays(today, 1) };
-}
-// null when the start is fine, else { error for the model, right: the day(s) it should be }
-export function checkStart({ message, start, end = null, allDay = false, nowMs, oldDay = null }) {
-  const now = new Date(nowMs - 4 * 3600000).toISOString().slice(0, 16).replace("T", " "), today = now.slice(0, 10), day = start.slice(0, 10), { days, named } = daysSaid(message, today, oldDay);
-  const only = !oldDay && !allDay && timeOnly(message, nowMs); if (only) return day === only.day ? null : { passed: false, right: [only.day], error: `nothing was saved: he gave a time and no day, so it is ${dayName(only.day)} ${only.day}. Publish it again with that day.` };
-  const fits = !named || days.has(day), before = allDay ? day < today : start < now, past = SAYS_PAST.test(message) && (!named || fits);
-  const running = allDay && end && end.slice(0, 10) > today && named && fits;   // a trip that has begun and is not over
-  const explicit = new RegExp(`\\b${day}\\b|\\b${day.slice(0, 4)}\\b`).test(String(message ?? "")) && fits;   // he gave the year himself
-  if (fits && (!before || past || running || explicit)) return null;
-  const coming = [...days].filter((d) => d >= today).sort(), right = named ? (coming.length ? coming : [...days].sort()).filter((d) => d !== day || !before) : [];
-  if (!right.length && before && !named) for (const y of [0, 1]) { const x = `${+today.slice(0, 4) + y}${day.slice(4)}`; if (x >= today) { right.push(x); break; } }
-  const passed = before && fits && day === today;
-  return { passed, right: right.slice(0, 2), error: `nothing was saved: ${before ? `${start} is in the past` : `${day} is a ${dayName(day)}, that is not the day he said`}. Now it is ${dayName(today)} ${now}.${passed ? " Ask him which day he means." : right.length ? ` The day he means: ${right.slice(0, 2).map((d) => `${dayName(d)} ${d}`).join(" or ")}. Publish it again with that day.` : " Ask him which day he means."}` };
 }

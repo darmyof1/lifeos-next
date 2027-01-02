@@ -1,18 +1,18 @@
-// secret.mjs : handover 75, the runner of the secret test. Real models. Every conversation starts with an empty memory (only the lists and his units), on Friday 2027-01-08 12:00 (Santo Domingo).
-//   node practice/secret.mjs run <file with conversations> <folder> <limit in USD> [A2,B2,C1]   goes on where it was; 4 at a time, in a mixed order. Prints no result of an arm.
+// secret.mjs : the runner of a secret test (handover 75; since handover 76 there is one program, so an arm is only a model). Real models. Every conversation starts with an empty memory (only the lists and his units), on Friday 2027-01-08 12:00 (Santo Domingo).
+//   node practice/secret.mjs run <file with conversations> <folder> <limit in USD> [P2]   P: the program with its own model, T: the same with gpt-6.1-terra, and how many times each; goes on where it was; 4 at a time, in a mixed order. Prints no result of an arm.
 //   node practice/secret.mjs blind <file with conversations> <folder> <blind.json> <key.json>   the answers mixed, the key beside them
 //   node practice/secret.mjs one                                                                one conversation (job on stdin), started by run
 // The file: { "conversations": [ { "id", "channel", "messages": ["..."] } ] }. A message may also be { "text", "channel" }. Other fields of the file are never read.
 // <folder>/raw.jsonl holds a code instead of the arm; <folder>/codes.json says which arm a code is. Seconds and cost would show the arm, so they stand in raw.jsonl and key.json, not in blind.json.
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { randomBytes } from "node:crypto"; import { spawn, execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), [what, ...a] = process.argv.slice(2), ME = fileURLToPath(import.meta.url), MAIN = process.argv[1] && fs.realpathSync(process.argv[1]) === ME;
-export const ARMS = { A: { model: "gpt-6-luna", off: false }, B: { model: "gpt-6-luna", off: true }, C: { model: "gpt-6.1-terra", off: true } };   // the same effort for all: the one of the program
+export const ARMS = { P: { model: "gpt-6-luna" }, T: { model: "gpt-6.1-terra" } };   // the same effort for all: the one of the program
 export const NOW = "2027-01-08T16:00:00Z", UNITS = ["body weight | lb", "gym weight | lb", "distance | km", "body length | in"];
 const shuffle = (l) => l.map((x) => [randomBytes(6).readUIntBE(0, 6), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 export function read(file) { const d = JSON.parse(fs.readFileSync(file, "utf8")), l = Array.isArray(d) ? d : d.conversations; if (!Array.isArray(l) || !l.length) throw new Error("the file has no list conversations"); const ids = new Set();
   return l.map((c, i) => { const m = (c.messages ?? []).map((x) => (typeof x === "string" ? { text: x } : { text: x.text, channel: x.channel })); if (c.id === undefined || ids.has(String(c.id)) || !m.length || m.some((x) => typeof x.text !== "string" || !x.text.trim())) throw new Error(`conversation ${i + 1}: no id, the same id twice, or an empty message`); ids.add(String(c.id)); return { id: String(c.id), messages: m.map((x) => [x.channel ?? c.channel ?? "inbox", x.text]) }; }); }
 export function emptyHome(now = NOW) {
-  const h = fs.mkdtempSync(path.join(os.tmpdir(), "secret75-")); for (const o of ["coo", "cos", "cho", "cfo", "clo"]) fs.mkdirSync(path.join(h, "workspaces", o, "state"), { recursive: true });
+  const h = fs.mkdtempSync(path.join(os.tmpdir(), "secret-")); for (const o of ["coo", "cos", "cho", "cfo", "clo"]) fs.mkdirSync(path.join(h, "workspaces", o, "state"), { recursive: true });
   const put = (f, t) => fs.writeFileSync(path.join(h, "workspaces", f), t); for (const [f, t] of [["cfo/state/budget.md", "# budget\n"], ["clo/state/lifestyle.md", "# lifestyle\n"], ["clo/state/topics.md", "# topics\n"], ["cho/state/topics.md", "# topics\n"], ["cfo/state/topics.md", "# topics\n"], ["coo/state/settings.md", "# settings\n" + UNITS.map((x) => `2026-12-01 | unit | ${x} | seed\n`).join("")]]) put(f, t);
   execFileSync(process.execPath, ["--no-warnings", path.join(ROOT, "app/seed-topics.mjs"), path.join(h, "workspaces")]); return h;
 }
@@ -31,7 +31,7 @@ export function records(store, bus) {
   return out;
 }
 if (MAIN && what === "one") {
-  const job = JSON.parse(fs.readFileSync(0, "utf8")), arm = ARMS[job.arm]; process.env.C_NOW = NOW; process.env.C_MODEL = arm.model; delete process.env.C_EFFORT; if (arm.off) process.env.C_UNDERSTAND = "off"; else delete process.env.C_UNDERSTAND;
+  const job = JSON.parse(fs.readFileSync(0, "utf8")), arm = ARMS[job.arm]; process.env.C_NOW = NOW; process.env.C_MODEL = arm.model; delete process.env.C_EFFORT;
   process.env.OPENAI_API_KEY ??= fs.readFileSync(path.join(os.homedir(), "loop1", "openai.env"), "utf8").split("\n").map((l) => l.trim().replace(/^export\s+/, "")).find((l) => l.startsWith("OPENAI_API_KEY=")).slice(15).replace(/^["']|["']$/g, "");
   const { handle } = await import("../app/agent.mjs"), { openStore } = await import("../bus/src/store.js"), { createBus } = await import("../bus/src/bus.js"), h = emptyHome(), out = [];
   const now = () => { if (!fs.existsSync(path.join(h, "bus", "bus.sqlite"))) return []; const s = openStore(path.join(h, "bus", "bus.sqlite"), { logDir: path.join(h, "bus", "log") }); try { return records(s, createBus({ store: s, root: path.join(h, "workspaces"), now: () => Date.parse(NOW), wake: async () => ({ ok: false }) })); } finally { s.close(); } };
@@ -39,7 +39,7 @@ if (MAIN && what === "one") {
   console.log("\n" + JSON.stringify(out)); fs.rmSync(h, { recursive: true, force: true });
 }
 if (MAIN && what === "run") {
-  const [file, OUT, LIMIT, PLAN = "A2,B2,C1"] = a, conv = read(file); fs.mkdirSync(OUT, { recursive: true }); const raw = path.join(OUT, "raw.jsonl"), codesFile = path.join(OUT, "codes.json");
+  const [file, OUT, LIMIT, PLAN = "P2"] = a, conv = read(file); fs.mkdirSync(OUT, { recursive: true }); const raw = path.join(OUT, "raw.jsonl"), codesFile = path.join(OUT, "codes.json");
   const load = () => (fs.existsSync(raw) ? fs.readFileSync(raw, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []), done = load(), codes = fs.existsSync(codesFile) ? JSON.parse(fs.readFileSync(codesFile, "utf8")) : [];
   for (const p of PLAN.split(",")) { const arm = p[0]; if (!ARMS[arm]) throw new Error("no such arm " + arm); for (let run = 1; run <= Number(p.slice(1) || 1); run++) for (const c of conv) if (!codes.some((x) => x.id === c.id && x.arm === arm && x.run === run)) codes.push({ code: randomBytes(5).toString("hex"), id: c.id, arm, run }); } fs.writeFileSync(codesFile, JSON.stringify(codes));
   const have = new Set(done.map((x) => x.code)), spent = () => done.reduce((s, x) => s + x.messages.reduce((b, m) => b + m.cost, 0), lost), todo = shuffle(codes.filter((x) => !have.has(x.code) && conv.some((c) => c.id === x.id))), tries = new Map(); let lost = 0, stopped = 0, busy = 0; const all = todo.length;
@@ -53,6 +53,6 @@ if (MAIN && what === "run") {
 if (MAIN && what === "blind") {
   const [file, OUT, BLIND, KEY] = a, conv = read(file), done = fs.readFileSync(path.join(OUT, "raw.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)), codes = new Map(JSON.parse(fs.readFileSync(path.join(OUT, "codes.json"), "utf8")).map((x) => [x.code, x]));
   const blind = shuffle(conv).map((c) => ({ id: c.id, answers: shuffle(done.filter((x) => x.id === c.id)).map((x) => ({ code: x.code, messages: x.messages.map(({ n, channel, message, answer, before, after }) => ({ n, channel, message, answer, records_before: before, records_after: after })) })) }));
-  fs.writeFileSync(BLIND, JSON.stringify({ about: "Handover 75. Each conversation with all its answers, mixed. The code says nothing about the arm. Clock of every message: Friday 2027-01-08 12:00. Records: every record that counts, before and after the message.", conversations: blind }, null, 1) + "\n");
-  fs.writeFileSync(KEY, JSON.stringify({ about: "Open this only after the marks. code -> arm (A as today, B without the rules of the group UNDERSTAND, C like B with gpt-6.1-terra), run, seconds and cost of each message.", arms: ARMS, codes: done.map((x) => ({ ...codes.get(x.code), secs: x.messages.map((m) => m.secs), cost: x.messages.map((m) => m.cost), errors: x.messages.map((m) => m.error) })) }, null, 1) + "\n"); console.log(blind.length, "conversations,", done.length, "answers");
+  fs.writeFileSync(BLIND, JSON.stringify({ about: "Each conversation with all its answers, mixed. The code says nothing about the arm. Clock of every message: Friday 2027-01-08 12:00. Records: every record that counts, before and after the message.", conversations: blind }, null, 1) + "\n");
+  fs.writeFileSync(KEY, JSON.stringify({ about: "Open this only after the marks. code -> arm (P the program with its own model, T the same with gpt-6.1-terra), run, seconds and cost of each message.", arms: ARMS, codes: done.map((x) => ({ ...codes.get(x.code), secs: x.messages.map((m) => m.secs), cost: x.messages.map((m) => m.cost), errors: x.messages.map((m) => m.error) })) }, null, 1) + "\n"); console.log(blind.length, "conversations,", done.length, "answers");
 }
